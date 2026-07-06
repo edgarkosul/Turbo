@@ -4,7 +4,7 @@
 // Кэш готовых текстов по «сигнатуре проблемы» (группа + диапазон экономии + стек),
 // чтобы не гонять модель на одинаковых по сути проблемах разных сайтов.
 
-import { SYSTEM_PROMPT, buildModelInput } from './prompt.mjs';
+import { SYSTEM_PROMPT, buildModelInput, describeResources } from './prompt.mjs';
 import { callClaude } from './claude.mjs';
 
 // Достаём JSON-массив из ответа модели: снимаем ```-заборы, берём [...].
@@ -26,9 +26,13 @@ function savingsBucket(ms) {
   return 'xl';
 }
 
-export function signatureFor(problem, stack = []) {
+// Типы ресурсов входят в сигнатуру: проза для css-only ≠ проза для js —
+// иначе кэш подсунул бы совет «defer скриптов» проблеме из одних стилей.
+export function signatureFor(problem, stack = [], pageUrl = '') {
   const stackKey = [...stack].sort().join('+') || 'none';
-  return `${problem.groupId}|${savingsBucket(problem.estimatedSavingsMs)}|${stackKey}`;
+  const { kinds, party } = describeResources(problem.topResources, pageUrl);
+  const rkey = `${kinds.slice().sort().join('') || 'na'}.${party}`;
+  return `${problem.groupId}|${savingsBucket(problem.estimatedSavingsMs)}|${stackKey}|${rkey}`;
 }
 
 // Одна карточка: проза — от модели, ВСЕ числа/ресурсы — из фактшита.
@@ -60,7 +64,7 @@ export async function generateCards(factsheet, opts = {}) {
   const proseByGroup = new Map();
   const need = [];
   for (const p of factsheet.problems) {
-    const sig = signatureFor(p, stack);
+    const sig = signatureFor(p, stack, factsheet.url);
     if (cache.has(sig)) proseByGroup.set(p.groupId, cache.get(sig));
     else need.push(p);
   }
@@ -83,7 +87,7 @@ export async function generateCards(factsheet, opts = {}) {
       };
       proseByGroup.set(c.groupId, prose);
       const p = need.find((n) => n.groupId === c.groupId);
-      cache.set(signatureFor(p, stack), prose);
+      cache.set(signatureFor(p, stack, factsheet.url), prose);
     }
   }
 

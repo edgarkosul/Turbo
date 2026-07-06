@@ -57,12 +57,11 @@ function shortResource(u) {
 function printCards(fs, cards) {
   console.log('\n' + '═'.repeat(64));
   console.log(fs.url ?? '(url неизвестен)');
-  console.log(`Стек: ${fs.detectedStack.join(', ') || '— не определён'}  ·  Оценка кода — числа ниже посчитаны, не выдуманы`);
+  console.log(`Стек: ${fs.detectedStack.join(', ') || '— не определён'}  ·  Цифры — лаб-оценка Lighthouse (потолок, не гарантия)`);
   console.log('═'.repeat(64));
   if (!cards.length) { console.log('\n✅ Провальных проблем нет — сайт можно честно похвалить.'); return; }
   cards.forEach((c, i) => {
     const tags = [c.isQuickWin ? '⚡быстрая победа' : null, c.isLcpRelated ? 'LCP' : null, c.diy ? 'сам' : 'нужен разработчик'].filter(Boolean).join('  ·  ');
-    const ms = c.estimatedSavingsMs ? `≈${c.estimatedSavingsMs} мс` : '—';
     console.log(`\n${i + 1}. ${c.title}   (${tags})`);
     console.log(`   Что не так: ${c.whatsWrong}`);
     console.log(`   Почему важно: ${c.whyItMatters}`);
@@ -73,7 +72,10 @@ function printCards(fs, cards) {
     if (c.topResources?.length) {
       console.log(`   Какие файлы: ${c.topResources.slice(0, 4).map((r) => shortResource(r.url)).join(', ')}`);
     }
-    console.log(`   Оценка ускорения: ${ms}${c.affectedMetrics.length ? `  {${c.affectedMetrics.join(',')}}` : ''}`);
+    // Показываем оценку, только если Lighthouse её атрибутировал — пустое «—» не выводим.
+    if (c.estimatedSavingsMs) {
+      console.log(`   Потенциал (лаб-оценка): ≈${c.estimatedSavingsMs} мс${c.affectedMetrics.length ? `  {${c.affectedMetrics.join(',')}}` : ''}`);
+    }
   });
 }
 

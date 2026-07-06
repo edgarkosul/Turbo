@@ -27,6 +27,11 @@ test('signatureFor: одинаковая форма → одинаковая с�
   assert.equal(a, b, 'порядок стека не должен влиять');
   const c = signatureFor({ ...factsheet.problems[0], estimatedSavingsMs: 50 }, factsheet.detectedStack);
   assert.notEqual(a, c, 'другой диапазон экономии → другая сигнатура');
+
+  // css-only и js — разная проза (defer-совет уместен только для js), значит разный кэш
+  const css = signatureFor({ ...factsheet.problems[0], topResources: [{ url: 'https://x/a.css' }] }, factsheet.detectedStack);
+  const js = signatureFor({ ...factsheet.problems[0], topResources: [{ url: 'https://x/a.js' }] }, factsheet.detectedStack);
+  assert.notEqual(css, js, 'css-only и js должны иметь разные сигнатуры');
 });
 
 test('stitchCard: числа из фактшита, проза из модели; пропуск прозы → фолбэк', () => {
