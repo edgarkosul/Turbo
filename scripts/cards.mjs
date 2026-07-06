@@ -44,6 +44,16 @@ function saveCache(cache) {
   writeFileSync(CACHE_FILE, JSON.stringify(Object.fromEntries(cache), null, 2));
 }
 
+// URL виновника компактно: хост + имя файла (без длинного пути и хэшей — но имя целиком).
+function shortResource(u) {
+  try {
+    const { hostname, pathname } = new URL(u);
+    const host = hostname.replace(/^www\./, '');
+    const file = pathname.split('/').filter(Boolean).pop() || '/';
+    return file === '/' ? host : `${host}/…/${file}`;
+  } catch { return u.slice(0, 60); }
+}
+
 function printCards(fs, cards) {
   console.log('\n' + '═'.repeat(64));
   console.log(fs.url ?? '(url неизвестен)');
@@ -59,6 +69,9 @@ function printCards(fs, cards) {
     if (c.howToFix.length) {
       console.log('   Как починить:');
       for (const step of c.howToFix) console.log(`     • ${step}`);
+    }
+    if (c.topResources?.length) {
+      console.log(`   Какие файлы: ${c.topResources.slice(0, 4).map((r) => shortResource(r.url)).join(', ')}`);
     }
     console.log(`   Оценка ускорения: ${ms}${c.affectedMetrics.length ? `  {${c.affectedMetrics.join(',')}}` : ''}`);
   });

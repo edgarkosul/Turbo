@@ -19,6 +19,8 @@ const URL_FINGERPRINTS = [
   { tech: 'Shopify',     category: 'Ecommerce', strong: true,  pattern: /cdn\.shopify\.com|\.myshopify\.com/ },
   { tech: 'Next.js',     category: 'Framework', strong: true,  pattern: /\/_next\/static\// },
   { tech: 'Nuxt',        category: 'Framework', strong: true,  pattern: /\/_nuxt\// },
+  // Livewire/Flux — библиотеки только для Laravel; их присутствие = Laravel.
+  { tech: 'Laravel',     category: 'Framework', strong: true,  pattern: /\/livewire(-[a-z0-9]+)?\/livewire(\.min)?\.js|\/flux\/flux(\.min)?\.js/ },
   { tech: 'Gatsby',      category: 'Framework', strong: false, pattern: /\/page-data\/|gatsby-/ },
   { tech: 'Wix',         category: 'CMS',       strong: true,  pattern: /static\.wixstatic\.com|\.wix\.com/ },
   { tech: 'Squarespace', category: 'CMS',       strong: true,  pattern: /sqspcdn\.com|squarespace-cdn\.com|(?:assets|static1?)\.squarespace\.com/ },
