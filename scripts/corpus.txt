@@ -1,0 +1,31 @@
+# Корпус для этапа 1 — реальные сайты с разным стеком.
+# Один URL на строку; # — комментарий. Собирается в fixtures/<домен>.json.
+# Разброс намеренный: см. PLAN.md 1.1 (WordPress/Woo, Shopify/Wix, Next/Nuxt,
+# самописные, один заведомо быстрый, один заведомо тяжёлый).
+
+# --- WordPress ---
+https://wordpress.org
+https://techcrunch.com
+https://variety.com
+
+# --- WooCommerce (WordPress + магазин) ---
+https://woocommerce.com
+
+# --- Shopify ---
+https://www.allbirds.com
+https://www.gymshark.com
+
+# --- Wix / Squarespace ---
+https://www.wix.com
+https://www.squarespace.com
+
+# --- Next.js / Nuxt ---
+https://nextjs.org
+https://nuxt.com
+
+# --- Самописные / статические (стек может не определиться — это ок) ---
+https://example.com                    # заведомо быстрый и минимальный
+https://motherfuckingwebsite.com       # честно хвалить нечему мешать
+
+# --- Заведомо тяжёлый (много рекламы/скриптов) ---
+https://www.cnn.com

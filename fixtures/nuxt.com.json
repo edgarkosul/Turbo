@@ -1,0 +1,3678 @@
+{
+  "kind": "pagespeedonline#result",
+  "id": "https://nuxt.com/",
+  "loadingExperience": {
+    "id": "https://nuxt.com/",
+    "metrics": {
+      "CUMULATIVE_LAYOUT_SHIFT_SCORE": {
+        "percentile": 0,
+        "distributions": [
+          {
+            "min": 0,
+            "max": 10,
+            "proportion": 0.9629
+          },
+          {
+            "min": 10,
+            "max": 25,
+            "proportion": 0.0213
+          },
+          {
+            "min": 25,
+            "proportion": 0.0158
+          }
+        ],
+        "category": "FAST"
+      },
+      "EXPERIMENTAL_TIME_TO_FIRST_BYTE": {
+        "percentile": 1205,
+        "distributions": [
+          {
+            "min": 0,
+            "max": 800,
+            "proportion": 0.5135
+          },
+          {
+            "min": 800,
+            "max": 1800,
+            "proportion": 0.3755
+          },
+          {
+            "min": 1800,
+            "proportion": 0.111
+          }
+        ],
+        "category": "AVERAGE"
+      },
+      "FIRST_CONTENTFUL_PAINT_MS": {
+        "percentile": 1972,
+        "distributions": [
+          {
+            "min": 0,
+            "max": 1800,
+            "proportion": 0.6915
+          },
+          {
+            "min": 1800,
+            "max": 3000,
+            "proportion": 0.2156
+          },
+          {
+            "min": 3000,
+            "proportion": 0.0928
+          }
+        ],
+        "category": "AVERAGE"
+      },
+      "INTERACTION_TO_NEXT_PAINT": {
+        "percentile": 938,
+        "distributions": [
+          {
+            "min": 0,
+            "max": 200,
+            "proportion": 0.3915
+          },
+          {
+            "min": 200,
+            "max": 500,
+            "proportion": 0.2206
+          },
+          {
+            "min": 500,
+            "proportion": 0.3879
+          }
+        ],
+        "category": "SLOW"
+      },
+      "LARGEST_CONTENTFUL_PAINT_MS": {
+        "percentile": 1982,
+        "distributions": [
+          {
+            "min": 0,
+            "max": 2500,
+            "proportion": 0.8577
+          },
+          {
+            "min": 2500,
+            "max": 4000,
+            "proportion": 0.0916
+          },
+          {
+            "min": 4000,
+            "proportion": 0.0507
+          }
+        ],
+        "category": "FAST"
+      }
+    },
+    "overall_category": "SLOW",
+    "initial_url": "https://nuxt.com/"
+  },
+  "lighthouseResult": {
+    "requestedUrl": "https://nuxt.com/",
+    "finalUrl": "https://nuxt.com/",
+    "mainDocumentUrl": "https://nuxt.com/",
+    "finalDisplayedUrl": "https://nuxt.com/",
+    "lighthouseVersion": "13.4.0",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/146.0.7680.177 Safari/537.36",
+    "fetchTime": "2026-07-06T17:17:12.567Z",
+    "environment": {
+      "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Mobile Safari/537.36",
+      "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/146.0.7680.177 Safari/537.36",
+      "benchmarkIndex": 774.5
+    },
+    "runWarnings": [],
+    "configSettings": {
+      "emulatedFormFactor": "mobile",
+      "formFactor": "mobile",
+      "locale": "en-US",
+      "onlyCategories": [
+        "performance"
+      ],
+      "channel": "lr"
+    },
+    "audits": {
+      "non-composited-animations": {
+        "id": "non-composited-animations",
+        "title": "Avoid non-composited animations",
+        "description": "Animations which are not composited can be janky and increase CLS. [Learn how to avoid non-composited animations](https://developer.chrome.com/docs/lighthouse/performance/non-composited-animations/)",
+        "score": null,
+        "scoreDisplayMode": "notApplicable",
+        "metricSavings": {
+          "CLS": 0
+        },
+        "details": {
+          "headings": [
+            {
+              "subItemsHeading": {
+                "key": "failureReason",
+                "valueType": "text"
+              },
+              "key": "node",
+              "valueType": "node",
+              "label": "Element"
+            }
+          ],
+          "items": [],
+          "type": "table"
+        }
+      },
+      "font-display-insight": {
+        "id": "font-display-insight",
+        "title": "Font display",
+        "description": "Consider setting [font-display](https://developer.chrome.com/docs/performance/insights/font-display) to swap or optional to ensure text is consistently visible. swap can be further optimized to mitigate layout shifts with [font metric overrides](https://developer.chrome.com/blog/font-fallbacks).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "INP": 0
+        },
+        "details": {
+          "skipSumming": [
+            "wastedMs"
+          ],
+          "type": "table",
+          "items": [],
+          "headings": [
+            {
+              "valueType": "url",
+              "label": "URL",
+              "key": "url"
+            },
+            {
+              "label": "Est Savings",
+              "valueType": "ms",
+              "key": "wastedMs"
+            }
+          ]
+        }
+      },
+      "unsized-images": {
+        "id": "unsized-images",
+        "title": "Image elements have explicit `width` and `height`",
+        "description": "Set an explicit width and height on image elements to reduce layout shifts and improve CLS. [Learn how to set image dimensions](https://web.dev/articles/optimize-cls#images_without_dimensions)",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "CLS": 0
+        },
+        "details": {
+          "items": [],
+          "headings": [
+            {
+              "key": "node",
+              "valueType": "node"
+            },
+            {
+              "key": "url",
+              "label": "URL",
+              "valueType": "url"
+            }
+          ],
+          "type": "table"
+        }
+      },
+      "forced-reflow-insight": {
+        "id": "forced-reflow-insight",
+        "title": "Forced reflow",
+        "description": "A forced reflow occurs when JavaScript queries geometric properties (such as offsetWidth) after styles have been invalidated by a change to the DOM state. This can result in poor performance. Learn more about [forced reflows](https://developer.chrome.com/docs/performance/insights/forced-reflow) and possible mitigations.",
+        "score": 0,
+        "scoreDisplayMode": "numeric",
+        "details": {
+          "type": "list",
+          "items": [
+            {
+              "items": [
+                {
+                  "reflowTime": 1.288,
+                  "source": {
+                    "urlProvider": "network",
+                    "url": "https://nuxt.com/_nuxt/r135Cf1D.js",
+                    "type": "source-location",
+                    "column": 6548,
+                    "line": 1
+                  }
+                }
+              ],
+              "headings": [
+                {
+                  "valueType": "source-location",
+                  "label": "Top function call",
+                  "key": "source"
+                },
+                {
+                  "label": "Total reflow time",
+                  "valueType": "ms",
+                  "key": "reflowTime",
+                  "granularity": 1
+                }
+              ],
+              "type": "table"
+            },
+            {
+              "items": [
+                {
+                  "source": {
+                    "line": 21,
+                    "column": 75085,
+                    "url": "https://nuxt.com/_nuxt/Bo-7wopx.js",
+                    "type": "source-location",
+                    "urlProvider": "network"
+                  },
+                  "reflowTime": 1.489
+                },
+                {
+                  "source": {
+                    "url": "https://nuxt.com/_nuxt/Bo-7wopx.js",
+                    "type": "source-location",
+                    "urlProvider": "network",
+                    "column": 528136,
+                    "line": 40
+                  },
+                  "reflowTime": 0.434
+                },
+                {
+                  "source": {
+                    "url": "https://nuxt.com/_nuxt/r135Cf1D.js",
+                    "type": "source-location",
+                    "urlProvider": "network",
+                    "line": 0,
+                    "column": 6014
+                  },
+                  "reflowTime": 2.682
+                },
+                {
+                  "source": {
+                    "line": 0,
+                    "column": 18042,
+                    "urlProvider": "network",
+                    "type": "source-location",
+                    "url": "https://nuxt.com/_nuxt/r135Cf1D.js"
+                  },
+                  "reflowTime": 0.485
+                },
+                {
+                  "source": {
+                    "url": "https://nuxt.com/_nuxt/Bo-7wopx.js",
+                    "type": "source-location",
+                    "urlProvider": "network",
+                    "line": 21,
+                    "column": 23436
+                  },
+                  "reflowTime": 39.238
+                },
+                {
+                  "reflowTime": 0.444,
+                  "source": {
+                    "column": 494079,
+                    "line": 40,
+                    "urlProvider": "network",
+                    "url": "https://nuxt.com/_nuxt/Bo-7wopx.js",
+                    "type": "source-location"
+                  }
+                },
+                {
+                  "reflowTime": 1.718,
+                  "source": {
+                    "type": "text",
+                    "value": "[unattributed]"
+                  }
+                }
+              ],
+              "headings": [
+                {
+                  "key": "source",
+                  "label": "Source",
+                  "valueType": "source-location"
+                },
+                {
+                  "label": "Total reflow time",
+                  "valueType": "ms",
+                  "key": "reflowTime",
+                  "granularity": 1
+                }
+              ],
+              "type": "table"
+            }
+          ]
+        }
+      },
+      "unminified-css": {
+        "id": "unminified-css",
+        "title": "Minify CSS",
+        "description": "Minifying CSS files can reduce network payload sizes. [Learn how to minify CSS](https://developer.chrome.com/docs/lighthouse/performance/unminified-css/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "type": "opportunity",
+          "overallSavingsMs": 0,
+          "headings": [],
+          "debugData": {
+            "metricSavings": {
+              "FCP": 0,
+              "LCP": 0
+            },
+            "type": "debugdata"
+          },
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "items": [],
+          "overallSavingsBytes": 0
+        },
+        "numericValue": 0,
+        "numericUnit": "millisecond"
+      },
+      "lcp-breakdown-insight": {
+        "id": "lcp-breakdown-insight",
+        "title": "LCP breakdown",
+        "description": "Each [subpart has specific improvement strategies](https://developer.chrome.com/docs/performance/insights/lcp-breakdown). Ideally, most of the LCP time should be spent on loading the resources, not within delays.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "metricSavings": {
+          "LCP": 0
+        },
+        "details": {
+          "items": [
+            {
+              "headings": [
+                {
+                  "key": "label",
+                  "valueType": "text",
+                  "label": "Subpart"
+                },
+                {
+                  "valueType": "ms",
+                  "label": "Duration",
+                  "key": "duration"
+                }
+              ],
+              "items": [
+                {
+                  "subpart": "timeToFirstByte",
+                  "duration": 13.128,
+                  "label": "Time to first byte"
+                },
+                {
+                  "subpart": "elementRenderDelay",
+                  "duration": 1304.93,
+                  "label": "Element render delay"
+                }
+              ],
+              "type": "table"
+            },
+            {
+              "nodeLabel": "Build fast, production-ready web apps with Vue. File-based routing, auto-import…",
+              "snippet": "<div class=\"\">",
+              "type": "node",
+              "selector": "div.lg:min-h-[540px] > div > div.text-lg > div",
+              "boundingRect": {
+                "height": 112,
+                "left": 16,
+                "right": 396,
+                "width": 380,
+                "top": 280,
+                "bottom": 392
+              },
+              "path": "1,HTML,1,BODY,6,DIV,6,DIV,0,DIV,0,DIV,10,MAIN,2,DIV,0,DIV,2,DIV,1,DIV,0,DIV,3,DIV,2,DIV",
+              "lhId": "page-0-DIV"
+            }
+          ],
+          "type": "list"
+        }
+      },
+      "interactive": {
+        "id": "interactive",
+        "title": "Time to Interactive",
+        "description": "Time to Interactive is the amount of time it takes for the page to become fully interactive. [Learn more about the Time to Interactive metric](https://developer.chrome.com/docs/lighthouse/performance/interactive/).",
+        "score": 0.36,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "8.7 s",
+        "numericValue": 8743.150000000001,
+        "numericUnit": "millisecond"
+      },
+      "legacy-javascript-insight": {
+        "id": "legacy-javascript-insight",
+        "title": "Legacy JavaScript",
+        "description": "Polyfills and transforms enable older browsers to use new JavaScript features. However, many aren't necessary for modern browsers. Consider modifying your JavaScript build process to not transpile [Baseline](https://web.dev/articles/baseline-and-polyfills) features, unless you know you must support older browsers. [Learn why most sites can deploy ES6+ code without transpiling](https://developer.chrome.com/docs/performance/insights/legacy-javascript)",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "items": [],
+          "headings": [
+            {
+              "label": "URL",
+              "valueType": "url",
+              "key": "url",
+              "subItemsHeading": {
+                "key": "location",
+                "valueType": "source-location"
+              }
+            },
+            {
+              "key": null,
+              "subItemsHeading": {
+                "key": "signal"
+              },
+              "valueType": "code"
+            },
+            {
+              "key": "wastedBytes",
+              "valueType": "bytes",
+              "label": "Wasted bytes"
+            }
+          ],
+          "debugData": {
+            "wastedBytes": 0,
+            "type": "debugdata"
+          },
+          "type": "table"
+        }
+      },
+      "network-dependency-tree-insight": {
+        "id": "network-dependency-tree-insight",
+        "title": "Network dependency tree",
+        "description": "[Avoid chaining critical requests](https://developer.chrome.com/docs/performance/insights/network-dependency-tree) by reducing the length of chains, reducing the download size of resources, or deferring the download of unnecessary resources to improve page load.",
+        "score": 0,
+        "scoreDisplayMode": "numeric",
+        "metricSavings": {
+          "LCP": 0
+        },
+        "details": {
+          "type": "list",
+          "items": [
+            {
+              "value": {
+                "type": "network-tree",
+                "longestChain": {
+                  "duration": 347
+                },
+                "chains": {
+                  "20EF60511CDDD0A2F54BC8705CB6961B": {
+                    "isLongest": true,
+                    "url": "https://nuxt.com/",
+                    "transferSize": 41625,
+                    "children": {
+                      "54.3": {
+                        "transferSize": 912,
+                        "children": {},
+                        "navStartToEndTime": 193,
+                        "url": "https://nuxt.com/_nuxt/ModuleItem.AJx07uin.css"
+                      },
+                      "54.2": {
+                        "children": {
+                          "54.84": {
+                            "isLongest": true,
+                            "url": "https://nuxt.com/_fonts/GsKUclqeNLJ96g5AU593ug6yanivOiwjW_7zESNPChw-jHA4tBeM1bjF7LATGUpfBuSTyomIFrWBTzjF7txVYfg.woff2",
+                            "transferSize": 27213,
+                            "children": {},
+                            "navStartToEndTime": 347
+                          }
+                        },
+                        "navStartToEndTime": 220,
+                        "transferSize": 39722,
+                        "url": "https://nuxt.com/_nuxt/entry.BgeE1T39.css",
+                        "isLongest": true
+                      }
+                    },
+                    "navStartToEndTime": 143
+                  }
+                }
+              },
+              "type": "list-section"
+            },
+            {
+              "type": "list-section",
+              "value": {
+                "value": "no origins were preconnected",
+                "type": "text"
+              },
+              "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request for that origin is made. The following are the origins that the page preconnected to.",
+              "title": "Preconnected origins"
+            },
+            {
+              "type": "list-section",
+              "value": {
+                "value": "No additional origins are good candidates for preconnecting",
+                "type": "text"
+              },
+              "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4.",
+              "title": "Preconnect candidates"
+            }
+          ]
+        }
+      },
+      "image-delivery-insight": {
+        "id": "image-delivery-insight",
+        "title": "Improve image delivery",
+        "description": "Reducing the download time of images can improve the perceived load time of the page and LCP. [Learn more about optimizing image size](https://developer.chrome.com/docs/performance/insights/image-delivery)",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "type": "table",
+          "items": [],
+          "debugData": {
+            "wastedBytes": 0,
+            "type": "debugdata"
+          },
+          "headings": [
+            {
+              "valueType": "node",
+              "key": "node"
+            },
+            {
+              "subItemsHeading": {
+                "valueType": "text",
+                "key": "reason"
+              },
+              "key": "url",
+              "valueType": "url",
+              "label": "URL"
+            },
+            {
+              "valueType": "bytes",
+              "label": "Resource Size",
+              "key": "totalBytes"
+            },
+            {
+              "subItemsHeading": {
+                "key": "wastedBytes",
+                "valueType": "bytes"
+              },
+              "key": "wastedBytes",
+              "label": "Est Savings",
+              "valueType": "bytes"
+            }
+          ]
+        }
+      },
+      "viewport-insight": {
+        "id": "viewport-insight",
+        "title": "Optimize viewport for mobile",
+        "description": "Tap interactions may be [delayed by up to 300 ms](https://developer.chrome.com/docs/performance/insights/viewport) if the viewport is not optimized for mobile.",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "metricSavings": {
+          "INP": 0
+        },
+        "details": {
+          "items": [
+            {
+              "node": {
+                "path": "1,HTML,0,HEAD,1,META",
+                "lhId": "page-8-META",
+                "boundingRect": {
+                  "top": 0,
+                  "bottom": 0,
+                  "height": 0,
+                  "left": 0,
+                  "width": 0,
+                  "right": 0
+                },
+                "selector": "head > meta",
+                "type": "node",
+                "snippet": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+                "nodeLabel": "head > meta"
+              }
+            }
+          ],
+          "headings": [
+            {
+              "valueType": "node",
+              "key": "node"
+            }
+          ],
+          "type": "table"
+        }
+      },
+      "lcp-discovery-insight": {
+        "id": "lcp-discovery-insight",
+        "title": "LCP request discovery",
+        "description": "[Optimize LCP](https://developer.chrome.com/docs/performance/insights/lcp-discovery) by making the LCP image discoverable from the HTML immediately, and avoiding lazy-loading",
+        "score": null,
+        "scoreDisplayMode": "notApplicable"
+      },
+      "inp-breakdown-insight": {
+        "id": "inp-breakdown-insight",
+        "title": "INP breakdown",
+        "description": "Start investigating [how to improve INP](https://developer.chrome.com/docs/performance/insights/inp-breakdown) by looking at the longest subpart.",
+        "score": null,
+        "scoreDisplayMode": "notApplicable"
+      },
+      "unminified-javascript": {
+        "id": "unminified-javascript",
+        "title": "Minify JavaScript",
+        "description": "Minifying JavaScript files can reduce payload sizes and script parse time. [Learn how to minify JavaScript](https://developer.chrome.com/docs/lighthouse/performance/unminified-javascript/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "overallSavingsBytes": 0,
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "items": [],
+          "debugData": {
+            "metricSavings": {
+              "LCP": 0,
+              "FCP": 0
+            },
+            "type": "debugdata"
+          },
+          "headings": [],
+          "overallSavingsMs": 0,
+          "type": "opportunity"
+        },
+        "warnings": [],
+        "numericValue": 0,
+        "numericUnit": "millisecond"
+      },
+      "bootup-time": {
+        "id": "bootup-time",
+        "title": "Reduce JavaScript execution time",
+        "description": "Consider reducing the time spent parsing, compiling, and executing JS. You may find delivering smaller JS payloads helps with this. [Learn how to reduce Javascript execution time](https://developer.chrome.com/docs/lighthouse/performance/bootup-time/).",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "7.7 s",
+        "metricSavings": {
+          "TBT": 4350
+        },
+        "details": {
+          "type": "table",
+          "items": [
+            {
+              "scripting": 5714.468400000005,
+              "total": 6610.850399999998,
+              "url": "Unattributable",
+              "scriptParseCompile": 0
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/Bo-7wopx.js",
+              "scriptParseCompile": 110.472,
+              "scripting": 1393.700399999987,
+              "total": 2062.863599999987
+            },
+            {
+              "scriptParseCompile": 0.9156,
+              "url": "https://nuxt.com/",
+              "total": 772.6727999999988,
+              "scripting": 241.0691999999997
+            },
+            {
+              "scripting": 0,
+              "total": 172.3128,
+              "url": "https://nuxt.com/_nuxt/C5jGPf7T.js",
+              "scriptParseCompile": 147.8964
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/r135Cf1D.js",
+              "scriptParseCompile": 2.4648,
+              "scripting": 71.19120000000002,
+              "total": 86.94000000000003
+            }
+          ],
+          "sortedBy": [
+            "total"
+          ],
+          "summary": {
+            "wastedMs": 7682.177999999992
+          },
+          "headings": [
+            {
+              "valueType": "url",
+              "label": "URL",
+              "key": "url"
+            },
+            {
+              "label": "Total CPU Time",
+              "valueType": "ms",
+              "key": "total",
+              "granularity": 1
+            },
+            {
+              "granularity": 1,
+              "key": "scripting",
+              "valueType": "ms",
+              "label": "Script Evaluation"
+            },
+            {
+              "label": "Script Parse",
+              "valueType": "ms",
+              "key": "scriptParseCompile",
+              "granularity": 1
+            }
+          ]
+        },
+        "numericValue": 7682.177999999992,
+        "numericUnit": "millisecond"
+      },
+      "cumulative-layout-shift": {
+        "id": "cumulative-layout-shift",
+        "title": "Cumulative Layout Shift",
+        "description": "Cumulative Layout Shift measures the movement of visible elements within the viewport. [Learn more about the Cumulative Layout Shift metric](https://web.dev/articles/cls).",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "0",
+        "details": {
+          "type": "debugdata",
+          "items": [
+            {
+              "newEngineResultDiffered": false,
+              "newEngineResult": {
+                "cumulativeLayoutShiftMainFrame": 0.000254,
+                "cumulativeLayoutShift": 0.000254
+              },
+              "cumulativeLayoutShiftMainFrame": 0.000254
+            }
+          ]
+        },
+        "numericValue": 0.000254,
+        "numericUnit": "unitless"
+      },
+      "cache-insight": {
+        "id": "cache-insight",
+        "title": "Use efficient cache lifetimes",
+        "description": "A long cache lifetime can speed up repeat visits to your page. [Learn more about caching](https://developer.chrome.com/docs/performance/insights/cache).",
+        "score": 0.5,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 1 KiB",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "items": [
+            {
+              "wastedBytes": 1449.9583333333335,
+              "url": "https://raw.githubusercontent.com/nuxt/modules/main/icons/nuxt.svg",
+              "totalBytes": 1513,
+              "cacheLifetimeMs": 300000
+            }
+          ],
+          "headings": [
+            {
+              "key": "url",
+              "valueType": "url",
+              "label": "Request"
+            },
+            {
+              "key": "cacheLifetimeMs",
+              "displayUnit": "duration",
+              "valueType": "ms",
+              "label": "Cache TTL"
+            },
+            {
+              "key": "totalBytes",
+              "label": "Transfer Size",
+              "displayUnit": "kb",
+              "granularity": 1,
+              "valueType": "bytes"
+            }
+          ],
+          "debugData": {
+            "wastedBytes": 1449.9583333333335,
+            "type": "debugdata"
+          },
+          "skipSumming": [
+            "cacheLifetimeMs"
+          ],
+          "type": "table"
+        }
+      },
+      "first-contentful-paint": {
+        "id": "first-contentful-paint",
+        "title": "First Contentful Paint",
+        "description": "First Contentful Paint marks the time at which the first text or image is painted. [Learn more about the First Contentful Paint metric](https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/).",
+        "score": 0.28,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "3.8 s",
+        "numericValue": 3751,
+        "numericUnit": "millisecond"
+      },
+      "metrics": {
+        "id": "metrics",
+        "title": "Metrics",
+        "description": "Collects all available metrics.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "type": "debugdata",
+          "items": [
+            {
+              "observedDomContentLoaded": 704,
+              "observedFirstContentfulPaint": 1318,
+              "observedSpeedIndex": 1498,
+              "observedTraceEnd": 9538,
+              "firstContentfulPaint": 3751,
+              "observedFirstPaint": 1318,
+              "observedLoad": 711,
+              "observedCumulativeLayoutShiftMainFrame": 0.000254,
+              "cumulativeLayoutShiftMainFrame": 0.000254,
+              "observedNavigationStartTs": 784836484093,
+              "maxPotentialFID": 3565,
+              "largestContentfulPaint": 4934,
+              "interactive": 8743,
+              "observedNavigationStart": 0,
+              "observedFirstContentfulPaintTs": 784837802151,
+              "observedTimeOriginTs": 784836484093,
+              "observedLastVisualChangeTs": 784845798093,
+              "observedCumulativeLayoutShift": 0.000254,
+              "observedLoadTs": 784837195383,
+              "observedLargestContentfulPaintAllFrames": 1318,
+              "observedSpeedIndexTs": 784837982586,
+              "observedDomContentLoadedTs": 784837188562,
+              "observedFirstContentfulPaintAllFrames": 1318,
+              "observedLargestContentfulPaintAllFramesTs": 784837802151,
+              "observedFirstVisualChange": 1318,
+              "observedFirstPaintTs": 784837802151,
+              "observedLargestContentfulPaint": 1318,
+              "observedLargestContentfulPaintTs": 784837802151,
+              "cumulativeLayoutShift": 0.000254,
+              "speedIndex": 4909,
+              "observedFirstVisualChangeTs": 784837802093,
+              "observedTimeOrigin": 0,
+              "totalBlockingTime": 4536,
+              "observedLastVisualChange": 9314,
+              "observedTraceEndTs": 784846021909,
+              "observedFirstContentfulPaintAllFramesTs": 784837802151,
+              "timeToFirstByte": 601
+            },
+            {
+              "lcpInvalidated": false
+            }
+          ]
+        },
+        "numericValue": 8743,
+        "numericUnit": "millisecond"
+      },
+      "third-parties-insight": {
+        "id": "third-parties-insight",
+        "title": "3rd parties",
+        "description": "3rd party code can significantly impact load performance. [Reduce and defer loading of 3rd party code](https://developer.chrome.com/docs/performance/insights/third-parties) to prioritize your page's content.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "headings": [
+            {
+              "valueType": "text",
+              "label": "3rd party",
+              "key": "entity",
+              "subItemsHeading": {
+                "valueType": "url",
+                "key": "url"
+              }
+            },
+            {
+              "label": "Transfer size",
+              "subItemsHeading": {
+                "key": "transferSize"
+              },
+              "key": "transferSize",
+              "valueType": "bytes",
+              "granularity": 1
+            },
+            {
+              "label": "Main thread time",
+              "key": "mainThreadTime",
+              "subItemsHeading": {
+                "key": "mainThreadTime"
+              },
+              "valueType": "ms",
+              "granularity": 1
+            }
+          ],
+          "isEntityGrouped": true,
+          "items": [
+            {
+              "mainThreadTime": 0,
+              "entity": "GitHub",
+              "subItems": {
+                "items": [
+                  {
+                    "transferSize": 1513,
+                    "url": "https://raw.githubusercontent.com/nuxt/modules/main/icons/nuxt.svg",
+                    "mainThreadTime": 0
+                  }
+                ],
+                "type": "subitems"
+              },
+              "transferSize": 1513
+            },
+            {
+              "transferSize": 483,
+              "subItems": {
+                "items": [
+                  {
+                    "mainThreadTime": 0,
+                    "url": "https://cdn.carbonads.com/carbon.js?serve=CWYD553E&placement=nuxtcom",
+                    "transferSize": 483
+                  }
+                ],
+                "type": "subitems"
+              },
+              "entity": "Carbon Ads",
+              "mainThreadTime": 0
+            }
+          ],
+          "type": "table"
+        }
+      },
+      "document-latency-insight": {
+        "id": "document-latency-insight",
+        "title": "Document request latency",
+        "description": "Your first network request is the most important. [Reduce its latency](https://developer.chrome.com/docs/performance/insights/document-latency) by avoiding redirects, ensuring a fast server response, and enabling text compression.",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "type": "checklist",
+          "items": {
+            "usesCompression": {
+              "value": true,
+              "label": "Applies text compression"
+            },
+            "serverResponseIsFast": {
+              "value": true,
+              "label": "Server responds quickly (observed 13 ms)"
+            },
+            "noRedirects": {
+              "label": "Avoids redirects",
+              "value": true
+            }
+          },
+          "debugData": {
+            "redirectDuration": 0,
+            "serverResponseTime": 13,
+            "wastedBytes": 0,
+            "uncompressedResponseBytes": 0,
+            "type": "debugdata"
+          }
+        }
+      },
+      "render-blocking-insight": {
+        "id": "render-blocking-insight",
+        "title": "Render-blocking requests",
+        "description": "Requests are blocking the page's initial render, which may delay LCP. [Deferring or inlining](https://developer.chrome.com/docs/performance/insights/render-blocking) can move these network requests out of the critical path.",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 160 ms",
+        "metricSavings": {
+          "LCP": 150,
+          "FCP": 150
+        },
+        "details": {
+          "type": "table",
+          "items": [
+            {
+              "totalBytes": 39722,
+              "url": "https://nuxt.com/_nuxt/entry.BgeE1T39.css",
+              "wastedMs": 1132
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/ModuleItem.AJx07uin.css",
+              "totalBytes": 912,
+              "wastedMs": 486
+            }
+          ],
+          "headings": [
+            {
+              "label": "URL",
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "key": "totalBytes",
+              "label": "Transfer Size",
+              "valueType": "bytes"
+            },
+            {
+              "key": "wastedMs",
+              "valueType": "timespanMs",
+              "label": "Duration"
+            }
+          ]
+        }
+      },
+      "total-byte-weight": {
+        "id": "total-byte-weight",
+        "title": "Avoid enormous network payloads",
+        "description": "Large network payloads cost users real money and are highly correlated with long load times. [Learn how to reduce payload sizes](https://developer.chrome.com/docs/lighthouse/performance/total-byte-weight/).",
+        "score": 0.5,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Total size was 3,325 KiB",
+        "details": {
+          "headings": [
+            {
+              "key": "url",
+              "valueType": "url",
+              "label": "URL"
+            },
+            {
+              "key": "totalBytes",
+              "label": "Transfer Size",
+              "valueType": "bytes"
+            }
+          ],
+          "items": [
+            {
+              "url": "https://nuxt.com/__nuxt_content/docsv4/sql_dump.txt?v=v3.5.0--hg3K5TsJecyvZhMJiR5RuRJKXTEwy5XPZDj4fCmiGnU",
+              "totalBytes": 826319
+            },
+            {
+              "totalBytes": 546916,
+              "url": "https://nuxt.com/_nuxt/C5jGPf7T.js"
+            },
+            {
+              "url": "https://nuxt.com/api/contributors",
+              "totalBytes": 467785
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/Bo-7wopx.js",
+              "totalBytes": 424195
+            },
+            {
+              "totalBytes": 404936,
+              "url": "https://nuxt.com/_nuxt/sqlite3.DBpDb1lf.wasm"
+            },
+            {
+              "totalBytes": 77800,
+              "url": "https://nuxt.com/_payload.json?4745c36c-25f6-4760-b761-348af00923c0"
+            },
+            {
+              "url": "https://nuxt.com/_payload.json?4745c36c-25f6-4760-b761-348af00923c0",
+              "totalBytes": 77800
+            },
+            {
+              "totalBytes": 61709,
+              "url": "https://nuxt.com/_nuxt/B6OTTv-A.js"
+            },
+            {
+              "totalBytes": 41625,
+              "url": "https://nuxt.com/"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/entry.BgeE1T39.css",
+              "totalBytes": 39722
+            }
+          ],
+          "sortedBy": [
+            "totalBytes"
+          ],
+          "type": "table"
+        },
+        "numericValue": 3404469,
+        "numericUnit": "byte"
+      },
+      "speed-index": {
+        "id": "speed-index",
+        "title": "Speed Index",
+        "description": "Speed Index shows how quickly the contents of a page are visibly populated. [Learn more about the Speed Index metric](https://developer.chrome.com/docs/lighthouse/performance/speed-index/).",
+        "score": 0.65,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "4.9 s",
+        "numericValue": 4908.510161337435,
+        "numericUnit": "millisecond"
+      },
+      "diagnostics": {
+        "id": "diagnostics",
+        "title": "Diagnostics",
+        "description": "Collection of useful page vitals.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "items": [
+            {
+              "numScripts": 62,
+              "numTasksOver25ms": 25,
+              "numTasksOver10ms": 36,
+              "throughput": 48369332210.534195,
+              "numTasksOver500ms": 3,
+              "numTasks": 5196,
+              "numTasksOver100ms": 11,
+              "numFonts": 1,
+              "rtt": 0.0015606924531238605,
+              "maxRtt": 3.056535,
+              "numTasksOver50ms": 16,
+              "numStylesheets": 3,
+              "maxServerLatency": 1,
+              "numRequests": 156,
+              "totalTaskTime": 8238.650000000154,
+              "totalByteWeight": 3404469,
+              "mainDocumentTransferSize": 41625
+            }
+          ],
+          "type": "debugdata"
+        }
+      },
+      "network-server-latency": {
+        "id": "network-server-latency",
+        "title": "Server Backend Latencies",
+        "description": "Server latencies can impact web performance. If the server latency of an origin is high, it's an indication the server is overloaded or has poor backend performance. [Learn more about server response time](https://hpbn.co/primer-on-web-performance/#analyzing-the-resource-waterfall).",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "displayValue": "0 ms",
+        "details": {
+          "items": [
+            {
+              "serverResponseTime": 1,
+              "origin": "https://nuxt.com"
+            },
+            {
+              "origin": "https://ipx.nuxt.com",
+              "serverResponseTime": 1
+            },
+            {
+              "origin": "https://cdn.carbonads.com",
+              "serverResponseTime": 1
+            },
+            {
+              "serverResponseTime": 0,
+              "origin": "https://raw.githubusercontent.com"
+            }
+          ],
+          "sortedBy": [
+            "serverResponseTime"
+          ],
+          "headings": [
+            {
+              "valueType": "text",
+              "label": "URL",
+              "key": "origin"
+            },
+            {
+              "key": "serverResponseTime",
+              "granularity": 1,
+              "label": "Time Spent",
+              "valueType": "ms"
+            }
+          ],
+          "type": "table"
+        },
+        "numericValue": 1,
+        "numericUnit": "millisecond"
+      },
+      "unused-javascript": {
+        "id": "unused-javascript",
+        "title": "Reduce unused JavaScript",
+        "description": "Reduce unused JavaScript and defer loading scripts until they are required to decrease bytes consumed by network activity. [Learn how to reduce unused JavaScript](https://developer.chrome.com/docs/lighthouse/performance/unused-javascript/).",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 664 KiB",
+        "metricSavings": {
+          "LCP": 1200,
+          "FCP": 1050
+        },
+        "details": {
+          "items": [
+            {
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "sourceWastedBytes": 154616,
+                    "sourceBytes": 181026,
+                    "source": "…node_modules/.pnpm/three@0.185.0/node_modules/three/build/three.webgpu.js"
+                  },
+                  {
+                    "sourceWastedBytes": 56614,
+                    "sourceBytes": 62009,
+                    "source": "…node_modules/.pnpm/eve@0.17.0_@libsql+client@0.17.4_@opentelemetry+api@1.9.0_@vercel+functions@3.7.4_ws@8._11ca4e6ac058b162cb6eb203c25be794/node_modules/eve/dist/src/compiled/_chunks/client/core-Bm8azZA6.js"
+                  },
+                  {
+                    "sourceBytes": 97971,
+                    "source": "…node_modules/.pnpm/three@0.185.0/node_modules/three/build/three.module.js",
+                    "sourceWastedBytes": 53616
+                  },
+                  {
+                    "source": "…node_modules/.pnpm/three@0.185.0/node_modules/three/build/three.core.js",
+                    "sourceBytes": 54565,
+                    "sourceWastedBytes": 44593
+                  },
+                  {
+                    "sourceWastedBytes": 12533,
+                    "sourceBytes": 12686,
+                    "source": "…node_modules/.pnpm/shaders@2.5.132_vue@3.5.39_typescript@6.0.3_/node_modules/shaders/dist/core/index.js"
+                  }
+                ]
+              },
+              "wastedBytes": 402509,
+              "wastedPercent": 74.39429417082899,
+              "url": "https://nuxt.com/_nuxt/C5jGPf7T.js",
+              "totalBytes": 541048
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/Bo-7wopx.js",
+              "totalBytes": 423594,
+              "subItems": {
+                "items": [
+                  {
+                    "sourceWastedBytes": 46667,
+                    "sourceBytes": 46670,
+                    "source": "…virtual:nuxt:%2Fvercel%2Fpath0%2Fnode_modules%2F.cache%2Fnuxt%2F.nuxt%2Fnuxt-icon-client-bundle.mjs"
+                  },
+                  {
+                    "sourceWastedBytes": 7260,
+                    "sourceBytes": 7861,
+                    "source": "…node_modules/.pnpm/fuse.js@7.4.2/node_modules/fuse.js/dist/fuse.mjs"
+                  },
+                  {
+                    "sourceBytes": 9358,
+                    "source": "…node_modules/.pnpm/floating-vue@5.2.2_@nuxt+kit@4.4.8_magicast@0.5.3__vue@3.5.39_typescript@6.0.3_/node_modules/floating-vue/dist/floating-vue.mjs",
+                    "sourceWastedBytes": 6803
+                  },
+                  {
+                    "sourceWastedBytes": 6139,
+                    "sourceBytes": 6179,
+                    "source": "…node_modules/.pnpm/@tanstack+virtual-core@3.17.1/node_modules/@tanstack/virtual-core/dist/esm/index.js"
+                  },
+                  {
+                    "sourceWastedBytes": 5414,
+                    "source": "…node_modules/.pnpm/vaul-vue@0.4.1_reka-ui@2.9.10_vue@3.5.39_typescript@6.0.3___vue@3.5.39_typescript@6.0.3_/node_modules/vaul-vue/dist/index.js",
+                    "sourceBytes": 7509
+                  }
+                ],
+                "type": "subitems"
+              },
+              "wastedBytes": 222027,
+              "wastedPercent": 52.41491664682727
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/B6OTTv-A.js",
+              "totalBytes": 61130,
+              "wastedBytes": 33902,
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "sourceWastedBytes": 33091,
+                    "source": "…sqlite-wasm/jswasm/sqlite3-bundler-friendly.mjs",
+                    "sourceBytes": 60212
+                  },
+                  {
+                    "sourceBytes": 871,
+                    "source": "…sqlite-wasm/jswasm/sqlite3-worker1-promiser.mjs",
+                    "sourceWastedBytes": 811
+                  }
+                ]
+              },
+              "wastedPercent": 55.45895895895896
+            },
+            {
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "sourceWastedBytes": 5266,
+                    "sourceBytes": 6265,
+                    "source": "…node_modules/.pnpm/@ai-sdk+provider-utils@5.0.1_zod@4.4.3/node_modules/@ai-sdk/provider-utils/dist/index.js"
+                  },
+                  {
+                    "sourceWastedBytes": 2786,
+                    "sourceBytes": 3849,
+                    "source": "…node_modules/.pnpm/ai@7.0.4_zod@4.4.3/node_modules/ai/dist/index.js"
+                  },
+                  {
+                    "sourceWastedBytes": 1465,
+                    "sourceBytes": 1544,
+                    "source": "…layers/nuxi/app/components/chat/ChatContent.vue"
+                  },
+                  {
+                    "sourceWastedBytes": 1307,
+                    "sourceBytes": 1806,
+                    "source": "…layers/nuxi/app/composables/useChatTools.ts"
+                  },
+                  {
+                    "sourceBytes": 1339,
+                    "source": "…node_modules/.pnpm/@nuxt+ui@4.9.0_2fdc0eee9897ee9da200d25fad85a863/node_modules/@nuxt/ui/dist/runtime/components/ChatMessages.vue",
+                    "sourceWastedBytes": 1196
+                  }
+                ]
+              },
+              "wastedBytes": 21458,
+              "wastedPercent": 72.2858001803788,
+              "totalBytes": 29686,
+              "url": "https://nuxt.com/_nuxt/_iuVi-Of.js"
+            }
+          ],
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "headings": [
+            {
+              "subItemsHeading": {
+                "key": "source",
+                "valueType": "code"
+              },
+              "key": "url",
+              "label": "URL",
+              "valueType": "url"
+            },
+            {
+              "valueType": "bytes",
+              "label": "Transfer Size",
+              "subItemsHeading": {
+                "key": "sourceBytes"
+              },
+              "key": "totalBytes"
+            },
+            {
+              "subItemsHeading": {
+                "key": "sourceWastedBytes"
+              },
+              "key": "wastedBytes",
+              "valueType": "bytes",
+              "label": "Est Savings"
+            }
+          ],
+          "debugData": {
+            "type": "debugdata",
+            "metricSavings": {
+              "LCP": 1200,
+              "FCP": 1050
+            }
+          },
+          "overallSavingsBytes": 679896,
+          "overallSavingsMs": 1200,
+          "type": "opportunity"
+        },
+        "numericValue": 1200,
+        "numericUnit": "millisecond"
+      },
+      "max-potential-fid": {
+        "id": "max-potential-fid",
+        "title": "Max Potential First Input Delay",
+        "description": "The maximum potential First Input Delay that your users could experience is the duration of the longest task. [Learn more about the Maximum Potential First Input Delay metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-max-potential-fid/).",
+        "score": 0,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "3,570 ms",
+        "numericValue": 3565,
+        "numericUnit": "millisecond"
+      },
+      "cls-culprits-insight": {
+        "id": "cls-culprits-insight",
+        "title": "Layout shift culprits",
+        "description": "Layout shifts occur when elements move absent any user interaction. [Investigate the causes of layout shifts](https://developer.chrome.com/docs/performance/insights/cls-culprit), such as elements being added, removed, or their fonts changing as the page loads.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "metricSavings": {
+          "CLS": 0
+        },
+        "details": {
+          "items": [
+            {
+              "items": [
+                {
+                  "score": 0.000254,
+                  "node": {
+                    "value": "Total",
+                    "type": "text"
+                  }
+                },
+                {
+                  "score": 0.000254,
+                  "node": {
+                    "type": "node",
+                    "nodeLabel": "Nuxt in 100 seconds",
+                    "snippet": "<button type=\"button\" data-slot=\"base\" class=\"rounded-md font-medium inline-flex items-center disabled:cursor-not-allowe…\">",
+                    "boundingRect": {
+                      "bottom": 472,
+                      "top": 432,
+                      "width": 208,
+                      "right": 345,
+                      "height": 40,
+                      "left": 137
+                    },
+                    "path": "1,HTML,1,BODY,6,DIV,6,DIV,0,DIV,0,DIV,10,MAIN,2,DIV,0,DIV,2,DIV,1,DIV,2,DIV,1,DIV,1,DIV,0,DIV,1,BUTTON",
+                    "lhId": "page-1-BUTTON",
+                    "selector": "div.flex > div.flex > div.flex > button.rounded-md"
+                  }
+                }
+              ],
+              "headings": [
+                {
+                  "label": "Element",
+                  "valueType": "node",
+                  "key": "node",
+                  "subItemsHeading": {
+                    "key": "extra"
+                  }
+                },
+                {
+                  "valueType": "numeric",
+                  "granularity": 0.001,
+                  "label": "Layout shift score",
+                  "key": "score",
+                  "subItemsHeading": {
+                    "valueType": "text",
+                    "key": "cause"
+                  }
+                }
+              ],
+              "type": "table"
+            }
+          ],
+          "type": "list"
+        }
+      },
+      "server-response-time": {
+        "id": "server-response-time",
+        "title": "Initial server response time was short",
+        "description": "Keep the server response time for the main document short because all other requests depend on it. [Learn more about the Time to First Byte metric](https://developer.chrome.com/docs/lighthouse/performance/time-to-first-byte/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Root document took 10 ms",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "type": "opportunity",
+          "overallSavingsMs": 0,
+          "headings": [
+            {
+              "key": "url",
+              "label": "URL",
+              "valueType": "url"
+            },
+            {
+              "label": "Time Spent",
+              "valueType": "timespanMs",
+              "key": "responseTime"
+            }
+          ],
+          "items": [
+            {
+              "responseTime": 13,
+              "url": "https://nuxt.com/"
+            }
+          ]
+        },
+        "numericValue": 13,
+        "numericUnit": "millisecond"
+      },
+      "dom-size-insight": {
+        "id": "dom-size-insight",
+        "title": "Optimize DOM size",
+        "description": "A large DOM can increase the duration of style calculations and layout reflows, impacting page responsiveness. A large DOM will also increase memory usage. [Learn how to avoid an excessive DOM size](https://developer.chrome.com/docs/performance/insights/dom-size).",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "metricSavings": {
+          "INP": 0
+        },
+        "details": {
+          "headings": [
+            {
+              "valueType": "text",
+              "label": "Statistic",
+              "key": "statistic"
+            },
+            {
+              "label": "Element",
+              "valueType": "node",
+              "key": "node"
+            },
+            {
+              "key": "value",
+              "valueType": "numeric",
+              "label": "Value"
+            }
+          ],
+          "debugData": {
+            "maxDepth": 24,
+            "maxChildren": 24,
+            "totalElements": 1677,
+            "type": "debugdata"
+          },
+          "items": [
+            {
+              "value": {
+                "granularity": 1,
+                "value": 1677,
+                "type": "numeric"
+              },
+              "statistic": "Total elements"
+            },
+            {
+              "statistic": "DOM depth",
+              "node": {
+                "snippet": "<span class=\"iconify i-lucide:chevron-down size-5 transform transition-transform durati…\" aria-hidden=\"true\" style=\"\">",
+                "nodeLabel": "li.ps-1.5 > button.relative > span.ms-auto > span.iconify",
+                "type": "node",
+                "selector": "li.ps-1.5 > button.relative > span.ms-auto > span.iconify",
+                "boundingRect": {
+                  "left": 0,
+                  "height": 0,
+                  "width": 0,
+                  "right": 0,
+                  "top": 0,
+                  "bottom": 0
+                },
+                "path": "1,HTML,1,BODY,6,DIV,6,DIV,0,DIV,0,DIV,10,MAIN,2,DIV,0,DIV,2,DIV,3,DIV,1,DIV,2,DIV,4,DIV,3,DIV,2,DIV,0,UL,2,LI,2,UL,1,LI,2,UL,1,LI,1,BUTTON,2,SPAN,0,SPAN",
+                "lhId": "page-10-SPAN"
+              },
+              "value": {
+                "value": 24,
+                "type": "numeric",
+                "granularity": 1
+              }
+            },
+            {
+              "value": {
+                "granularity": 1,
+                "value": 24,
+                "type": "numeric"
+              },
+              "node": {
+                "nodeLabel": "div > section.relative > div.w-full > div.grid",
+                "snippet": "<div class=\"grid grid-cols-6 md:grid-cols-8 lg:grid-cols-6 gap-4 sm:gap-8 lg:gap-6 xl:…\" data-v-b1490437=\"\">",
+                "type": "node",
+                "selector": "div > section.relative > div.w-full > div.grid",
+                "boundingRect": {
+                  "width": 380,
+                  "right": 396,
+                  "left": 16,
+                  "height": 248,
+                  "bottom": 7086,
+                  "top": 6838
+                },
+                "path": "1,HTML,1,BODY,6,DIV,6,DIV,0,DIV,0,DIV,10,MAIN,2,DIV,8,SECTION,2,DIV,3,DIV",
+                "lhId": "page-9-DIV"
+              },
+              "statistic": "Most children"
+            }
+          ],
+          "type": "table"
+        },
+        "numericValue": 1677,
+        "numericUnit": "element"
+      },
+      "duplicated-javascript-insight": {
+        "id": "duplicated-javascript-insight",
+        "title": "Duplicated JavaScript",
+        "description": "Remove large, [duplicate JavaScript modules](https://developer.chrome.com/docs/performance/insights/duplicated-javascript) from bundles to reduce unnecessary bytes consumed by network activity.",
+        "score": 0.5,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 7 KiB",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "items": [
+            {
+              "source": "node_modules/@shikijs/langs",
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "url": "https://nuxt.com/_nuxt/wDzz0qaB.js",
+                    "sourceTransferBytes": {
+                      "type": "text",
+                      "value": "--"
+                    }
+                  },
+                  {
+                    "sourceTransferBytes": 13089,
+                    "url": "https://nuxt.com/_nuxt/CLj8gQPS.js"
+                  },
+                  {
+                    "sourceTransferBytes": 12716,
+                    "url": "https://nuxt.com/_nuxt/DSSpBswy.js"
+                  },
+                  {
+                    "sourceTransferBytes": 5989,
+                    "url": "https://nuxt.com/_nuxt/Cvjx9yec.js"
+                  },
+                  {
+                    "sourceTransferBytes": 2984,
+                    "url": "https://nuxt.com/_nuxt/Buea-lGh.js"
+                  }
+                ]
+              },
+              "wastedBytes": 34778
+            },
+            {
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "sourceTransferBytes": {
+                      "value": "--",
+                      "type": "text"
+                    },
+                    "url": "https://nuxt.com/_nuxt/CV4Hssdo.js"
+                  },
+                  {
+                    "sourceTransferBytes": 6690,
+                    "url": "https://nuxt.com/_nuxt/8IjlgQD6.js"
+                  }
+                ]
+              },
+              "wastedBytes": 6690,
+              "source": "node_modules/property-information"
+            },
+            {
+              "source": "node_modules/@nuxt/ui",
+              "wastedBytes": 4486,
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "sourceTransferBytes": {
+                      "value": "--",
+                      "type": "text"
+                    },
+                    "url": "https://nuxt.com/_nuxt/Bo-7wopx.js"
+                  },
+                  {
+                    "sourceTransferBytes": 4486,
+                    "url": "https://nuxt.com/_nuxt/_iuVi-Of.js"
+                  }
+                ]
+              }
+            },
+            {
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "sourceTransferBytes": {
+                      "value": "--",
+                      "type": "text"
+                    },
+                    "url": "https://nuxt.com/_nuxt/BgnlRveA.js"
+                  },
+                  {
+                    "sourceTransferBytes": 2845,
+                    "url": "https://nuxt.com/_nuxt/8IjlgQD6.js"
+                  },
+                  {
+                    "sourceTransferBytes": 732,
+                    "url": "https://nuxt.com/_nuxt/eYL7hj_k.js"
+                  }
+                ]
+              },
+              "wastedBytes": 3577,
+              "source": "node_modules/@nuxtjs/mdc"
+            },
+            {
+              "source": "node_modules/@nuxt/content",
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "sourceTransferBytes": {
+                      "value": "--",
+                      "type": "text"
+                    },
+                    "url": "https://nuxt.com/_nuxt/Bo-7wopx.js"
+                  },
+                  {
+                    "sourceTransferBytes": 1765,
+                    "url": "https://nuxt.com/_nuxt/DWDE2KWy.js"
+                  },
+                  {
+                    "sourceTransferBytes": 750,
+                    "url": "https://nuxt.com/_nuxt/8IjlgQD6.js"
+                  }
+                ]
+              },
+              "wastedBytes": 2515
+            },
+            {
+              "source": "node_modules/motion-v",
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "sourceTransferBytes": {
+                      "value": "--",
+                      "type": "text"
+                    },
+                    "url": "https://nuxt.com/_nuxt/Bo-7wopx.js"
+                  },
+                  {
+                    "sourceTransferBytes": 1801,
+                    "url": "https://nuxt.com/_nuxt/O6UXsh_W.js"
+                  }
+                ]
+              },
+              "wastedBytes": 1801
+            }
+          ],
+          "headings": [
+            {
+              "label": "Source",
+              "valueType": "code",
+              "key": "source",
+              "subItemsHeading": {
+                "key": "url",
+                "valueType": "url"
+              }
+            },
+            {
+              "subItemsHeading": {
+                "key": "sourceTransferBytes"
+              },
+              "key": "wastedBytes",
+              "label": "Duplicated bytes",
+              "granularity": 10,
+              "valueType": "bytes"
+            }
+          ],
+          "debugData": {
+            "wastedBytes": 7404,
+            "type": "debugdata"
+          },
+          "type": "table"
+        }
+      },
+      "largest-contentful-paint": {
+        "id": "largest-contentful-paint",
+        "title": "Largest Contentful Paint",
+        "description": "Largest Contentful Paint marks the time at which the largest text or image is painted. [Learn more about the Largest Contentful Paint metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/)",
+        "score": 0.28,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "4.9 s",
+        "numericValue": 4934,
+        "numericUnit": "millisecond"
+      },
+      "layout-shifts": {
+        "id": "layout-shifts",
+        "title": "Avoid large layout shifts",
+        "description": "These are the largest layout shifts observed on the page. Each table item represents a single layout shift, and shows the element that shifted the most. Below each item are possible root causes that led to the layout shift. Some of these layout shifts may not be included in the CLS metric value due to [windowing](https://web.dev/articles/cls#what_is_cls). [Learn how to improve CLS](https://web.dev/articles/optimize-cls)",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "displayValue": "1 layout shift found",
+        "metricSavings": {
+          "CLS": 0
+        },
+        "details": {
+          "items": [
+            {
+              "score": 0.000254,
+              "node": {
+                "boundingRect": {
+                  "height": 40,
+                  "left": 137,
+                  "width": 208,
+                  "right": 345,
+                  "top": 432,
+                  "bottom": 472
+                },
+                "path": "1,HTML,1,BODY,6,DIV,6,DIV,0,DIV,0,DIV,10,MAIN,2,DIV,0,DIV,2,DIV,1,DIV,2,DIV,1,DIV,1,DIV,0,DIV,1,BUTTON",
+                "lhId": "page-1-BUTTON",
+                "selector": "div.flex > div.flex > div.flex > button.rounded-md",
+                "type": "node",
+                "nodeLabel": "Nuxt in 100 seconds",
+                "snippet": "<button type=\"button\" data-slot=\"base\" class=\"rounded-md font-medium inline-flex items-center disabled:cursor-not-allowe…\">"
+              }
+            }
+          ],
+          "headings": [
+            {
+              "valueType": "node",
+              "label": "Element",
+              "subItemsHeading": {
+                "key": "extra"
+              },
+              "key": "node"
+            },
+            {
+              "valueType": "numeric",
+              "granularity": 0.001,
+              "label": "Layout shift score",
+              "key": "score",
+              "subItemsHeading": {
+                "valueType": "text",
+                "key": "cause"
+              }
+            }
+          ],
+          "type": "table"
+        }
+      },
+      "network-requests": {
+        "id": "network-requests",
+        "title": "Network Requests",
+        "description": "Lists the network requests that were made during page load.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "items": [
+            {
+              "url": "https://nuxt.com/"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/entry.BgeE1T39.css"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/ModuleItem.AJx07uin.css"
+            },
+            {
+              "url": "https://nuxt.com/_payload.json?4745c36c-25f6-4760-b761-348af00923c0"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/Bo-7wopx.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/GVJD3UGH.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/DKBxdObL.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/HGQvWlBs.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/Q-ymvKh6.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/IDeoLh9a.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/BYoJL4LA.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/DBrHF2Ks.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/C7b3x8um.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/7AGlIyv_.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/BS2oHEGU.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/Tqc3QeC9.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/BUVZXgCS.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/C-Mm_av3.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/sAaBrcWj.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/r135Cf1D.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/bY3UpbTn.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/DjGq3Oyo.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/eYL7hj_k.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/BgnlRveA.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/CV4Hssdo.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/C6-4pafM.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/DXnsMDJi.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/DoF2W7F2.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/BgqBu9W6.js"
+            },
+            {
+              "url": "https://raw.githubusercontent.com/nuxt/modules/main/icons/nuxt.svg"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height=…"
+            },
+            {
+              "url": "https://nuxt.com/_fonts/GsKUclqeNLJ96g5AU593ug6yanivOiwjW_7zESNPChw-jHA4tBeM1bjF7LATGUpfBuSTyomIFrWBTzjF7txVYfg.woff2"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 221' width='256' heig…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 410 404' width='410' heig…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 1200' width='1200' h…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 578 449' width='578' heig…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' width='40' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height=…"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/index.DsfVClIb.css"
+            },
+            {
+              "url": "https://nuxt.com/f771ed1f69e3eb32/script.js"
+            },
+            {
+              "url": "https://nuxt.com/api/_auth/session"
+            },
+            {
+              "url": "https://nuxt.com/api/agent/usage"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/Bxc3PCbM.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/Dtrtw0zj.js"
+            },
+            {
+              "url": "https://nuxt.com/api/contributors"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/xwZnCRAu.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/O6UXsh_W.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/B_BrRPQI.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/_iuVi-Of.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/C5jGPf7T.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/Buea-lGh.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/Cvjx9yec.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/4rmYjqoj.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/DSSpBswy.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/wDzz0qaB.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/CLj8gQPS.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/5MsynRuO.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/BgLrS_2D.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/C1jBaZUx.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/BijpBGgd.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/Ds0lQ7nb.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/CIpDICDM.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/DNkCPuc-.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/CFuKNQkA.js"
+            },
+            {
+              "url": "https://ipx.nuxt.com/s_304x32/assets/brands/light/louis-vuitton.svg"
+            },
+            {
+              "url": "https://ipx.nuxt.com/s_304x32/assets/brands/dark/louis-vuitton.svg"
+            },
+            {
+              "url": "https://ipx.nuxt.com/s_186x56/assets/brands/light/dassault-systemes.svg"
+            },
+            {
+              "url": "https://ipx.nuxt.com/s_186x56/assets/brands/dark/dassault-systemes.svg"
+            },
+            {
+              "url": "https://ipx.nuxt.com/s_322x36/assets/brands/light/backmarket.svg"
+            },
+            {
+              "url": "https://ipx.nuxt.com/s_322x36/assets/brands/dark/backmarket.svg"
+            },
+            {
+              "url": "https://ipx.nuxt.com/s_288x52/assets/brands/light/paul-smith.svg"
+            },
+            {
+              "url": "https://ipx.nuxt.com/s_288x52/assets/brands/dark/paul-smith.svg"
+            },
+            {
+              "url": "https://ipx.nuxt.com/s_272x56/assets/brands/light/caudalie.svg"
+            },
+            {
+              "url": "https://ipx.nuxt.com/s_272x56/assets/brands/dark/caudalie.svg"
+            },
+            {
+              "url": "https://ipx.nuxt.com/s_110x56/assets/brands/light/blizzard.svg"
+            },
+            {
+              "url": "https://ipx.nuxt.com/s_110x56/assets/brands/dark/blizzard.svg"
+            },
+            {
+              "url": "https://ipx.nuxt.com/s_134x46/assets/brands/light/vans.svg"
+            },
+            {
+              "url": "https://ipx.nuxt.com/s_134x46/assets/brands/dark/vans.svg"
+            },
+            {
+              "url": "https://ipx.nuxt.com/s_102x80/assets/brands/light/deutsche-bahn.svg"
+            },
+            {
+              "url": "https://ipx.nuxt.com/s_102x80/assets/brands/dark/deutsche-bahn.svg"
+            },
+            {
+              "url": "https://ipx.nuxt.com/f_auto,s_80x80/gh_avatar/yyx990803"
+            },
+            {
+              "url": "https://ipx.nuxt.com/f_auto&s_80x80/gh_avatar/danielroe"
+            },
+            {
+              "url": "https://ipx.nuxt.com/f_auto&s_80x80/gh_avatar/atinux"
+            },
+            {
+              "url": "https://ipx.nuxt.com/f_auto&s_80x80/gh_avatar/pi0"
+            },
+            {
+              "url": "https://ipx.nuxt.com/f_auto&s_80x80/gh_avatar/benjamincanac"
+            },
+            {
+              "url": "https://ipx.nuxt.com/f_auto&s_80x80/gh_avatar/farnabaz"
+            },
+            {
+              "url": "https://ipx.nuxt.com/f_auto&s_80x80/gh_avatar/TheAlexLichter"
+            },
+            {
+              "url": "https://ipx.nuxt.com/f_auto&s_80x80/gh_avatar/harlan-zw"
+            },
+            {
+              "url": "https://ipx.nuxt.com/f_auto&s_80x80/gh_avatar/BobbieGoede"
+            },
+            {
+              "url": "https://ipx.nuxt.com/f_auto&s_80x80/gh_avatar/rchl"
+            },
+            {
+              "url": "https://ipx.nuxt.com/f_auto&s_80x80/gh_avatar/clarkdo"
+            },
+            {
+              "url": "https://ipx.nuxt.com/f_auto&s_80x80/gh_avatar/ghost"
+            },
+            {
+              "url": "https://ipx.nuxt.com/f_auto&s_80x80/gh_avatar/huang-julien"
+            },
+            {
+              "url": "https://ipx.nuxt.com/f_auto&s_80x80/gh_avatar/HugoRCD"
+            },
+            {
+              "url": "https://ipx.nuxt.com/f_auto&s_80x80/gh_avatar/antfu"
+            },
+            {
+              "url": "https://ipx.nuxt.com/f_auto&s_80x80/gh_avatar/ricardogobbosouza"
+            },
+            {
+              "url": "https://ipx.nuxt.com/f_auto&s_80x80/gh_avatar/larbish"
+            },
+            {
+              "url": "https://ipx.nuxt.com/f_auto&s_80x80/gh_avatar/onmax"
+            },
+            {
+              "url": "https://ipx.nuxt.com/f_auto&s_80x80/gh_avatar/smarroufin"
+            },
+            {
+              "url": "https://ipx.nuxt.com/f_auto&s_80x80/gh_avatar/kazupon"
+            },
+            {
+              "url": "https://ipx.nuxt.com/f_auto&s_80x80/gh_avatar/clemcode"
+            },
+            {
+              "url": "https://ipx.nuxt.com/f_auto&s_80x80/gh_avatar/kevinmarrec"
+            },
+            {
+              "url": "https://ipx.nuxt.com/f_auto&s_80x80/gh_avatar/maximepvrt"
+            },
+            {
+              "url": "https://ipx.nuxt.com/f_auto&s_80x80/gh_avatar/pimlie"
+            },
+            {
+              "url": "https://ipx.nuxt.com/f_auto&s_80x80/gh_avatar/Baroshem"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/BlPaKBE_.js"
+            },
+            {
+              "url": "https://nuxt.com/9149e8baebe0316c/script.js"
+            },
+            {
+              "url": "https://cdn.carbonads.com/carbon.js?serve=CWYD553E&placement=nuxtcom"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/DWDE2KWy.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/8nAttAlc.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/CjaMmsQb.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/D-JDWkt6.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/BxvYhOwf.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/8IjlgQD6.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/CEmSp9_O.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/Dag_Idb6.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/BJYbZdXd.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/BEUI1u_1.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/DfMl2KVg.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/CZqK_WTP.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/builds/meta/4745c36c-25f6-4760-b761-348af00923c0.json"
+            },
+            {
+              "url": "https://nuxt.com/_payload.json?4745c36c-25f6-4760-b761-348af00923c0"
+            },
+            {
+              "url": "https://nuxt.com/9149e8baebe0316c/view"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/B6OTTv-A.js"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/sqlite3.DBpDb1lf.wasm"
+            },
+            {
+              "url": "https://nuxt.com/__nuxt_content/docsv4/sql_dump.txt?v=v3.5.0--hg3K5TsJecyvZhMJiR5RuRJKXTEwy5XPZDj4fCmiGnU"
+            }
+          ],
+          "headings": [
+            {
+              "key": "url",
+              "valueType": "url",
+              "label": "URL"
+            },
+            {
+              "key": "protocol",
+              "valueType": "text",
+              "label": "Protocol"
+            },
+            {
+              "key": "networkRequestTime",
+              "granularity": 1,
+              "label": "Network Request Time",
+              "valueType": "ms"
+            },
+            {
+              "valueType": "ms",
+              "label": "Network End Time",
+              "granularity": 1,
+              "key": "networkEndTime"
+            },
+            {
+              "valueType": "bytes",
+              "granularity": 1,
+              "label": "Transfer Size",
+              "displayUnit": "kb",
+              "key": "transferSize"
+            },
+            {
+              "displayUnit": "kb",
+              "label": "Resource Size",
+              "key": "resourceSize",
+              "valueType": "bytes",
+              "granularity": 1
+            },
+            {
+              "valueType": "text",
+              "label": "Status Code",
+              "key": "statusCode"
+            },
+            {
+              "label": "MIME Type",
+              "valueType": "text",
+              "key": "mimeType"
+            },
+            {
+              "key": "resourceType",
+              "label": "Resource Type",
+              "valueType": "text"
+            }
+          ],
+          "debugData": {
+            "initiators": [
+              {
+                "lineNumber": 109,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "columnNumber": 3329
+              },
+              {
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "columnNumber": 3402,
+                "lineNumber": 109
+              },
+              {
+                "lineNumber": 109,
+                "type": "parser",
+                "columnNumber": 61137,
+                "url": "https://nuxt.com/"
+              },
+              {
+                "lineNumber": 109,
+                "columnNumber": 61213,
+                "url": "https://nuxt.com/",
+                "type": "parser"
+              },
+              {
+                "columnNumber": 61289,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "lineNumber": 109
+              },
+              {
+                "lineNumber": 109,
+                "columnNumber": 61365,
+                "url": "https://nuxt.com/",
+                "type": "parser"
+              },
+              {
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "columnNumber": 61441,
+                "lineNumber": 109
+              },
+              {
+                "lineNumber": 109,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "columnNumber": 61517
+              },
+              {
+                "columnNumber": 61593,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "lineNumber": 109
+              },
+              {
+                "lineNumber": 109,
+                "columnNumber": 61669,
+                "url": "https://nuxt.com/",
+                "type": "parser"
+              },
+              {
+                "lineNumber": 109,
+                "columnNumber": 61745,
+                "url": "https://nuxt.com/",
+                "type": "parser"
+              },
+              {
+                "lineNumber": 109,
+                "columnNumber": 61821,
+                "url": "https://nuxt.com/",
+                "type": "parser"
+              },
+              {
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "columnNumber": 61897,
+                "lineNumber": 109
+              },
+              {
+                "columnNumber": 61973,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "lineNumber": 109
+              },
+              {
+                "columnNumber": 62049,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "lineNumber": 109
+              },
+              {
+                "lineNumber": 109,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "columnNumber": 62125
+              },
+              {
+                "lineNumber": 109,
+                "columnNumber": 62201,
+                "url": "https://nuxt.com/",
+                "type": "parser"
+              },
+              {
+                "columnNumber": 62277,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "lineNumber": 109
+              },
+              {
+                "lineNumber": 109,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "columnNumber": 62353
+              },
+              {
+                "lineNumber": 109,
+                "type": "parser",
+                "columnNumber": 62429,
+                "url": "https://nuxt.com/"
+              },
+              {
+                "columnNumber": 62505,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "lineNumber": 109
+              },
+              {
+                "lineNumber": 109,
+                "columnNumber": 62581,
+                "url": "https://nuxt.com/",
+                "type": "parser"
+              },
+              {
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "columnNumber": 62657,
+                "lineNumber": 109
+              },
+              {
+                "lineNumber": 109,
+                "type": "parser",
+                "columnNumber": 62733,
+                "url": "https://nuxt.com/"
+              },
+              {
+                "lineNumber": 109,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "columnNumber": 62809
+              },
+              {
+                "columnNumber": 62885,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "lineNumber": 109
+              },
+              {
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "columnNumber": 62961,
+                "lineNumber": 109
+              },
+              {
+                "lineNumber": 109,
+                "type": "parser",
+                "columnNumber": 63037,
+                "url": "https://nuxt.com/"
+              },
+              {
+                "columnNumber": 37163,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "lineNumber": 159
+              },
+              {
+                "columnNumber": 2566,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "lineNumber": 130
+              },
+              {
+                "columnNumber": 2566,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "lineNumber": 130
+              },
+              {
+                "lineNumber": 130,
+                "columnNumber": 2566,
+                "url": "https://nuxt.com/",
+                "type": "parser"
+              },
+              {
+                "lineNumber": 130,
+                "columnNumber": 2566,
+                "url": "https://nuxt.com/",
+                "type": "parser"
+              },
+              {
+                "columnNumber": 2566,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "lineNumber": 130
+              },
+              {
+                "lineNumber": 130,
+                "columnNumber": 2566,
+                "url": "https://nuxt.com/",
+                "type": "parser"
+              },
+              {
+                "lineNumber": 130,
+                "columnNumber": 2566,
+                "url": "https://nuxt.com/",
+                "type": "parser"
+              },
+              {
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "columnNumber": 2566,
+                "lineNumber": 130
+              },
+              {
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "columnNumber": 2566,
+                "lineNumber": 130
+              },
+              {
+                "columnNumber": 2566,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "lineNumber": 130
+              },
+              {
+                "url": "https://nuxt.com/_nuxt/entry.BgeE1T39.css",
+                "type": "parser"
+              },
+              {
+                "lineNumber": 248,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "columnNumber": 1769
+              },
+              {
+                "columnNumber": 1769,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "lineNumber": 248
+              },
+              {
+                "lineNumber": 248,
+                "columnNumber": 1769,
+                "url": "https://nuxt.com/",
+                "type": "parser"
+              },
+              {
+                "columnNumber": 1769,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "lineNumber": 248
+              },
+              {
+                "lineNumber": 248,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "columnNumber": 1769
+              },
+              {
+                "lineNumber": 248,
+                "columnNumber": 1769,
+                "url": "https://nuxt.com/",
+                "type": "parser"
+              },
+              {
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "columnNumber": 1769,
+                "lineNumber": 248
+              },
+              {
+                "lineNumber": 248,
+                "columnNumber": 1769,
+                "url": "https://nuxt.com/",
+                "type": "parser"
+              },
+              {
+                "lineNumber": 248,
+                "columnNumber": 1769,
+                "url": "https://nuxt.com/",
+                "type": "parser"
+              },
+              {
+                "columnNumber": 1769,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "lineNumber": 248
+              },
+              {
+                "lineNumber": 248,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "columnNumber": 1769
+              },
+              {
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "columnNumber": 1769,
+                "lineNumber": 248
+              },
+              {
+                "columnNumber": 1769,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "lineNumber": 248
+              },
+              {
+                "lineNumber": 248,
+                "columnNumber": 1769,
+                "url": "https://nuxt.com/",
+                "type": "parser"
+              },
+              {
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "columnNumber": 1769,
+                "lineNumber": 248
+              },
+              {
+                "columnNumber": 1769,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "lineNumber": 248
+              },
+              {
+                "lineNumber": 248,
+                "columnNumber": 1769,
+                "url": "https://nuxt.com/",
+                "type": "parser"
+              },
+              {
+                "columnNumber": 1769,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "lineNumber": 248
+              },
+              {
+                "lineNumber": 248,
+                "columnNumber": 1769,
+                "url": "https://nuxt.com/",
+                "type": "parser"
+              },
+              {
+                "type": "parser",
+                "columnNumber": 1769,
+                "url": "https://nuxt.com/",
+                "lineNumber": 248
+              },
+              {
+                "lineNumber": 248,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "columnNumber": 1769
+              },
+              {
+                "lineNumber": 248,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "columnNumber": 1769
+              },
+              {
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "columnNumber": 1769,
+                "lineNumber": 248
+              },
+              {
+                "columnNumber": 1769,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "lineNumber": 248
+              },
+              {
+                "columnNumber": 1769,
+                "url": "https://nuxt.com/",
+                "type": "parser",
+                "lineNumber": 248
+              },
+              {
+                "lineNumber": 248,
+                "columnNumber": 1769,
+                "url": "https://nuxt.com/",
+                "type": "parser"
+              },
+              {
+                "lineNumber": 248,
+                "columnNumber": 1769,
+                "url": "https://nuxt.com/",
+                "type": "parser"
+              }
+            ],
+            "type": "debugdata",
+            "networkStartTimeTs": 784836484221
+          },
+          "type": "table"
+        }
+      },
+      "mainthread-work-breakdown": {
+        "id": "mainthread-work-breakdown",
+        "title": "Minimize main-thread work",
+        "description": "Consider reducing the time spent parsing, compiling and executing JS. You may find delivering smaller JS payloads helps with this. [Learn how to minimize main-thread work](https://developer.chrome.com/docs/lighthouse/performance/mainthread-work-breakdown/)",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "9.9 s",
+        "metricSavings": {
+          "TBT": 4550
+        },
+        "details": {
+          "type": "table",
+          "headings": [
+            {
+              "label": "Category",
+              "valueType": "text",
+              "key": "groupLabel"
+            },
+            {
+              "valueType": "ms",
+              "label": "Time Spent",
+              "granularity": 1,
+              "key": "duration"
+            }
+          ],
+          "items": [
+            {
+              "groupLabel": "Script Evaluation",
+              "group": "scriptEvaluation",
+              "duration": 7450.948799999984
+            },
+            {
+              "groupLabel": "Other",
+              "duration": 980.9135999999758,
+              "group": "other"
+            },
+            {
+              "groupLabel": "Garbage Collection",
+              "group": "garbageCollection",
+              "duration": 499.4555999999993
+            },
+            {
+              "group": "styleLayout",
+              "duration": 456.1763999999993,
+              "groupLabel": "Style & Layout"
+            },
+            {
+              "groupLabel": "Script Parsing & Compilation",
+              "duration": 341.6232000000001,
+              "group": "scriptParseCompile"
+            },
+            {
+              "groupLabel": "Rendering",
+              "duration": 113.06760000000007,
+              "group": "paintCompositeRender"
+            },
+            {
+              "groupLabel": "Parse HTML & CSS",
+              "group": "parseHTML",
+              "duration": 44.19479999999994
+            }
+          ],
+          "sortedBy": [
+            "duration"
+          ]
+        },
+        "numericValue": 9886.379999999957,
+        "numericUnit": "millisecond"
+      },
+      "total-blocking-time": {
+        "id": "total-blocking-time",
+        "title": "Total Blocking Time",
+        "description": "Sum of all time periods between FCP and Time to Interactive, when task length exceeded 50ms, expressed in milliseconds. [Learn more about the Total Blocking Time metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/).",
+        "score": 0,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "4,540 ms",
+        "numericValue": 4536,
+        "numericUnit": "millisecond"
+      },
+      "unused-css-rules": {
+        "id": "unused-css-rules",
+        "title": "Reduce unused CSS",
+        "description": "Reduce unused rules from stylesheets and defer CSS not used for above-the-fold content to decrease bytes consumed by network activity. [Learn how to reduce unused CSS](https://developer.chrome.com/docs/lighthouse/performance/unused-css-rules/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "type": "opportunity",
+          "overallSavingsMs": 0,
+          "debugData": {
+            "metricSavings": {
+              "LCP": 0,
+              "FCP": 0
+            },
+            "type": "debugdata"
+          },
+          "headings": [],
+          "items": [],
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "overallSavingsBytes": 0
+        },
+        "numericValue": 0,
+        "numericUnit": "millisecond"
+      },
+      "long-tasks": {
+        "id": "long-tasks",
+        "title": "Avoid long main-thread tasks",
+        "description": "Lists the longest tasks on the main thread, useful for identifying worst contributors to input delay. [Learn how to avoid long main-thread tasks](https://web.dev/articles/optimize-long-tasks)",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "displayValue": "18 long tasks found",
+        "metricSavings": {
+          "TBT": 4550
+        },
+        "details": {
+          "skipSumming": [
+            "startTime"
+          ],
+          "type": "table",
+          "items": [
+            {
+              "startTime": 4075,
+              "duration": 3565,
+              "url": "Unattributable"
+            },
+            {
+              "duration": 1519,
+              "startTime": 2556,
+              "url": "Unattributable"
+            },
+            {
+              "startTime": 7826,
+              "duration": 716,
+              "url": "https://nuxt.com/_nuxt/Bo-7wopx.js"
+            },
+            {
+              "startTime": 1513,
+              "duration": 244,
+              "url": "Unattributable"
+            },
+            {
+              "url": "Unattributable",
+              "startTime": 2126,
+              "duration": 202
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/C5jGPf7T.js",
+              "startTime": 1300,
+              "duration": 172
+            },
+            {
+              "duration": 156,
+              "startTime": 2340,
+              "url": "Unattributable"
+            },
+            {
+              "duration": 132,
+              "startTime": 8662,
+              "url": "https://nuxt.com/"
+            },
+            {
+              "url": "https://nuxt.com/_nuxt/Bo-7wopx.js",
+              "startTime": 1034,
+              "duration": 125
+            },
+            {
+              "url": "Unattributable",
+              "duration": 113,
+              "startTime": 1839
+            },
+            {
+              "url": "https://nuxt.com/",
+              "startTime": 7740,
+              "duration": 86
+            },
+            {
+              "url": "Unattributable",
+              "duration": 82,
+              "startTime": 1757
+            },
+            {
+              "url": "https://nuxt.com/",
+              "startTime": 1159,
+              "duration": 77
+            },
+            {
+              "url": "https://nuxt.com/",
+              "duration": 67,
+              "startTime": 953
+            },
+            {
+              "url": "Unattributable",
+              "duration": 64,
+              "startTime": 1236
+            },
+            {
+              "url": "Unattributable",
+              "startTime": 2038,
+              "duration": 60
+            },
+            {
+              "url": "Unattributable",
+              "duration": 60,
+              "startTime": 2496
+            },
+            {
+              "url": "https://nuxt.com/",
+              "startTime": 7640,
+              "duration": 54
+            }
+          ],
+          "sortedBy": [
+            "duration"
+          ],
+          "headings": [
+            {
+              "label": "URL",
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "label": "Start Time",
+              "valueType": "ms",
+              "key": "startTime",
+              "granularity": 1
+            },
+            {
+              "granularity": 1,
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "debugData": {
+            "tasks": [
+              {
+                "other": 3565,
+                "urlIndex": 0,
+                "startTime": 4075,
+                "scriptEvaluation": 0,
+                "duration": 3565
+              },
+              {
+                "startTime": 2556,
+                "scriptEvaluation": 0,
+                "duration": 1519,
+                "other": 1519,
+                "urlIndex": 0
+              },
+              {
+                "other": 716,
+                "urlIndex": 1,
+                "startTime": 7826,
+                "scriptEvaluation": 0,
+                "duration": 716
+              },
+              {
+                "scriptEvaluation": 0,
+                "duration": 244,
+                "startTime": 1513,
+                "urlIndex": 0,
+                "other": 244
+              },
+              {
+                "other": 202,
+                "urlIndex": 0,
+                "startTime": 2126,
+                "scriptEvaluation": 0,
+                "duration": 202
+              },
+              {
+                "other": 172,
+                "urlIndex": 2,
+                "scriptParseCompile": 0,
+                "startTime": 1300,
+                "duration": 172
+              },
+              {
+                "scriptEvaluation": 0,
+                "duration": 156,
+                "startTime": 2340,
+                "urlIndex": 0,
+                "other": 156
+              },
+              {
+                "startTime": 8662,
+                "duration": 132,
+                "scriptEvaluation": 0,
+                "other": 132,
+                "urlIndex": 3
+              },
+              {
+                "other": 125,
+                "scriptParseCompile": 0,
+                "urlIndex": 1,
+                "duration": 125,
+                "startTime": 1034
+              },
+              {
+                "startTime": 1839,
+                "duration": 113,
+                "scriptEvaluation": 0,
+                "other": 113,
+                "urlIndex": 0
+              },
+              {
+                "urlIndex": 3,
+                "other": 86,
+                "duration": 86,
+                "scriptEvaluation": 0,
+                "startTime": 7740
+              },
+              {
+                "urlIndex": 0,
+                "other": 82,
+                "startTime": 1757,
+                "scriptEvaluation": 0,
+                "duration": 82
+              },
+              {
+                "urlIndex": 3,
+                "other": 77,
+                "startTime": 1159,
+                "duration": 77,
+                "styleLayout": 0
+              },
+              {
+                "startTime": 953,
+                "styleLayout": 0,
+                "scriptEvaluation": 0,
+                "duration": 67,
+                "urlIndex": 3,
+                "paintCompositeRender": 0,
+                "other": 67
+              },
+              {
+                "urlIndex": 0,
+                "duration": 64,
+                "other": 64,
+                "startTime": 1236
+              },
+              {
+                "startTime": 2038,
+                "duration": 60,
+                "urlIndex": 0,
+                "other": 60,
+                "garbageCollection": 0
+              },
+              {
+                "urlIndex": 0,
+                "other": 60,
+                "duration": 60,
+                "scriptEvaluation": 0,
+                "startTime": 2496
+              },
+              {
+                "urlIndex": 3,
+                "other": 54,
+                "styleLayout": 0,
+                "scriptEvaluation": 0,
+                "duration": 54,
+                "startTime": 7640
+              }
+            ],
+            "type": "debugdata",
+            "urls": [
+              "Unattributable",
+              "https://nuxt.com/_nuxt/Bo-7wopx.js",
+              "https://nuxt.com/_nuxt/C5jGPf7T.js",
+              "https://nuxt.com/"
+            ]
+          }
+        }
+      },
+      "resource-summary": {
+        "id": "resource-summary",
+        "title": "Resources Summary",
+        "description": "Aggregates all network requests and groups them by type",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Resource Type"
+            },
+            {
+              "valueType": "numeric",
+              "label": "Requests",
+              "key": "requestCount"
+            },
+            {
+              "label": "Transfer Size",
+              "valueType": "bytes",
+              "key": "transferSize"
+            }
+          ],
+          "items": [
+            {
+              "transferSize": 3404469,
+              "requestCount": 119,
+              "resourceType": "total",
+              "label": "Total"
+            },
+            {
+              "resourceType": "other",
+              "transferSize": 1857909,
+              "requestCount": 10,
+              "label": "Other"
+            },
+            {
+              "label": "Script",
+              "transferSize": 1331378,
+              "requestCount": 62,
+              "resourceType": "script"
+            },
+            {
+              "transferSize": 104995,
+              "requestCount": 42,
+              "resourceType": "image",
+              "label": "Image"
+            },
+            {
+              "label": "Document",
+              "requestCount": 1,
+              "resourceType": "document",
+              "transferSize": 41625
+            },
+            {
+              "transferSize": 41349,
+              "requestCount": 3,
+              "resourceType": "stylesheet",
+              "label": "Stylesheet"
+            },
+            {
+              "label": "Font",
+              "transferSize": 27213,
+              "requestCount": 1,
+              "resourceType": "font"
+            },
+            {
+              "label": "Media",
+              "transferSize": 0,
+              "requestCount": 0,
+              "resourceType": "media"
+            },
+            {
+              "resourceType": "third-party",
+              "transferSize": 1996,
+              "requestCount": 2,
+              "label": "Third-party"
+            }
+          ]
+        }
+      },
+      "network-rtt": {
+        "id": "network-rtt",
+        "title": "Network Round Trip Times",
+        "description": "Network round trip times (RTT) have a large impact on performance. If the RTT to an origin is high, it's an indication that servers closer to the user could improve performance. [Learn more about the Round Trip Time](https://hpbn.co/primer-on-latency-and-bandwidth/).",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "displayValue": "0 ms",
+        "details": {
+          "sortedBy": [
+            "rtt"
+          ],
+          "items": [
+            {
+              "rtt": 3.056535,
+              "origin": "https://ipx.nuxt.com"
+            },
+            {
+              "origin": "https://raw.githubusercontent.com",
+              "rtt": 0.8999999999999999
+            },
+            {
+              "rtt": 0.8999999999999999,
+              "origin": "https://cdn.carbonads.com"
+            },
+            {
+              "origin": "https://nuxt.com",
+              "rtt": 0.0015606924531238605
+            }
+          ],
+          "headings": [
+            {
+              "key": "origin",
+              "label": "URL",
+              "valueType": "text"
+            },
+            {
+              "label": "Time Spent",
+              "valueType": "ms",
+              "key": "rtt",
+              "granularity": 1
+            }
+          ],
+          "type": "table"
+        },
+        "numericValue": 3.056535,
+        "numericUnit": "millisecond"
+      },
+      "redirects": {
+        "id": "redirects",
+        "title": "Avoid multiple page redirects",
+        "description": "Redirects introduce additional delays before the page can be loaded. [Learn how to avoid page redirects](https://developer.chrome.com/docs/lighthouse/performance/redirects/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "overallSavingsMs": 0,
+          "type": "opportunity",
+          "items": [],
+          "headings": []
+        },
+        "numericValue": 0,
+        "numericUnit": "millisecond"
+      }
+    },
+    "categories": {
+      "performance": {
+        "id": "performance",
+        "title": "Performance",
+        "score": 0.41,
+        "auditRefs": [
+          {
+            "id": "first-contentful-paint",
+            "weight": 10,
+            "group": "metrics",
+            "acronym": "FCP"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "weight": 25,
+            "group": "metrics",
+            "acronym": "LCP"
+          },
+          {
+            "id": "total-blocking-time",
+            "weight": 30,
+            "group": "metrics",
+            "acronym": "TBT"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "weight": 25,
+            "group": "metrics",
+            "acronym": "CLS"
+          },
+          {
+            "id": "speed-index",
+            "weight": 10,
+            "group": "metrics",
+            "acronym": "SI"
+          },
+          {
+            "id": "cache-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "cls-culprits-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "document-latency-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "dom-size-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "duplicated-javascript-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "font-display-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "forced-reflow-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "image-delivery-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "inp-breakdown-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "lcp-breakdown-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "lcp-discovery-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "legacy-javascript-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "network-dependency-tree-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "render-blocking-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "third-parties-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "viewport-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "interactive",
+            "weight": 0,
+            "group": "hidden",
+            "acronym": "TTI"
+          },
+          {
+            "id": "max-potential-fid",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "unminified-css",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "unminified-javascript",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "unused-css-rules",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "unused-javascript",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "total-byte-weight",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "user-timings",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "bootup-time",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "mainthread-work-breakdown",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "long-tasks",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "non-composited-animations",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "unsized-images",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "network-requests",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "network-rtt",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "network-server-latency",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "main-thread-tasks",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "diagnostics",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "metrics",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "screenshot-thumbnails",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "final-screenshot",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "script-treemap-data",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "resource-summary",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "redirects",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "server-response-time",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "layout-shifts",
+            "weight": 0,
+            "group": "hidden"
+          }
+        ]
+      }
+    },
+    "categoryGroups": {
+      "best-practices-general": {
+        "title": "General"
+      },
+      "a11y-aria": {
+        "title": "ARIA",
+        "description": "These are opportunities to improve the usage of ARIA in your application which may enhance the experience for users of assistive technology, like a screen reader."
+      },
+      "metrics": {
+        "title": "Metrics"
+      },
+      "seo-mobile": {
+        "title": "Mobile Friendly",
+        "description": "Make sure your pages are mobile friendly so users don’t have to pinch or zoom in order to read the content pages. [Learn how to make pages mobile-friendly](https://developers.google.com/search/mobile-sites/)."
+      },
+      "a11y-best-practices": {
+        "title": "Best practices",
+        "description": "These items highlight common accessibility best practices."
+      },
+      "a11y-tables-lists": {
+        "title": "Tables and lists",
+        "description": "These are opportunities to improve the experience of reading tabular or list data using assistive technology, like a screen reader."
+      },
+      "best-practices-browser-compat": {
+        "title": "Browser Compatibility"
+      },
+      "a11y-names-labels": {
+        "title": "Names and labels",
+        "description": "These are opportunities to improve the semantics of the controls in your application. This may enhance the experience for users of assistive technology, like a screen reader."
+      },
+      "insights": {
+        "title": "Insights",
+        "description": "These insights are also available in the Chrome DevTools Performance Panel - [record a trace](https://developer.chrome.com/docs/devtools/performance/reference) to view more detailed information."
+      },
+      "a11y-language": {
+        "title": "Internationalization and localization",
+        "description": "These are opportunities to improve the interpretation of your content by users in different locales."
+      },
+      "agent-accessibility": {
+        "title": "Agent Accessibility",
+        "description": "These audits highlight best practices for improving the accessibility of the website for AI agents."
+      },
+      "a11y-audio-video": {
+        "title": "Audio and video",
+        "description": "These are opportunities to provide alternative content for audio and video. This may improve the experience for users with hearing or vision impairments."
+      },
+      "seo-crawl": {
+        "title": "Crawling and Indexing",
+        "description": "To appear in search results, crawlers need access to your app."
+      },
+      "a11y-color-contrast": {
+        "title": "Contrast",
+        "description": "These are opportunities to improve the legibility of your content."
+      },
+      "best-practices-trust-safety": {
+        "title": "Trust and Safety"
+      },
+      "a11y-navigation": {
+        "title": "Navigation",
+        "description": "These are opportunities to improve keyboard navigation in your application."
+      },
+      "best-practices-ux": {
+        "title": "User Experience"
+      },
+      "webmcp": {
+        "title": "WebMCP",
+        "description": "Audits validating WebMCP integration."
+      },
+      "diagnostics": {
+        "title": "Diagnostics",
+        "description": "More information about the performance of your application. These numbers don't [directly affect](https://developer.chrome.com/docs/lighthouse/performance/performance-scoring/) the Performance score."
+      },
+      "seo-content": {
+        "title": "Content Best Practices",
+        "description": "Format your HTML in a way that enables crawlers to better understand your app’s content."
+      }
+    },
+    "entities": [
+      {
+        "name": "nuxt.com",
+        "isFirstParty": true,
+        "isUnrecognized": true,
+        "origins": [
+          "https://nuxt.com",
+          "https://ipx.nuxt.com"
+        ]
+      },
+      {
+        "name": "GitHub",
+        "category": "utility",
+        "origins": [
+          "https://raw.githubusercontent.com"
+        ]
+      },
+      {
+        "name": "Carbon Ads",
+        "homepage": "https://www.carbonads.net/",
+        "category": "ad",
+        "origins": [
+          "https://cdn.carbonads.com"
+        ]
+      }
+    ]
+  },
+  "analysisUTCTimestamp": "2026-07-06T17:17:12.567Z"
+}

@@ -1,0 +1,1913 @@
+{
+  "kind": "pagespeedonline#result",
+  "id": "https://example.com/",
+  "loadingExperience": {
+    "id": "https://example.com/",
+    "metrics": {
+      "CUMULATIVE_LAYOUT_SHIFT_SCORE": {
+        "percentile": 0,
+        "distributions": [
+          {
+            "min": 0,
+            "max": 10,
+            "proportion": 1
+          },
+          {
+            "min": 10,
+            "max": 25,
+            "proportion": 0
+          },
+          {
+            "min": 25,
+            "proportion": 0
+          }
+        ],
+        "category": "FAST"
+      },
+      "EXPERIMENTAL_TIME_TO_FIRST_BYTE": {
+        "percentile": 652,
+        "distributions": [
+          {
+            "min": 0,
+            "max": 800,
+            "proportion": 0.8008
+          },
+          {
+            "min": 800,
+            "max": 1800,
+            "proportion": 0.1311
+          },
+          {
+            "min": 1800,
+            "proportion": 0.068
+          }
+        ],
+        "category": "FAST"
+      },
+      "FIRST_CONTENTFUL_PAINT_MS": {
+        "percentile": 985,
+        "distributions": [
+          {
+            "min": 0,
+            "max": 1800,
+            "proportion": 0.8947
+          },
+          {
+            "min": 1800,
+            "max": 3000,
+            "proportion": 0.0541
+          },
+          {
+            "min": 3000,
+            "proportion": 0.0512
+          }
+        ],
+        "category": "FAST"
+      },
+      "INTERACTION_TO_NEXT_PAINT": {
+        "percentile": 81,
+        "distributions": [
+          {
+            "min": 0,
+            "max": 200,
+            "proportion": 0.9376
+          },
+          {
+            "min": 200,
+            "max": 500,
+            "proportion": 0.0402
+          },
+          {
+            "min": 500,
+            "proportion": 0.0222
+          }
+        ],
+        "category": "FAST"
+      },
+      "LARGEST_CONTENTFUL_PAINT_MS": {
+        "percentile": 966,
+        "distributions": [
+          {
+            "min": 0,
+            "max": 2500,
+            "proportion": 0.9381
+          },
+          {
+            "min": 2500,
+            "max": 4000,
+            "proportion": 0.0372
+          },
+          {
+            "min": 4000,
+            "proportion": 0.0247
+          }
+        ],
+        "category": "FAST"
+      }
+    },
+    "overall_category": "FAST",
+    "initial_url": "https://example.com/"
+  },
+  "lighthouseResult": {
+    "requestedUrl": "https://example.com/",
+    "finalUrl": "https://example.com/",
+    "mainDocumentUrl": "https://example.com/",
+    "finalDisplayedUrl": "https://example.com/",
+    "lighthouseVersion": "13.4.0",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/146.0.7680.177 Safari/537.36",
+    "fetchTime": "2026-07-06T17:17:51.517Z",
+    "environment": {
+      "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Mobile Safari/537.36",
+      "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/146.0.7680.177 Safari/537.36",
+      "benchmarkIndex": 654.5
+    },
+    "runWarnings": [],
+    "configSettings": {
+      "emulatedFormFactor": "mobile",
+      "formFactor": "mobile",
+      "locale": "en-US",
+      "onlyCategories": [
+        "performance"
+      ],
+      "channel": "lr"
+    },
+    "audits": {
+      "unsized-images": {
+        "id": "unsized-images",
+        "title": "Image elements have explicit `width` and `height`",
+        "description": "Set an explicit width and height on image elements to reduce layout shifts and improve CLS. [Learn how to set image dimensions](https://web.dev/articles/optimize-cls#images_without_dimensions)",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "CLS": 0
+        },
+        "details": {
+          "items": [],
+          "headings": [
+            {
+              "valueType": "node",
+              "key": "node"
+            },
+            {
+              "label": "URL",
+              "valueType": "url",
+              "key": "url"
+            }
+          ],
+          "type": "table"
+        }
+      },
+      "document-latency-insight": {
+        "id": "document-latency-insight",
+        "title": "Document request latency",
+        "description": "Your first network request is the most important. [Reduce its latency](https://developer.chrome.com/docs/performance/insights/document-latency) by avoiding redirects, ensuring a fast server response, and enabling text compression.",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "type": "checklist",
+          "debugData": {
+            "type": "debugdata",
+            "serverResponseTime": 1,
+            "redirectDuration": 0,
+            "uncompressedResponseBytes": 0,
+            "wastedBytes": 0
+          },
+          "items": {
+            "noRedirects": {
+              "value": true,
+              "label": "Avoids redirects"
+            },
+            "serverResponseIsFast": {
+              "label": "Server responds quickly (observed 1 ms)",
+              "value": true
+            },
+            "usesCompression": {
+              "label": "Applies text compression",
+              "value": true
+            }
+          }
+        }
+      },
+      "network-dependency-tree-insight": {
+        "id": "network-dependency-tree-insight",
+        "title": "Network dependency tree",
+        "description": "[Avoid chaining critical requests](https://developer.chrome.com/docs/performance/insights/network-dependency-tree) by reducing the length of chains, reducing the download size of resources, or deferring the download of unnecessary resources to improve page load.",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "metricSavings": {
+          "LCP": 0
+        },
+        "details": {
+          "type": "list",
+          "items": [
+            {
+              "value": {
+                "type": "network-tree",
+                "longestChain": {
+                  "duration": 36
+                },
+                "chains": {
+                  "8CB52A48EDCBBEAEF65769EFFE31DC86": {
+                    "navStartToEndTime": 36,
+                    "isLongest": true,
+                    "transferSize": 564,
+                    "url": "https://example.com/",
+                    "children": {}
+                  }
+                }
+              },
+              "type": "list-section"
+            },
+            {
+              "value": {
+                "type": "text",
+                "value": "no origins were preconnected"
+              },
+              "type": "list-section",
+              "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request for that origin is made. The following are the origins that the page preconnected to.",
+              "title": "Preconnected origins"
+            },
+            {
+              "value": {
+                "type": "text",
+                "value": "No additional origins are good candidates for preconnecting"
+              },
+              "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4.",
+              "title": "Preconnect candidates",
+              "type": "list-section"
+            }
+          ]
+        }
+      },
+      "duplicated-javascript-insight": {
+        "id": "duplicated-javascript-insight",
+        "title": "Duplicated JavaScript",
+        "description": "Remove large, [duplicate JavaScript modules](https://developer.chrome.com/docs/performance/insights/duplicated-javascript) from bundles to reduce unnecessary bytes consumed by network activity.",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "type": "table",
+          "headings": [
+            {
+              "label": "Source",
+              "valueType": "code",
+              "key": "source",
+              "subItemsHeading": {
+                "valueType": "url",
+                "key": "url"
+              }
+            },
+            {
+              "subItemsHeading": {
+                "key": "sourceTransferBytes"
+              },
+              "valueType": "bytes",
+              "key": "wastedBytes",
+              "label": "Duplicated bytes",
+              "granularity": 10
+            }
+          ],
+          "debugData": {
+            "wastedBytes": 0,
+            "type": "debugdata"
+          },
+          "items": []
+        }
+      },
+      "resource-summary": {
+        "id": "resource-summary",
+        "title": "Resources Summary",
+        "description": "Aggregates all network requests and groups them by type",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "headings": [
+            {
+              "label": "Resource Type",
+              "valueType": "text",
+              "key": "label"
+            },
+            {
+              "label": "Requests",
+              "valueType": "numeric",
+              "key": "requestCount"
+            },
+            {
+              "valueType": "bytes",
+              "key": "transferSize",
+              "label": "Transfer Size"
+            }
+          ],
+          "type": "table",
+          "items": [
+            {
+              "requestCount": 1,
+              "resourceType": "document",
+              "transferSize": 564,
+              "label": "Document"
+            },
+            {
+              "label": "Total",
+              "transferSize": 564,
+              "requestCount": 1,
+              "resourceType": "total"
+            },
+            {
+              "transferSize": 0,
+              "requestCount": 0,
+              "resourceType": "stylesheet",
+              "label": "Stylesheet"
+            },
+            {
+              "label": "Image",
+              "transferSize": 0,
+              "resourceType": "image",
+              "requestCount": 0
+            },
+            {
+              "requestCount": 0,
+              "resourceType": "media",
+              "transferSize": 0,
+              "label": "Media"
+            },
+            {
+              "label": "Font",
+              "transferSize": 0,
+              "resourceType": "font",
+              "requestCount": 0
+            },
+            {
+              "resourceType": "script",
+              "requestCount": 0,
+              "transferSize": 0,
+              "label": "Script"
+            },
+            {
+              "requestCount": 0,
+              "resourceType": "other",
+              "transferSize": 0,
+              "label": "Other"
+            },
+            {
+              "label": "Third-party",
+              "requestCount": 0,
+              "resourceType": "third-party",
+              "transferSize": 0
+            }
+          ]
+        }
+      },
+      "lcp-breakdown-insight": {
+        "id": "lcp-breakdown-insight",
+        "title": "LCP breakdown",
+        "description": "Each [subpart has specific improvement strategies](https://developer.chrome.com/docs/performance/insights/lcp-breakdown). Ideally, most of the LCP time should be spent on loading the resources, not within delays.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "metricSavings": {
+          "LCP": 0
+        },
+        "details": {
+          "type": "list",
+          "items": [
+            {
+              "headings": [
+                {
+                  "valueType": "text",
+                  "key": "label",
+                  "label": "Subpart"
+                },
+                {
+                  "label": "Duration",
+                  "valueType": "ms",
+                  "key": "duration"
+                }
+              ],
+              "type": "table",
+              "items": [
+                {
+                  "subpart": "timeToFirstByte",
+                  "label": "Time to first byte",
+                  "duration": 1.19
+                },
+                {
+                  "subpart": "elementRenderDelay",
+                  "duration": 52.136,
+                  "label": "Element render delay"
+                }
+              ]
+            },
+            {
+              "nodeLabel": "This domain is for use in documentation examples without needing permission. Av…",
+              "type": "node",
+              "boundingRect": {
+                "right": 330,
+                "bottom": 240,
+                "left": 82,
+                "height": 72,
+                "width": 247,
+                "top": 168
+              },
+              "selector": "body > div > p",
+              "snippet": "<p>",
+              "lhId": "page-0-P",
+              "path": "1,HTML,1,BODY,0,DIV,1,P"
+            }
+          ]
+        }
+      },
+      "cumulative-layout-shift": {
+        "id": "cumulative-layout-shift",
+        "title": "Cumulative Layout Shift",
+        "description": "Cumulative Layout Shift measures the movement of visible elements within the viewport. [Learn more about the Cumulative Layout Shift metric](https://web.dev/articles/cls).",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "0",
+        "details": {
+          "type": "debugdata",
+          "items": [
+            {
+              "cumulativeLayoutShiftMainFrame": 0,
+              "newEngineResult": {
+                "cumulativeLayoutShiftMainFrame": 0,
+                "cumulativeLayoutShift": 0
+              },
+              "newEngineResultDiffered": false
+            }
+          ]
+        },
+        "numericValue": 0,
+        "numericUnit": "unitless"
+      },
+      "image-delivery-insight": {
+        "id": "image-delivery-insight",
+        "title": "Improve image delivery",
+        "description": "Reducing the download time of images can improve the perceived load time of the page and LCP. [Learn more about optimizing image size](https://developer.chrome.com/docs/performance/insights/image-delivery)",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "items": [],
+          "debugData": {
+            "wastedBytes": 0,
+            "type": "debugdata"
+          },
+          "type": "table",
+          "headings": [
+            {
+              "valueType": "node",
+              "key": "node"
+            },
+            {
+              "key": "url",
+              "subItemsHeading": {
+                "valueType": "text",
+                "key": "reason"
+              },
+              "valueType": "url",
+              "label": "URL"
+            },
+            {
+              "label": "Resource Size",
+              "valueType": "bytes",
+              "key": "totalBytes"
+            },
+            {
+              "label": "Est Savings",
+              "subItemsHeading": {
+                "valueType": "bytes",
+                "key": "wastedBytes"
+              },
+              "valueType": "bytes",
+              "key": "wastedBytes"
+            }
+          ]
+        }
+      },
+      "max-potential-fid": {
+        "id": "max-potential-fid",
+        "title": "Max Potential First Input Delay",
+        "description": "The maximum potential First Input Delay that your users could experience is the duration of the longest task. [Learn more about the Maximum Potential First Input Delay metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-max-potential-fid/).",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "20 ms",
+        "numericValue": 16,
+        "numericUnit": "millisecond"
+      },
+      "third-parties-insight": {
+        "id": "third-parties-insight",
+        "title": "3rd parties",
+        "description": "3rd party code can significantly impact load performance. [Reduce and defer loading of 3rd party code](https://developer.chrome.com/docs/performance/insights/third-parties) to prioritize your page's content.",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "details": {
+          "headings": [
+            {
+              "label": "3rd party",
+              "key": "entity",
+              "subItemsHeading": {
+                "valueType": "url",
+                "key": "url"
+              },
+              "valueType": "text"
+            },
+            {
+              "label": "Transfer size",
+              "granularity": 1,
+              "subItemsHeading": {
+                "key": "transferSize"
+              },
+              "valueType": "bytes",
+              "key": "transferSize"
+            },
+            {
+              "label": "Main thread time",
+              "granularity": 1,
+              "subItemsHeading": {
+                "key": "mainThreadTime"
+              },
+              "valueType": "ms",
+              "key": "mainThreadTime"
+            }
+          ],
+          "type": "table",
+          "items": []
+        }
+      },
+      "network-requests": {
+        "id": "network-requests",
+        "title": "Network Requests",
+        "description": "Lists the network requests that were made during page load.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "items": [
+            {
+              "url": "https://example.com/"
+            }
+          ],
+          "type": "table",
+          "headings": [
+            {
+              "label": "URL",
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "valueType": "text",
+              "key": "protocol",
+              "label": "Protocol"
+            },
+            {
+              "label": "Network Request Time",
+              "granularity": 1,
+              "valueType": "ms",
+              "key": "networkRequestTime"
+            },
+            {
+              "key": "networkEndTime",
+              "valueType": "ms",
+              "label": "Network End Time",
+              "granularity": 1
+            },
+            {
+              "valueType": "bytes",
+              "key": "transferSize",
+              "label": "Transfer Size",
+              "granularity": 1,
+              "displayUnit": "kb"
+            },
+            {
+              "valueType": "bytes",
+              "key": "resourceSize",
+              "label": "Resource Size",
+              "granularity": 1,
+              "displayUnit": "kb"
+            },
+            {
+              "valueType": "text",
+              "key": "statusCode",
+              "label": "Status Code"
+            },
+            {
+              "label": "MIME Type",
+              "valueType": "text",
+              "key": "mimeType"
+            },
+            {
+              "label": "Resource Type",
+              "valueType": "text",
+              "key": "resourceType"
+            }
+          ],
+          "debugData": {
+            "networkStartTimeTs": 258725240091.00003,
+            "type": "debugdata",
+            "initiators": []
+          }
+        }
+      },
+      "diagnostics": {
+        "id": "diagnostics",
+        "title": "Diagnostics",
+        "description": "Collection of useful page vitals.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "type": "debugdata",
+          "items": [
+            {
+              "mainDocumentTransferSize": 564,
+              "numRequests": 1,
+              "maxRtt": 0.8999999999999999,
+              "throughput": 902398381.3434072,
+              "numScripts": 0,
+              "numTasksOver500ms": 0,
+              "numTasksOver50ms": 0,
+              "numTasksOver25ms": 0,
+              "totalTaskTime": 34.17200000000001,
+              "numTasksOver10ms": 1,
+              "totalByteWeight": 564,
+              "maxServerLatency": 1,
+              "numFonts": 0,
+              "numTasksOver100ms": 0,
+              "numTasks": 82,
+              "rtt": 0.8999999999999999,
+              "numStylesheets": 0
+            }
+          ]
+        }
+      },
+      "unused-css-rules": {
+        "id": "unused-css-rules",
+        "title": "Reduce unused CSS",
+        "description": "Reduce unused rules from stylesheets and defer CSS not used for above-the-fold content to decrease bytes consumed by network activity. [Learn how to reduce unused CSS](https://developer.chrome.com/docs/lighthouse/performance/unused-css-rules/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "overallSavingsMs": 0,
+          "headings": [],
+          "type": "opportunity",
+          "debugData": {
+            "type": "debugdata",
+            "metricSavings": {
+              "LCP": 0,
+              "FCP": 0
+            }
+          },
+          "items": [],
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "overallSavingsBytes": 0
+        },
+        "numericValue": 0,
+        "numericUnit": "millisecond"
+      },
+      "dom-size-insight": {
+        "id": "dom-size-insight",
+        "title": "Optimize DOM size",
+        "description": "A large DOM can increase the duration of style calculations and layout reflows, impacting page responsiveness. A large DOM will also increase memory usage. [Learn how to avoid an excessive DOM size](https://developer.chrome.com/docs/performance/insights/dom-size).",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "metricSavings": {
+          "INP": 0
+        },
+        "details": {
+          "items": [
+            {
+              "value": {
+                "granularity": 1,
+                "value": 7,
+                "type": "numeric"
+              },
+              "statistic": "Total elements"
+            },
+            {
+              "statistic": "DOM depth",
+              "node": {
+                "nodeLabel": "Learn more",
+                "type": "node",
+                "path": "1,HTML,1,BODY,0,DIV,2,P,0,A",
+                "lhId": "page-3-A",
+                "selector": "body > div > p > a",
+                "boundingRect": {
+                  "left": 82,
+                  "right": 164,
+                  "bottom": 273,
+                  "top": 256,
+                  "height": 17,
+                  "width": 82
+                },
+                "snippet": "<a href=\"https://iana.org/domains/example\">"
+              },
+              "value": {
+                "granularity": 1,
+                "value": 4,
+                "type": "numeric"
+              }
+            },
+            {
+              "value": {
+                "granularity": 1,
+                "value": 3,
+                "type": "numeric"
+              },
+              "statistic": "Most children",
+              "node": {
+                "type": "node",
+                "nodeLabel": "Example Domain\n\nThis domain is for use in documentation examples without needin…",
+                "lhId": "page-2-DIV",
+                "path": "1,HTML,1,BODY,0,DIV",
+                "snippet": "<div>",
+                "boundingRect": {
+                  "left": 82,
+                  "bottom": 274,
+                  "right": 330,
+                  "top": 123,
+                  "width": 247,
+                  "height": 150
+                },
+                "selector": "body > div"
+              }
+            }
+          ],
+          "type": "table",
+          "headings": [
+            {
+              "key": "statistic",
+              "valueType": "text",
+              "label": "Statistic"
+            },
+            {
+              "valueType": "node",
+              "key": "node",
+              "label": "Element"
+            },
+            {
+              "label": "Value",
+              "valueType": "numeric",
+              "key": "value"
+            }
+          ],
+          "debugData": {
+            "maxChildren": 3,
+            "totalElements": 7,
+            "maxDepth": 4,
+            "type": "debugdata"
+          }
+        },
+        "numericValue": 7,
+        "numericUnit": "element"
+      },
+      "network-server-latency": {
+        "id": "network-server-latency",
+        "title": "Server Backend Latencies",
+        "description": "Server latencies can impact web performance. If the server latency of an origin is high, it's an indication the server is overloaded or has poor backend performance. [Learn more about server response time](https://hpbn.co/primer-on-web-performance/#analyzing-the-resource-waterfall).",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "displayValue": "0 ms",
+        "details": {
+          "type": "table",
+          "headings": [
+            {
+              "label": "URL",
+              "valueType": "text",
+              "key": "origin"
+            },
+            {
+              "valueType": "ms",
+              "key": "serverResponseTime",
+              "label": "Time Spent",
+              "granularity": 1
+            }
+          ],
+          "sortedBy": [
+            "serverResponseTime"
+          ],
+          "items": [
+            {
+              "serverResponseTime": 1,
+              "origin": "https://example.com"
+            }
+          ]
+        },
+        "numericValue": 1,
+        "numericUnit": "millisecond"
+      },
+      "layout-shifts": {
+        "id": "layout-shifts",
+        "title": "Avoid large layout shifts",
+        "description": "These are the largest layout shifts observed on the page. Each table item represents a single layout shift, and shows the element that shifted the most. Below each item are possible root causes that led to the layout shift. Some of these layout shifts may not be included in the CLS metric value due to [windowing](https://web.dev/articles/cls#what_is_cls). [Learn how to improve CLS](https://web.dev/articles/optimize-cls)",
+        "score": null,
+        "scoreDisplayMode": "notApplicable",
+        "metricSavings": {
+          "CLS": 0
+        },
+        "details": {
+          "items": [],
+          "type": "table",
+          "headings": [
+            {
+              "label": "Element",
+              "valueType": "node",
+              "key": "node",
+              "subItemsHeading": {
+                "key": "extra"
+              }
+            },
+            {
+              "label": "Layout shift score",
+              "granularity": 0.001,
+              "subItemsHeading": {
+                "valueType": "text",
+                "key": "cause"
+              },
+              "valueType": "numeric",
+              "key": "score"
+            }
+          ]
+        }
+      },
+      "render-blocking-insight": {
+        "id": "render-blocking-insight",
+        "title": "Render-blocking requests",
+        "description": "Requests are blocking the page's initial render, which may delay LCP. [Deferring or inlining](https://developer.chrome.com/docs/performance/insights/render-blocking) can move these network requests out of the critical path.",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "items": [],
+          "type": "table",
+          "headings": [
+            {
+              "label": "URL",
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "valueType": "bytes",
+              "key": "totalBytes",
+              "label": "Transfer Size"
+            },
+            {
+              "key": "wastedMs",
+              "valueType": "timespanMs",
+              "label": "Duration"
+            }
+          ]
+        }
+      },
+      "largest-contentful-paint": {
+        "id": "largest-contentful-paint",
+        "title": "Largest Contentful Paint",
+        "description": "Largest Contentful Paint marks the time at which the largest text or image is painted. [Learn more about the Largest Contentful Paint metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/)",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "0.8 s",
+        "numericValue": 756,
+        "numericUnit": "millisecond"
+      },
+      "speed-index": {
+        "id": "speed-index",
+        "title": "Speed Index",
+        "description": "Speed Index shows how quickly the contents of a page are visibly populated. [Learn more about the Speed Index metric](https://developer.chrome.com/docs/lighthouse/performance/speed-index/).",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "0.8 s",
+        "numericValue": 756,
+        "numericUnit": "millisecond"
+      },
+      "long-tasks": {
+        "id": "long-tasks",
+        "title": "Avoid long main-thread tasks",
+        "description": "Lists the longest tasks on the main thread, useful for identifying worst contributors to input delay. [Learn how to avoid long main-thread tasks](https://web.dev/articles/optimize-long-tasks)",
+        "score": null,
+        "scoreDisplayMode": "notApplicable",
+        "metricSavings": {
+          "TBT": 0
+        },
+        "details": {
+          "items": [],
+          "type": "table",
+          "headings": [
+            {
+              "key": "url",
+              "valueType": "url",
+              "label": "URL"
+            },
+            {
+              "valueType": "ms",
+              "key": "startTime",
+              "label": "Start Time",
+              "granularity": 1
+            },
+            {
+              "label": "Duration",
+              "granularity": 1,
+              "valueType": "ms",
+              "key": "duration"
+            }
+          ],
+          "debugData": {
+            "tasks": [],
+            "type": "debugdata",
+            "urls": []
+          }
+        }
+      },
+      "font-display-insight": {
+        "id": "font-display-insight",
+        "title": "Font display",
+        "description": "Consider setting [font-display](https://developer.chrome.com/docs/performance/insights/font-display) to swap or optional to ensure text is consistently visible. swap can be further optimized to mitigate layout shifts with [font metric overrides](https://developer.chrome.com/blog/font-fallbacks).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "INP": 0
+        },
+        "details": {
+          "type": "table",
+          "headings": [
+            {
+              "valueType": "url",
+              "key": "url",
+              "label": "URL"
+            },
+            {
+              "valueType": "ms",
+              "key": "wastedMs",
+              "label": "Est Savings"
+            }
+          ],
+          "skipSumming": [
+            "wastedMs"
+          ],
+          "items": []
+        }
+      },
+      "viewport-insight": {
+        "id": "viewport-insight",
+        "title": "Optimize viewport for mobile",
+        "description": "Tap interactions may be [delayed by up to 300 ms](https://developer.chrome.com/docs/performance/insights/viewport) if the viewport is not optimized for mobile.",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "metricSavings": {
+          "INP": 0
+        },
+        "details": {
+          "items": [
+            {
+              "node": {
+                "path": "1,HTML,0,HEAD,2,META",
+                "lhId": "page-1-META",
+                "boundingRect": {
+                  "height": 0,
+                  "width": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "selector": "head > meta",
+                "snippet": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+                "nodeLabel": "head > meta",
+                "type": "node"
+              }
+            }
+          ],
+          "type": "table",
+          "headings": [
+            {
+              "key": "node",
+              "valueType": "node"
+            }
+          ]
+        }
+      },
+      "cls-culprits-insight": {
+        "id": "cls-culprits-insight",
+        "title": "Layout shift culprits",
+        "description": "Layout shifts occur when elements move absent any user interaction. [Investigate the causes of layout shifts](https://developer.chrome.com/docs/performance/insights/cls-culprit), such as elements being added, removed, or their fonts changing as the page loads.",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "metricSavings": {
+          "CLS": 0
+        },
+        "details": {
+          "type": "list",
+          "items": []
+        }
+      },
+      "interactive": {
+        "id": "interactive",
+        "title": "Time to Interactive",
+        "description": "Time to Interactive is the amount of time it takes for the page to become fully interactive. [Learn more about the Time to Interactive metric](https://developer.chrome.com/docs/lighthouse/performance/interactive/).",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "0.8 s",
+        "numericValue": 756,
+        "numericUnit": "millisecond"
+      },
+      "bootup-time": {
+        "id": "bootup-time",
+        "title": "JavaScript execution time",
+        "description": "Consider reducing the time spent parsing, compiling, and executing JS. You may find delivering smaller JS payloads helps with this. [Learn how to reduce Javascript execution time](https://developer.chrome.com/docs/lighthouse/performance/bootup-time/).",
+        "score": null,
+        "scoreDisplayMode": "notApplicable",
+        "metricSavings": {
+          "TBT": 0
+        },
+        "details": {
+          "items": [],
+          "headings": [
+            {
+              "valueType": "url",
+              "key": "url",
+              "label": "URL"
+            },
+            {
+              "key": "total",
+              "valueType": "ms",
+              "label": "Total CPU Time",
+              "granularity": 1
+            },
+            {
+              "label": "Script Evaluation",
+              "granularity": 1,
+              "valueType": "ms",
+              "key": "scripting"
+            },
+            {
+              "valueType": "ms",
+              "key": "scriptParseCompile",
+              "label": "Script Parse",
+              "granularity": 1
+            }
+          ],
+          "type": "table"
+        },
+        "numericValue": 0,
+        "numericUnit": "millisecond"
+      },
+      "inp-breakdown-insight": {
+        "id": "inp-breakdown-insight",
+        "title": "INP breakdown",
+        "description": "Start investigating [how to improve INP](https://developer.chrome.com/docs/performance/insights/inp-breakdown) by looking at the longest subpart.",
+        "score": null,
+        "scoreDisplayMode": "notApplicable"
+      },
+      "unminified-javascript": {
+        "id": "unminified-javascript",
+        "title": "Minify JavaScript",
+        "description": "Minifying JavaScript files can reduce payload sizes and script parse time. [Learn how to minify JavaScript](https://developer.chrome.com/docs/lighthouse/performance/unminified-javascript/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "items": [],
+          "overallSavingsBytes": 0,
+          "overallSavingsMs": 0,
+          "type": "opportunity",
+          "headings": [],
+          "debugData": {
+            "metricSavings": {
+              "LCP": 0,
+              "FCP": 0
+            },
+            "type": "debugdata"
+          }
+        },
+        "warnings": [],
+        "numericValue": 0,
+        "numericUnit": "millisecond"
+      },
+      "cache-insight": {
+        "id": "cache-insight",
+        "title": "Use efficient cache lifetimes",
+        "description": "A long cache lifetime can speed up repeat visits to your page. [Learn more about caching](https://developer.chrome.com/docs/performance/insights/cache).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "debugData": {
+            "wastedBytes": 0,
+            "type": "debugdata"
+          },
+          "type": "table",
+          "headings": [
+            {
+              "label": "Request",
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "displayUnit": "duration",
+              "valueType": "ms",
+              "key": "cacheLifetimeMs",
+              "label": "Cache TTL"
+            },
+            {
+              "displayUnit": "kb",
+              "granularity": 1,
+              "label": "Transfer Size",
+              "valueType": "bytes",
+              "key": "totalBytes"
+            }
+          ],
+          "items": []
+        }
+      },
+      "forced-reflow-insight": {
+        "id": "forced-reflow-insight",
+        "title": "Forced reflow",
+        "description": "A forced reflow occurs when JavaScript queries geometric properties (such as offsetWidth) after styles have been invalidated by a change to the DOM state. This can result in poor performance. Learn more about [forced reflows](https://developer.chrome.com/docs/performance/insights/forced-reflow) and possible mitigations.",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "details": {
+          "items": [
+            {
+              "headings": [
+                {
+                  "valueType": "source-location",
+                  "key": "source",
+                  "label": "Source"
+                },
+                {
+                  "label": "Total reflow time",
+                  "granularity": 1,
+                  "valueType": "ms",
+                  "key": "reflowTime"
+                }
+              ],
+              "type": "table",
+              "items": []
+            }
+          ],
+          "type": "list"
+        }
+      },
+      "redirects": {
+        "id": "redirects",
+        "title": "Avoid multiple page redirects",
+        "description": "Redirects introduce additional delays before the page can be loaded. [Learn how to avoid page redirects](https://developer.chrome.com/docs/lighthouse/performance/redirects/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "items": [],
+          "type": "opportunity",
+          "headings": [],
+          "overallSavingsMs": 0
+        },
+        "numericValue": 0,
+        "numericUnit": "millisecond"
+      },
+      "non-composited-animations": {
+        "id": "non-composited-animations",
+        "title": "Avoid non-composited animations",
+        "description": "Animations which are not composited can be janky and increase CLS. [Learn how to avoid non-composited animations](https://developer.chrome.com/docs/lighthouse/performance/non-composited-animations/)",
+        "score": null,
+        "scoreDisplayMode": "notApplicable",
+        "metricSavings": {
+          "CLS": 0
+        },
+        "details": {
+          "type": "table",
+          "headings": [
+            {
+              "label": "Element",
+              "subItemsHeading": {
+                "valueType": "text",
+                "key": "failureReason"
+              },
+              "valueType": "node",
+              "key": "node"
+            }
+          ],
+          "items": []
+        }
+      },
+      "unminified-css": {
+        "id": "unminified-css",
+        "title": "Minify CSS",
+        "description": "Minifying CSS files can reduce network payload sizes. [Learn how to minify CSS](https://developer.chrome.com/docs/lighthouse/performance/unminified-css/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "items": [],
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "overallSavingsBytes": 0,
+          "headings": [],
+          "overallSavingsMs": 0,
+          "type": "opportunity",
+          "debugData": {
+            "metricSavings": {
+              "LCP": 0,
+              "FCP": 0
+            },
+            "type": "debugdata"
+          }
+        },
+        "numericValue": 0,
+        "numericUnit": "millisecond"
+      },
+      "first-contentful-paint": {
+        "id": "first-contentful-paint",
+        "title": "First Contentful Paint",
+        "description": "First Contentful Paint marks the time at which the first text or image is painted. [Learn more about the First Contentful Paint metric](https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/).",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "0.8 s",
+        "numericValue": 756,
+        "numericUnit": "millisecond"
+      },
+      "total-blocking-time": {
+        "id": "total-blocking-time",
+        "title": "Total Blocking Time",
+        "description": "Sum of all time periods between FCP and Time to Interactive, when task length exceeded 50ms, expressed in milliseconds. [Learn more about the Total Blocking Time metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/).",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "0 ms",
+        "numericValue": 0,
+        "numericUnit": "millisecond"
+      },
+      "unused-javascript": {
+        "id": "unused-javascript",
+        "title": "Reduce unused JavaScript",
+        "description": "Reduce unused JavaScript and defer loading scripts until they are required to decrease bytes consumed by network activity. [Learn how to reduce unused JavaScript](https://developer.chrome.com/docs/lighthouse/performance/unused-javascript/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "overallSavingsBytes": 0,
+          "items": [],
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "debugData": {
+            "metricSavings": {
+              "LCP": 0,
+              "FCP": 0
+            },
+            "type": "debugdata"
+          },
+          "headings": [],
+          "overallSavingsMs": 0,
+          "type": "opportunity"
+        },
+        "numericValue": 0,
+        "numericUnit": "millisecond"
+      },
+      "legacy-javascript-insight": {
+        "id": "legacy-javascript-insight",
+        "title": "Legacy JavaScript",
+        "description": "Polyfills and transforms enable older browsers to use new JavaScript features. However, many aren't necessary for modern browsers. Consider modifying your JavaScript build process to not transpile [Baseline](https://web.dev/articles/baseline-and-polyfills) features, unless you know you must support older browsers. [Learn why most sites can deploy ES6+ code without transpiling](https://developer.chrome.com/docs/performance/insights/legacy-javascript)",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "items": [],
+          "type": "table",
+          "headings": [
+            {
+              "label": "URL",
+              "subItemsHeading": {
+                "valueType": "source-location",
+                "key": "location"
+              },
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "subItemsHeading": {
+                "key": "signal"
+              },
+              "valueType": "code",
+              "key": null
+            },
+            {
+              "valueType": "bytes",
+              "key": "wastedBytes",
+              "label": "Wasted bytes"
+            }
+          ],
+          "debugData": {
+            "wastedBytes": 0,
+            "type": "debugdata"
+          }
+        }
+      },
+      "server-response-time": {
+        "id": "server-response-time",
+        "title": "Initial server response time was short",
+        "description": "Keep the server response time for the main document short because all other requests depend on it. [Learn more about the Time to First Byte metric](https://developer.chrome.com/docs/lighthouse/performance/time-to-first-byte/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Root document took 0 ms",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "items": [
+            {
+              "responseTime": 1,
+              "url": "https://example.com/"
+            }
+          ],
+          "type": "opportunity",
+          "headings": [
+            {
+              "valueType": "url",
+              "key": "url",
+              "label": "URL"
+            },
+            {
+              "valueType": "timespanMs",
+              "key": "responseTime",
+              "label": "Time Spent"
+            }
+          ],
+          "overallSavingsMs": 0
+        },
+        "numericValue": 1,
+        "numericUnit": "millisecond"
+      },
+      "metrics": {
+        "id": "metrics",
+        "title": "Metrics",
+        "description": "Collects all available metrics.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "type": "debugdata",
+          "items": [
+            {
+              "observedDomContentLoadedTs": 258725284357,
+              "observedSpeedIndexTs": 258725299679,
+              "observedNavigationStartTs": 258725239901,
+              "observedLargestContentfulPaintTs": 258725293227,
+              "observedLastVisualChangeTs": 258725592901,
+              "observedLargestContentfulPaintAllFrames": 53,
+              "observedDomContentLoaded": 44,
+              "observedFirstPaint": 53,
+              "observedLargestContentfulPaintAllFramesTs": 258725293227,
+              "observedCumulativeLayoutShift": 0,
+              "observedNavigationStart": 0,
+              "observedCumulativeLayoutShiftMainFrame": 0,
+              "observedFirstContentfulPaintAllFramesTs": 258725293227,
+              "timeToFirstByte": 601,
+              "observedLastVisualChange": 353,
+              "observedFirstContentfulPaintAllFrames": 53,
+              "observedLargestContentfulPaint": 53,
+              "cumulativeLayoutShift": 0,
+              "observedLoad": 45,
+              "observedFirstVisualChange": 53,
+              "cumulativeLayoutShiftMainFrame": 0,
+              "largestContentfulPaint": 756,
+              "speedIndex": 756,
+              "observedTimeOrigin": 0,
+              "observedFirstContentfulPaint": 53,
+              "maxPotentialFID": 16,
+              "observedTraceEnd": 2386,
+              "totalBlockingTime": 0,
+              "observedFirstVisualChangeTs": 258725292901,
+              "observedLoadTs": 258725284422,
+              "observedFirstContentfulPaintTs": 258725293227,
+              "interactive": 756,
+              "observedTimeOriginTs": 258725239901,
+              "observedTraceEndTs": 258727625623,
+              "observedSpeedIndex": 60,
+              "firstContentfulPaint": 756,
+              "observedFirstPaintTs": 258725293227
+            },
+            {
+              "lcpInvalidated": false
+            }
+          ]
+        },
+        "numericValue": 756,
+        "numericUnit": "millisecond"
+      },
+      "lcp-discovery-insight": {
+        "id": "lcp-discovery-insight",
+        "title": "LCP request discovery",
+        "description": "[Optimize LCP](https://developer.chrome.com/docs/performance/insights/lcp-discovery) by making the LCP image discoverable from the HTML immediately, and avoiding lazy-loading",
+        "score": null,
+        "scoreDisplayMode": "notApplicable"
+      },
+      "network-rtt": {
+        "id": "network-rtt",
+        "title": "Network Round Trip Times",
+        "description": "Network round trip times (RTT) have a large impact on performance. If the RTT to an origin is high, it's an indication that servers closer to the user could improve performance. [Learn more about the Round Trip Time](https://hpbn.co/primer-on-latency-and-bandwidth/).",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "displayValue": "0 ms",
+        "details": {
+          "items": [
+            {
+              "rtt": 0.8999999999999999,
+              "origin": "https://example.com"
+            }
+          ],
+          "sortedBy": [
+            "rtt"
+          ],
+          "headings": [
+            {
+              "valueType": "text",
+              "key": "origin",
+              "label": "URL"
+            },
+            {
+              "label": "Time Spent",
+              "granularity": 1,
+              "valueType": "ms",
+              "key": "rtt"
+            }
+          ],
+          "type": "table"
+        },
+        "numericValue": 0.8999999999999999,
+        "numericUnit": "millisecond"
+      },
+      "total-byte-weight": {
+        "id": "total-byte-weight",
+        "title": "Avoids enormous network payloads",
+        "description": "Large network payloads cost users real money and are highly correlated with long load times. [Learn how to reduce payload sizes](https://developer.chrome.com/docs/lighthouse/performance/total-byte-weight/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Total size was 1 KiB",
+        "details": {
+          "type": "table",
+          "headings": [
+            {
+              "valueType": "url",
+              "key": "url",
+              "label": "URL"
+            },
+            {
+              "label": "Transfer Size",
+              "valueType": "bytes",
+              "key": "totalBytes"
+            }
+          ],
+          "sortedBy": [
+            "totalBytes"
+          ],
+          "items": [
+            {
+              "totalBytes": 564,
+              "url": "https://example.com/"
+            }
+          ]
+        },
+        "numericValue": 564,
+        "numericUnit": "byte"
+      },
+      "mainthread-work-breakdown": {
+        "id": "mainthread-work-breakdown",
+        "title": "Minimizes main-thread work",
+        "description": "Consider reducing the time spent parsing, compiling and executing JS. You may find delivering smaller JS payloads helps with this. [Learn how to minimize main-thread work](https://developer.chrome.com/docs/lighthouse/performance/mainthread-work-breakdown/)",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "0.0 s",
+        "metricSavings": {
+          "TBT": 0
+        },
+        "details": {
+          "type": "table",
+          "headings": [
+            {
+              "valueType": "text",
+              "key": "groupLabel",
+              "label": "Category"
+            },
+            {
+              "label": "Time Spent",
+              "granularity": 1,
+              "valueType": "ms",
+              "key": "duration"
+            }
+          ],
+          "sortedBy": [
+            "duration"
+          ],
+          "items": [
+            {
+              "duration": 26.848800000000015,
+              "groupLabel": "Other",
+              "group": "other"
+            },
+            {
+              "group": "styleLayout",
+              "duration": 6.2088,
+              "groupLabel": "Style & Layout"
+            },
+            {
+              "duration": 5.398799999999999,
+              "groupLabel": "Script Evaluation",
+              "group": "scriptEvaluation"
+            },
+            {
+              "group": "paintCompositeRender",
+              "duration": 1.1580000000000001,
+              "groupLabel": "Rendering"
+            },
+            {
+              "duration": 1.1532,
+              "groupLabel": "Parse HTML & CSS",
+              "group": "parseHTML"
+            },
+            {
+              "duration": 0.2388,
+              "groupLabel": "Script Parsing & Compilation",
+              "group": "scriptParseCompile"
+            }
+          ]
+        },
+        "numericValue": 41.00640000000001,
+        "numericUnit": "millisecond"
+      }
+    },
+    "categories": {
+      "performance": {
+        "id": "performance",
+        "title": "Performance",
+        "score": 1,
+        "auditRefs": [
+          {
+            "id": "first-contentful-paint",
+            "weight": 10,
+            "group": "metrics",
+            "acronym": "FCP"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "weight": 25,
+            "group": "metrics",
+            "acronym": "LCP"
+          },
+          {
+            "id": "total-blocking-time",
+            "weight": 30,
+            "group": "metrics",
+            "acronym": "TBT"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "weight": 25,
+            "group": "metrics",
+            "acronym": "CLS"
+          },
+          {
+            "id": "speed-index",
+            "weight": 10,
+            "group": "metrics",
+            "acronym": "SI"
+          },
+          {
+            "id": "cache-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "cls-culprits-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "document-latency-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "dom-size-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "duplicated-javascript-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "font-display-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "forced-reflow-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "image-delivery-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "inp-breakdown-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "lcp-breakdown-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "lcp-discovery-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "legacy-javascript-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "network-dependency-tree-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "render-blocking-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "third-parties-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "viewport-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "interactive",
+            "weight": 0,
+            "group": "hidden",
+            "acronym": "TTI"
+          },
+          {
+            "id": "max-potential-fid",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "unminified-css",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "unminified-javascript",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "unused-css-rules",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "unused-javascript",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "total-byte-weight",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "user-timings",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "bootup-time",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "mainthread-work-breakdown",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "long-tasks",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "non-composited-animations",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "unsized-images",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "network-requests",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "network-rtt",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "network-server-latency",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "main-thread-tasks",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "diagnostics",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "metrics",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "screenshot-thumbnails",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "final-screenshot",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "script-treemap-data",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "resource-summary",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "redirects",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "server-response-time",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "layout-shifts",
+            "weight": 0,
+            "group": "hidden"
+          }
+        ]
+      }
+    },
+    "categoryGroups": {
+      "a11y-language": {
+        "title": "Internationalization and localization",
+        "description": "These are opportunities to improve the interpretation of your content by users in different locales."
+      },
+      "a11y-color-contrast": {
+        "title": "Contrast",
+        "description": "These are opportunities to improve the legibility of your content."
+      },
+      "webmcp": {
+        "title": "WebMCP",
+        "description": "Audits validating WebMCP integration."
+      },
+      "a11y-navigation": {
+        "title": "Navigation",
+        "description": "These are opportunities to improve keyboard navigation in your application."
+      },
+      "best-practices-ux": {
+        "title": "User Experience"
+      },
+      "seo-mobile": {
+        "title": "Mobile Friendly",
+        "description": "Make sure your pages are mobile friendly so users don’t have to pinch or zoom in order to read the content pages. [Learn how to make pages mobile-friendly](https://developers.google.com/search/mobile-sites/)."
+      },
+      "insights": {
+        "title": "Insights",
+        "description": "These insights are also available in the Chrome DevTools Performance Panel - [record a trace](https://developer.chrome.com/docs/devtools/performance/reference) to view more detailed information."
+      },
+      "a11y-names-labels": {
+        "title": "Names and labels",
+        "description": "These are opportunities to improve the semantics of the controls in your application. This may enhance the experience for users of assistive technology, like a screen reader."
+      },
+      "metrics": {
+        "title": "Metrics"
+      },
+      "best-practices-browser-compat": {
+        "title": "Browser Compatibility"
+      },
+      "best-practices-general": {
+        "title": "General"
+      },
+      "a11y-tables-lists": {
+        "title": "Tables and lists",
+        "description": "These are opportunities to improve the experience of reading tabular or list data using assistive technology, like a screen reader."
+      },
+      "best-practices-trust-safety": {
+        "title": "Trust and Safety"
+      },
+      "a11y-best-practices": {
+        "title": "Best practices",
+        "description": "These items highlight common accessibility best practices."
+      },
+      "agent-accessibility": {
+        "title": "Agent Accessibility",
+        "description": "These audits highlight best practices for improving the accessibility of the website for AI agents."
+      },
+      "a11y-audio-video": {
+        "title": "Audio and video",
+        "description": "These are opportunities to provide alternative content for audio and video. This may improve the experience for users with hearing or vision impairments."
+      },
+      "a11y-aria": {
+        "title": "ARIA",
+        "description": "These are opportunities to improve the usage of ARIA in your application which may enhance the experience for users of assistive technology, like a screen reader."
+      },
+      "diagnostics": {
+        "title": "Diagnostics",
+        "description": "More information about the performance of your application. These numbers don't [directly affect](https://developer.chrome.com/docs/lighthouse/performance/performance-scoring/) the Performance score."
+      },
+      "seo-content": {
+        "title": "Content Best Practices",
+        "description": "Format your HTML in a way that enables crawlers to better understand your app’s content."
+      },
+      "seo-crawl": {
+        "title": "Crawling and Indexing",
+        "description": "To appear in search results, crawlers need access to your app."
+      }
+    },
+    "entities": [
+      {
+        "name": "example.com",
+        "isFirstParty": true,
+        "isUnrecognized": true,
+        "origins": [
+          "https://example.com"
+        ]
+      }
+    ]
+  },
+  "analysisUTCTimestamp": "2026-07-06T17:17:51.517Z"
+}

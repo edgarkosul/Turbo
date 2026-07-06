@@ -1,0 +1,16 @@
+{
+  "name": "turbo",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Анализатор скорости сайта с понятными рекомендациями (turbo.siteko.net)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check:apis": "node --env-file=.env scripts/check-apis.mjs",
+    "fetch-psi": "node --env-file=.env scripts/fetch-psi.mjs",
+    "analyze": "node scripts/analyze.mjs"
+  }
+}

@@ -1,0 +1,19 @@
+# Секреты
+.env
+.env.*.local
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+*.tsbuildinfo
+
+# Логи и временное
+*.log
+.DS_Store
+
+# Редакторы (кроме общих настроек проекта — их коммитим)
+.idea/
+
+# Фикстуры PSI могут быть большими; сам корпус храним, служебное — нет.
+fixtures/*.tmp.json
