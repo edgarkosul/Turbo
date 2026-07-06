@@ -13,6 +13,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { buildFactsheet, validateFactsheet } from '../core/factsheet.mjs';
+import { verdictBanner } from '../core/verdict.mjs';
 import { fetchSlimPsi, looksLikeUrl, normalizeUrl } from './psi.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -46,13 +47,14 @@ function printReport(fs) {
   console.log(fs.url ?? '(url неизвестен)');
   const stack = fs.detectedStack.length ? fs.detectedStack.join(', ') : '— не определён';
   console.log(`Стек: ${stack}  (уверенность: ${fs.stackConfidence})`);
-  if (fs.field?.overall) console.log(`Полевые данные CrUX: ${fs.field.overall}`);
 
-  // Core Web Vitals
+  // Core Web Vitals (LAB, throttled mobile)
   const cwv = Object.entries(fs.coreWebVitals)
     .filter(([, v]) => v && v.display)
     .map(([k, v]) => `${CWV_LABEL[k] ?? k} ${v.display}${v.score != null ? ` (${Math.round(v.score * 100)})` : ''}`);
-  console.log('Core Web Vitals: ' + (cwv.join('  ·  ') || '—'));
+  console.log('Core Web Vitals (лаб): ' + (cwv.join('  ·  ') || '—'));
+  console.log('─'.repeat(64));
+  for (const line of verdictBanner(fs)) console.log(line);
   console.log('═'.repeat(64));
 
   if (!fs.problems.length) {
@@ -60,16 +62,20 @@ function printReport(fs) {
     return;
   }
 
+  // Числа-«эффект» показываем только при наличии полевых данных: без реальных
+  // пользователей lab-«potential savings» не соответствует никакому факту.
+  const showMs = !!fs.field;
   console.log(`\nПроблемы по приоритету (${fs.problems.length}):\n`);
   fs.problems.forEach((p, i) => {
     const tags = [
       p.isLcpRelated ? 'LCP' : null,
       p.isQuickWin ? '⚡быстрая победа' : null,
     ].filter(Boolean).join('  ');
-    const ms = p.estimatedSavingsMs ? `~${p.estimatedSavingsMs} мс` : '—';
+    const effort = `усилия: ${p.effort}`;
+    const ms = showMs && p.estimatedSavingsMs ? `эффект ~${p.estimatedSavingsMs} мс  ·  ` : '';
     const metrics = p.affectedMetrics.length ? `{${p.affectedMetrics.join(',')}}` : '';
     console.log(`${String(i + 1).padStart(2)}. ${p.title}`);
-    console.log(`    эффект ${ms}  ·  усилия: ${p.effort}  ${metrics}  ${tags}`);
+    console.log(`    ${ms}${effort}  ${metrics}  ${tags}`);
     if (p.topResources.length) {
       const r = p.topResources[0];
       let w = '';

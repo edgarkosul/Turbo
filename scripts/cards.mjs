@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { buildFactsheet } from '../core/factsheet.mjs';
 import { generateCards } from '../core/cards.mjs';
+import { verdictBanner } from '../core/verdict.mjs';
 import { fetchSlimPsi, looksLikeUrl, normalizeUrl } from './psi.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -57,9 +58,14 @@ function shortResource(u) {
 function printCards(fs, cards) {
   console.log('\n' + '═'.repeat(64));
   console.log(fs.url ?? '(url неизвестен)');
-  console.log(`Стек: ${fs.detectedStack.join(', ') || '— не определён'}  ·  Цифры — лаб-оценка Lighthouse (потолок, не гарантия)`);
+  console.log(`Стек: ${fs.detectedStack.join(', ') || '— не определён'}`);
+  console.log('─'.repeat(64));
+  for (const line of verdictBanner(fs)) console.log(line);
   console.log('═'.repeat(64));
   if (!cards.length) { console.log('\n✅ Провальных проблем нет — сайт можно честно похвалить.'); return; }
+  if (fs.verdict?.wellBuilt || fs.verdict?.level === 'fast') {
+    console.log('\nНиже — куда можно ещё выжать на медленном мобильном (не срочно):');
+  }
   cards.forEach((c, i) => {
     const tags = [c.isQuickWin ? '⚡быстрая победа' : null, c.isLcpRelated ? 'LCP' : null, c.diy ? 'сам' : 'нужен разработчик'].filter(Boolean).join('  ·  ');
     console.log(`\n${i + 1}. ${c.title}   (${tags})`);
@@ -72,9 +78,13 @@ function printCards(fs, cards) {
     if (c.topResources?.length) {
       console.log(`   Какие файлы: ${c.topResources.slice(0, 4).map((r) => shortResource(r.url)).join(', ')}`);
     }
-    // Показываем оценку, только если Lighthouse её атрибутировал — пустое «—» не выводим.
-    if (c.estimatedSavingsMs) {
-      console.log(`   Потенциал (лаб-оценка): ≈${c.estimatedSavingsMs} мс${c.affectedMetrics.length ? `  {${c.affectedMetrics.join(',')}}` : ''}`);
+    // Конкретное число экономии показываем ТОЛЬКО при полевых данных (реальные
+    // пользователи). Без них lab-«potential savings» — фикция, не факт: «нет такого
+    // числа». Тогда — только затронутая метрика, без миллисекунд.
+    if (fs.field && c.estimatedSavingsMs) {
+      console.log(`   Потенциал (реальные пользователи): ≈${c.estimatedSavingsMs} мс${c.affectedMetrics.length ? `  {${c.affectedMetrics.join(',')}}` : ''}`);
+    } else if (c.affectedMetrics.length) {
+      console.log(`   Что улучшит: ${c.affectedMetrics.join(', ')}`);
     }
   });
 }

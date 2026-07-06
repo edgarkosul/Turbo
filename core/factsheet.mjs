@@ -10,6 +10,7 @@
 import { extractFailedAudits } from './normalize.mjs';
 import { stackForFactsheet } from './stack-detector.mjs';
 import { prioritize } from './prioritize.mjs';
+import { buildVerdict } from './verdict.mjs';
 
 export const FACTSHEET_VERSION = 1;
 const MAX_PROBLEMS = 12;
@@ -18,6 +19,11 @@ export function buildFactsheet(input) {
   const base = extractFailedAudits(input);
   const { detectedStack, stackConfidence } = stackForFactsheet(input);
   const ranked = prioritize(base.problems);
+
+  // Общая оценка производительности (0..100) — основа вердикта «медленный ли сайт».
+  const lhr = input?.lighthouseResult ?? input ?? {};
+  const rawScore = lhr.categories?.performance?.score;
+  const performanceScore = rawScore == null ? null : Math.round(rawScore * 100);
 
   // LCP-элемент в новой схеме Lighthouse — из DOM-узла картиночного инсайта.
   const lcpElement = base.problems.find((p) => p.lcpNode)?.lcpNode ?? null;
@@ -33,11 +39,15 @@ export function buildFactsheet(input) {
     topResources: g.topResources,   // уже ≤3
   }));
 
+  const verdict = buildVerdict({ performanceScore, coreWebVitals: base.coreWebVitals, field: base.field });
+
   return {
     version: FACTSHEET_VERSION,
     url: base.url,
     detectedStack,
     stackConfidence,
+    performanceScore,
+    verdict,
     lcpElement,
     coreWebVitals: base.coreWebVitals,
     field: base.field,
@@ -59,6 +69,8 @@ export function validateFactsheet(fs) {
   req(typeof fs.url === 'string' || fs.url === null, 'url: строка или null');
   req(Array.isArray(fs.detectedStack), 'detectedStack: массив');
   req(['high', 'medium', 'low', 'none'].includes(fs.stackConfidence), 'stackConfidence: high|medium|low|none');
+  req(fs.performanceScore === null || typeof fs.performanceScore === 'number', 'performanceScore: число или null');
+  req(isObj(fs.verdict) && typeof fs.verdict.level === 'string', 'verdict: объект с level');
   req(fs.lcpElement === null || typeof fs.lcpElement === 'string', 'lcpElement: строка или null');
   req(isObj(fs.coreWebVitals), 'coreWebVitals: объект');
   req(Array.isArray(fs.problems), 'problems: массив');
