@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { detectStack } from '../core/stack-detector.mjs';
 import { slimPsi } from './slim-psi.mjs';
+import { fetchPsi } from './psi.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -23,9 +24,6 @@ const FIXTURES_DIR = join(ROOT, 'fixtures');
 const CORPUS_FILE = join(HERE, 'corpus.txt');
 
 const API_KEY = process.env.PAGESPEED_API_KEY;
-// Один аудит PSI бывает долгим (тяжёлые сайты — CNN и т.п.). По умолчанию 90 c,
-// для медленных можно поднять: PSI_TIMEOUT_MS=180000 npm run fetch-psi -- <url>
-const REQUEST_TIMEOUT_MS = Number(process.env.PSI_TIMEOUT_MS ?? 90_000);
 
 const args = process.argv.slice(2);
 const force = args.includes('--force');
@@ -43,27 +41,6 @@ function corpusUrls() {
 function fixtureNameFor(url) {
   const host = new URL(url).hostname.replace(/^www\./, '');
   return `${host}.json`;
-}
-
-async function fetchPsi(url) {
-  const api = new URL('https://www.googleapis.com/pagespeedonline/v5/runPagespeed');
-  api.searchParams.set('url', url);
-  api.searchParams.set('strategy', 'mobile');
-  api.searchParams.set('category', 'performance');
-  if (API_KEY) api.searchParams.set('key', API_KEY);
-
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), REQUEST_TIMEOUT_MS);
-  try {
-    const res = await fetch(api, { signal: ctrl.signal });
-    const data = await res.json();
-    if (!res.ok) {
-      throw new Error(`${res.status} ${data?.error?.message ?? JSON.stringify(data)}`);
-    }
-    return data;
-  } finally {
-    clearTimeout(timer);
-  }
 }
 
 async function main() {

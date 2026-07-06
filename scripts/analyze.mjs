@@ -13,6 +13,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { buildFactsheet, validateFactsheet } from '../core/factsheet.mjs';
+import { fetchSlimPsi, looksLikeUrl, normalizeUrl } from './psi.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FIX = join(ROOT, 'fixtures');
@@ -80,14 +81,25 @@ function printReport(fs) {
   });
 }
 
-const path = resolveFixture(target);
-if (!path) {
-  if (target) console.error(`Не нашёл фикстуру: ${target}\n`);
+async function loadPsi() {
+  const fx = resolveFixture(target);
+  if (fx) return JSON.parse(readFileSync(fx, 'utf8'));
+  if (target && looksLikeUrl(target)) {
+    const url = normalizeUrl(target);
+    console.error(`… нет фикстуры — запускаю PSI вживую для ${url} (~10–40 c)…`);
+    try { return await fetchSlimPsi(url); }
+    catch (e) { console.error(`❌ PSI не смог: ${e.message}`); process.exit(1); }
+  }
+  return null;
+}
+
+const psi = await loadPsi();
+if (!psi) {
+  if (target) console.error(`Не нашёл ни фикстуру, ни валидный URL: ${target}\n`);
   listFixtures();
   process.exit(target ? 1 : 0);
 }
 
-const psi = JSON.parse(readFileSync(path, 'utf8'));
 const fs = buildFactsheet(psi);
 
 const { ok, errors } = validateFactsheet(fs);

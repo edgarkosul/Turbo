@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { buildFactsheet } from '../core/factsheet.mjs';
 import { generateCards } from '../core/cards.mjs';
+import { fetchSlimPsi, looksLikeUrl, normalizeUrl } from './psi.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FIX = join(ROOT, 'fixtures');
@@ -63,14 +64,27 @@ function printCards(fs, cards) {
   });
 }
 
-const path = resolveFixture(target);
-if (!path) {
-  console.error(target ? `Не нашёл фикстуру: ${target}\n` : 'Укажи фикстуру.\n');
-  console.log('Доступные:', readdirSync(FIX).filter((f) => f.endsWith('.json')).map((f) => f.replace(/\.json$/, '')).join(', '));
+// Фикстура есть — читаем её; нет, но указан URL/домен — гоним PSI вживую.
+async function loadPsi() {
+  const fx = resolveFixture(target);
+  if (fx) return JSON.parse(readFileSync(fx, 'utf8'));
+  if (target && looksLikeUrl(target)) {
+    const url = normalizeUrl(target);
+    console.error(`… нет фикстуры — запускаю PSI вживую для ${url} (~10–40 c)…`);
+    try { return await fetchSlimPsi(url); }
+    catch (e) { console.error(`❌ PSI не смог: ${e.message}`); process.exit(1); }
+  }
+  return null;
+}
+
+const psi = await loadPsi();
+if (!psi) {
+  console.error(target ? `Не нашёл ни фикстуру, ни валидный URL: ${target}\n` : 'Укажи сайт или URL.\n');
+  console.log('Фикстуры:', readdirSync(FIX).filter((f) => f.endsWith('.json')).map((f) => f.replace(/\.json$/, '')).join(', '));
   process.exit(target ? 1 : 0);
 }
 
-const fs = buildFactsheet(JSON.parse(readFileSync(path, 'utf8')));
+const fs = buildFactsheet(psi);
 if (!fs.problems.length) { printCards(fs, []); process.exit(0); }
 
 const cache = loadCache();
