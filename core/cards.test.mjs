@@ -1,0 +1,67 @@
+// core/cards.test.mjs — сшивка/кэш карточек. Живой API сюда не тащим:
+// клиент инъектируется, ответ модели — фейковый.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { parseCards, signatureFor, stitchCard, generateCards } from './cards.mjs';
+
+const factsheet = {
+  url: 'https://shop.example/',
+  detectedStack: ['WordPress', 'WooCommerce'],
+  stackConfidence: 'high',
+  problems: [
+    { groupId: 'render-blocking', title: 'Загрузку блокируют файлы', estimatedSavingsMs: 3000, affectedMetrics: ['FCP'], isLcpRelated: false, isQuickWin: false, effort: 'medium', topResources: [{ url: 'https://x/y.js' }] },
+    { groupId: 'images', title: 'Картинки тяжёлые', estimatedSavingsMs: 150, affectedMetrics: ['LCP'], isLcpRelated: true, isQuickWin: true, effort: 'low', topResources: [] },
+  ],
+};
+
+test('parseCards снимает ```-заборы и лишний текст', () => {
+  const raw = 'Вот карточки:\n```json\n[{"groupId":"images","title":"t"}]\n```\nготово';
+  const cards = parseCards(raw);
+  assert.equal(cards.length, 1);
+  assert.equal(cards[0].groupId, 'images');
+});
+
+test('signatureFor: одинаковая форма → одинаковая сигнатура; разный масштаб → разная', () => {
+  const a = signatureFor(factsheet.problems[0], factsheet.detectedStack);
+  const b = signatureFor({ ...factsheet.problems[0] }, [...factsheet.detectedStack].reverse());
+  assert.equal(a, b, 'порядок стека не должен влиять');
+  const c = signatureFor({ ...factsheet.problems[0], estimatedSavingsMs: 50 }, factsheet.detectedStack);
+  assert.notEqual(a, c, 'другой диапазон экономии → другая сигнатура');
+});
+
+test('stitchCard: числа из фактшита, проза из модели; пропуск прозы → фолбэк', () => {
+  const c = stitchCard({ title: 'Ускорьте показ', whatsWrong: 'w', whyItMatters: 'y', howToFix: ['a'], diy: true }, factsheet.problems[0]);
+  assert.equal(c.estimatedSavingsMs, 3000);      // из фактшита
+  assert.equal(c.title, 'Ускорьте показ');       // из модели
+  assert.deepEqual(c.topResources, [{ url: 'https://x/y.js' }]);
+
+  const fb = stitchCard(undefined, factsheet.problems[1]);
+  assert.equal(fb.title, 'Картинки тяжёлые');     // фолбэк на заголовок группы
+  assert.equal(fb.diy, true);                     // effort low → diy
+});
+
+test('generateCards: порядок фактшита, отбрасывание галлюцинаций, кэш', async () => {
+  let calls = 0;
+  const fakeCall = async () => {
+    calls++;
+    return {
+      text: JSON.stringify([
+        { groupId: 'images', title: 'И', whatsWrong: 'w', whyItMatters: 'y', howToFix: ['x'], diy: true },
+        { groupId: 'render-blocking', title: 'Р', whatsWrong: 'w', whyItMatters: 'y', howToFix: ['x'], diy: false },
+        { groupId: 'ВЫДУМАННАЯ', title: 'нет', whatsWrong: '', whyItMatters: '', howToFix: [], diy: false },
+      ]),
+      usage: null,
+    };
+  };
+  const cache = new Map();
+  const r1 = await generateCards(factsheet, { call: fakeCall, cache });
+  assert.equal(calls, 1);
+  assert.equal(r1.cards.length, 2, 'выдуманная группа отброшена');
+  assert.equal(r1.cards[0].groupId, 'render-blocking', 'порядок — как в фактшите');
+  assert.equal(r1.generated, 2);
+
+  // второй прогон — всё из кэша, модель не зовём
+  const r2 = await generateCards(factsheet, { call: fakeCall, cache });
+  assert.equal(calls, 1, 'кэш переиспользован, нового вызова нет');
+  assert.equal(r2.reused, 2);
+});
