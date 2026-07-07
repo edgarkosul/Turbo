@@ -62,20 +62,18 @@ function printReport(fs) {
     return;
   }
 
-  // Числа-«эффект» показываем только при наличии полевых данных: без реальных
-  // пользователей lab-«potential savings» не соответствует никакому факту.
-  const showMs = !!fs.field;
-  console.log(`\nПроблемы по приоритету (${fs.problems.length}):\n`);
+  // Дев-инструмент для QA приоритета. «ранг» — внутренний относительный вес
+  // (не «мс экономии»: см. prioritize.mjs). Владельцу это число не показываем.
+  console.log(`\nПроблемы по приоритету (${fs.problems.length})  ·  «ранг» — внутр. вес, не wall-clock:\n`);
   fs.problems.forEach((p, i) => {
     const tags = [
       p.isLcpRelated ? 'LCP' : null,
       p.isQuickWin ? '⚡быстрая победа' : null,
     ].filter(Boolean).join('  ');
-    const effort = `усилия: ${p.effort}`;
-    const ms = showMs && p.estimatedSavingsMs ? `эффект ~${p.estimatedSavingsMs} мс  ·  ` : '';
+    const rank = p.estimatedSavingsMs ? `ранг ~${p.estimatedSavingsMs}  ·  ` : '';
     const metrics = p.affectedMetrics.length ? `{${p.affectedMetrics.join(',')}}` : '';
     console.log(`${String(i + 1).padStart(2)}. ${p.title}`);
-    console.log(`    ${ms}${effort}  ${metrics}  ${tags}`);
+    console.log(`    ${rank}усилия: ${p.effort}  ${metrics}  ${tags}`);
     if (p.topResources.length) {
       const r = p.topResources[0];
       let w = '';

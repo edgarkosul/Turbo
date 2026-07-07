@@ -55,6 +55,21 @@ function shortResource(u) {
   } catch { return u.slice(0, 60); }
 }
 
+// Состояние метрики из ИЗМЕРЕННЫХ данных (не выдуманная дельта). LCP→lcp и т.п.
+const CWV_KEY = { LCP: 'lcp', FCP: 'fcp', TBT: 'tbt', CLS: 'cls', INP: 'inp' };
+function ratingWord(score) {
+  if (score == null) return '';
+  if (score >= 0.9) return 'хорошо';
+  if (score >= 0.5) return 'средне';
+  return 'плохо';
+}
+function metricStanding(fs, metric) {
+  const v = fs.coreWebVitals?.[CWV_KEY[metric] ?? '']; // измеренное значение (лаб)
+  if (!v || !v.display) return null;
+  const word = ratingWord(v.score);
+  return `${metric} ${v.display}${word ? ` — ${word}` : ''}`;
+}
+
 function printCards(fs, cards) {
   console.log('\n' + '═'.repeat(64));
   console.log(fs.url ?? '(url неизвестен)');
@@ -78,14 +93,11 @@ function printCards(fs, cards) {
     if (c.topResources?.length) {
       console.log(`   Какие файлы: ${c.topResources.slice(0, 4).map((r) => shortResource(r.url)).join(', ')}`);
     }
-    // Конкретное число экономии показываем ТОЛЬКО при полевых данных (реальные
-    // пользователи). Без них lab-«potential savings» — фикция, не факт: «нет такого
-    // числа». Тогда — только затронутая метрика, без миллисекунд.
-    if (fs.field && c.estimatedSavingsMs) {
-      console.log(`   Потенциал (реальные пользователи): ≈${c.estimatedSavingsMs} мс${c.affectedMetrics.length ? `  {${c.affectedMetrics.join(',')}}` : ''}`);
-    } else if (c.affectedMetrics.length) {
-      console.log(`   Что улучшит: ${c.affectedMetrics.join(', ')}`);
-    }
+    // НЕ показываем вымышленную «экономию X мс» (см. prioritize.mjs): вместо этого —
+    // измеренное состояние затронутых метрик. Это реальные числа, а не дельта-обещание.
+    const standing = c.affectedMetrics.map((m) => metricStanding(fs, m)).filter(Boolean);
+    if (standing.length) console.log(`   Влияет на: ${standing.join(', ')}`);
+    else if (c.affectedMetrics.length) console.log(`   Влияет на: ${c.affectedMetrics.join(', ')}`);
   });
 }
 

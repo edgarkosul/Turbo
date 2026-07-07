@@ -73,8 +73,11 @@ export function prioritize(problems) {
     name: g.name,
     effort: g.effort,
     impact: Math.round(scoreSavings(g.savings)),
-    // Оценка Lighthouse в мс (для показа пользователю): только временны́е метрики,
-    // CLS сюда не входит (он безразмерный). impact выше — внутренний ранг.
+    // ВНУТРЕННИЙ относительный ранг, НЕ показывать владельцу как «сэкономите X мс».
+    // Это сумма модельных Lighthouse-savings по перекрывающимся метрикам (LCP и FCP
+    // улучшает один и тот же фикс — сложение считает одну секунду дважды). Годится
+    // только для сортировки/бакетов кэша, не для обещания wall-clock. Наружу показываем
+    // измеренное состояние метрики (coreWebVitals), а не этот вымышленный дельта.
     estimatedSavingsMs: Math.round(['LCP', 'FCP', 'TBT', 'INP'].reduce((s, m) => s + (g.savings[m] ?? 0), 0)),
     affectedMetrics: Object.keys(g.savings).filter((m) => g.savings[m] > 0),
     isLcpRelated: (g.savings.LCP ?? 0) > 0,
