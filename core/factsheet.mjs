@@ -11,12 +11,7 @@ import { extractFailedAudits } from './normalize.mjs';
 import { stackForFactsheet } from './stack-detector.mjs';
 import { prioritize } from './prioritize.mjs';
 import { buildVerdict } from './verdict.mjs';
-import { classifyResources } from './resources.mjs';
-
-// Группы, где действие требует доступа к серверу/заголовкам: для файлов на чужих
-// доменах (аналитика, реклама, CDN сервисов) это невыполнимо — владелец не
-// управляет их сервером. Такую проблему выкидываем, чтобы не давать ложных задач.
-const DROP_IF_ALL_THIRD_PARTY = new Set(['caching', 'server-response']);
+import { filterActionableProblems, pruneGroupResources } from './relevance.mjs';
 
 export const FACTSHEET_VERSION = 1;
 const MAX_PROBLEMS = 12;
@@ -34,11 +29,14 @@ export function buildFactsheet(input) {
   // LCP-элемент в новой схеме Lighthouse — из DOM-узла картиночного инсайта.
   const lcpElement = base.problems.find((p) => p.lcpNode)?.lcpNode ?? null;
 
-  // Отсекаем невыполнимое: «настройте кэш/сервер» по проблемам, где все ресурсы
-  // сторонние (напр. кэш скрипта Яндекс.Метрики — это сервер Яндекса, не ваш).
-  const actionable = ranked.filter((g) => {
-    if (!DROP_IF_ALL_THIRD_PARTY.has(g.groupId)) return true;
-    return !classifyResources(g.topResources, base.url).allThirdParty;
+  const verdict = buildVerdict({ performanceScore, coreWebVitals: base.coreWebVitals, field: base.field });
+
+  // Чистим состав картиночных проблем (убираем уже-webp / почти оптимальные),
+  // затем отсеиваем нерелевантное для этого сайта (чужие серверы, ложный «главный
+  // поток» при здоровом TBT, общий шум без рычага на уже быстром сайте).
+  const cleaned = ranked.map((g) => ({ ...g, topResources: pruneGroupResources(g) }));
+  const actionable = filterActionableProblems(cleaned, {
+    url: base.url, coreWebVitals: base.coreWebVitals, verdict,
   });
 
   const problems = actionable.slice(0, MAX_PROBLEMS).map((g) => ({
@@ -49,10 +47,8 @@ export function buildFactsheet(input) {
     isLcpRelated: g.isLcpRelated,
     isQuickWin: g.isQuickWin,
     effort: g.effort,
-    topResources: g.topResources,   // уже ≤3
+    topResources: g.topResources,   // уже ≤3, картинки уже почищены
   }));
-
-  const verdict = buildVerdict({ performanceScore, coreWebVitals: base.coreWebVitals, field: base.field });
 
   return {
     version: FACTSHEET_VERSION,
