@@ -15,6 +15,7 @@ import { dirname, join } from 'node:path';
 import { buildFactsheet } from '../core/factsheet.mjs';
 import { generateCards } from '../core/cards.mjs';
 import { verdictBanner } from '../core/verdict.mjs';
+import { partyOf } from '../core/resources.mjs';
 import { fetchSlimPsi, looksLikeUrl, normalizeUrl } from './psi.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -70,6 +71,26 @@ function metricStanding(fs, metric) {
   return `${metric} ${v.display}${word ? ` — ${word}` : ''}`;
 }
 
+// Аварийный вывод без прозы (шлюз недоступен): вердикт + факты по проблемам.
+function printReportFallback(fs) {
+  console.log('\n' + '═'.repeat(64));
+  console.log(fs.url ?? '(url неизвестен)');
+  console.log(`Стек: ${fs.detectedStack.join(', ') || '— не определён'}`);
+  console.log('─'.repeat(64));
+  for (const line of verdictBanner(fs)) console.log(line);
+  console.log('═'.repeat(64));
+  fs.problems.forEach((p, i) => {
+    const standing = p.affectedMetrics.map((m) => metricStanding(fs, m)).filter(Boolean);
+    console.log(`\n${i + 1}. ${p.title}  ·  усилия: ${p.effort}`);
+    if (p.topResources?.length) {
+      const files = p.topResources.slice(0, 4).map((r) =>
+        partyOf(r.url, fs.url) === 'third' ? `${shortResource(r.url)} (сторонний)` : shortResource(r.url));
+      console.log(`   Какие файлы: ${files.join(', ')}`);
+    }
+    if (standing.length) console.log(`   Влияет на: ${standing.join(', ')}`);
+  });
+}
+
 function printCards(fs, cards) {
   console.log('\n' + '═'.repeat(64));
   console.log(fs.url ?? '(url неизвестен)');
@@ -91,7 +112,11 @@ function printCards(fs, cards) {
       for (const step of c.howToFix) console.log(`     • ${step}`);
     }
     if (c.topResources?.length) {
-      console.log(`   Какие файлы: ${c.topResources.slice(0, 4).map((r) => shortResource(r.url)).join(', ')}`);
+      const files = c.topResources.slice(0, 4).map((r) => {
+        const s = shortResource(r.url);
+        return partyOf(r.url, fs.url) === 'third' ? `${s} (сторонний)` : s;
+      });
+      console.log(`   Какие файлы: ${files.join(', ')}`);
     }
     // НЕ показываем вымышленную «экономию X мс» (см. prioritize.mjs): вместо этого —
     // измеренное состояние затронутых метрик. Это реальные числа, а не дельта-обещание.
@@ -126,9 +151,17 @@ if (!fs.problems.length) { printCards(fs, []); process.exit(0); }
 
 const cache = loadCache();
 console.error(`… генерирую карточки (${fs.problems.length} проблем; из кэша возьмётся сколько сможет)…`);
-const { cards, usage, generated, reused } = await generateCards(fs, { cache });
+let result;
+try {
+  result = await generateCards(fs, { cache });
+} catch (e) {
+  console.error(`\n❌ Не удалось сгенерировать прозу: ${e.message}`);
+  console.error('Это сбой Anthropic-шлюза, не данных. Приоритеты и метрики ниже посчитаны — повторите позже для текста.\n');
+  printReportFallback(fs);
+  process.exit(2);
+}
 saveCache(cache);
-console.error(`готово: сгенерено ${generated}, из кэша ${reused}${usage ? `, токенов out ${usage.output_tokens}` : ''}`);
+console.error(`готово: сгенерено ${result.generated}, из кэша ${result.reused}${result.usage ? `, токенов out ${result.usage.output_tokens}` : ''}`);
 
-if (asJson) console.log(JSON.stringify(cards, null, 2));
-else printCards(fs, cards);
+if (asJson) console.log(JSON.stringify(result.cards, null, 2));
+else printCards(fs, result.cards);

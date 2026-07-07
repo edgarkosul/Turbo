@@ -11,6 +11,12 @@ import { extractFailedAudits } from './normalize.mjs';
 import { stackForFactsheet } from './stack-detector.mjs';
 import { prioritize } from './prioritize.mjs';
 import { buildVerdict } from './verdict.mjs';
+import { classifyResources } from './resources.mjs';
+
+// Группы, где действие требует доступа к серверу/заголовкам: для файлов на чужих
+// доменах (аналитика, реклама, CDN сервисов) это невыполнимо — владелец не
+// управляет их сервером. Такую проблему выкидываем, чтобы не давать ложных задач.
+const DROP_IF_ALL_THIRD_PARTY = new Set(['caching', 'server-response']);
 
 export const FACTSHEET_VERSION = 1;
 const MAX_PROBLEMS = 12;
@@ -28,7 +34,14 @@ export function buildFactsheet(input) {
   // LCP-элемент в новой схеме Lighthouse — из DOM-узла картиночного инсайта.
   const lcpElement = base.problems.find((p) => p.lcpNode)?.lcpNode ?? null;
 
-  const problems = ranked.slice(0, MAX_PROBLEMS).map((g) => ({
+  // Отсекаем невыполнимое: «настройте кэш/сервер» по проблемам, где все ресурсы
+  // сторонние (напр. кэш скрипта Яндекс.Метрики — это сервер Яндекса, не ваш).
+  const actionable = ranked.filter((g) => {
+    if (!DROP_IF_ALL_THIRD_PARTY.has(g.groupId)) return true;
+    return !classifyResources(g.topResources, base.url).allThirdParty;
+  });
+
+  const problems = actionable.slice(0, MAX_PROBLEMS).map((g) => ({
     groupId: g.groupId,
     title: g.name,
     estimatedSavingsMs: g.estimatedSavingsMs,

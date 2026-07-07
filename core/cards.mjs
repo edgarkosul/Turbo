@@ -4,7 +4,8 @@
 // Кэш готовых текстов по «сигнатуре проблемы» (группа + диапазон экономии + стек),
 // чтобы не гонять модель на одинаковых по сути проблемах разных сайтов.
 
-import { SYSTEM_PROMPT, buildModelInput, describeResources } from './prompt.mjs';
+import { SYSTEM_PROMPT, buildModelInput } from './prompt.mjs';
+import { classifyResources } from './resources.mjs';
 import { callClaude } from './claude.mjs';
 
 // Достаём JSON-массив из ответа модели: снимаем ```-заборы, берём [...].
@@ -30,7 +31,9 @@ function savingsBucket(ms) {
 // иначе кэш подсунул бы совет «defer скриптов» проблеме из одних стилей.
 export function signatureFor(problem, stack = [], pageUrl = '') {
   const stackKey = [...stack].sort().join('+') || 'none';
-  const { kinds, party } = describeResources(problem.topResources, pageUrl);
+  const { kinds, firstParty, thirdParty } = classifyResources(problem.topResources, pageUrl);
+  const party = !firstParty.length && !thirdParty.length ? 'na'
+    : !thirdParty.length ? 'own' : !firstParty.length ? 'ext' : 'mixed';
   const rkey = `${kinds.slice().sort().join('') || 'na'}.${party}`;
   return `${problem.groupId}|${savingsBucket(problem.estimatedSavingsMs)}|${stackKey}|${rkey}`;
 }

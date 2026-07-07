@@ -8,9 +8,9 @@ const BASE = () => (process.env.ANTHROPIC_BASE_URL ?? 'https://api.anthropic.com
 const KEY = () => process.env.ANTHROPIC_API_KEY;
 const MODEL = () => process.env.ANTHROPIC_MODEL ?? 'claude-sonnet-4-6';
 
-// Возвращает текст первого text-блока ответа. Бросает при ошибке/пустом ответе.
-export async function callClaude({ system, user, maxTokens = 2200, model = MODEL(), timeoutMs = 120_000 }) {
-  if (!KEY()) throw new Error('нет ANTHROPIC_API_KEY в окружении');
+// Одна попытка запроса. Бросает при ошибке/пустом ответе; помечает,
+// стоит ли повторять (5xx, таймаут, сетевой сбой — шлюз нестандартный и флапает).
+async function attempt({ system, user, maxTokens, model, timeoutMs }) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
@@ -21,11 +21,36 @@ export async function callClaude({ system, user, maxTokens = 2200, model = MODEL
       body: JSON.stringify({ model, max_tokens: maxTokens, system, messages: [{ role: 'user', content: user }] }),
     });
     const data = await res.json();
-    if (!res.ok) throw new Error(`${res.status} ${data?.error?.message ?? JSON.stringify(data).slice(0, 200)}`);
+    if (!res.ok) {
+      const err = new Error(`${res.status} ${data?.error?.message ?? JSON.stringify(data).slice(0, 200)}`);
+      err.retryable = res.status >= 500 || res.status === 429;
+      throw err;
+    }
     const text = data?.content?.find((b) => b.type === 'text')?.text;
     if (!text) throw new Error('пустой ответ модели');
     return { text, usage: data.usage ?? null, model: data.model ?? model };
+  } catch (e) {
+    // AbortError (таймаут) и сетевые сбои fetch — тоже повторяемы.
+    if (e.name === 'AbortError' || e.name === 'TypeError') e.retryable = true;
+    throw e;
   } finally {
     clearTimeout(timer);
   }
+}
+
+// Возвращает текст первого text-блока ответа. Ретраит флапающий шлюз (5xx/429/
+// таймаут/сеть) с нарастающей паузой, прежде чем сдаться.
+export async function callClaude({ system, user, maxTokens = 2200, model = MODEL(), timeoutMs = 120_000, retries = 2 }) {
+  if (!KEY()) throw new Error('нет ANTHROPIC_API_KEY в окружении');
+  let last;
+  for (let i = 0; i <= retries; i++) {
+    try {
+      return await attempt({ system, user, maxTokens, model, timeoutMs });
+    } catch (e) {
+      last = e;
+      if (!e.retryable || i === retries) break;
+      await new Promise((r) => setTimeout(r, 1500 * (i + 1)));
+    }
+  }
+  throw new Error(`Anthropic-шлюз не ответил после ${retries + 1} попыток: ${last?.message ?? last}`);
 }
