@@ -1,0 +1,85 @@
+// core/crawl.mjs
+//
+// Кросс-страничный сигнал БЕЗ доступа к исходникам: грузится ли ассет там, где
+// он не нужен. Родилось на kratonshop — Swiper импортируется глобально в app.js,
+// поэтому слайдерный код едет на каждую страницу, даже без слайдера. Из исходника
+// это видно, из одной PSI-выдачи — нет. Решение: прогнать PSI по нескольким
+// страницам и сравнить фактические сетевые запросы (PSI исполняет JS, поэтому
+// видит и динамические import()-чанки, которых нет в статичном HTML).
+//
+// Чистые функции (парсинг/диффы) — здесь и под тестом; сам сбор (fetch/PSI) — в
+// scripts/, чтобы ядро оставалось без I/O.
+
+import { partyOf } from './resources.mjs';
+
+const ASSET_EXT = /\.(jpe?g|png|webp|avif|gif|svg|css|js|mjs|pdf|zip|xml|json|ico|woff2?|ttf|eot|mp4|webm|mp3)(\?|$)/i;
+
+// Ссылки на страницы того же сайта из HTML (только href якорей/навигации).
+export function extractLinks(html, baseUrl) {
+  let base;
+  try { base = new URL(baseUrl); } catch { return []; }
+  const out = new Set();
+  const re = /href\s*=\s*["']([^"']+)["']/gi;
+  let m;
+  while ((m = re.exec(String(html)))) {
+    const raw = m[1].trim();
+    if (!raw || raw.startsWith('#') || /^(mailto:|tel:|javascript:|data:)/i.test(raw)) continue;
+    let u;
+    try { u = new URL(raw, base); } catch { continue; }
+    if (u.origin !== base.origin) continue;   // только свой origin
+    if (ASSET_EXT.test(u.pathname)) continue;  // это файл, а не страница
+    u.hash = '';
+    u.search = '';
+    out.add(u.href);
+  }
+  out.delete(base.href);
+  const noSlash = base.href.replace(/\/$/, '');
+  out.delete(noSlash);
+  out.delete(noSlash + '/');
+  return [...out];
+}
+
+// Выбираем до n РАЗНЫХ по первому сегменту пути страниц — чтобы покрыть разные
+// типы (каталог, карточка, статика), а не три соседних товара.
+export function pickCrawlTargets(links, n = 2) {
+  const firstSeg = (href) => { try { return new URL(href).pathname.split('/').filter(Boolean)[0] ?? ''; } catch { return ''; } };
+  const picked = [];
+  const usedSeg = new Set();
+  for (const href of links) {
+    const seg = firstSeg(href);
+    if (usedSeg.has(seg)) continue;
+    usedSeg.add(seg);
+    picked.push(href);
+    if (picked.length >= n) break;
+  }
+  for (const href of links) { // добить, если разнообразия не хватило
+    if (picked.length >= n) break;
+    if (!picked.includes(href)) picked.push(href);
+  }
+  return picked.slice(0, n);
+}
+
+// Свои (first-party) код/стили из сетевых запросов PSI одной страницы.
+export function firstPartyAssets(psi, pageUrl) {
+  const lhr = psi?.lighthouseResult ?? psi ?? {};
+  const items = lhr.audits?.['network-requests']?.details?.items ?? [];
+  const set = new Set();
+  for (const i of items) {
+    if (typeof i?.url !== 'string') continue;
+    if (!/\.(css|js|mjs)(\?|$)/i.test(i.url)) continue;   // только код/стили
+    if (partyOf(i.url, pageUrl) !== 'first') continue;    // только свои
+    set.add(i.url.split('?')[0]);
+  }
+  return set;
+}
+
+// pages: [{ url, assets:Set }] → по каждому ассету на скольких страницах встретился.
+// siteWide — на всех: кандидат «грузится везде», реальный рычаг для scope/lazy.
+export function crossPageAssets(pages) {
+  const count = new Map();
+  for (const p of pages) for (const a of p.assets) count.set(a, (count.get(a) ?? 0) + 1);
+  const total = pages.length;
+  return [...count.entries()]
+    .map(([url, n]) => ({ url, pages: n, total, siteWide: total > 1 && n === total }))
+    .sort((a, b) => b.pages - a.pages);
+}

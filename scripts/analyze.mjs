@@ -14,6 +14,8 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { buildFactsheet, validateFactsheet } from '../core/factsheet.mjs';
 import { verdictBanner } from '../core/verdict.mjs';
+import { extractLinks, pickCrawlTargets, firstPartyAssets, crossPageAssets } from '../core/crawl.mjs';
+import { partyOf } from '../core/resources.mjs';
 import { fetchSlimPsi, looksLikeUrl, normalizeUrl } from './psi.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -21,6 +23,7 @@ const FIX = join(ROOT, 'fixtures');
 
 const args = process.argv.slice(2);
 const asJson = args.includes('--json');
+const doCrawl = args.includes('--crawl');   // прогнать 2 доп. страницы: где ассеты грузятся зря
 const target = args.find((a) => !a.startsWith('--'));
 
 function resolveFixture(name) {
@@ -85,6 +88,56 @@ function printReport(fs) {
   });
 }
 
+const UA = 'Mozilla/5.0 (compatible; TurboAudit/0.1; +https://turbo.siteko.net)';
+
+// Кросс-страничный прогон: грузится ли ассет там, где он не нужен. 2 доп. PSI.
+async function runCrawl(fs, homepagePsi) {
+  const home = fs.url;
+  console.error(`\n… краулинг: беру ссылки с ${home} и прогоняю ещё 2 страницы (по ~10–40 c)…`);
+  let html;
+  try { html = await (await fetch(home, { headers: { 'User-Agent': UA } })).text(); }
+  catch (e) { console.error(`  ⚠️  не смог получить HTML главной: ${e.message}`); return; }
+
+  const targets = pickCrawlTargets(extractLinks(html, home), 2);
+  if (!targets.length) { console.error('  ⚠️  внутренних ссылок не нашёл — краулинг пропущен.'); return; }
+
+  const pages = [{ url: home, assets: firstPartyAssets(homepagePsi, home) }];
+  for (const t of targets) {
+    try {
+      const psi = await fetchSlimPsi(t);
+      pages.push({ url: t, assets: firstPartyAssets(psi, t) });
+      console.error(`  ✓ ${t}`);
+    } catch (e) { console.error(`  ✗ ${t}: ${e.message}`); }
+  }
+  if (pages.length < 2) { console.error('  ⚠️  мало страниц удалось прогнать — вывод пропущен.'); return; }
+
+  const cross = crossPageAssets(pages);
+  const path = (u) => { try { return new URL(u).pathname; } catch { return u; } };
+
+  console.log('\n' + '─'.repeat(64));
+  console.log(`Кросс-страничный анализ (${pages.length} стр.): свои код/стили — на скольких страницах`);
+  console.log('─'.repeat(64));
+  for (const a of cross) {
+    const tag = a.siteWide ? 'везде' : `${a.pages}/${a.total}`;
+    console.log(`  [${tag}] ${path(a.url).slice(0, 72)}`);
+  }
+
+  // Сверка с флаг-проблемами: свой ассет из карточки, что грузится ВЕЗДЕ →
+  // подтверждённый глобальный рычаг (scope/lazy), даже без исходников.
+  const siteWide = new Set(cross.filter((a) => a.siteWide).map((a) => a.url.split('?')[0]));
+  const confirmed = [];
+  for (const p of fs.problems) {
+    for (const r of p.topResources ?? []) {
+      const base = r.url.split('?')[0];
+      if (partyOf(r.url, home) === 'first' && siteWide.has(base)) confirmed.push(path(base));
+    }
+  }
+  if (confirmed.length) {
+    console.log('\n✅ Подтверждено краулингом — грузятся на всех страницах (кандидат на scope/lazy):');
+    for (const c of [...new Set(confirmed)]) console.log(`   • ${c}`);
+  }
+}
+
 async function loadPsi() {
   const fx = resolveFixture(target);
   if (fx) return JSON.parse(readFileSync(fx, 'utf8'));
@@ -113,4 +166,9 @@ if (asJson) {
   console.log(JSON.stringify(fs, null, 2));
 } else {
   printReport(fs);
+}
+
+if (doCrawl) {
+  if (target && looksLikeUrl(target)) await runCrawl(fs, psi);
+  else console.error('\n(--crawl работает только для живого URL, не для фикстуры)');
 }
