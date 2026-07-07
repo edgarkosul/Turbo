@@ -16,7 +16,8 @@ const SERVER_SIDE_GROUPS = new Set(['caching', 'server-response']);
 // Диагностики главного потока: их метрика-исход — TBT. Если TBT в норме, это шум.
 const MAIN_THREAD_GROUPS = new Set(['main-thread', 'interactivity']);
 
-const WEBP_RE = /\.(webp|avif)(\?|$)/i;
+const WEBP_RE = /\.(webp|avif)(\?|$)/i;          // фолбэк по имени, если нет mimeType
+const MODERN_IMG_MIME = /image\/(webp|avif)/i;   // факт из ответа сервера — надёжнее имени
 const MIN_IMAGE_WASTE = 8 * 1024; // < 8 КБ экономии — картинка практически оптимальна
 
 // Рантайм фреймворка/UI-кита: один и тот же бандл переиспользуется при навигации
@@ -29,7 +30,9 @@ const FRAMEWORK_RUNTIME_RE = /\/(livewire|flux|alpinejs|alpine|turbo|htmx|jquery
 // или мизерная потенциальная экономия. Иначе советуем «дожать» то, что уже дожато.
 function pruneImages(topResources = []) {
   return topResources.filter((r) => {
-    if (WEBP_RE.test(r.url)) return false;
+    // Уже современный формат — по факту ответа сервера (mimeType), иначе по имени.
+    if (r.mimeType) { if (MODERN_IMG_MIME.test(r.mimeType)) return false; }
+    else if (WEBP_RE.test(r.url)) return false;
     if (r.wastedBytes != null && r.wastedBytes < MIN_IMAGE_WASTE) return false;
     return true;
   });

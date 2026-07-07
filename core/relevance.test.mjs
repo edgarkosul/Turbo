@@ -58,3 +58,15 @@ test('pruneGroupResources(unused-code): рантайм фреймворка уб
   const kept = pruneGroupResources(group);
   assert.deepEqual(kept.map((r) => r.url.split('/').pop()), ['swiper-W_Bt8lbQ.js']);
 });
+
+test('pruneGroupResources(images): современный формат по mimeType, даже без .webp в имени', () => {
+  const group = {
+    groupId: 'images',
+    topResources: [
+      { url: 'https://x.ru/img/hero', mimeType: 'image/webp', wastedBytes: 200 * 1024 }, // webp без расширения → вон
+      { url: 'https://x.ru/img/old.jpg', mimeType: 'image/jpeg', wastedBytes: 120 * 1024 }, // остаётся
+    ],
+  };
+  const kept = pruneGroupResources(group);
+  assert.deepEqual(kept.map((r) => r.url.split('/').pop()), ['old.jpg']);
+});

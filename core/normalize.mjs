@@ -25,8 +25,28 @@ function lhrOf(input) {
   return input?.lighthouseResult ?? input ?? {};
 }
 
+// Индекс метаданных ответа сервера из network-requests: url → факты, по которым
+// код ПРОВЕРЯЕТ (уже webp? уже HTTP/2? реальный вес по проводу?), а не гадает.
+function buildResourceIndex(lhr) {
+  const items = lhr.audits?.['network-requests']?.details?.items;
+  const index = new Map();
+  if (!Array.isArray(items)) return index;
+  for (const i of items) {
+    if (typeof i?.url !== 'string' || index.has(i.url)) continue;
+    index.set(i.url, {
+      mimeType: i.mimeType ?? null,
+      protocol: i.protocol ?? null,
+      resourceType: i.resourceType ?? null,
+      transferSize: i.transferSize ?? null,
+      resourceSize: i.resourceSize ?? null,
+    });
+  }
+  return index;
+}
+
 // Из details.items берём только записи с URL, сортируем по «весу» и режем топ-N.
-function topResources(audit, limit = 5) {
+// index — метаданные ответа сервера, подмешиваем к каждому ресурсу для проверок.
+function topResources(audit, index, limit = 5) {
   const items = audit?.details?.items;
   if (!Array.isArray(items)) return [];
   const weight = (i) => i.wastedBytes ?? i.wastedMs ?? i.totalBytes ?? 0;
@@ -39,8 +59,28 @@ function topResources(audit, limit = 5) {
       if (i.totalBytes != null) r.totalBytes = i.totalBytes;
       if (i.wastedBytes != null) r.wastedBytes = i.wastedBytes;
       if (i.wastedMs != null) r.wastedMs = i.wastedMs;
+      const meta = index?.get(i.url);
+      if (meta?.mimeType != null) r.mimeType = meta.mimeType;
+      if (meta?.protocol != null) r.protocol = meta.protocol;
+      if (meta?.transferSize != null) r.transferSize = meta.transferSize;
       return r;
     });
+}
+
+// Модерн-протокол? h2/h3 (варианты записи: 'h2', 'h3', 'http/2', 'HTTP/3').
+function isModernProtocol(p) {
+  return /h[23]\b|http\/[23]/i.test(String(p || ''));
+}
+
+// Сайт уже на HTTP/2+? Смотрим по протоколам сетевых запросов. Если да —
+// код/промпт не должны советовать «включите HTTP/2» (частый ложный совет).
+function networkSummary(lhr) {
+  const items = lhr.audits?.['network-requests']?.details?.items;
+  if (!Array.isArray(items) || !items.length) return { http2: null };
+  const withProto = items.filter((i) => i?.protocol);
+  if (!withProto.length) return { http2: null };
+  const modern = withProto.filter((i) => isModernProtocol(i.protocol)).length;
+  return { http2: modern / withProto.length >= 0.5 };
 }
 
 // Некоторые аудиты (image-delivery-insight) несут DOM-узел — лучший доступный
@@ -64,6 +104,7 @@ function metricSavings(audit) {
 export function extractFailedAudits(input) {
   const lhr = lhrOf(input);
   const A = lhr.audits ?? {};
+  const index = buildResourceIndex(lhr);
 
   const problems = [];
   for (const [id, a] of Object.entries(A)) {
@@ -81,7 +122,7 @@ export function extractFailedAudits(input) {
       isLcpRelated: (savings.LCP ?? 0) > 0,
       numericValue: a.numericValue,
       numericUnit: a.numericUnit,
-      topResources: topResources(a),
+      topResources: topResources(a, index),
       lcpNode: nodeSnippet(a),
     });
   }
@@ -91,6 +132,7 @@ export function extractFailedAudits(input) {
     lighthouseVersion: lhr.lighthouseVersion ?? null,
     coreWebVitals: coreWebVitals(A),
     field: fieldMetrics(input),
+    network: networkSummary(lhr),
     problems,
   };
 }

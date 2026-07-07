@@ -59,3 +59,38 @@ test('Core Web Vitals извлечены (LCP как значение+оценк
   assert.equal(typeof tc.coreWebVitals.lcp.value, 'number');
   assert.equal(typeof tc.coreWebVitals.lcp.score, 'number');
 });
+
+test('метаданные ответа сервера подмешиваются к ресурсам + факт HTTP/2', () => {
+  const psi = {
+    lighthouseResult: {
+      audits: {
+        'image-delivery-insight': {
+          score: 0.5, scoreDisplayMode: 'metricSavings', metricSavings: { LCP: 100 },
+          details: { items: [
+            { url: 'https://x.ru/a.jpg', wastedBytes: 50000 },
+            { url: 'https://x.ru/b.webp', wastedBytes: 40000 },
+          ] },
+        },
+        'network-requests': {
+          details: { items: [
+            { url: 'https://x.ru/a.jpg', mimeType: 'image/jpeg', protocol: 'h2', transferSize: 60000 },
+            { url: 'https://x.ru/b.webp', mimeType: 'image/webp', protocol: 'h2', transferSize: 42000 },
+          ] },
+        },
+      },
+    },
+  };
+  const out = extractFailedAudits(psi);
+  assert.equal(out.network.http2, true, 'все запросы h2 → http2:true');
+  const rs = out.problems.find((p) => p.id === 'image-delivery-insight').topResources;
+  const jpg = rs.find((r) => r.url.endsWith('a.jpg'));
+  const webp = rs.find((r) => r.url.endsWith('b.webp'));
+  assert.equal(jpg.mimeType, 'image/jpeg');
+  assert.equal(jpg.protocol, 'h2');
+  assert.equal(webp.mimeType, 'image/webp');
+});
+
+test('http2:null когда протокол неизвестен (старые ужатые фикстуры)', () => {
+  const psi = { lighthouseResult: { audits: { 'network-requests': { details: { items: [{ url: 'https://x.ru/a.js' }] } } } } };
+  assert.equal(extractFailedAudits(psi).network.http2, null);
+});

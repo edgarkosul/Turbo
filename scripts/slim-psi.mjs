@@ -1,8 +1,9 @@
 // scripts/slim-psi.mjs
 //
 // Ужимание ответа PSI до того, что реально нужно пайплайну анализа.
-// Выкидываем презентационные тяжести (скриншоты, тримап) и оставляем от
-// network-requests только url (детектору стека больше ничего не нужно).
+// Выкидываем презентационные тяжести (скриншоты, тримап). От network-requests
+// оставляем url + метаданные ответа сервера (mimeType/protocol/размеры) — по ним
+// код ПРОВЕРЯЕТ факты (уже webp? уже HTTP/2? реально тяжёлый?), а не гадает.
 // Аналитические данные аудитов и полевые метрики CrUX сохраняются полностью.
 
 // Аудиты чисто презентационные/отладочные — в анализе не участвуют.
@@ -23,13 +24,22 @@ export function slimPsi(data) {
     delete lhr.timing;
     for (const id of DROP_AUDITS) delete lhr.audits?.[id];
 
-    // network-requests нужен детектору стека только ради url.
+    // network-requests: url для детектора стека + метаданные ответа для проверок.
     const nr = lhr.audits?.['network-requests'];
     const items = nr?.details?.items;
     if (Array.isArray(items)) {
       nr.details.items = items
         .filter((i) => typeof i?.url === 'string')
-        .map((i) => ({ url: i.url }));
+        .map((i) => {
+          const r = { url: i.url };
+          if (i.mimeType != null) r.mimeType = i.mimeType;
+          if (i.protocol != null) r.protocol = i.protocol;
+          if (i.resourceType != null) r.resourceType = i.resourceType;
+          if (i.transferSize != null) r.transferSize = i.transferSize;
+          if (i.resourceSize != null) r.resourceSize = i.resourceSize;
+          if (i.statusCode != null) r.statusCode = i.statusCode;
+          return r;
+        });
     }
   }
   return d;

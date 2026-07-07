@@ -60,6 +60,7 @@ export function buildFactsheet(input) {
     lcpElement,
     coreWebVitals: base.coreWebVitals,
     field: base.field,
+    network: base.network,
     problems,
   };
 }
