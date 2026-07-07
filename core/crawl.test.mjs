@@ -1,7 +1,7 @@
 // core/crawl.test.mjs — чистая логика кросс-страничного сигнала.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { extractLinks, pickCrawlTargets, firstPartyAssets, crossPageAssets } from './crawl.mjs';
+import { extractLinks, pickCrawlTargets, firstPartyAssets, crossPageAssets, assetName, lazyLoadCandidates, applyCrawl } from './crawl.mjs';
 
 const html = `
   <a href="/">Главная</a>
@@ -57,4 +57,38 @@ test('crossPageAssets: siteWide только когда ассет на всех
   assert.equal(app.siteWide, true, 'app.js на всех → siteWide');
   assert.equal(sw.siteWide, false, 'swiper.js не на всех → не siteWide');
   assert.equal(sw.pages, 2);
+});
+
+test('assetName: имя библиотеки из хешированного файла', () => {
+  const n = (u) => assetName(`https://k.ru/build/assets/${u}`);
+  assert.equal(n('swiper-W_Bt8lbQ.js'), 'swiper');
+  assert.equal(n('nouislider--DU6hECO.js'), 'nouislider');
+  assert.equal(n('app-gJPKupgU.js'), 'app');
+  assert.equal(assetName('https://k.ru/flux/flux.min.js'), 'flux');
+});
+
+test('lazyLoadCandidates: siteWide vendor-либы без ядра и рантайма', () => {
+  const cross = [
+    { url: 'https://k.ru/build/app-gJPKupgU.js', siteWide: true },       // ядро → нет
+    { url: 'https://k.ru/build/livewire-Bu5ndfGx.js', siteWide: true },  // рантайм → нет
+    { url: 'https://k.ru/build/swiper-W_Bt8lbQ.js', siteWide: true },     // либа → да
+    { url: 'https://k.ru/build/tippy-CnBRltuW.js', siteWide: true },      // либа → да
+    { url: 'https://k.ru/build/nouislider--x.js', siteWide: false },      // не везде → нет
+  ];
+  const names = lazyLoadCandidates(cross).map((c) => c.name);
+  assert.deepEqual(names, ['swiper', 'tippy']);
+});
+
+test('applyCrawl: метит siteWide в карточках, доп. кандидаты без флаг-ассетов', () => {
+  const fs = { problems: [
+    { groupId: 'unused-code', topResources: [{ url: 'https://k.ru/build/swiper-W_Bt8lbQ.js' }] },
+  ] };
+  const cross = [
+    { url: 'https://k.ru/build/swiper-W_Bt8lbQ.js', siteWide: true },  // во флаг-проблеме
+    { url: 'https://k.ru/build/tippy-CnBRltuW.js', siteWide: true },   // доп. кандидат
+    { url: 'https://k.ru/build/app-gJPKupgU.js', siteWide: true },     // ядро → нет
+  ];
+  applyCrawl(fs, cross);
+  assert.equal(fs.problems[0].topResources[0].siteWide, true, 'swiper помечен siteWide');
+  assert.deepEqual(fs.crawl.extraCandidates.map((c) => c.name), ['tippy'], 'tippy — доп., swiper исключён (уже в карточке)');
 });

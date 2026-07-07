@@ -16,6 +16,8 @@ import { buildFactsheet } from '../core/factsheet.mjs';
 import { generateCards } from '../core/cards.mjs';
 import { verdictBanner } from '../core/verdict.mjs';
 import { partyOf } from '../core/resources.mjs';
+import { applyCrawl } from '../core/crawl.mjs';
+import { collectCrossPage } from './crawl-run.mjs';
 import { fetchSlimPsi, looksLikeUrl, normalizeUrl } from './psi.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -26,6 +28,7 @@ const CACHE_FILE = join(CACHE_DIR, 'cards.json');
 const args = process.argv.slice(2);
 const asJson = args.includes('--json');
 const noCache = args.includes('--no-cache');
+const doCrawl = args.includes('--crawl');   // +2 PSI: подтвердить глобальные ассеты по страницам
 const target = args.find((a) => !a.startsWith('--'));
 
 function resolveFixture(name) {
@@ -118,12 +121,23 @@ function printCards(fs, cards) {
       });
       console.log(`   Какие файлы: ${files.join(', ')}`);
     }
+    // Кросс-страничный факт (только с --crawl): ассет грузится на всех проверенных
+    // страницах, даже там, где его виджета нет → подтверждённый рычаг scope/lazy.
+    const confirmed = (c.topResources ?? []).filter((r) => r.siteWide).map((r) => shortResource(r.url));
+    if (confirmed.length) {
+      console.log(`   ✅ Подтверждено краулингом: ${confirmed.join(', ')} грузятся на всех страницах — можно грузить точечно.`);
+    }
     // НЕ показываем вымышленную «экономию X мс» (см. prioritize.mjs): вместо этого —
     // измеренное состояние затронутых метрик. Это реальные числа, а не дельта-обещание.
     const standing = c.affectedMetrics.map((m) => metricStanding(fs, m)).filter(Boolean);
     if (standing.length) console.log(`   Влияет на: ${standing.join(', ')}`);
     else if (c.affectedMetrics.length) console.log(`   Влияет на: ${c.affectedMetrics.join(', ')}`);
   });
+
+  if (fs.crawl?.extraCandidates?.length) {
+    console.log('\n➕ Ещё библиотеки грузятся на всех страницах, хотя нужны не везде (кандидаты на точечную загрузку):');
+    console.log(`   ${fs.crawl.extraCandidates.map((c) => c.name).join(', ')}`);
+  }
 }
 
 // Фикстура есть — читаем её; нет, но указан URL/домен — гоним PSI вживую.
@@ -147,6 +161,15 @@ if (!psi) {
 }
 
 const fs = buildFactsheet(psi);
+
+// Опциональный кросс-страничный сигнал: метит siteWide-ассеты и доп. кандидатов.
+if (doCrawl) {
+  if (target && looksLikeUrl(target)) {
+    const res = await collectCrossPage(fs.url, psi);
+    if (res) applyCrawl(fs, res.cross);
+  } else console.error('(--crawl работает только для живого URL, не для фикстуры)');
+}
+
 if (!fs.problems.length) { printCards(fs, []); process.exit(0); }
 
 const cache = loadCache();

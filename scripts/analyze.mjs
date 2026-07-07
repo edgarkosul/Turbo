@@ -14,8 +14,8 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { buildFactsheet, validateFactsheet } from '../core/factsheet.mjs';
 import { verdictBanner } from '../core/verdict.mjs';
-import { extractLinks, pickCrawlTargets, firstPartyAssets, crossPageAssets } from '../core/crawl.mjs';
-import { partyOf } from '../core/resources.mjs';
+import { applyCrawl } from '../core/crawl.mjs';
+import { collectCrossPage } from './crawl-run.mjs';
 import { fetchSlimPsi, looksLikeUrl, normalizeUrl } from './psi.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -88,53 +88,30 @@ function printReport(fs) {
   });
 }
 
-const UA = 'Mozilla/5.0 (compatible; TurboAudit/0.1; +https://turbo.siteko.net)';
+const relPath = (u) => { try { return new URL(u).pathname; } catch { return u; } };
 
 // Кросс-страничный прогон: грузится ли ассет там, где он не нужен. 2 доп. PSI.
 async function runCrawl(fs, homepagePsi) {
-  const home = fs.url;
-  console.error(`\n… краулинг: беру ссылки с ${home} и прогоняю ещё 2 страницы (по ~10–40 c)…`);
-  let html;
-  try { html = await (await fetch(home, { headers: { 'User-Agent': UA } })).text(); }
-  catch (e) { console.error(`  ⚠️  не смог получить HTML главной: ${e.message}`); return; }
-
-  const targets = pickCrawlTargets(extractLinks(html, home), 2);
-  if (!targets.length) { console.error('  ⚠️  внутренних ссылок не нашёл — краулинг пропущен.'); return; }
-
-  const pages = [{ url: home, assets: firstPartyAssets(homepagePsi, home) }];
-  for (const t of targets) {
-    try {
-      const psi = await fetchSlimPsi(t);
-      pages.push({ url: t, assets: firstPartyAssets(psi, t) });
-      console.error(`  ✓ ${t}`);
-    } catch (e) { console.error(`  ✗ ${t}: ${e.message}`); }
-  }
-  if (pages.length < 2) { console.error('  ⚠️  мало страниц удалось прогнать — вывод пропущен.'); return; }
-
-  const cross = crossPageAssets(pages);
-  const path = (u) => { try { return new URL(u).pathname; } catch { return u; } };
+  const res = await collectCrossPage(fs.url, homepagePsi);
+  if (!res) return;
+  const { cross, pages } = res;
 
   console.log('\n' + '─'.repeat(64));
   console.log(`Кросс-страничный анализ (${pages.length} стр.): свои код/стили — на скольких страницах`);
   console.log('─'.repeat(64));
   for (const a of cross) {
-    const tag = a.siteWide ? 'везде' : `${a.pages}/${a.total}`;
-    console.log(`  [${tag}] ${path(a.url).slice(0, 72)}`);
+    console.log(`  [${a.siteWide ? 'везде' : `${a.pages}/${a.total}`}] ${relPath(a.url).slice(0, 72)}`);
   }
 
-  // Сверка с флаг-проблемами: свой ассет из карточки, что грузится ВЕЗДЕ →
-  // подтверждённый глобальный рычаг (scope/lazy), даже без исходников.
-  const siteWide = new Set(cross.filter((a) => a.siteWide).map((a) => a.url.split('?')[0]));
-  const confirmed = [];
-  for (const p of fs.problems) {
-    for (const r of p.topResources ?? []) {
-      const base = r.url.split('?')[0];
-      if (partyOf(r.url, home) === 'first' && siteWide.has(base)) confirmed.push(path(base));
-    }
-  }
+  applyCrawl(fs, cross); // метит siteWide + собирает доп. кандидатов
+  const confirmed = fs.problems.flatMap((p) => (p.topResources ?? []).filter((r) => r.siteWide).map((r) => relPath(r.url)));
   if (confirmed.length) {
-    console.log('\n✅ Подтверждено краулингом — грузятся на всех страницах (кандидат на scope/lazy):');
+    console.log('\n✅ Подтверждено — грузятся на всех страницах (кандидат на scope/lazy):');
     for (const c of [...new Set(confirmed)]) console.log(`   • ${c}`);
+  }
+  if (fs.crawl?.extraCandidates?.length) {
+    console.log('\n➕ Ещё грузятся везде (не попали в проблемы, но нужны не на каждой странице):');
+    for (const c of fs.crawl.extraCandidates) console.log(`   • ${c.name}  (${relPath(c.url)})`);
   }
 }
 

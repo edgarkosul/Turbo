@@ -83,3 +83,48 @@ export function crossPageAssets(pages) {
     .map(([url, n]) => ({ url, pages: n, total, siteWide: total > 1 && n === total }))
     .sort((a, b) => b.pages - a.pages);
 }
+
+const RUNTIME_NAMES = /^(livewire|flux|alpine|alpinejs|turbo|htmx|jquery)$/i; // рантайм фреймворка — не рычаг
+const ENTRY_NAMES = /^(app|index|main|runtime|vendor|chunk|bundle|common)$/i; // ядро сборки — нужно везде
+
+// Имя библиотеки из хешированного файла: swiper-W_Bt8lbQ.js → swiper,
+// nouislider--DU6hECO.js → nouislider, flux.min.js → flux.
+export function assetName(url) {
+  let p; try { p = new URL(url).pathname; } catch { p = String(url); }
+  const file = p.split('/').filter(Boolean).pop() || '';
+  const base = file.replace(/\.(min\.)?(js|mjs|css)$/i, '');
+  return base.replace(/[-.][A-Za-z0-9_]{6,}$/, '').replace(/[-.]+$/, '') || base;
+}
+
+// Доп. кандидаты на ленивую загрузку: свои vendor-библиотеки, что грузятся ВЕЗДЕ,
+// но не ядро (app-бандл) и не рантайм фреймворка — именно их разумно грузить
+// точечно (Swiper, noUiSlider, Tippy…). Даёт рычаги, которых нет в одностраничном.
+export function lazyLoadCandidates(cross) {
+  const out = [];
+  const seen = new Set();
+  for (const a of cross) {
+    if (!a.siteWide || !/\.(js|mjs)(\?|$)/i.test(a.url)) continue;
+    const name = assetName(a.url);
+    if (RUNTIME_NAMES.test(name) || ENTRY_NAMES.test(name) || seen.has(name)) continue;
+    seen.add(name);
+    out.push({ url: a.url.split('?')[0], name });
+  }
+  return out;
+}
+
+// Вплетаем кросс-страничный факт в фактшит: метим ресурсы карточек siteWide и
+// кладём доп. кандидатов (что не попали ни в одну проблему). Числа/факты — код.
+export function applyCrawl(factsheet, cross) {
+  const siteWide = new Set(cross.filter((a) => a.siteWide).map((a) => a.url.split('?')[0]));
+  const flagged = new Set();
+  for (const p of factsheet.problems ?? []) {
+    for (const r of p.topResources ?? []) {
+      const base = r.url.split('?')[0];
+      flagged.add(base);
+      if (siteWide.has(base)) r.siteWide = true;
+    }
+  }
+  const extraCandidates = lazyLoadCandidates(cross).filter((c) => !flagged.has(c.url));
+  factsheet.crawl = { pages: cross[0]?.total ?? 0, extraCandidates };
+  return factsheet;
+}
