@@ -16,7 +16,7 @@ import { buildFactsheet, validateFactsheet } from '../core/factsheet.mjs';
 import { verdictBanner } from '../core/verdict.mjs';
 import { applyCrawl } from '../core/crawl.mjs';
 import { collectCrossPage } from './crawl-run.mjs';
-import { fetchSlimPsi, looksLikeUrl, normalizeUrl } from './psi.mjs';
+import { fetchSlimPsi, fetchSlimPsiMedian, looksLikeUrl, normalizeUrl } from './psi.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FIX = join(ROOT, 'fixtures');
@@ -25,7 +25,17 @@ const args = process.argv.slice(2);
 const asJson = args.includes('--json');
 const doCrawl = args.includes('--crawl');   // прогнать 2 доп. страницы: где ассеты грузятся зря
 const fresh = args.includes('--fresh');     // игнорировать сохранённую фикстуру, мерить живьём
-const target = args.find((a) => !a.startsWith('--'));
+const { runs, consumedIdx } = parseRuns(args); // --runs N: медиана N живых прогонов
+const target = args.find((a, i) => !a.startsWith('--') && i !== consumedIdx);
+
+function parseRuns(a) {
+  const eq = a.find((x) => x.startsWith('--runs='));
+  if (eq) return { runs: Math.max(1, parseInt(eq.split('=')[1], 10) || 1), consumedIdx: -1 };
+  const i = a.indexOf('--runs');
+  if (i < 0) return { runs: 1, consumedIdx: -1 };
+  if (a[i + 1] && /^\d+$/.test(a[i + 1])) return { runs: Math.max(1, parseInt(a[i + 1], 10)), consumedIdx: i + 1 };
+  return { runs: 3, consumedIdx: -1 };
+}
 
 function resolveFixture(name) {
   if (!name) return null;
@@ -125,9 +135,18 @@ async function loadPsi() {
   }
   if (target && looksLikeUrl(target)) {
     const url = normalizeUrl(target);
-    console.error(`… запускаю PSI вживую для ${url} (~10–40 c)…`);
-    try { return await fetchSlimPsi(url); }
-    catch (e) { console.error(`❌ PSI не смог: ${e.message}`); process.exit(1); }
+    try {
+      if (runs > 1) {
+        console.error(`… ${runs} прогона PSI для ${url}, берём медианный (гасим дисперсию)…`);
+        const { median, scores, medianScore } = await fetchSlimPsiMedian(url, {
+          runs, onProgress: (i, n) => console.error(`  прогон ${i + 1}/${n}…`),
+        });
+        console.error(`  скоры прогонов: ${scores.join(' / ')} → медиана ${medianScore}`);
+        return median;
+      }
+      console.error(`… запускаю PSI вживую для ${url} (~10–40 c)…`);
+      return await fetchSlimPsi(url);
+    } catch (e) { console.error(`❌ PSI не смог: ${e.message}`); process.exit(1); }
   }
   return null;
 }

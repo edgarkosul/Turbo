@@ -3,6 +3,7 @@
 // analyze и cards, чтобы live-запрос был в одном месте.
 
 import { slimPsi } from './slim-psi.mjs';
+import { pickMedianRun } from '../core/median.mjs';
 
 export async function fetchPsi(url, {
   apiKey = process.env.PAGESPEED_API_KEY,
@@ -39,4 +40,15 @@ export function normalizeUrl(s) {
 // Живой аудит + ужатие (как сохраняем в фикстуры).
 export async function fetchSlimPsi(url, opts) {
   return slimPsi(await fetchPsi(url, opts));
+}
+
+// N живых прогонов → медианный по общему скору (гасит дисперсию одиночного прогона).
+// Прогоны последовательные — бережём квоту/не ловим rate-limit. onProgress(i, n).
+export async function fetchSlimPsiMedian(url, { runs = 3, onProgress, ...opts } = {}) {
+  const results = [];
+  for (let i = 0; i < runs; i++) {
+    onProgress?.(i, runs);
+    results.push(await fetchSlimPsi(url, opts));
+  }
+  return pickMedianRun(results); // { median, scores, medianScore }
 }
