@@ -3,6 +3,7 @@
   "date": "2026-07-08",
   "stack": "Laravel + Vite (Blade, без Livewire на публичной части; админка — Filament)",
   "reviewSource": "dev-агент с доступом к коду, /home/edgar/dev/blog-siteko/docs/turbo-analyzer-review.md",
+  "beforeFixture": "fixtures/graded/blog.siteko.net.before.json (до-деплойный снимок PSI; вынесен из fixtures/ чтобы не заслонять живой домен)",
   "turboScoreRuns": [60, 64],
   "verdictLevel": "moderate",
   "verdictFair": "Справедлив. Слабые LCP/FCP объясняются кодом: 4-звенная цепочка шрифтов через @import в SCSS + HTTP/1.1 + FOIT локального OTF + оверсайз обложек без кэша. TTFB ~230ms — вердикт корректно не винит сервер.",

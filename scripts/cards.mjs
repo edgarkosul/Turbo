@@ -9,7 +9,7 @@
 //
 // Требует ключи в окружении — запускать через --env-file=.env (см. package.json).
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { buildFactsheet } from '../core/factsheet.mjs';
@@ -29,6 +29,7 @@ const args = process.argv.slice(2);
 const asJson = args.includes('--json');
 const noCache = args.includes('--no-cache');
 const doCrawl = args.includes('--crawl');   // +2 PSI: подтвердить глобальные ассеты по страницам
+const fresh = args.includes('--fresh');     // игнорировать сохранённую фикстуру, мерить живьём
 const target = args.find((a) => !a.startsWith('--'));
 
 function resolveFixture(name) {
@@ -140,13 +141,20 @@ function printCards(fs, cards) {
   }
 }
 
-// Фикстура есть — читаем её; нет, но указан URL/домен — гоним PSI вживую.
+// Фикстура есть — читаем её (но громко предупреждаем: это НЕ живой сайт); нет или
+// --fresh — гоним PSI вживую. Футган цикла «оптимизировал → перегнал»: сохранённая
+// фикстура молча отдавала до-деплойный снимок.
 async function loadPsi() {
-  const fx = resolveFixture(target);
-  if (fx) return JSON.parse(readFileSync(fx, 'utf8'));
+  const fx = fresh ? null : resolveFixture(target);
+  if (fx) {
+    const when = statSync(fx).mtime.toISOString().slice(0, 16).replace('T', ' ');
+    console.error(`⚠️  беру СОХРАНЁННУЮ фикстуру ${fx.split('/').pop()} (снимок от ${when}, НЕ живой сайт).`);
+    console.error(`    Для свежего замера: npm run cards -- ${target} --fresh`);
+    return JSON.parse(readFileSync(fx, 'utf8'));
+  }
   if (target && looksLikeUrl(target)) {
     const url = normalizeUrl(target);
-    console.error(`… нет фикстуры — запускаю PSI вживую для ${url} (~10–40 c)…`);
+    console.error(`… запускаю PSI вживую для ${url} (~10–40 c)…`);
     try { return await fetchSlimPsi(url); }
     catch (e) { console.error(`❌ PSI не смог: ${e.message}`); process.exit(1); }
   }

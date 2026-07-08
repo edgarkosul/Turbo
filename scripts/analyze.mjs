@@ -9,7 +9,7 @@
 //   npm run analyze -- fixtures/nextjs.org.json  # по пути
 //   npm run analyze -- woocommerce.com --json    # сырой фактшит
 
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { buildFactsheet, validateFactsheet } from '../core/factsheet.mjs';
@@ -24,6 +24,7 @@ const FIX = join(ROOT, 'fixtures');
 const args = process.argv.slice(2);
 const asJson = args.includes('--json');
 const doCrawl = args.includes('--crawl');   // прогнать 2 доп. страницы: где ассеты грузятся зря
+const fresh = args.includes('--fresh');     // игнорировать сохранённую фикстуру, мерить живьём
 const target = args.find((a) => !a.startsWith('--'));
 
 function resolveFixture(name) {
@@ -116,11 +117,15 @@ async function runCrawl(fs, homepagePsi) {
 }
 
 async function loadPsi() {
-  const fx = resolveFixture(target);
-  if (fx) return JSON.parse(readFileSync(fx, 'utf8'));
+  const fx = fresh ? null : resolveFixture(target);
+  if (fx) {
+    const when = statSync(fx).mtime.toISOString().slice(0, 16).replace('T', ' ');
+    console.error(`⚠️  беру СОХРАНЁННУЮ фикстуру ${fx.split('/').pop()} (снимок от ${when}, НЕ живой сайт). Свежий замер: --fresh`);
+    return JSON.parse(readFileSync(fx, 'utf8'));
+  }
   if (target && looksLikeUrl(target)) {
     const url = normalizeUrl(target);
-    console.error(`… нет фикстуры — запускаю PSI вживую для ${url} (~10–40 c)…`);
+    console.error(`… запускаю PSI вживую для ${url} (~10–40 c)…`);
     try { return await fetchSlimPsi(url); }
     catch (e) { console.error(`❌ PSI не смог: ${e.message}`); process.exit(1); }
   }
