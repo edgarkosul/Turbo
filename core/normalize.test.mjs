@@ -63,6 +63,7 @@ test('Core Web Vitals извлечены (LCP как значение+оценк
 test('метаданные ответа сервера подмешиваются к ресурсам + факт HTTP/2', () => {
   const psi = {
     lighthouseResult: {
+      finalUrl: 'https://x.ru/',
       audits: {
         'image-delivery-insight': {
           score: 0.5, scoreDisplayMode: 'metricSavings', metricSavings: { LCP: 100 },
@@ -81,7 +82,7 @@ test('метаданные ответа сервера подмешиваютс�
     },
   };
   const out = extractFailedAudits(psi);
-  assert.equal(out.network.http2, true, 'все запросы h2 → http2:true');
+  assert.equal(out.network.http2, true, 'свои запросы h2 → http2:true');
   const rs = out.problems.find((p) => p.id === 'image-delivery-insight').topResources;
   const jpg = rs.find((r) => r.url.endsWith('a.jpg'));
   const webp = rs.find((r) => r.url.endsWith('b.webp'));
@@ -93,4 +94,14 @@ test('метаданные ответа сервера подмешиваютс�
 test('http2:null когда протокол неизвестен (старые ужатые фикстуры)', () => {
   const psi = { lighthouseResult: { audits: { 'network-requests': { details: { items: [{ url: 'https://x.ru/a.js' }] } } } } };
   assert.equal(extractFailedAudits(psi).network.http2, null);
+});
+
+test('http2 считается по СВОИМ ресурсам: чужой h2 не маскирует origin на http/1.1', () => {
+  const psi = { lighthouseResult: { finalUrl: 'https://blog.ru/', audits: { 'network-requests': { details: { items: [
+    { url: 'https://blog.ru/build/app.css', protocol: 'http/1.1' },   // свой origin — h1.1
+    { url: 'https://blog.ru/build/app.js', protocol: 'http/1.1' },    // свой origin — h1.1
+    { url: 'https://fonts.gstatic.com/font.woff2', protocol: 'h3' },  // чужой Google — не в счёт
+    { url: 'https://fonts.googleapis.com/css2', protocol: 'h2' },     // чужой Google — не в счёт
+  ] } } } } };
+  assert.equal(extractFailedAudits(psi).network.http2, false, 'свой сервер на http/1.1 → http2:false');
 });

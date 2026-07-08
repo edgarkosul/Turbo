@@ -12,10 +12,15 @@
 import { classifyResources } from './resources.mjs';
 import { isGoodSite } from './verdict.mjs';
 
-// Действие требует доступа к серверу/заголовкам — по целиком чужим ресурсам невыполнимо.
-const SERVER_SIDE_GROUPS = new Set(['caching', 'server-response']);
+// Невыполнимо по целиком чужим ресурсам: настроить чужой сервер/заголовки
+// (caching/server-response) ИЛИ минифицировать чужой файл (Google Fonts CSS уже
+// минифицирован Google — карточка «сжать» была ложным срабатыванием).
+const THIRD_PARTY_UNFIXABLE = new Set(['caching', 'server-response', 'minification']);
 // Диагностики главного потока: их метрика-исход — TBT. Если TBT в норме, это шум.
 const MAIN_THREAD_GROUPS = new Set(['main-thread', 'interactivity']);
+// Стабильность вёрстки: метрика-исход — CLS. Если CLS в норме, «контент прыгает» —
+// это аудит-РИСК (unsized-images), а не наблюдаемая проблема; противоречит вердикту.
+const LAYOUT_GROUPS = new Set(['layout-stability']);
 
 const WEBP_RE = /\.(webp|avif)(\?|$)/i;          // фолбэк по имени, если нет mimeType
 const MODERN_IMG_MIME = /image\/(webp|avif)/i;   // факт из ответа сервера — надёжнее имени
@@ -27,15 +32,17 @@ const MIN_IMAGE_WASTE = 8 * 1024; // < 8 КБ экономии — картин�
 // (слайдер, редактор карт), которые и есть реальный кандидат на ленивую загрузку.
 const FRAMEWORK_RUNTIME_RE = /\/(livewire|flux|alpinejs|alpine|turbo|htmx|jquery)[.\-]/i;
 
-// Убираем из картиночной проблемы уже оптимизированные ресурсы: современный формат
-// или мизерная потенциальная экономия. Иначе советуем «дожать» то, что уже дожато.
+// Убираем из картиночной проблемы уже оптимизированные ресурсы. ВАЖНО: «уже webp» ≠
+// «уже оптимизирована» — оверсайз-webp (картинка 1184×864 в блоке 120px) всё ещё
+// реальный рычаг (ресайз/srcset). Поэтому приоритет у экономии, а не у формата.
 function pruneImages(topResources = []) {
   return topResources.filter((r) => {
-    // Уже современный формат — по факту ответа сервера (mimeType), иначе по имени.
-    if (r.mimeType) { if (MODERN_IMG_MIME.test(r.mimeType)) return false; }
-    else if (WEBP_RE.test(r.url)) return false;
-    if (r.wastedBytes != null && r.wastedBytes < MIN_IMAGE_WASTE) return false;
-    return true;
+    // Есть данные об экономии → они решают: значимая (оверсайз/сжатие) → оставляем,
+    // даже если формат уже современный; мизерная → уже оптимальна, убираем.
+    if (r.wastedBytes != null) return r.wastedBytes >= MIN_IMAGE_WASTE;
+    // Нет данных об экономии → судим по формату: webp/avif считаем оптимизированной.
+    if (r.mimeType) return !MODERN_IMG_MIME.test(r.mimeType);
+    return !WEBP_RE.test(r.url);
   });
 }
 
@@ -52,6 +59,7 @@ export function pruneGroupResources(group) {
 // что-то сделать на ЭТОМ сайте. verdict/coreWebVitals задают строгость фильтра.
 export function filterActionableProblems(ranked, { url, coreWebVitals, verdict } = {}) {
   const tbtGood = (coreWebVitals?.tbt?.score ?? 0) >= 0.9;
+  const clsGood = (coreWebVitals?.cls?.score ?? 0) >= 0.9;
   // «Уже хороший» = высокий скор (fast/solid), а не просто аккуратные внутренности:
   // на 60/100 с медленным LCP проблемы реальны, их не глушим как на 90+.
   const siteIsGood = isGoodSite(verdict);
@@ -59,13 +67,17 @@ export function filterActionableProblems(ranked, { url, coreWebVitals, verdict }
   return ranked.filter((g) => {
     const cls = classifyResources(g.topResources, url);
 
-    // 1) Серверные задачи по целиком сторонним файлам (Яндекс.Метрика, рекламные
-    //    CDN) — невыполнимо: это чужой сервер, владелец им не управляет.
-    if (SERVER_SIDE_GROUPS.has(g.groupId) && cls.allThirdParty) return false;
+    // 1) Задачи, невыполнимые по целиком сторонним файлам: настроить чужой сервер
+    //    (кэш Яндекс.Метрики) ИЛИ сжать чужой уже-минифицированный CSS (Google Fonts).
+    if (THIRD_PARTY_UNFIXABLE.has(g.groupId) && cls.allThirdParty) return false;
 
     // 2) «Тяжёлый главный поток» при здоровом TBT противоречит вердикту («лёгкий
     //    JS»). Реальный виновник у таких сайтов — сторонние скрипты, не код владельца.
     if (MAIN_THREAD_GROUPS.has(g.groupId) && tbtGood) return false;
+
+    // 2б) «Контент прыгает» при здоровом CLS — тот же самообман: аудит-риск подан
+    //     как наблюдаемая проблема, хотя измеренная стабильность в норме.
+    if (LAYOUT_GROUPS.has(g.groupId) && clsGood) return false;
 
     // 3) На уже быстром/крепко собранном сайте не показываем проблемы без
     //    конкретного рычага у владельца (нет ни одного ЕГО файла) — это общий шум

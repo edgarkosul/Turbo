@@ -1,0 +1,92 @@
+{
+  "site": "blog.siteko.net",
+  "date": "2026-07-08",
+  "stack": "Laravel + Vite (Blade, без Livewire на публичной части; админка — Filament)",
+  "reviewSource": "dev-агент с доступом к коду, /home/edgar/dev/blog-siteko/docs/turbo-analyzer-review.md",
+  "turboScoreRuns": [60, 64],
+  "verdictLevel": "moderate",
+  "verdictFair": "Справедлив. Слабые LCP/FCP объясняются кодом: 4-звенная цепочка шрифтов через @import в SCSS + HTTP/1.1 + FOIT локального OTF + оверсайз обложек без кэша. TTFB ~230ms — вердикт корректно не винит сервер.",
+  "findings": [
+    {
+      "groupId": "render-blocking", "title": "Ускорить первый показ (критичный CSS + Google Fonts)",
+      "rating": "частично", "party": "смешанный", "alreadyDone": "частично", "actionableByOwner": true,
+      "class": "correct-with-prose-noise",
+      "evidence": "@import Google Fonts в начале app.scss (_fonts.scss:1); весь CSS-бандл 8KB gzip — проблема в цепочке @import, не в объёме.",
+      "reason": "Диагноз верный; совет 'добавить display=swap' мимо (уже в URL), 'встроить критичный CSS' даст копейки.",
+      "action": "не фиксим в коде: swap-в-URL — узкая проверка на будущее; critical-CSS — прозаический нюанс."
+    },
+    {
+      "groupId": "third-party", "title": "Убрать ненужный сторонний код (Fonts + GTM)",
+      "rating": "частично", "party": "сторонний", "alreadyDone": "частично", "actionableByOwner": true,
+      "class": "data-limit",
+      "evidence": "gtag.js уже async; Google Fonts — основной шрифт сайта; грузятся веса 100-900, а в SCSS используются только 400-900 (100/300 не нужны, 600 наоборот не грузится).",
+      "reason": "'Удалить если не используется' нереально — это основной шрифт. Реальный рычаг (обрезка начертаний) виден только из кода.",
+      "action": "не фиксим: без доступа к коду не знаем, что это основной шрифт и какие веса нужны."
+    },
+    {
+      "groupId": "caching", "title": "Включить запоминание картинок",
+      "rating": "верно", "party": "свой", "alreadyDone": "нет", "actionableByOwner": true,
+      "class": "correct",
+      "evidence": "live-заголовки: /storage/images/*.webp без Cache-Control, а /build/assets/* — immutable max-age=31536000. nginx-локейшн /storage не покрыт.",
+      "reason": "Находка подтверждена сервером. Неточен лишь способ фикса ('Laravel middleware' — картинки отдаёт nginx мимо PHP).",
+      "action": "не фиксим ядро: способ фикса — стек-совет, ограничение прозы (не знаем serving-архитектуру)."
+    },
+    {
+      "groupId": "images", "title": "Сжать и обновить картинки",
+      "rating": "частично", "party": "свой", "alreadyDone": "частично", "actionableByOwner": true,
+      "class": "tool-bug", "fixed": true,
+      "evidence": "Все флагнутые уже .webp (WebpConverter.php). Реальная проблема — оверсайз: 1184×864 (131KB) при показе 120-160px (~8× оверсайз).",
+      "reason": "'Переведите в webp' — уже сделано; 'размер под место показа' — верно и недооценено. Мы ВЫБРАСЫВАЛИ оверсайз-webp, теряя рычаг.",
+      "action": "ИСПРАВЛЕНО: pruneImages теперь приоритет wastedBytes над форматом (оверсайз-webp остаётся); промпт: левер часто размер, не формат, diy:false."
+    },
+    {
+      "groupId": "minification", "title": "Сжать стили с внешних сервисов",
+      "rating": "ложное", "party": "сторонний", "alreadyDone": "-", "actionableByOwner": false,
+      "class": "tool-bug", "fixed": true,
+      "evidence": "CSS с fonts.googleapis.com уже минифицирован Google и отдаётся с brotli/gzip; владелец не влияет на чужой сервер.",
+      "reason": "Артефакт аудита минификации на стороннем URL. Как отдельная 'быстрая победа' — шум.",
+      "action": "ИСПРАВЛЕНО: minification добавлен в THIRD_PARTY_UNFIXABLE — дропаем при all-third-party."
+    },
+    {
+      "groupId": "fonts", "title": "Текст без ожидания шрифтов (Mija-Bold.otf)",
+      "rating": "верно", "party": "свой", "alreadyDone": "нет", "actionableByOwner": true,
+      "class": "correct",
+      "evidence": "@font-face MijaBold без font-display (_fonts.scss:2-7) → block-период (FOIT); плюс OTF вместо woff2, нет preload.",
+      "reason": "Полностью подтверждено кодом, рецепт корректен.",
+      "action": "нет — карточка верна."
+    },
+    {
+      "groupId": "network", "title": "Ресурсы по цепочке",
+      "rating": "верно", "party": "смешанный", "alreadyDone": "нет", "actionableByOwner": true,
+      "class": "correct",
+      "evidence": "4-звенная цепочка: HTML → app.css → @import fonts.googleapis.com → woff2 gstatic. Ни одного preconnect/preload в views.",
+      "reason": "Диагноз точный; корень (@import в SCSS) без кода не виден, но советы валидны.",
+      "action": "нет — карточка верна."
+    },
+    {
+      "groupId": "lcp", "title": "Ускорить главный контент (generic)",
+      "rating": "частично", "party": "свой", "alreadyDone": "частично", "actionableByOwner": true,
+      "class": "tool-bug-partial", "fixed": "http2",
+      "evidence": "HTTP/2 попал в цель — ALPN origin отдаёт http/1.1. Зато 'оптимизация БД' мимо — TTFB ~230ms.",
+      "reason": "Расплывчатая карточка: h2 случайно ценен, БД опровергнута замером.",
+      "action": "ИСПРАВЛЕНО частично: http2 теперь считается по своим ресурсам (был замаскирован Google h2 → ложно true). 'БД' — прозаический шум generic-LCP."
+    },
+    {
+      "groupId": "layout-stability", "title": "Прыганье контента",
+      "rating": "частично", "party": "свой", "alreadyDone": "нет", "actionableByOwner": true,
+      "class": "tool-bug", "fixed": true,
+      "evidence": "<img> без width/height (articlePreview.blade.php:4), CSS без aspect-ratio. НО измеренный CLS хороший, а шапка говорит 'ничего не прыгает'.",
+      "reason": "Аудит-РИСК (unsized-images) подан как наблюдаемая проблема — противоречит собственному замеру CLS.",
+      "action": "ИСПРАВЛЕНО: layout-stability дропается при здоровом CLS (как main-thread при здоровом TBT)."
+    }
+  ],
+  "missed": [
+    { "what": "Мёртвый flatpickr (импорт + CSS + локаль, не используется на публичной части)", "where": "resources/js/app.js:10-14", "why": "почти весь app-D0I1cnuL.css + JS-вес, можно удалить", "class": "data-limit" },
+    { "what": "@import Google Fonts внутри SCSS как корень цепочки", "where": "_fonts.scss:1", "why": "PSI отдаёт initiator chain — механизм выводим, мы описали только симптом", "class": "enhancement" },
+    { "what": "Оверсайз превью с точными цифрами (1184×864 → 120-160px)", "where": "properly-sized-images audit", "why": "у Lighthouse есть байты экономии — показать конкретику", "class": "enhancement-partially-fixed" },
+    { "what": "Расхождение весов шрифта (грузятся 100/300, не грузится используемый 600)", "where": "SCSS grep", "why": "лишние байты + деградация типографики", "class": "data-limit" },
+    { "what": "Нет loading=lazy на превью ниже фолда", "where": "articlePreview.blade.php:4", "why": "6+ обложек грузятся сразу, конкурируют с LCP", "class": "data-limit" },
+    { "what": "HTTP/2 выключен", "where": "ALPN origin http/1.1", "why": "системный множитель для всех находок", "class": "fixed" }
+  ],
+  "summary": "3 верно / 5 частично / 1 ложное. Анализатор скорее точен: болевые точки (шрифты, картинки, цепочка) названы верно; шумит в рецептах. Калибровка: исправлены 4 дефекта инструмента (minification-third-party, layout-stability-при-хорошем-CLS, оверсайз-webp, http2-по-своим). Остальное — ограничения данных (нужен код) или прозаические нюансы."
+}

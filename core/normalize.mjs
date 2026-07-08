@@ -12,6 +12,8 @@
 //   • связь с LCP берём из per-audit `metricSavings.LCP` (чистый сигнал влияния),
 //     а не из пересечения ресурсов с LCP-элементом, как предполагал план 1.4.
 
+import { partyOf } from './resources.mjs';
+
 // Аудиты-метрики (это исходы, а не «что чинить») — уходят в coreWebVitals, не в problems.
 const METRIC_AUDITS = new Set([
   'largest-contentful-paint', 'first-contentful-paint', 'speed-index',
@@ -72,15 +74,16 @@ function isModernProtocol(p) {
   return /h[23]\b|http\/[23]/i.test(String(p || ''));
 }
 
-// Сайт уже на HTTP/2+? Смотрим по протоколам сетевых запросов. Если да —
-// код/промпт не должны советовать «включите HTTP/2» (частый ложный совет).
-function networkSummary(lhr) {
+// Сайт уже на HTTP/2+? Смотрим ТОЛЬКО по СВОИМ ресурсам: чужие CDN (Google и т.п.)
+// почти всегда на h2/h3 и маскировали бы origin на http/1.1 как «уже h2». Считаем
+// по первой стороне, иначе совет «включите HTTP/2» ложно подавлялся бы.
+function networkSummary(lhr, pageUrl) {
   const items = lhr.audits?.['network-requests']?.details?.items;
   if (!Array.isArray(items) || !items.length) return { http2: null };
-  const withProto = items.filter((i) => i?.protocol);
-  if (!withProto.length) return { http2: null };
-  const modern = withProto.filter((i) => isModernProtocol(i.protocol)).length;
-  return { http2: modern / withProto.length >= 0.5 };
+  const own = items.filter((i) => i?.protocol && i.url && partyOf(i.url, pageUrl) === 'first');
+  if (!own.length) return { http2: null };
+  const modern = own.filter((i) => isModernProtocol(i.protocol)).length;
+  return { http2: modern / own.length >= 0.5 };
 }
 
 // Некоторые аудиты (image-delivery-insight) несут DOM-узел — лучший доступный
@@ -132,7 +135,7 @@ export function extractFailedAudits(input) {
     lighthouseVersion: lhr.lighthouseVersion ?? null,
     coreWebVitals: coreWebVitals(A),
     field: fieldMetrics(input),
-    network: networkSummary(lhr),
+    network: networkSummary(lhr, lhr.finalUrl ?? lhr.requestedUrl ?? ''),
     problems,
   };
 }

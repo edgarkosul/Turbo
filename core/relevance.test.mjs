@@ -24,6 +24,21 @@ test('серверная задача по целиком чужим файла�
   assert.equal(kept.length, 0);
 });
 
+test('минификация чужого CSS (Google Fonts) — ложное срабатывание, убираем', () => {
+  const ranked = [{ groupId: 'minification', topResources: [third('fonts.googleapis.com', 'css2?family=X')] }];
+  const kept = filterActionableProblems(ranked, { url, coreWebVitals: {}, verdict: {} });
+  assert.equal(kept.length, 0, 'чужой CSS уже сжат, минифицировать его владелец не может');
+});
+
+test('«контент прыгает» при здоровом CLS — противоречие вердикту, убираем', () => {
+  const ranked = [{ groupId: 'layout-stability', topResources: [first('articlePreview.js')] }];
+  const good = filterActionableProblems(ranked, { url, coreWebVitals: { cls: { score: 1 } }, verdict: { level: 'moderate' } });
+  assert.equal(good.length, 0, 'CLS в норме → «прыгает» это риск, не наблюдаемая проблема');
+  // а при реально плохом CLS — оставляем
+  const bad = filterActionableProblems(ranked, { url, coreWebVitals: { cls: { score: 0.3 } }, verdict: { level: 'moderate' } });
+  assert.equal(bad.length, 1);
+});
+
 test('на быстром сайте проблема без единого своего файла — шум, убираем', () => {
   const ranked = [{ groupId: 'network', topResources: [] }];
   // «Хороший» = высокий скор (solid/fast), а не просто аккуратные внутренности.
@@ -36,13 +51,13 @@ test('на быстром сайте проблема без единого св
   assert.equal(slow.length, 1);
 });
 
-test('pruneGroupResources(images): уже-webp и почти оптимальные картинки убираются', () => {
+test('pruneGroupResources(images): почти оптимальные (малая экономия) убираются', () => {
   const group = {
     groupId: 'images',
     topResources: [
-      { url: 'https://kratonshop.ru/img/orig.jpg', wastedBytes: 120 * 1024 },
-      { url: 'https://kratonshop.ru/img/w768.webp', wastedBytes: 200 * 1024 }, // уже webp → вон
-      { url: 'https://kratonshop.ru/img/tiny.png', wastedBytes: 1024 },        // мелкая экономия → вон
+      { url: 'https://kratonshop.ru/img/orig.jpg', wastedBytes: 120 * 1024 },   // большая экономия → остаётся
+      { url: 'https://kratonshop.ru/img/w768.webp', wastedBytes: 2 * 1024 },     // уже нужного размера → вон
+      { url: 'https://kratonshop.ru/img/tiny.png', wastedBytes: 1024 },          // мелкая экономия → вон
     ],
   };
   const kept = pruneGroupResources(group);
@@ -62,14 +77,19 @@ test('pruneGroupResources(unused-code): рантайм фреймворка уб
   assert.deepEqual(kept.map((r) => r.url.split('/').pop()), ['swiper-W_Bt8lbQ.js']);
 });
 
-test('pruneGroupResources(images): современный формат по mimeType, даже без .webp в имени', () => {
+test('pruneGroupResources(images): экономия важнее формата — оверсайз-webp оставляем', () => {
   const group = {
     groupId: 'images',
     topResources: [
-      { url: 'https://x.ru/img/hero', mimeType: 'image/webp', wastedBytes: 200 * 1024 }, // webp без расширения → вон
+      { url: 'https://x.ru/img/hero', mimeType: 'image/webp', wastedBytes: 200 * 1024 }, // webp, но оверсайз → рычаг есть → остаётся
+      { url: 'https://x.ru/img/tiny.webp', mimeType: 'image/webp', wastedBytes: 1024 },   // webp и почти оптимальна → вон
       { url: 'https://x.ru/img/old.jpg', mimeType: 'image/jpeg', wastedBytes: 120 * 1024 }, // остаётся
+      { url: 'https://x.ru/img/opt.webp' },                                                  // формат современный, нет данных → вон
     ],
   };
-  const kept = pruneGroupResources(group);
-  assert.deepEqual(kept.map((r) => r.url.split('/').pop()), ['old.jpg']);
+  const kept = pruneGroupResources(group).map((r) => r.url.split('/').pop());
+  assert.ok(kept.includes('hero'), 'оверсайз-webp — реальный рычаг (ресайз), оставляем');
+  assert.ok(kept.includes('old.jpg'));
+  assert.ok(!kept.includes('tiny.webp'), 'почти оптимальная webp убрана');
+  assert.ok(!kept.includes('opt.webp'), 'webp без данных об экономии считаем оптимизированной');
 });
