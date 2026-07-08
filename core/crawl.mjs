@@ -12,14 +12,16 @@
 
 import { partyOf } from './resources.mjs';
 
-const ASSET_EXT = /\.(jpe?g|png|webp|avif|gif|svg|css|js|mjs|pdf|zip|xml|json|ico|woff2?|ttf|eot|mp4|webm|mp3)(\?|$)/i;
+const ASSET_EXT = /\.(jpe?g|png|webp|avif|gif|svg|css|js|mjs|pdf|zip|xml|json|ico|woff2?|ttf|eot|mp4|webm|mp3|webmanifest|txt|rss|atom)(\?|$)/i;
 
-// Ссылки на страницы того же сайта из HTML (только href якорей/навигации).
+// Ссылки на страницы того же сайта — ТОЛЬКО из <a> (навигация), не из <link>
+// (manifest/preload/canonical) и не из <area>: иначе в цель краулинга попадал
+// /site.webmanifest и PSI падал FAILED_DOCUMENT_REQUEST.
 export function extractLinks(html, baseUrl) {
   let base;
   try { base = new URL(baseUrl); } catch { return []; }
   const out = new Set();
-  const re = /href\s*=\s*["']([^"']+)["']/gi;
+  const re = /<a\b[^>]*?\shref\s*=\s*["']([^"']+)["']/gi;
   let m;
   while ((m = re.exec(String(html)))) {
     const raw = m[1].trim();

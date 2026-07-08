@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { buildFactsheet } from '../core/factsheet.mjs';
 import { generateCards } from '../core/cards.mjs';
-import { verdictBanner } from '../core/verdict.mjs';
+import { verdictBanner, isGoodSite } from '../core/verdict.mjs';
 import { partyOf } from '../core/resources.mjs';
 import { applyCrawl } from '../core/crawl.mjs';
 import { collectCrossPage } from './crawl-run.mjs';
@@ -102,7 +102,7 @@ function printCards(fs, cards) {
   for (const line of verdictBanner(fs)) console.log(line);
   console.log('═'.repeat(64));
   if (!cards.length) { console.log('\n✅ Провальных проблем нет — сайт можно честно похвалить.'); return; }
-  if (fs.verdict?.wellBuilt || fs.verdict?.level === 'fast') {
+  if (isGoodSite(fs.verdict)) {
     console.log('\nНиже — куда можно ещё выжать на медленном мобильном (не срочно):');
   }
   cards.forEach((c, i) => {

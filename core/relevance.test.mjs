@@ -26,9 +26,12 @@ test('серверная задача по целиком чужим файла�
 
 test('на быстром сайте проблема без единого своего файла — шум, убираем', () => {
   const ranked = [{ groupId: 'network', topResources: [] }];
-  const good = filterActionableProblems(ranked, { url, coreWebVitals: {}, verdict: { wellBuilt: true } });
+  // «Хороший» = высокий скор (solid/fast), а не просто аккуратные внутренности.
+  const good = filterActionableProblems(ranked, { url, coreWebVitals: {}, verdict: { level: 'solid' } });
   assert.equal(good.length, 0);
-  // а на медленном сайте (не good) — оставляем, там это может быть реально важно
+  // на среднем (60/100) и медленном — оставляем, там это может быть реально важно
+  const moderate = filterActionableProblems(ranked, { url, coreWebVitals: {}, verdict: { level: 'moderate' } });
+  assert.equal(moderate.length, 1);
   const slow = filterActionableProblems(ranked, { url, coreWebVitals: {}, verdict: { level: 'slow' } });
   assert.equal(slow.length, 1);
 });

@@ -10,6 +10,7 @@
 //   • не флагать уже-webp картинку как «переведите в webp».
 
 import { classifyResources } from './resources.mjs';
+import { isGoodSite } from './verdict.mjs';
 
 // Действие требует доступа к серверу/заголовкам — по целиком чужим ресурсам невыполнимо.
 const SERVER_SIDE_GROUPS = new Set(['caching', 'server-response']);
@@ -51,7 +52,9 @@ export function pruneGroupResources(group) {
 // что-то сделать на ЭТОМ сайте. verdict/coreWebVitals задают строгость фильтра.
 export function filterActionableProblems(ranked, { url, coreWebVitals, verdict } = {}) {
   const tbtGood = (coreWebVitals?.tbt?.score ?? 0) >= 0.9;
-  const siteIsGood = verdict?.level === 'fast' || verdict?.wellBuilt === true;
+  // «Уже хороший» = высокий скор (fast/solid), а не просто аккуратные внутренности:
+  // на 60/100 с медленным LCP проблемы реальны, их не глушим как на 90+.
+  const siteIsGood = isGoodSite(verdict);
 
   return ranked.filter((g) => {
     const cls = classifyResources(g.topResources, url);
