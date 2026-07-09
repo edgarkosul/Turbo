@@ -65,6 +65,13 @@ function topResources(audit, index, limit = 5) {
       if (meta?.mimeType != null) r.mimeType = meta.mimeType;
       if (meta?.protocol != null) r.protocol = meta.protocol;
       if (meta?.transferSize != null) r.transferSize = meta.transferSize;
+      // Факты из DOM-сниппета аудита: чтобы не советовать уже сделанное
+      // (lazy/приоритет). Напр. image-delivery несёт сниппет <img …>.
+      const snip = i.node?.snippet;
+      if (snip) {
+        if (/loading\s*=\s*["']?lazy/i.test(snip)) r.lazy = true;
+        if (/fetchpriority\s*=\s*["']?high/i.test(snip)) r.priority = true;
+      }
       return r;
     });
 }

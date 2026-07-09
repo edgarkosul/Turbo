@@ -1,0 +1,37 @@
+{
+  "site": "prod.eko7.ru",
+  "round": 2,
+  "date": "2026-07-09",
+  "note": "WordPress после оптимизации + повторный прогон (медиана). До/после на инструменте: 69→95, 6→3 карточки.",
+  "reviewSource": "разбор с SSH-доступом к серверу",
+  "turboScoreRuns": [95, 95, 95],
+  "verdictLevel": "fast",
+  "verdictFair": "Точен: 95/100 'сайт быстрый', FCP хороший — подтверждено кодом (page cache HIT, OPcache активен, gzip, статика кэш 30 дней). LCP 2.9s 'средне' правдоподобен: hero всё ещё нереспонсивный webp без srcset (preload/fetchpriority уже есть). Тон корректен — 'тонкая доводка'.",
+  "findings": [
+    {
+      "groupId": "images", "title": "Быстрее загружайте картинки",
+      "rating": "частично", "party": "свой", "alreadyDone": "в основном да", "actionableByOwner": true,
+      "class": "tool-bug", "fixed": true,
+      "evidence": "Все webp; hero building-exterior.webp 1500×703 199KB без srcset; ниже-фолдовые уже loading=lazy; hero уже fetchpriority (eko7-perf-optimizer.php). Реальный остаток — только srcset.",
+      "reason": "Карточка советовала уже сделанное: 'перевести в webp' (уже webp), 'включить lazy' (уже lazy), 'добавить приоритет' (уже есть).",
+      "action": "ИСПРАВЛЕНО: снимаем факты из mimeType + DOM-сниппетов (lazy/priority), сигнал resources.imagesAlready; промпт не повторяет сделанное. Свежая проза: 'уже в современном формате и ленивой загрузкой, остаётся размер/srcset'."
+    },
+    {
+      "groupId": "render-blocking", "title": "Стили замораживают страницу",
+      "rating": "частично", "party": "свой", "alreadyDone": "частично", "actionableByOwner": true,
+      "class": "correct",
+      "evidence": "style.min.css render-blocking на главной (небольшой).",
+      "reason": "Диагноз верен; критичный CSS на малом объёме — микрооптимизация.", "action": "нет."
+    },
+    {
+      "groupId": "fonts", "title": "Текст быстрее появится",
+      "rating": "частично", "party": "свой", "alreadyDone": "частично", "actionableByOwner": true,
+      "class": "borderline-prose",
+      "evidence": "font-display:fallback уже стоит (FOIT сильно снижен). Совет 'swap' неточен, но не ошибка.",
+      "reason": "fallback ≈ swap по эффекту; советовать swap — мелкая неточность, не ложное.",
+      "action": "не фиксим: fallback/swap оба приемлемы; не стоит спец-кейса."
+    }
+  ],
+  "missed": [],
+  "summary": "SSH-итог: 0 верно / 0 ложное / 3 частично. Шапка точна, карточки полезны но шумели 'уже сделанным'. Исправлен главный дефект — не советуем реализованное (webp/lazy/priority) через проверку mimeType+сниппетов. Остаток (hero srcset) назван верно."
+}

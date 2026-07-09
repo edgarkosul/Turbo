@@ -91,6 +91,21 @@ test('метаданные ответа сервера подмешиваютс�
   assert.equal(webp.mimeType, 'image/webp');
 });
 
+test('DOM-сниппет: снимаем lazy/priority с флагнутых картинок', () => {
+  const psi = { lighthouseResult: { finalUrl: 'https://x.ru/', audits: {
+    'image-delivery-insight': {
+      score: 0.5, scoreDisplayMode: 'metricSavings', metricSavings: { LCP: 0 },
+      details: { items: [
+        { url: 'https://x.ru/hero.webp', wastedBytes: 50000, node: { snippet: '<img src="hero.webp" fetchpriority="high" width="800">' } },
+        { url: 'https://x.ru/below.webp', wastedBytes: 40000, node: { snippet: '<img src="below.webp" loading="lazy" decoding="async">' } },
+      ] },
+    },
+  } } };
+  const rs = extractFailedAudits(psi).problems.find((p) => p.id === 'image-delivery-insight').topResources;
+  assert.equal(rs.find((r) => r.url.endsWith('hero.webp')).priority, true);
+  assert.equal(rs.find((r) => r.url.endsWith('below.webp')).lazy, true);
+});
+
 test('http2:null когда протокол неизвестен (старые ужатые фикстуры)', () => {
   const psi = { lighthouseResult: { audits: { 'network-requests': { details: { items: [{ url: 'https://x.ru/a.js' }] } } } } };
   assert.equal(extractFailedAudits(psi).network.http2, null);
