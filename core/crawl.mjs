@@ -86,8 +86,11 @@ export function crossPageAssets(pages) {
     .sort((a, b) => b.pages - a.pages);
 }
 
-const RUNTIME_NAMES = /^(livewire|flux|alpine|alpinejs|turbo|htmx|jquery)$/i; // рантайм фреймворка — не рычаг
+const RUNTIME_NAMES = /^(livewire|flux|alpine|alpinejs|turbo|htmx|jquery|view|interactivity)$/i; // рантайм/ядро — не рычаг
 const ENTRY_NAMES = /^(app|index|main|runtime|vendor|chunk|bundle|common)$/i; // ядро сборки — нужно везде
+// Код платформы/ядра (WordPress core, чанки фреймворков) — не «случайная библиотека»,
+// точечно не разгрузить. Напр. /wp-includes/blocks/navigation/view.min.js.
+const CORE_PATH_RE = /\/wp-includes\/|\/wp-json\/|\/_next\/|\/_nuxt\//i;
 
 // Имя библиотеки из хешированного файла: swiper-W_Bt8lbQ.js → swiper,
 // nouislider--DU6hECO.js → nouislider, flux.min.js → flux.
@@ -106,6 +109,7 @@ export function lazyLoadCandidates(cross) {
   const seen = new Set();
   for (const a of cross) {
     if (!a.siteWide || !/\.(js|mjs)(\?|$)/i.test(a.url)) continue;
+    if (CORE_PATH_RE.test(a.url)) continue; // код ядра платформы — не кандидат
     const name = assetName(a.url);
     if (RUNTIME_NAMES.test(name) || ENTRY_NAMES.test(name) || seen.has(name)) continue;
     seen.add(name);

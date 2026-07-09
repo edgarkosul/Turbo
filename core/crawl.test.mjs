@@ -79,6 +79,15 @@ test('lazyLoadCandidates: siteWide vendor-либы без ядра и ранта
   assert.deepEqual(names, ['swiper', 'tippy']);
 });
 
+test('lazyLoadCandidates: код ядра WordPress (wp-includes) — не кандидат', () => {
+  const cross = [
+    { url: 'https://wp.ru/wp-includes/blocks/navigation/view.min.js', siteWide: true }, // core → нет
+    { url: 'https://wp.ru/wp-content/plugins/slider/swiper.min.js', siteWide: true },    // плагин-либа → да
+  ];
+  const names = lazyLoadCandidates(cross).map((c) => c.name);
+  assert.deepEqual(names, ['swiper'], 'view.min.js из wp-includes отброшен как ядро');
+});
+
 test('applyCrawl: метит siteWide в карточках, доп. кандидаты без флаг-ассетов', () => {
   const fs = { problems: [
     { groupId: 'unused-code', topResources: [{ url: 'https://k.ru/build/swiper-W_Bt8lbQ.js' }] },

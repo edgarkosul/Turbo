@@ -4,7 +4,7 @@
 // Кэш готовых текстов по «сигнатуре проблемы» (группа + диапазон экономии + стек),
 // чтобы не гонять модель на одинаковых по сути проблемах разных сайтов.
 
-import { SYSTEM_PROMPT, buildModelInput } from './prompt.mjs';
+import { SYSTEM_PROMPT, buildModelInput, PROMPT_VERSION } from './prompt.mjs';
 import { classifyResources } from './resources.mjs';
 import { callClaude } from './claude.mjs';
 
@@ -35,7 +35,8 @@ export function signatureFor(problem, stack = [], pageUrl = '') {
   const party = !firstParty.length && !thirdParty.length ? 'na'
     : !thirdParty.length ? 'own' : !firstParty.length ? 'ext' : 'mixed';
   const rkey = `${kinds.slice().sort().join('') || 'na'}.${party}`;
-  return `${problem.groupId}|${savingsBucket(problem.estimatedSavingsMs)}|${stackKey}|${rkey}`;
+  // v<PROMPT_VERSION> — правки промпта инвалидируют кэш прозы.
+  return `v${PROMPT_VERSION}|${problem.groupId}|${savingsBucket(problem.estimatedSavingsMs)}|${stackKey}|${rkey}`;
 }
 
 // Одна карточка: проза — от модели, ВСЕ числа/ресурсы — из фактшита.

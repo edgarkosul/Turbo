@@ -1,0 +1,69 @@
+{
+  "site": "prod.eko7.ru",
+  "date": "2026-07-09",
+  "stack": "WordPress (twentytwentyfour theme, PHP 8.3, nginx+Apache, чистая установка)",
+  "note": "Первый НЕ-Laravel сайт в корпусе — проверка на разнообразие стека. Карточки в разборе были из кэша (до-фиксовая проза).",
+  "reviewSource": "разбор с SSH-доступом к серверу (isp.siteko.net root)",
+  "turboScoreRuns": [69],
+  "verdictLevel": "moderate",
+  "verdictFair": "Справедлив по симптомам (LCP/FCP слабые, объясняется кодом: крупный нереспонсивный hero без приоритета, render-blocking navigation CSS, HTML без page-cache, короткий TTL статики). Тон местами завышен в рецептах.",
+  "findings": [
+    {
+      "groupId": "caching", "title": "Ускорьте повторные визиты",
+      "rating": "верно", "party": "свой", "alreadyDone": "частично", "actionableByOwner": true,
+      "class": "correct-with-prose-noise", "fixed": "title-number",
+      "evidence": "nginx expires 24h для статики (prod.eko7.ru.conf:21-22), HTML без Cache-Control, нет cache-плагина, WP_CACHE не задан.",
+      "reason": "Дефект реальный (недокэш). Прозаический шум: 'в два раза' в заголовке — выдуманное число; 'загружает заново' грубо.",
+      "action": "ИСПРАВЛЕНО: промпт запрещает выдуманные множители в заголовке ('в 2 раза')."
+    },
+    {
+      "groupId": "images", "title": "Картинки не оптимизированы",
+      "rating": "частично", "party": "свой", "alreadyDone": "частично", "actionableByOwner": true,
+      "class": "correct-with-prose-noise", "fixed": "format-vs-size (round2)",
+      "evidence": "hero building-exterior.webp 1500×703 199KB без srcset/sizes/fetchpriority; ниже-фолдовые без lazy. Уже webp.",
+      "reason": "Реальный LCP-рычаг — размер/srcset, не формат. Совет 'современные форматы' — уже webp.",
+      "action": "промпт round2 уже сместил акцент на размер; свежая проза не говорит 'переведите в webp'."
+    },
+    {
+      "groupId": "render-blocking", "title": "Стили блокируют первый показ",
+      "rating": "верно", "party": "свой", "alreadyDone": "частично", "actionableByOwner": true,
+      "class": "correct",
+      "evidence": "/wp-includes/blocks/navigation/style.min.css внешним stylesheet на главной (20KB, 2.6KB gzip).",
+      "reason": "Render-blocking CSS реально есть.", "action": "нет."
+    },
+    {
+      "groupId": "fonts", "title": "Текст ждёт шрифты",
+      "rating": "ложное", "party": "свой", "alreadyDone": "да", "actionableByOwner": true,
+      "class": "tool-bug", "fixed": true,
+      "evidence": "@font-face Inter/Cardo с font-display:fallback, src на prod.eko7.ru/wp-content/themes/.../woff2 (theme.json:209,223). Шрифты УЖЕ локальные.",
+      "reason": "Совет 'OMGF/локализуйте Google Fonts' не соответствует — шрифты не внешние.",
+      "action": "ИСПРАВЛЕНО: промпт — при party='own' шрифты уже локальные, не советуем self-host/OMGF; только display+preload. Свежая проза это подтвердила."
+    },
+    {
+      "groupId": "lcp", "title": "Главный блок появится раньше",
+      "rating": "частично", "party": "свой", "alreadyDone": "нет", "actionableByOwner": true,
+      "class": "tool-bug", "fixed": true,
+      "evidence": "hero <img> без fetchpriority/preload/srcset. Совет 'лениво загрузить главный LCP-элемент' — вредный (ухудшает LCP).",
+      "reason": "LCP не приоритизирован — верно; но рецепт lazy для hero вредный.",
+      "action": "ИСПРАВЛЕНО: промпт — главный LCP-элемент НЕЛЬЗЯ lazy, только preload/fetchpriority. Свежая проза: 'с приоритетом, а не лениво'."
+    },
+    {
+      "groupId": "network", "title": "Ресурсы по цепочке",
+      "rating": "частично", "party": "свой", "alreadyDone": "частично", "actionableByOwner": true,
+      "class": "data-limit",
+      "evidence": "WP уже добавил modulepreload для interactivity; главный пропуск — нет preload для LCP-картинки.",
+      "reason": "Цепочка есть, но WP частично покрыл; совет generic.", "action": "нет (generic-прозаический)."
+    }
+  ],
+  "missed": [
+    { "what": "OPcache выключен (alt-php83)", "where": "/opt/alt/php83/etc/php.d/default.ini:40 закомментирован; Site Health подтверждает", "why": "серверный рычаг TTFB/FCP", "class": "data-limit (PSI не видит серверный конфиг)" },
+    { "what": "HTML без page-cache", "where": "нет WP_CACHE, нет cache-плагина", "why": "рычаг холодных/повторных заходов", "class": "data-limit (частично покрыт карточкой caching)" },
+    { "what": "gzip уже включён", "where": "nginx.conf:57-60", "why": "если бы посоветовали 'включить gzip' — было бы ложным; НЕ посоветовали (ок)", "class": "ok" }
+  ],
+  "crawl": {
+    "flagged": "view (wp-includes/blocks/navigation/view.min.js)",
+    "rating": "ложное — WordPress core Navigation block, не случайная либа",
+    "action": "ИСПРАВЛЕНО: lazyLoadCandidates исключает /wp-includes/ и имена view/interactivity."
+  },
+  "summary": "SSH-итог: 2 верно / 1 ложное / 3 частично. Симптомы LCP/FCP верны, шум в рецептах. Исправлено 4 дефекта (lazy-hero, own-fonts-localize, выдуманное 'в 2 раза', wp-core в краула) + версия промпта инвалидирует кэш. Серверные рычаги (OPcache/page-cache/nginx TTL) — ограничение данных: PSI не видит конфиг сервера."
+}
