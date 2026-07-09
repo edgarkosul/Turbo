@@ -84,6 +84,12 @@ export function filterActionableProblems(ranked, { url, coreWebVitals, verdict }
     //    вроде «разорвите цепочку зависимостей» без единого адресуемого ресурса.
     if (siteIsGood && cls.firstParty.length === 0) return false;
 
+    // 4) На уже хорошем сайте проблема без ИЗМЕРИМОГО влияния на скорость
+    //    (Lighthouse savings = 0 по всем метрикам) — байтовая придирка, не рычаг.
+    //    Напр. image-delivery на ретина-миниатюрах: score 0.5, а metricSavings
+    //    LCP/FCP = 0 (аудит игнорит DPR). На медленном сайте оставляем — там байты важны.
+    if (siteIsGood && (g.estimatedSavingsMs ?? 0) === 0 && (g.affectedMetrics?.length ?? 0) === 0) return false;
+
     return true;
   });
 }

@@ -9,8 +9,8 @@ const third = (host, name) => ({ url: `https://${host}/${name}` });
 
 test('main-thread выкидывается при здоровом TBT (противоречит вердикту)', () => {
   const ranked = [
-    { groupId: 'main-thread', topResources: [] },
-    { groupId: 'unused-code', topResources: [first('swiper.js')] },
+    { groupId: 'main-thread', topResources: [], estimatedSavingsMs: 300, affectedMetrics: ['TBT'] },
+    { groupId: 'unused-code', topResources: [first('swiper.js')], estimatedSavingsMs: 400, affectedMetrics: ['LCP'] },
   ];
   const kept = filterActionableProblems(ranked, {
     url, coreWebVitals: { tbt: { score: 1 } }, verdict: { level: 'fast', wellBuilt: true },
@@ -28,6 +28,19 @@ test('минификация чужого CSS (Google Fonts) — ложное с
   const ranked = [{ groupId: 'minification', topResources: [third('fonts.googleapis.com', 'css2?family=X')] }];
   const kept = filterActionableProblems(ranked, { url, coreWebVitals: {}, verdict: {} });
   assert.equal(kept.length, 0, 'чужой CSS уже сжат, минифицировать его владелец не может');
+});
+
+test('на хорошем сайте проблема с нулевым влиянием на скорость — байтовая придирка, убираем', () => {
+  // image-delivery на ретина-миниатюрах: провалил аудит, но metricSavings = 0.
+  const ranked = [{ groupId: 'images', topResources: [first('thumb.webp')], estimatedSavingsMs: 0, affectedMetrics: [] }];
+  const solid = filterActionableProblems(ranked, { url, coreWebVitals: {}, verdict: { level: 'solid' } });
+  assert.equal(solid.length, 0, 'на solid без измеримого эффекта — шум');
+  // на медленном сайте оставляем: там байты важны
+  const slow = filterActionableProblems(ranked, { url, coreWebVitals: {}, verdict: { level: 'slow' } });
+  assert.equal(slow.length, 1);
+  // а с реальным эффектом (savings>0) — оставляем даже на solid
+  const withImpact = [{ groupId: 'images', topResources: [first('big.jpg')], estimatedSavingsMs: 900, affectedMetrics: ['LCP'] }];
+  assert.equal(filterActionableProblems(withImpact, { url, coreWebVitals: {}, verdict: { level: 'solid' } }).length, 1);
 });
 
 test('«контент прыгает» при здоровом CLS — противоречие вердикту, убираем', () => {

@@ -1,0 +1,33 @@
+{
+  "site": "blog.siteko.net",
+  "round": 2,
+  "date": "2026-07-08",
+  "note": "После внедрения правок round 1 + повторный прогон (медиана). До/после на нашем инструменте: 60→85, 9→2 карточки.",
+  "reviewSource": "/home/edgar/dev/blog-siteko/docs/turbo-analyzer-review-2.md",
+  "turboScoreRuns": [85, 85, 85],
+  "verdictLevel": "solid",
+  "verdictFair": "Справедлив: 'собран крепко 82-85/100, микрооптимизации, не срочно'. Зачёт за умолчания — не выдал карточек на livewire.min.js (рантайм) и gtag (были в round 1).",
+  "findings": [
+    {
+      "groupId": "render-blocking", "title": "Стили блокируют показ",
+      "rating": "частично", "party": "свой", "alreadyDone": "частично", "actionableByOwner": true,
+      "class": "correct-with-prose-noise",
+      "evidence": "У НАС (PSI) metricSavings {LCP:1350,FCP:1350} — карточка обоснованно тегает LCP (vantage point: у ревьюера локально 0). НО unused-css-rules score=1, 0 байт — совет 'проверьте неиспользуемые стили' противоречит данным.",
+      "reason": "Диагноз верен для PSI-замера; прозаический шум — 'проверьте unused' при 0 байт, 'inline critical' при 11KB gzip бессмыслен.",
+      "action": "не фиксим ядро: metricSavings у нас не 0 (vantage). Прозу 'проверь unused/inline critical' — TODO сверка с unused-css-данными (пункт а ревьюера, нужна прокладка)."
+    },
+    {
+      "groupId": "images", "title": "Картинки не оптимизированы",
+      "rating": "частично", "party": "свой", "alreadyDone": "в основном да", "actionableByOwner": true,
+      "class": "tool-bug", "fixed": true,
+      "evidence": "image-delivery-insight: score 0.5, но metricSavings {LCP:0,FCP:0} — влияние на скорость НОЛЬ. Аудит игнорит DPR (сравнивает 320px с CSS 120px без ретины). Сниппет флагнутого <img> уже содержит loading=lazy — совет 'включите lazy' невычитка своих данных. 'товары/комментарии' — генерик не про блог.",
+      "reason": "Карточка байтовой придирки без измеримого эффекта на уже хорошем сайте — шум.",
+      "action": "ИСПРАВЛЕНО: relevance дропает проблему на solid/fast при estimatedSavingsMs=0 И пустых affectedMetrics; промпт: нет e-commerce примеров вне магазина. (lazy-по-сниппету — TODO enhancement.)"
+    }
+  ],
+  "missed": [
+    { "what": "Слить два CSS-бандла (app-BwoG07fr.css = overlayscrollbars.css из JS-импорта)", "where": "resources/js/app.js:3", "why": "дешёвый фикс render-blocking без critical-CSS; видно два CSS с одного домена, но рецепт из кода", "class": "data-limit-enhancement" },
+    { "what": "Логотип sitekologo.svg <img width=150> без height", "where": "promo-block.blade.php", "why": "единственный unsized-images (score 0.5)", "class": "correct-suppressed (CLS хороший → мы намеренно не показываем как 'прыгает')" }
+  ],
+  "summary": "0 верно / 0 ложное / 2 частично. Инструмент стал заметно точнее (вердикт, тон, умолчания). Исправлено 2 дефекта: карточка с нулевым влиянием (image-delivery) и e-commerce-примеры вне магазина. Остаток — сверка советов с DOM-сниппетами (нужна прокладка) и merge-CSS (ограничение данных)."
+}
