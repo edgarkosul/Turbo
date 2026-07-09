@@ -90,7 +90,7 @@ const RUNTIME_NAMES = /^(livewire|flux|alpine|alpinejs|turbo|htmx|jquery|view|in
 const ENTRY_NAMES = /^(app|index|main|runtime|vendor|chunk|bundle|common)$/i; // ядро сборки — нужно везде
 // Код платформы/ядра (WordPress core, чанки фреймворков) — не «случайная библиотека»,
 // точечно не разгрузить. Напр. /wp-includes/blocks/navigation/view.min.js.
-const CORE_PATH_RE = /\/wp-includes\/|\/wp-json\/|\/_next\/|\/_nuxt\//i;
+const CORE_PATH_RE = /\/wp-includes\/|\/wp-json\/|\/_next\/|\/_nuxt\/|\/bitrix\//i;
 
 // Имя библиотеки из хешированного файла: swiper-W_Bt8lbQ.js → swiper,
 // nouislider--DU6hECO.js → nouislider, flux.min.js → flux.

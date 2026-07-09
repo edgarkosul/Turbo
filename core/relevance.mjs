@@ -30,7 +30,7 @@ const MIN_IMAGE_WASTE = 8 * 1024; // < 8 КБ экономии — картин�
 // и кэшируется, поэтому «не исполнен на этой странице» ≠ «мёртвый код». Его нельзя
 // «резать» — прячем из unused-code, оставляя только page-specific библиотеки
 // (слайдер, редактор карт), которые и есть реальный кандидат на ленивую загрузку.
-const FRAMEWORK_RUNTIME_RE = /\/(livewire|flux|alpinejs|alpine|turbo|htmx|jquery)[.\-]/i;
+const FRAMEWORK_RUNTIME_RE = /\/(livewire|flux|alpinejs|alpine|turbo|htmx|jquery)[.\-]|\/bitrix\/js\/|\/kernel_|\/core[._]min|\/core\.js/i;
 
 // Убираем из картиночной проблемы уже оптимизированные ресурсы. ВАЖНО: «уже webp» ≠
 // «уже оптимизирована» — оверсайз-webp (картинка 1184×864 в блоке 120px) всё ещё

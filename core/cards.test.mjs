@@ -2,7 +2,7 @@
 // клиент инъектируется, ответ модели — фейковый.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseCards, signatureFor, stitchCard, generateCards } from './cards.mjs';
+import { parseCards, signatureFor, stitchCard, generateCards, stripFabricatedNumbers } from './cards.mjs';
 
 const factsheet = {
   url: 'https://shop.example/',
@@ -13,6 +13,25 @@ const factsheet = {
     { groupId: 'images', title: 'Картинки тяжёлые', estimatedSavingsMs: 150, affectedMetrics: ['LCP'], isLcpRelated: true, isQuickWin: true, effort: 'low', topResources: [] },
   ],
 };
+
+test('stripFabricatedNumbers: вычищает проценты, множители, оценки времени', () => {
+  assert.equal(stripFabricatedNumbers('Сжатый код на 20-40% меньше'), 'Сжатый код заметно меньше');
+  assert.equal(stripFabricatedNumbers('ускорит страницу на 20-30%'), 'ускорит страницу заметно');
+  assert.equal(stripFabricatedNumbers('файлы весят 40% меньше'), 'файлы весят заметно меньше');
+  assert.equal(stripFabricatedNumbers('картинки в 2 раза легче'), 'картинки заметно легче');
+  assert.equal(stripFabricatedNumbers('разработчик сделает это за 30 минут.'), 'разработчик сделает это.');
+  assert.equal(stripFabricatedNumbers('обычный текст без чисел'), 'обычный текст без чисел');
+});
+
+test('stitchCard прогоняет прозу через санитайзер чисел', () => {
+  const c = stitchCard(
+    { title: 'Сжать код', whatsWrong: 'меньше на 20-40%', whyItMatters: 'за 30 минут готово', howToFix: ['ускорит в 2 раза'], diy: true },
+    { groupId: 'minification', estimatedSavingsMs: 100, affectedMetrics: [], isLcpRelated: false, isQuickWin: false, effort: 'low', topResources: [] },
+  );
+  assert.ok(!/\d+\s*%/.test(c.whatsWrong), 'проценты вычищены');
+  assert.ok(!/\d+\s*минут/.test(c.whyItMatters), 'оценка времени вычищена');
+  assert.ok(!/\bв\s+\d+\s*раз/.test(c.howToFix[0]), 'множитель вычищен');
+});
 
 test('parseCards снимает ```-заборы и лишний текст', () => {
   const raw = 'Вот карточки:\n```json\n[{"groupId":"images","title":"t"}]\n```\nготово';

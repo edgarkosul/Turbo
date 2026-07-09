@@ -26,6 +26,7 @@ const URL_FINGERPRINTS = [
   { tech: 'Squarespace', category: 'CMS',       strong: true,  pattern: /sqspcdn\.com|squarespace-cdn\.com|(?:assets|static1?)\.squarespace\.com/ },
   { tech: 'Webflow',     category: 'CMS',       strong: true,  pattern: /assets\.website-files\.com|\.webflow\.io/ },
   { tech: 'Drupal',      category: 'CMS',       strong: false, pattern: /\/sites\/(default|all)\/files\// },
+  { tech: 'Bitrix',      category: 'CMS',       strong: true,  pattern: /\/bitrix\// },
   { tech: 'Magento',     category: 'Ecommerce', strong: false, pattern: /\/static\/version\d+\/|\/mage\// },
   { tech: 'Joomla',      category: 'CMS',       strong: false, pattern: /\/media\/jui\/|\/components\/com_/ },
   { tech: 'Framer',      category: 'CMS',       strong: true,  pattern: /framerusercontent\.com/ },

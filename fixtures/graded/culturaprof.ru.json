@@ -1,0 +1,29 @@
+{
+  "site": "culturaprof.ru",
+  "date": "2026-07-09",
+  "stack": "1C-Bitrix (Site Manager), шаблон cultura; VK-виджет, Яндекс.Метрика, Google Fonts",
+  "note": "Пятый стек, первый ГЕНУИННО медленный сайт (29/100). Разбор с SSH-доступом.",
+  "reviewSource": "разбор с SSH (root) + curl/HTML/БД Bitrix",
+  "turboScoreRuns": [27, 29, 29],
+  "verdictLevel": "slow",
+  "verdictFair": "Справедлив: 'тормозит (29)'. Код объясняет слабые LCP/FCP/TBT: крупные JPG в hero (CSS background слайдера), синхронный head-JS, общий VK-виджет, тяжёлый шаблонный bundle. Тон завышен в кэше/сжатии (статика уже 7д, gzip есть). Стек Bitrix был пропущен (X-Powered-CMS в заголовке, /bitrix/ в путях).",
+  "summary": "SSH-итог: 7 верно / 0 ложное / 3 частично. Точен по симптомам на медленном сайте. Исправлено: детект Bitrix (был 'не определён'), санитайзер выдуманных чисел (карточки сыпали '20-40%', '20-30%', 'за 30 минут' — свежая генерация, нарушение правила), Bitrix core (core.js/kernel) в исключениях рантайма + промпт-советы под Bitrix.",
+  "fixes": [
+    { "issue": "Стек не определён, хотя это Bitrix", "class": "tool-bug", "fixed": true, "action": "URL-фингерпринт /bitrix/ (strong) в stack-detector; промпт получил ветку Bitrix (модуль Оптимизация, шаблоны; ядро не трогать)." },
+    { "issue": "Выдуманные числа в прозе: 'на 20-40% меньше' (к.6), 'ускорит на 20-30%' (к.10), 'за 30 минут' (к.6)", "class": "tool-bug", "fixed": true, "action": "усилено правило промпта (примеры запретов, NOWHERE) + КОД-санитайзер stripFabricatedNumbers (проценты/множители/оценки времени → качественные слова). PROMPT_VERSION=5." },
+    { "issue": "core.js/kernel_main = рантайм Bitrix, нельзя 'убрать/точечно'", "class": "tool-bug", "fixed": true, "action": "/bitrix/ в CORE_PATH_RE краула; kernel/core в FRAMEWORK_RUNTIME_RE (не кандидаты на точечную загрузку/удаление)." }
+  ],
+  "findingsSummary": {
+    "verno": ["VK-скрипты сторонние (footer.php:62-67)", "картинки крупные не-webp без srcset", "VK нагружает главный поток (TBT)", "Google Fonts без display=swap/preconnect", "hero в CSS-background без preload/fetchpriority", "вес страницы (2.1M hero + bundle)", "порядок загрузки (head-JS синхронный)"],
+    "chastichno": [
+      { "card": "кэширование", "why": "статика УЖЕ кэшируется 7д (max-age=604800, .htaccess); неверно 'скачиваются заново'. HTML не кэшируется — реально. class: data-limit (не читаем заголовки Cache-Control)" },
+      { "card": "сжать код", "why": "gzip УЖЕ включён; реальный остаток — минификация своих CSS/JS (compres_css_js_files=N). class: prose (+ выдуманные числа исправлены)" },
+      { "card": "первый показ / свои скрипты", "why": "core.js/kernel — рантайм Bitrix, не 'точечно'. class: tool-bug (исправлено исключением рантайма)" }
+    ]
+  },
+  "missed": [
+    { "what": "Яндекс.Метрика/Webvisor на всех страницах (header.php:23)", "class": "data-limit (async-загрузчик; TBT-вклад ниже VK)" },
+    { "what": "Bitrix composite/html cache выключен (~PARAM_COMPOSITE=N)", "class": "data-limit (серверная настройка; локальный TTFB нормальный)" },
+    { "what": "move_js_to_body=N — JS в head двигается средствами Bitrix", "class": "data-limit (нужно знание админки Bitrix; частично покрыто советом про Bitrix-модуль)" }
+  ]
+}

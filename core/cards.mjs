@@ -39,14 +39,30 @@ export function signatureFor(problem, stack = [], pageUrl = '') {
   return `v${PROMPT_VERSION}|${problem.groupId}|${savingsBucket(problem.estimatedSavingsMs)}|${stackKey}|${rkey}`;
 }
 
+// Санитайзер выдуманных чисел: модель периодически проскакивает мимо правила
+// («на 20-40%», «за 30 минут», «в 2 раза») — вычищаем в коде как последний рубеж
+// принципа «числа считает код». Заменяем на качественные слова / убираем.
+export function stripFabricatedNumbers(s) {
+  if (typeof s !== 'string') return s;
+  return s
+    .replace(/\s*на\s+\d+(?:[–—-]\d+)?\s*%/gi, ' заметно')       // «меньше на 20-40%» → «меньше заметно»
+    .replace(/\d+(?:[–—-]\d+)?\s*%/g, 'заметно')                  // «20-40%» → «заметно»
+    .replace(/(^|\s)во?\s+\d+(?:[–—-]\d+)?\s*раз[а-яё]*/gi, '$1заметно') // «в 2 раза» → «заметно»
+    .replace(/\s*(?:за|примерно за|всего за)\s+\d+(?:[–—-]\d+)?\s*(?:минут|час|секунд|дн|недел)[а-яё]*/gi, '') // «за 30 минут» → ∅
+    .replace(/\s+([,.:;])/g, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+const clean = (s) => stripFabricatedNumbers(s);
+
 // Одна карточка: проза — от модели, ВСЕ числа/ресурсы — из фактшита.
 export function stitchCard(prose, problem) {
   return {
     groupId: problem.groupId,
-    title: prose?.title || problem.title,
-    whatsWrong: prose?.whatsWrong ?? '',
-    whyItMatters: prose?.whyItMatters ?? '',
-    howToFix: Array.isArray(prose?.howToFix) ? prose.howToFix : [],
+    title: clean(prose?.title) || problem.title,
+    whatsWrong: clean(prose?.whatsWrong ?? ''),
+    whyItMatters: clean(prose?.whyItMatters ?? ''),
+    howToFix: Array.isArray(prose?.howToFix) ? prose.howToFix.map(clean) : [],
     diy: typeof prose?.diy === 'boolean' ? prose.diy : problem.effort === 'low',
     // ниже — только из кода, модель на это не влияет:
     estimatedSavingsMs: problem.estimatedSavingsMs,
