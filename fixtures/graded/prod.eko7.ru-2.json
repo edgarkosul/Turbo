@@ -24,12 +24,12 @@
       "reason": "Диагноз верен; критичный CSS на малом объёме — микрооптимизация.", "action": "нет."
     },
     {
-      "groupId": "fonts", "title": "Текст быстрее появится",
+      "groupId": "fonts", "title": "Текст быстрее появится / облегчить шрифты",
       "rating": "частично", "party": "свой", "alreadyDone": "частично", "actionableByOwner": true,
-      "class": "borderline-prose",
-      "evidence": "font-display:fallback уже стоит (FOIT сильно снижен). Совет 'swap' неточен, но не ошибка.",
-      "reason": "fallback ≈ swap по эффекту; советовать swap — мелкая неточность, не ложное.",
-      "action": "не фиксим: fallback/swap оба приемлемы; не стоит спец-кейса."
+      "class": "tool-bug", "fixed": true,
+      "evidence": "font-display-insight провалился, но экономия FCP всего 50мс. РЕАЛЬНАЯ проблема — вес: Inter 319KB, Cardo 143+103KB (transferSize). Нет аудита 'шрифт тяжёлый'. font-display:fallback уже стоит. Preload шрифтов конкурирует с hero (может ухудшить LCP).",
+      "reason": "Карточка советовала swap (мелко, 50мс) + preload (потенциально вредно), а главный рычаг — ВЕС (сабсет) — не видела.",
+      "action": "ИСПРАВЛЕНО: сигнал resources.fontsHeavy из transferSize; промпт — тяжёлые шрифты → главный рычаг вес (сабсет/меньше начертаний/вариативный), display вторично, preload осторожно (конкуренция с LCP). Свежая проза: 'облегчить: оставить кириллицу, убрать лишние начертания, вариативный шрифт'. PROMPT_VERSION=4."
     }
   ],
   "missed": [],
