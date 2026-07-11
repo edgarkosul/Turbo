@@ -1,0 +1,78 @@
+{
+  "site": "tf-russia.ru",
+  "date": "2026-07-11",
+  "stack": "Joomla 3.9.10 (шаблон mytemp1/RocketTheme, RokBox, MooTools) — НЕ WordPress",
+  "turboScoreRuns": [52],
+  "verdictLevel": "moderate (52) — справедливо",
+  "findings": [
+    {
+      "groupId": "stack-detection",
+      "title": "Определение стека (шапка): «Joomla, WordPress»",
+      "rating": "ложное",
+      "party": "сторонний",
+      "alreadyDone": "n/a",
+      "actionableByOwner": false,
+      "class": "tool-bug",
+      "evidence": "Сайт — чистая Joomla (generator=Joomla!, /wp-login.php /wp-content/ /wp-json/ → 404). WordPress-сигнал пришёл от ХОТЛИНКА картинок с ЧУЖОГО домена news.tfw2005.com/wp-content/uploads/... Детектор матчил путь-фингерпринт /wp-content/ по стороннему URL",
+      "reason": "путь-фингерпринт стека засчитан на чужом домене → ложный WordPress → карточка минификации давала невыполнимые WP-советы (Autoptimize/WP Rocket) на Joomla",
+      "action": "в stack-detector путь-фингерпринты (wp-content, media/jui, _next, bitrix, …) помечены firstPartyOnly и считаются только на домене страницы; host-фингерпринты (cdn.shopify.com, wixstatic) остаются сторонними. +2 теста"
+    },
+    {
+      "groupId": "minification",
+      "title": "Стили и скрипты займут меньше места",
+      "rating": "верно",
+      "party": "свой",
+      "alreadyDone": "нет",
+      "actionableByOwner": true,
+      "class": "correct",
+      "evidence": "после фикса стека — только Joomla-советы (JCH Optimize / настройки шаблона Helix/Gantry), WP-плагины ушли. Ассеты не минифицированы (assetsMinified undefined)",
+      "reason": "находка валидна, ремедиация теперь под правильный стек",
+      "action": "—"
+    },
+    {
+      "groupId": "caching",
+      "title": "Быстрее при повторных визитах",
+      "rating": "верно",
+      "party": "свой",
+      "alreadyDone": "нет",
+      "actionableByOwner": true,
+      "class": "correct",
+      "evidence": "формулировка «хранятся недолго — продлить», роутинг на конфиг сервера/хостинга. Топ-ресурсы — свои картинки",
+      "reason": "фикс кэш-формулировки держится",
+      "action": "—"
+    },
+    {
+      "groupId": "images",
+      "title": "Картинки загружаются быстрее / страница легче",
+      "rating": "верно",
+      "party": "свой",
+      "alreadyDone": "нет",
+      "actionableByOwner": true,
+      "class": "correct",
+      "evidence": "image-delivery: тяжёлые PNG (bee.png, Background900.png) не в webp, oversize. ВАЖНО: часть тяжёлых картинок хотлинкается с news.tfw2005.com (сторонний), но они НЕ попали в топ-3 ресурса → карточка советует про СВОИ картинки, чужие не трогает",
+      "reason": "first/third-классификация топ-ресурсов сработала — нет совета оптимизировать чужой сервер",
+      "action": "—"
+    },
+    {
+      "groupId": "fonts",
+      "title": "Текст появится быстрее",
+      "rating": "верно",
+      "party": "свой",
+      "alreadyDone": "нет",
+      "actionableByOwner": false,
+      "class": "correct",
+      "evidence": "Candara.ttf, Candara Bold.ttf, bicubik_central_europe.ttf — ТЕКСТОВЫЕ шрифты (.ttf). iconFont=undefined → текстовые советы (начертания, языковой сабсет, вариативный). Верно (не иконочные)",
+      "reason": "текстовый путь шрифтов корректен; тристейт iconFont не мешает",
+      "action": "—"
+    }
+  ],
+  "missed": [
+    {
+      "what": "Сайт хотлинкает hero/контентные картинки с чужого домена news.tfw2005.com (внешний WP-блог) по http://",
+      "where": "img src на news.tfw2005.com/wp-content/uploads/...",
+      "why": "это и источник ложного WordPress, и реальный риск (чужой сервер, http, могут пропасть/тормозить). Не рычаг для автоотчёта, но владельцу стоит хостить картинки локально. Turbo это не озвучивает — приемлемо (вне модели данных)"
+    }
+  ],
+  "verdictFair": "52 (moderate) справедливо: LCP 14.1s, FCP 6.2s, CLS 0.128. Причины из данных — старый RocketTheme-шаблон + MooTools/RokBox, тяжёлые неоптимизированные PNG, часть картинок с медленного стороннего http-хотлинка. Реальные точки роста, не мелочи.",
+  "summary": "1 дефект инструмента: ложный WordPress из-за путь-фингерпринта /wp-content/ на ЧУЖОМ домене (хотлинк). Исправлено — firstPartyOnly для путь-фингерпринтов; регрессия: реальные WP (woocommerce/wordpress.org) остаются WordPress high, Next/Nuxt/Wix/Squarespace целы. 62/62 тестов. Остальные карточки по делу; прошлые фиксы (кэш, iconFont, assetsMinified, ветка Joomla) держатся."
+}

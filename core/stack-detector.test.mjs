@@ -48,3 +48,26 @@ test('detectStack: пустой вход не падает', () => {
   assert.deepEqual(detectedStack, []);
   assert.equal(stackConfidence, 'none');
 });
+
+test('detectStack: чужой /wp-content/ (хотлинк картинки) НЕ делает сайт WordPress', () => {
+  // Реальный кейс tf-russia.ru: Joomla-сайт хотлинкает картинки с внешнего WP-блога.
+  const psi = { lighthouseResult: { finalUrl: 'https://tf-russia.ru/', audits: { 'network-requests': { details: { items: [
+    { url: 'https://tf-russia.ru/' },
+    { url: 'https://tf-russia.ru/media/jui/js/jquery.min.js' },
+    { url: 'https://tf-russia.ru/components/com_content/x.css' },
+    { url: 'http://news.tfw2005.com/wp-content/uploads/sites/10/2018/02/x.jpg' },
+  ] } } } } };
+  const { detectedStack } = detectStack(psi);
+  assert.ok(detectedStack.includes('Joomla'), 'свой /media/jui/ → Joomla');
+  assert.ok(!detectedStack.includes('WordPress'), 'чужой /wp-content/ игнорируется');
+});
+
+test('detectStack: host-фингерпринт (Shopify CDN) считается и как сторонний', () => {
+  // cdn.shopify.com всегда «сторонний» по домену, но это CDN платформы — валидный сигнал.
+  const psi = { lighthouseResult: { finalUrl: 'https://brand.example/', audits: { 'network-requests': { details: { items: [
+    { url: 'https://brand.example/' },
+    { url: 'https://cdn.shopify.com/s/files/1/x/theme.js' },
+  ] } } } } };
+  const { detectedStack } = detectStack(psi);
+  assert.ok(detectedStack.includes('Shopify'), 'host-фингерпринт не ограничен first-party');
+});

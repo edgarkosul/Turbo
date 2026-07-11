@@ -1,0 +1,4032 @@
+{
+  "kind": "pagespeedonline#result",
+  "id": "https://tf-russia.ru/",
+  "loadingExperience": {
+    "initial_url": "https://tf-russia.ru/"
+  },
+  "lighthouseResult": {
+    "requestedUrl": "https://tf-russia.ru/",
+    "finalUrl": "https://tf-russia.ru/",
+    "mainDocumentUrl": "https://tf-russia.ru/",
+    "finalDisplayedUrl": "https://tf-russia.ru/",
+    "lighthouseVersion": "13.4.0",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/149.0.7827.155 Safari/537.36",
+    "fetchTime": "2026-07-11T17:20:50.717Z",
+    "environment": {
+      "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Mobile Safari/537.36",
+      "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/149.0.7827.155 Safari/537.36",
+      "benchmarkIndex": 1023.5
+    },
+    "runWarnings": [],
+    "configSettings": {
+      "emulatedFormFactor": "mobile",
+      "formFactor": "mobile",
+      "locale": "en-US",
+      "onlyCategories": [
+        "performance"
+      ],
+      "channel": "lr"
+    },
+    "audits": {
+      "metrics": {
+        "id": "metrics",
+        "title": "Metrics",
+        "description": "Collects all available metrics.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "type": "debugdata",
+          "items": [
+            {
+              "observedSpeedIndexTs": 937941322576,
+              "observedFirstContentfulPaintAllFramesTs": 937941319453,
+              "observedTraceEndTs": 937943649531,
+              "firstContentfulPaint": 6592,
+              "observedDomContentLoadedTs": 937939369329,
+              "observedTimeOrigin": 0,
+              "cumulativeLayoutShiftMainFrame": 0,
+              "observedLastVisualChangeTs": 937941616991,
+              "observedNavigationStart": 0,
+              "observedNavigationStartTs": 937938999991,
+              "timeToFirstByte": 604,
+              "speedIndex": 6592,
+              "totalBlockingTime": 43,
+              "observedLargestContentfulPaintTs": 937941319453,
+              "maxPotentialFID": 93,
+              "largestContentfulPaint": 18739,
+              "observedFirstVisualChangeTs": 937941318991,
+              "observedLoad": 499,
+              "observedLargestContentfulPaintAllFramesTs": 937941319453,
+              "observedCumulativeLayoutShift": 0,
+              "observedLargestContentfulPaintAllFrames": 2319,
+              "observedTimeOriginTs": 937938999991,
+              "observedFirstContentfulPaintTs": 937941319453,
+              "observedFirstContentfulPaintAllFrames": 2319,
+              "observedFirstPaint": 2319,
+              "observedCumulativeLayoutShiftMainFrame": 0,
+              "observedFirstContentfulPaint": 2319,
+              "observedSpeedIndex": 2323,
+              "interactive": 19026,
+              "cumulativeLayoutShift": 0,
+              "observedLoadTs": 937939498724,
+              "observedTraceEnd": 4650,
+              "observedLargestContentfulPaint": 2319,
+              "observedLastVisualChange": 2617,
+              "observedDomContentLoaded": 369,
+              "observedFirstVisualChange": 2319,
+              "observedFirstPaintTs": 937941319453
+            },
+            {
+              "lcpInvalidated": false
+            }
+          ]
+        },
+        "numericValue": 19026,
+        "numericUnit": "millisecond"
+      },
+      "redirects": {
+        "id": "redirects",
+        "title": "Avoid multiple page redirects",
+        "description": "Redirects introduce additional delays before the page can be loaded. [Learn how to avoid page redirects](https://developer.chrome.com/docs/lighthouse/performance/redirects/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "overallSavingsMs": 0,
+          "type": "opportunity",
+          "items": [],
+          "headings": []
+        },
+        "numericValue": 0,
+        "numericUnit": "millisecond"
+      },
+      "long-tasks": {
+        "id": "long-tasks",
+        "title": "Avoid long main-thread tasks",
+        "description": "Lists the longest tasks on the main thread, useful for identifying worst contributors to input delay. [Learn how to avoid long main-thread tasks](https://web.dev/articles/optimize-long-tasks)",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "displayValue": "1 long task found",
+        "metricSavings": {
+          "TBT": 50
+        },
+        "details": {
+          "debugData": {
+            "type": "debugdata",
+            "tasks": [
+              {
+                "startTime": 12392.5,
+                "parseHTML": 0,
+                "duration": 93,
+                "other": 93,
+                "urlIndex": 0
+              }
+            ],
+            "urls": [
+              "https://tf-russia.ru/media/jui/js/jquery-noconflict.js?6e6c45fb6335c4fb987b7ac6f05e1971"
+            ]
+          },
+          "items": [
+            {
+              "url": "https://tf-russia.ru/media/jui/js/jquery-noconflict.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "startTime": 12392.461765546796,
+              "duration": 93
+            }
+          ],
+          "headings": [
+            {
+              "key": "url",
+              "label": "URL",
+              "valueType": "url"
+            },
+            {
+              "key": "startTime",
+              "label": "Start Time",
+              "granularity": 1,
+              "valueType": "ms"
+            },
+            {
+              "valueType": "ms",
+              "granularity": 1,
+              "key": "duration",
+              "label": "Duration"
+            }
+          ],
+          "skipSumming": [
+            "startTime"
+          ],
+          "type": "table",
+          "sortedBy": [
+            "duration"
+          ]
+        }
+      },
+      "cache-insight": {
+        "id": "cache-insight",
+        "title": "Use efficient cache lifetimes",
+        "description": "A long cache lifetime can speed up repeat visits to your page. [Learn more about caching](https://developer.chrome.com/docs/performance/insights/cache).",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 11,033 KiB",
+        "metricSavings": {
+          "LCP": 13650,
+          "FCP": 5300
+        },
+        "details": {
+          "items": [
+            {
+              "wastedBytes": 6453057,
+              "url": "https://tf-russia.ru/images/RokBox/bee.png",
+              "totalBytes": 6453057,
+              "cacheLifetimeMs": 0
+            },
+            {
+              "url": "https://tf-russia.ru/images/RokBox/26-Studio-Series-Group-Shot.jpg",
+              "wastedBytes": 1231305,
+              "cacheLifetimeMs": 0,
+              "totalBytes": 1231305
+            },
+            {
+              "wastedBytes": 956211,
+              "url": "https://tf-russia.ru/templates/mytemp1/img/Background900.png",
+              "totalBytes": 956211,
+              "cacheLifetimeMs": 0
+            },
+            {
+              "wastedBytes": 673339,
+              "url": "https://tf-russia.ru/images/RokBox/Studio-Grimlock-4.jpg",
+              "totalBytes": 673339,
+              "cacheLifetimeMs": 0
+            },
+            {
+              "totalBytes": 363324,
+              "cacheLifetimeMs": 0,
+              "wastedBytes": 363324,
+              "url": "https://tf-russia.ru/templates/mytemp1/img/Hawk900.png"
+            },
+            {
+              "cacheLifetimeMs": 0,
+              "totalBytes": 237098,
+              "url": "https://tf-russia.ru/media/system/js/mootools-more.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "wastedBytes": 237098
+            },
+            {
+              "url": "https://tf-russia.ru/templates/mytemp1/img/steel.jpg",
+              "wastedBytes": 226289,
+              "totalBytes": 226289,
+              "cacheLifetimeMs": 0
+            },
+            {
+              "url": "https://tf-russia.ru/images/RokBox/Requiem-of-The-Wreckers.jpg",
+              "wastedBytes": 179682,
+              "totalBytes": 179682,
+              "cacheLifetimeMs": 0
+            },
+            {
+              "totalBytes": 161317,
+              "cacheLifetimeMs": 0,
+              "url": "https://tf-russia.ru/templates/mytemp1/fonts/Candara%20Bold.ttf",
+              "wastedBytes": 161317
+            },
+            {
+              "totalBytes": 159008,
+              "cacheLifetimeMs": 0,
+              "wastedBytes": 159008,
+              "url": "https://tf-russia.ru/templates/mytemp1/fonts/Candara.ttf"
+            },
+            {
+              "wastedBytes": 123637,
+              "url": "https://tf-russia.ru/images/RokBox/Lost-Light-15-Preview-00.jpg",
+              "totalBytes": 123637,
+              "cacheLifetimeMs": 0
+            },
+            {
+              "totalBytes": 106643,
+              "cacheLifetimeMs": 0,
+              "wastedBytes": 106643,
+              "url": "https://tf-russia.ru/plugins/system/rokbox/assets/js/rokbox.js"
+            },
+            {
+              "totalBytes": 96878,
+              "cacheLifetimeMs": 0,
+              "wastedBytes": 96878,
+              "url": "https://tf-russia.ru/media/jui/js/jquery.min.js?6e6c45fb6335c4fb987b7ac6f05e1971"
+            },
+            {
+              "wastedBytes": 84165,
+              "url": "https://tf-russia.ru/media/system/js/mootools-core.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "totalBytes": 84165,
+              "cacheLifetimeMs": 0
+            },
+            {
+              "totalBytes": 38634,
+              "cacheLifetimeMs": 0,
+              "wastedBytes": 38634,
+              "url": "https://tf-russia.ru/templates/mytemp1/fonts/bicubik_central_europe.ttf"
+            },
+            {
+              "wastedBytes": 31496,
+              "url": "https://tf-russia.ru/plugins/system/rokbox/assets/styles/rokbox.css",
+              "totalBytes": 31496,
+              "cacheLifetimeMs": 0
+            },
+            {
+              "cacheLifetimeMs": 0,
+              "totalBytes": 29397,
+              "url": "https://tf-russia.ru/media/jui/js/bootstrap.min.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "wastedBytes": 29397
+            },
+            {
+              "totalBytes": 28039,
+              "cacheLifetimeMs": 0,
+              "url": "https://tf-russia.ru/images/RokBox/IMGthumb/DOTM%20Leader%20Ironhide_10nthumb.jpg",
+              "wastedBytes": 28039
+            },
+            {
+              "url": "https://tf-russia.ru/templates/mytemp1/img/spark1.PNG",
+              "wastedBytes": 23081,
+              "totalBytes": 23081,
+              "cacheLifetimeMs": 0
+            },
+            {
+              "totalBytes": 22429,
+              "cacheLifetimeMs": 600000,
+              "wastedBytes": 20559.916666666664,
+              "url": "https://privacy-cs.mail.ru/static/sync-loader.js"
+            },
+            {
+              "url": "https://tf-russia.ru/templates/mytemp1/img/brushed_4X.png",
+              "wastedBytes": 18583,
+              "totalBytes": 18583,
+              "cacheLifetimeMs": 0
+            },
+            {
+              "totalBytes": 17752,
+              "cacheLifetimeMs": 0,
+              "wastedBytes": 17752,
+              "url": "https://tf-russia.ru/templates/mytemp1/CSS/layout.css"
+            },
+            {
+              "url": "https://tf-russia.ru/media/jui/js/jquery-migrate.min.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "wastedBytes": 10327,
+              "totalBytes": 10327,
+              "cacheLifetimeMs": 0
+            },
+            {
+              "totalBytes": 9078,
+              "cacheLifetimeMs": 0,
+              "wastedBytes": 9078,
+              "url": "https://tf-russia.ru/media/system/js/core.js?6e6c45fb6335c4fb987b7ac6f05e1971"
+            },
+            {
+              "url": "https://tf-russia.ru/templates/mytemp1/img/buttons.png",
+              "wastedBytes": 5458,
+              "totalBytes": 5458,
+              "cacheLifetimeMs": 0
+            },
+            {
+              "totalBytes": 4231,
+              "cacheLifetimeMs": 0,
+              "url": "https://tf-russia.ru/templates/mytemp1/img/twitter-icon-ready.PNG",
+              "wastedBytes": 4231
+            },
+            {
+              "url": "https://tf-russia.ru/templates/mytemp1/img/vkontakte-icon-ready.PNG",
+              "wastedBytes": 3956,
+              "totalBytes": 3956,
+              "cacheLifetimeMs": 0
+            },
+            {
+              "wastedBytes": 3381,
+              "url": "https://tf-russia.ru/templates/mytemp1/img/facebook-icon-ready.PNG",
+              "totalBytes": 3381,
+              "cacheLifetimeMs": 0
+            },
+            {
+              "url": "https://tf-russia.ru/media/system/js/caption.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "wastedBytes": 759,
+              "totalBytes": 759,
+              "cacheLifetimeMs": 0
+            },
+            {
+              "wastedBytes": 589,
+              "url": "https://tf-russia.ru/media/mod_languages/css/template.css?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "totalBytes": 589,
+              "cacheLifetimeMs": 0
+            },
+            {
+              "totalBytes": 361,
+              "cacheLifetimeMs": 0,
+              "wastedBytes": 361,
+              "url": "https://tf-russia.ru/media/system/images/arrow.png"
+            },
+            {
+              "totalBytes": 287,
+              "cacheLifetimeMs": 0,
+              "url": "https://tf-russia.ru/media/jui/js/jquery-noconflict.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "wastedBytes": 287
+            }
+          ],
+          "headings": [
+            {
+              "label": "Request",
+              "key": "url",
+              "valueType": "url"
+            },
+            {
+              "label": "Cache TTL",
+              "key": "cacheLifetimeMs",
+              "displayUnit": "duration",
+              "valueType": "ms"
+            },
+            {
+              "granularity": 1,
+              "key": "totalBytes",
+              "label": "Transfer Size",
+              "displayUnit": "kb",
+              "valueType": "bytes"
+            }
+          ],
+          "debugData": {
+            "wastedBytes": 11297921.916666666,
+            "type": "debugdata"
+          },
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "type": "table",
+          "skipSumming": [
+            "cacheLifetimeMs"
+          ]
+        }
+      },
+      "max-potential-fid": {
+        "id": "max-potential-fid",
+        "title": "Max Potential First Input Delay",
+        "description": "The maximum potential First Input Delay that your users could experience is the duration of the longest task. [Learn more about the Maximum Potential First Input Delay metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-max-potential-fid/).",
+        "score": 0.97,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "90 ms",
+        "numericValue": 93,
+        "numericUnit": "millisecond"
+      },
+      "speed-index": {
+        "id": "speed-index",
+        "title": "Speed Index",
+        "description": "Speed Index shows how quickly the contents of a page are visibly populated. [Learn more about the Speed Index metric](https://developer.chrome.com/docs/lighthouse/performance/speed-index/).",
+        "score": 0.38,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "6.6 s",
+        "numericValue": 6592.336654842734,
+        "numericUnit": "millisecond"
+      },
+      "first-contentful-paint": {
+        "id": "first-contentful-paint",
+        "title": "First Contentful Paint",
+        "description": "First Contentful Paint marks the time at which the first text or image is painted. [Learn more about the First Contentful Paint metric](https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/).",
+        "score": 0.02,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "6.6 s",
+        "numericValue": 6592.336654842734,
+        "numericUnit": "millisecond"
+      },
+      "total-byte-weight": {
+        "id": "total-byte-weight",
+        "title": "Avoid enormous network payloads",
+        "description": "Large network payloads cost users real money and are highly correlated with long load times. [Learn how to reduce payload sizes](https://developer.chrome.com/docs/lighthouse/performance/total-byte-weight/).",
+        "score": 0.5,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Total size was 12,251 KiB",
+        "details": {
+          "type": "table",
+          "headings": [
+            {
+              "key": "url",
+              "label": "URL",
+              "valueType": "url"
+            },
+            {
+              "key": "totalBytes",
+              "label": "Transfer Size",
+              "valueType": "bytes"
+            }
+          ],
+          "items": [
+            {
+              "totalBytes": 6453057,
+              "url": "https://tf-russia.ru/images/RokBox/bee.png"
+            },
+            {
+              "totalBytes": 1231305,
+              "url": "https://tf-russia.ru/images/RokBox/26-Studio-Series-Group-Shot.jpg"
+            },
+            {
+              "totalBytes": 956211,
+              "url": "https://tf-russia.ru/templates/mytemp1/img/Background900.png"
+            },
+            {
+              "totalBytes": 673339,
+              "url": "https://tf-russia.ru/images/RokBox/Studio-Grimlock-4.jpg"
+            },
+            {
+              "url": "https://news.tfw2005.com/wp-content/uploads/sites/10/2018/03/IDW-Unicron-By-Alex-Milne.jpg",
+              "totalBytes": 412718
+            },
+            {
+              "totalBytes": 363324,
+              "url": "https://tf-russia.ru/templates/mytemp1/img/Hawk900.png"
+            },
+            {
+              "totalBytes": 313908,
+              "url": "https://news.tfw2005.com/wp-content/uploads/sites/10/2018/02/TFW2005-Hasbro-Toy-Fair-2018-11-1.jpg"
+            },
+            {
+              "totalBytes": 246265,
+              "url": "https://news.tfw2005.com/wp-content/uploads/sites/10/2018/02/TF_LostLight_14-pr.jpeg"
+            },
+            {
+              "totalBytes": 237098,
+              "url": "https://tf-russia.ru/media/system/js/mootools-more.js?6e6c45fb6335c4fb987b7ac6f05e1971"
+            },
+            {
+              "totalBytes": 226289,
+              "url": "https://tf-russia.ru/templates/mytemp1/img/steel.jpg"
+            }
+          ],
+          "sortedBy": [
+            "totalBytes"
+          ]
+        },
+        "numericValue": 12544578,
+        "numericUnit": "byte"
+      },
+      "total-blocking-time": {
+        "id": "total-blocking-time",
+        "title": "Total Blocking Time",
+        "description": "Sum of all time periods between FCP and Time to Interactive, when task length exceeded 50ms, expressed in milliseconds. [Learn more about the Total Blocking Time metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/).",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "40 ms",
+        "numericValue": 43,
+        "numericUnit": "millisecond"
+      },
+      "document-latency-insight": {
+        "id": "document-latency-insight",
+        "title": "Document request latency",
+        "description": "Your first network request is the most important. [Reduce its latency](https://developer.chrome.com/docs/performance/insights/document-latency) by avoiding redirects, ensuring a fast server response, and enabling text compression.",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "items": {
+            "serverResponseIsFast": {
+              "label": "Server responds quickly (observed 23 ms)",
+              "value": true
+            },
+            "noRedirects": {
+              "label": "Avoids redirects",
+              "value": true
+            },
+            "usesCompression": {
+              "value": true,
+              "label": "Applies text compression"
+            }
+          },
+          "debugData": {
+            "wastedBytes": 0,
+            "serverResponseTime": 23,
+            "type": "debugdata",
+            "uncompressedResponseBytes": 0,
+            "redirectDuration": 0
+          },
+          "type": "checklist"
+        }
+      },
+      "third-parties-insight": {
+        "id": "third-parties-insight",
+        "title": "3rd parties",
+        "description": "3rd party code can significantly impact load performance. [Reduce and defer loading of 3rd party code](https://developer.chrome.com/docs/performance/insights/third-parties) to prioritize your page's content.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "isEntityGrouped": true,
+          "items": [
+            {
+              "mainThreadTime": 46.97600066661835,
+              "transferSize": 48232,
+              "entity": "mail.ru",
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "transferSize": 20600,
+                    "url": "https://top-fwz1.mail.ru/js/code.js",
+                    "mainThreadTime": 25.284000277519226
+                  },
+                  {
+                    "mainThreadTime": 20.086000204086304,
+                    "url": "https://privacy-cs.mail.ru/static/sync-loader.js",
+                    "transferSize": 22429
+                  },
+                  {
+                    "mainThreadTime": 1.6060001850128174,
+                    "transferSize": 2584,
+                    "url": "https://top-fwz1.mail.ru/js/dyn-goal-config.js?ids=2625710"
+                  },
+                  {
+                    "mainThreadTime": 0,
+                    "url": "https://privacy-cs.mail.ru/fp/?id=ricd9ZJH2YqQJe2XgTZDK",
+                    "transferSize": 917
+                  },
+                  {
+                    "mainThreadTime": 0,
+                    "url": "https://top-fwz1.mail.ru/counter?_=0.021504989587569523;id=2625710;u=https%3A%2F%2Ftf-russia.ru%2F;title=TF-RUSSIA%20-%20%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%BE%D1%8F%D0%B7%D1%8B%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%BE%D1%80%D1%82%D0%B0%D0%BB%20%D0%BE%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D1%84%D0%BE%D1%80%D0%BC%D0%B5%D1%80%D0%B0%D1%85!;s=412*823;vp=412*823;touch=1;hds=1.75;sid=5e7b41725d3e548d;ver=60.6.0;tz=420%2FAmerica%2FLos_Angeles;st=1783790451125;ct=389/397/397//321;rt=321/55/0/0/0/321/321/321/321/321/321/321/376/376;gl=u;ni=0//4g/0/0/;lvid=1783790451197%3A1783790451206%3A1%3A331b9d91e34e1738948be2b4cbb92027;opts=cs%3D48997-48997-49297;visible=true;js=13",
+                    "transferSize": 851
+                  },
+                  {
+                    "transferSize": 851,
+                    "url": "https://top-fwz1.mail.ru/tracker?_=0.4203217250943311;id=2625710;u=https%3A%2F%2Ftf-russia.ru%2F;title=TF-RUSSIA%20-%20%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%BE%D1%8F%D0%B7%D1%8B%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%BE%D1%80%D1%82%D0%B0%D0%BB%20%D0%BE%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D1%84%D0%BE%D1%80%D0%BC%D0%B5%D1%80%D0%B0%D1%85!;s=412*823;vp=412*823;touch=1;hds=1.75;sid=5e7b41725d3e548d;ver=60.6.0;tz=420%2FAmerica%2FLos_Angeles;st=1783790451125;nt=0/0/1783790450801/////0/0/0/0/0//0/149/149/154/324/325/369/498/498/499;ct=389/397/397/407/321;rt=321/55/0/0/0/321/321/321/321/321/321/321/376/376;gl=u;ni=0//4g/0/0/;lvid=1783790451197%3A1783790451301%3A2%3A331b9d91e34e1738948be2b4cbb92027;opts=cs%3D48997-48997-49297;visible=true;js=13;e=RT%2Fload;et=1783790451300",
+                    "mainThreadTime": 0
+                  }
+                ]
+              }
+            },
+            {
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "mainThreadTime": 0,
+                    "url": "https://news.tfw2005.com/wp-content/uploads/sites/10/2018/03/IDW-Unicron-By-Alex-Milne.jpg",
+                    "transferSize": 412718
+                  },
+                  {
+                    "transferSize": 313908,
+                    "url": "https://news.tfw2005.com/wp-content/uploads/sites/10/2018/02/TFW2005-Hasbro-Toy-Fair-2018-11-1.jpg",
+                    "mainThreadTime": 0
+                  },
+                  {
+                    "mainThreadTime": 0,
+                    "url": "https://news.tfw2005.com/wp-content/uploads/sites/10/2018/02/TF_LostLight_14-pr.jpeg",
+                    "transferSize": 246265
+                  },
+                  {
+                    "mainThreadTime": 0,
+                    "transferSize": 150650,
+                    "url": "https://news.tfw2005.com/wp-content/uploads/sites/10/2018/03/04-Studio-Series-Voyager-Megatron-In-Hand-Images.jpg"
+                  },
+                  {
+                    "transferSize": 83045,
+                    "url": "https://news.tfw2005.com/wp-content/uploads/sites/10/2018/02/Studio-Series-Grimlock.jpg",
+                    "mainThreadTime": 0
+                  }
+                ]
+              },
+              "entity": "tfw2005.com",
+              "mainThreadTime": 0,
+              "transferSize": 1206586
+            }
+          ],
+          "headings": [
+            {
+              "label": "3rd party",
+              "key": "entity",
+              "subItemsHeading": {
+                "valueType": "url",
+                "key": "url"
+              },
+              "valueType": "text"
+            },
+            {
+              "valueType": "bytes",
+              "key": "transferSize",
+              "label": "Transfer size",
+              "granularity": 1,
+              "subItemsHeading": {
+                "key": "transferSize"
+              }
+            },
+            {
+              "subItemsHeading": {
+                "key": "mainThreadTime"
+              },
+              "granularity": 1,
+              "key": "mainThreadTime",
+              "label": "Main thread time",
+              "valueType": "ms"
+            }
+          ],
+          "type": "table"
+        }
+      },
+      "unsized-images": {
+        "id": "unsized-images",
+        "title": "Image elements do not have explicit `width` and `height`",
+        "description": "Set an explicit width and height on image elements to reduce layout shifts and improve CLS. [Learn how to set image dimensions](https://web.dev/articles/optimize-cls#images_without_dimensions)",
+        "score": 0.5,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "CLS": 0
+        },
+        "details": {
+          "type": "table",
+          "items": [
+            {
+              "node": {
+                "lhId": "1-14-IMG",
+                "nodeLabel": "div.leading-5 > div.material > a.imgart > img",
+                "snippet": "<img src=\"/images/RokBox/26-Studio-Series-Group-Shot.jpg\" alt=\"\" width=\"250px\">",
+                "type": "node",
+                "path": "1,HTML,1,BODY,4,DIV,2,DIV,1,DIV,0,DIV,2,DIV,0,DIV,1,DIV,5,DIV,1,DIV,0,A,0,IMG",
+                "boundingRect": {
+                  "width": 151,
+                  "height": 113,
+                  "bottom": 3811,
+                  "left": 226,
+                  "right": 376,
+                  "top": 3698
+                },
+                "selector": "div.leading-5 > div.material > a.imgart > img"
+              },
+              "url": "https://tf-russia.ru/images/RokBox/26-Studio-Series-Group-Shot.jpg"
+            },
+            {
+              "node": {
+                "nodeLabel": "div.leading-2 > div.material > a.imgart > img",
+                "snippet": "<img src=\"/images/RokBox/bee.png\" alt=\"\" height=\"250px\">",
+                "lhId": "1-11-IMG",
+                "selector": "div.leading-2 > div.material > a.imgart > img",
+                "boundingRect": {
+                  "right": 376,
+                  "top": 1708,
+                  "bottom": 1808,
+                  "height": 100,
+                  "width": 151,
+                  "left": 226
+                },
+                "path": "1,HTML,1,BODY,4,DIV,2,DIV,1,DIV,0,DIV,2,DIV,0,DIV,1,DIV,2,DIV,1,DIV,0,A,0,IMG",
+                "type": "node"
+              },
+              "url": "https://tf-russia.ru/images/RokBox/bee.png"
+            },
+            {
+              "node": {
+                "lhId": "1-12-IMG",
+                "nodeLabel": "div.leading-3 > div.material > a.imgart > img",
+                "snippet": "<img src=\"/images/RokBox/Studio-Grimlock-4.jpg\" alt=\"\" height=\"250px\">",
+                "selector": "div.leading-3 > div.material > a.imgart > img",
+                "path": "1,HTML,1,BODY,4,DIV,2,DIV,1,DIV,0,DIV,2,DIV,0,DIV,1,DIV,3,DIV,1,DIV,0,A,0,IMG",
+                "boundingRect": {
+                  "bottom": 2457,
+                  "height": 226,
+                  "width": 151,
+                  "left": 226,
+                  "right": 376,
+                  "top": 2231
+                },
+                "type": "node"
+              },
+              "url": "https://tf-russia.ru/images/RokBox/Studio-Grimlock-4.jpg"
+            },
+            {
+              "node": {
+                "lhId": "1-10-IMG",
+                "nodeLabel": "div.leading-1 > div.material > a.imgart > img",
+                "snippet": "<img src=\"https://news.tfw2005.com/wp-content/uploads/sites/10/2018/03/IDW-Unicron-B…\" alt=\"\" height=\"250px\">",
+                "selector": "div.leading-1 > div.material > a.imgart > img",
+                "type": "node",
+                "path": "1,HTML,1,BODY,4,DIV,2,DIV,1,DIV,0,DIV,2,DIV,0,DIV,1,DIV,1,DIV,1,DIV,0,A,0,IMG",
+                "boundingRect": {
+                  "left": 226,
+                  "height": 115,
+                  "bottom": 1176,
+                  "width": 151,
+                  "top": 1061,
+                  "right": 376
+                }
+              },
+              "url": "https://news.tfw2005.com/wp-content/uploads/sites/10/2018/03/IDW-Unicron-By-Alex-Milne.jpg"
+            },
+            {
+              "node": {
+                "selector": "div.leading-8 > div.material > a.imgart > img",
+                "type": "node",
+                "boundingRect": {
+                  "width": 151,
+                  "bottom": 5705,
+                  "height": 85,
+                  "left": 226,
+                  "right": 376,
+                  "top": 5621
+                },
+                "path": "1,HTML,1,BODY,4,DIV,2,DIV,1,DIV,0,DIV,2,DIV,0,DIV,1,DIV,8,DIV,1,DIV,0,A,0,IMG",
+                "lhId": "1-17-IMG",
+                "nodeLabel": "div.leading-8 > div.material > a.imgart > img",
+                "snippet": "<img src=\"https://news.tfw2005.com/wp-content/uploads/sites/10/2018/02/TFW2005-Hasbr…\" alt=\"\" width=\"250px\">"
+              },
+              "url": "https://news.tfw2005.com/wp-content/uploads/sites/10/2018/02/TFW2005-Hasbro-Toy-Fair-2018-11-1.jpg"
+            },
+            {
+              "node": {
+                "type": "node",
+                "boundingRect": {
+                  "top": 2986,
+                  "right": 376,
+                  "left": 226,
+                  "width": 151,
+                  "bottom": 3247,
+                  "height": 262
+                },
+                "path": "1,HTML,1,BODY,4,DIV,2,DIV,1,DIV,0,DIV,2,DIV,0,DIV,1,DIV,4,DIV,1,DIV,0,A,0,IMG",
+                "selector": "div.leading-4 > div.material > a.imgart > img",
+                "snippet": "<img src=\"/images/RokBox/Requiem-of-The-Wreckers.jpg\" alt=\"\" height=\"250px\">",
+                "lhId": "1-13-IMG",
+                "nodeLabel": "div.leading-4 > div.material > a.imgart > img"
+              },
+              "url": "https://tf-russia.ru/images/RokBox/Requiem-of-The-Wreckers.jpg"
+            },
+            {
+              "node": {
+                "nodeLabel": "div.leading-9 > div.material > a.imgart > img",
+                "snippet": "<img src=\"https://news.tfw2005.com/wp-content/uploads/sites/10/2018/02/TF_LostLight_…\" alt=\"\" height=\"250px\">",
+                "lhId": "1-18-IMG",
+                "selector": "div.leading-9 > div.material > a.imgart > img",
+                "type": "node",
+                "boundingRect": {
+                  "width": 151,
+                  "bottom": 6938,
+                  "height": 232,
+                  "left": 226,
+                  "right": 376,
+                  "top": 6707
+                },
+                "path": "1,HTML,1,BODY,4,DIV,2,DIV,1,DIV,0,DIV,2,DIV,0,DIV,1,DIV,9,DIV,1,DIV,0,A,0,IMG"
+              },
+              "url": "https://news.tfw2005.com/wp-content/uploads/sites/10/2018/02/TF_LostLight_14-pr.jpeg"
+            },
+            {
+              "node": {
+                "boundingRect": {
+                  "left": 226,
+                  "height": 226,
+                  "bottom": 638,
+                  "width": 151,
+                  "top": 412,
+                  "right": 376
+                },
+                "path": "1,HTML,1,BODY,4,DIV,2,DIV,1,DIV,0,DIV,2,DIV,0,DIV,1,DIV,0,DIV,1,DIV,0,A,0,IMG",
+                "type": "node",
+                "selector": "div.leading-0 > div.material > a.imgart > img",
+                "lhId": "1-9-IMG",
+                "nodeLabel": "div.leading-0 > div.material > a.imgart > img",
+                "snippet": "<img src=\"https://news.tfw2005.com/wp-content/uploads/sites/10/2018/03/04-Studio-Ser…\" alt=\"\" height=\"250px\">"
+              },
+              "url": "https://news.tfw2005.com/wp-content/uploads/sites/10/2018/03/04-Studio-Series-Voyager-Megatron-In-Hand-Images.jpg"
+            },
+            {
+              "node": {
+                "selector": "div.leading-7 > div.material > a.imgart > img",
+                "type": "node",
+                "path": "1,HTML,1,BODY,4,DIV,2,DIV,1,DIV,0,DIV,2,DIV,0,DIV,1,DIV,7,DIV,1,DIV,0,A,0,IMG",
+                "boundingRect": {
+                  "top": 4974,
+                  "right": 376,
+                  "left": 226,
+                  "width": 151,
+                  "height": 100,
+                  "bottom": 5074
+                },
+                "lhId": "1-16-IMG",
+                "nodeLabel": "div.leading-7 > div.material > a.imgart > img",
+                "snippet": "<img src=\"https://news.tfw2005.com/wp-content/uploads/sites/10/2018/02/Studio-Series…\" alt=\"\" height=\"250px\">"
+              },
+              "url": "https://news.tfw2005.com/wp-content/uploads/sites/10/2018/02/Studio-Series-Grimlock.jpg"
+            },
+            {
+              "node": {
+                "selector": "div.leading-6 > div.material > a.imgart > img",
+                "boundingRect": {
+                  "top": 4263,
+                  "right": 376,
+                  "left": 226,
+                  "bottom": 4494,
+                  "height": 232,
+                  "width": 151
+                },
+                "path": "1,HTML,1,BODY,4,DIV,2,DIV,1,DIV,0,DIV,2,DIV,0,DIV,1,DIV,6,DIV,1,DIV,0,A,0,IMG",
+                "type": "node",
+                "nodeLabel": "div.leading-6 > div.material > a.imgart > img",
+                "snippet": "<img src=\"/images/RokBox/Lost-Light-15-Preview-00.jpg\" alt=\"\" height=\"250px\">",
+                "lhId": "1-15-IMG"
+              },
+              "url": "https://tf-russia.ru/images/RokBox/Lost-Light-15-Preview-00.jpg"
+            },
+            {
+              "node": {
+                "selector": "body > div.pagewr > div.heading > img.background",
+                "type": "node",
+                "boundingRect": {
+                  "width": 412,
+                  "bottom": 164,
+                  "height": 139,
+                  "left": 0,
+                  "right": 412,
+                  "top": 25
+                },
+                "path": "1,HTML,1,BODY,4,DIV,1,DIV,1,IMG",
+                "lhId": "1-1-IMG",
+                "nodeLabel": "body > div.pagewr > div.heading > img.background",
+                "snippet": "<img src=\"/templates/mytemp1/img/Hawk900.png\" class=\"background\">"
+              },
+              "url": "https://tf-russia.ru/templates/mytemp1/img/Hawk900.png"
+            },
+            {
+              "url": "https://tf-russia.ru/templates/mytemp1/img/twitter-icon-ready.PNG",
+              "node": {
+                "nodeLabel": "Twitter",
+                "snippet": "<img src=\"/templates/mytemp1/img/twitter-icon-ready.PNG\" alt=\"Twitter\" width=\"25px\">",
+                "lhId": "1-6-IMG",
+                "type": "node",
+                "boundingRect": {
+                  "left": 8,
+                  "height": 25,
+                  "bottom": 332,
+                  "width": 25,
+                  "top": 307,
+                  "right": 33
+                },
+                "path": "1,HTML,1,BODY,4,DIV,2,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,DIV,1,P,0,A,0,IMG",
+                "selector": "div.custom > p > a.socialicons > img"
+              }
+            },
+            {
+              "node": {
+                "lhId": "1-8-IMG",
+                "nodeLabel": "Facebook",
+                "snippet": "<img src=\"/templates/mytemp1/img/facebook-icon-ready.PNG\" alt=\"Facebook\" width=\"25px\">",
+                "boundingRect": {
+                  "left": 65,
+                  "width": 25,
+                  "bottom": 333,
+                  "height": 26,
+                  "top": 307,
+                  "right": 90
+                },
+                "path": "1,HTML,1,BODY,4,DIV,2,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,DIV,3,P,0,A,0,IMG",
+                "type": "node",
+                "selector": "div.custom > p > a.socialicons > img"
+              },
+              "url": "https://tf-russia.ru/templates/mytemp1/img/facebook-icon-ready.PNG"
+            },
+            {
+              "node": {
+                "nodeLabel": "Vkontakte",
+                "snippet": "<img src=\"/templates/mytemp1/img/vkontakte-icon-ready.PNG\" alt=\"Vkontakte\" width=\"25px\">",
+                "lhId": "1-7-IMG",
+                "selector": "div.custom > p > a.socialicons > img",
+                "type": "node",
+                "boundingRect": {
+                  "left": 36,
+                  "height": 25,
+                  "bottom": 332,
+                  "width": 25,
+                  "top": 307,
+                  "right": 61
+                },
+                "path": "1,HTML,1,BODY,4,DIV,2,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,DIV,2,P,0,A,0,IMG"
+              },
+              "url": "https://tf-russia.ru/templates/mytemp1/img/vkontakte-icon-ready.PNG"
+            },
+            {
+              "node": {
+                "type": "node",
+                "boundingRect": {
+                  "top": 265,
+                  "right": 152,
+                  "left": 143,
+                  "bottom": 274,
+                  "height": 9,
+                  "width": 9
+                },
+                "path": "1,HTML,1,BODY,4,DIV,2,DIV,1,DIV,0,DIV,0,DIV,2,DIV,0,DIV,0,UL,1,LI,1,SPAN,0,IMG",
+                "selector": "ul.breadcrumb > li > span.divider > img",
+                "nodeLabel": "ul.breadcrumb > li > span.divider > img",
+                "snippet": "<img src=\"/media/system/images/arrow.png\" alt=\"\">",
+                "lhId": "1-5-IMG"
+              },
+              "url": "https://tf-russia.ru/media/system/images/arrow.png"
+            }
+          ],
+          "headings": [
+            {
+              "valueType": "node",
+              "key": "node"
+            },
+            {
+              "valueType": "url",
+              "label": "URL",
+              "key": "url"
+            }
+          ]
+        }
+      },
+      "network-requests": {
+        "id": "network-requests",
+        "title": "Network Requests",
+        "description": "Lists the network requests that were made during page load.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "items": [
+            {
+              "url": "https://tf-russia.ru/",
+              "mimeType": "text/html",
+              "protocol": "h2",
+              "resourceType": "Document",
+              "transferSize": 11953,
+              "resourceSize": 42522,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/plugins/system/rokbox/assets/styles/rokbox.css",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 31496,
+              "resourceSize": 31239,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/media/mod_languages/css/template.css?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 589,
+              "resourceSize": 335,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/media/jui/js/jquery.min.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 96878,
+              "resourceSize": 96606,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/media/jui/js/jquery-noconflict.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 287,
+              "resourceSize": 21,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/media/jui/js/jquery-migrate.min.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 10327,
+              "resourceSize": 10056,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/media/system/js/caption.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 759,
+              "resourceSize": 491,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/media/system/js/mootools-core.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 84165,
+              "resourceSize": 83893,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/media/system/js/core.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 9078,
+              "resourceSize": 8808,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/media/jui/js/bootstrap.min.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 29397,
+              "resourceSize": 29126,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/media/system/js/mootools-more.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 237098,
+              "resourceSize": 236825,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/plugins/system/rokbox/assets/js/rokbox.js",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 106643,
+              "resourceSize": 106370,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/templates/mytemp1/CSS/layout.css",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 17752,
+              "resourceSize": 17495,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/templates/mytemp1/img/spark1.PNG",
+              "mimeType": "image/png",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 23081,
+              "resourceSize": 22823,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/templates/mytemp1/img/Hawk900.png",
+              "mimeType": "image/png",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 363324,
+              "resourceSize": 363064,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/templates/mytemp1/img/twitter-icon-ready.PNG",
+              "mimeType": "image/png",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 4231,
+              "resourceSize": 3975,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/templates/mytemp1/img/vkontakte-icon-ready.PNG",
+              "mimeType": "image/png",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 3956,
+              "resourceSize": 3700,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/templates/mytemp1/img/facebook-icon-ready.PNG",
+              "mimeType": "image/png",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 3381,
+              "resourceSize": 3125,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/media/system/images/arrow.png",
+              "mimeType": "image/png",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 361,
+              "resourceSize": 107,
+              "statusCode": 200
+            },
+            {
+              "url": "https://news.tfw2005.com/wp-content/uploads/sites/10/2018/03/04-Studio-Series-Voyager-Megatron-In-Hand-Images.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 150650,
+              "resourceSize": 149919,
+              "statusCode": 200
+            },
+            {
+              "url": "https://news.tfw2005.com/wp-content/uploads/sites/10/2018/03/IDW-Unicron-By-Alex-Milne.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 412718,
+              "resourceSize": 411981,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/images/RokBox/bee.png",
+              "mimeType": "image/png",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 6453057,
+              "resourceSize": 6452795,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/images/RokBox/Studio-Grimlock-4.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 673339,
+              "resourceSize": 673078,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/images/RokBox/Requiem-of-The-Wreckers.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 179682,
+              "resourceSize": 179421,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/images/RokBox/26-Studio-Series-Group-Shot.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 1231305,
+              "resourceSize": 1231042,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/images/RokBox/Lost-Light-15-Preview-00.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 123637,
+              "resourceSize": 123376,
+              "statusCode": 200
+            },
+            {
+              "url": "https://news.tfw2005.com/wp-content/uploads/sites/10/2018/02/Studio-Series-Grimlock.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 83045,
+              "resourceSize": 82319,
+              "statusCode": 200
+            },
+            {
+              "url": "https://news.tfw2005.com/wp-content/uploads/sites/10/2018/02/TFW2005-Hasbro-Toy-Fair-2018-11-1.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 313908,
+              "resourceSize": 313175,
+              "statusCode": 200
+            },
+            {
+              "url": "https://news.tfw2005.com/wp-content/uploads/sites/10/2018/02/TF_LostLight_14-pr.jpeg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 246265,
+              "resourceSize": 245530,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/images/RokBox/IMGthumb/DOTM%20Leader%20Ironhide_10nthumb.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 28039,
+              "resourceSize": 27780,
+              "statusCode": 200
+            },
+            {
+              "url": "https://top-fwz1.mail.ru/js/code.js",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 20600,
+              "resourceSize": 48997,
+              "statusCode": 200
+            },
+            {
+              "url": "http://counter.rambler.ru/top100.jcn?3088672",
+              "resourceType": "Script",
+              "transferSize": 0,
+              "resourceSize": 0,
+              "statusCode": -1
+            },
+            {
+              "url": "https://tf-russia.ru/templates/mytemp1/img/Background900.png",
+              "mimeType": "image/png",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 956211,
+              "resourceSize": 955951,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/templates/mytemp1/img/buttons.png",
+              "mimeType": "image/png",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 5458,
+              "resourceSize": 5201,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/templates/mytemp1/img/steel.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 226289,
+              "resourceSize": 226028,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/templates/mytemp1/img/brushed_4X.png",
+              "mimeType": "image/png",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 18583,
+              "resourceSize": 18325,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/templates/mytemp1/fonts/Candara.ttf",
+              "mimeType": "font/ttf",
+              "protocol": "h2",
+              "resourceType": "Font",
+              "transferSize": 159008,
+              "resourceSize": 158744,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/templates/mytemp1/fonts/bicubik_central_europe.ttf",
+              "mimeType": "font/ttf",
+              "protocol": "h2",
+              "resourceType": "Font",
+              "transferSize": 38634,
+              "resourceSize": 38372,
+              "statusCode": 200
+            },
+            {
+              "url": "https://tf-russia.ru/templates/mytemp1/fonts/Candara%20Bold.ttf",
+              "mimeType": "font/ttf",
+              "protocol": "h2",
+              "resourceType": "Font",
+              "transferSize": 161317,
+              "resourceSize": 161053,
+              "statusCode": 200
+            },
+            {
+              "url": "https://privacy-cs.mail.ru/static/sync-loader.js",
+              "mimeType": "application/javascript",
+              "protocol": "http/1.1",
+              "resourceType": "Script",
+              "transferSize": 22429,
+              "resourceSize": 85274,
+              "statusCode": 200
+            },
+            {
+              "url": "https://top-fwz1.mail.ru/js/dyn-goal-config.js?ids=2625710",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 2584,
+              "resourceSize": 3573,
+              "statusCode": 200
+            },
+            {
+              "url": "https://top-fwz1.mail.ru/counter?_=0.021504989587569523;id=2625710;u=https%3A%2F%2Ftf-russia.ru%2F;title=TF-RUSSIA%20-%20%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%BE%D1%8F%D0%B7%D1%8B%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%BE%D1%80%D1%82%D0%B0%D0%BB%20%D0%BE%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D1%84%D0%BE%D1%80%D0%BC%D0%B5%D1%80%D0%B0%D1%85!;s=412*823;vp=412*823;touch=1;hds=1.75;sid=5e7b41725d3e548d;ver=60.6.0;tz=420%2FAmerica%2FLos_Angeles;st=1783790451125;ct=389/397/397//321;rt=321/55/0/0/0/321/321/321/321/321/321/321/376/376;gl=u;ni=0//4g/0/0/;lvid=1783790451197%3A1783790451206%3A1%3A331b9d91e34e1738948be2b4cbb92027;opts=cs%3D48997-48997-49297;visible=true;js=13",
+              "mimeType": "image/gif",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 851,
+              "resourceSize": 43,
+              "statusCode": 200
+            },
+            {
+              "url": "https://top-fwz1.mail.ru/tracker?_=0.4203217250943311;id=2625710;u=https%3A%2F%2Ftf-russia.ru%2F;title=TF-RUSSIA%20-%20%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%BE%D1%8F%D0%B7%D1%8B%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%BE%D1%80%D1%82%D0%B0%D0%BB%20%D0%BE%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D1%84%D0%BE%D1%80%D0%BC%D0%B5%D1%80%D0%B0%D1%85!;s=412*823;vp=412*823;touch=1;hds=1.75;sid=5e7b41725d3e548d;ver=60.6.0;tz=420%2FAmerica%2FLos_Angeles;st=1783790451125;nt=0/0/1783790450801/////0/0/0/0/0//0/149/149/154/324/325/369/498/498/499;ct=389/397/397/407/321;rt=321/55/0/0/0/321/321/321/321/321/321/321/376/376;gl=u;ni=0//4g/0/0/;lvid=1783790451197%3A1783790451301%3A2%3A331b9d91e34e1738948be2b4cbb92027;opts=cs%3D48997-48997-49297;visible=true;js=13;e=RT%2Fload;et=1783790451300",
+              "mimeType": "image/gif",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 851,
+              "resourceSize": 43,
+              "statusCode": 200
+            },
+            {
+              "url": "https://privacy-cs.mail.ru/fp/?id=ricd9ZJH2YqQJe2XgTZDK",
+              "mimeType": "application/octet-stream",
+              "protocol": "http/1.1",
+              "resourceType": "Fetch",
+              "transferSize": 458,
+              "resourceSize": 0,
+              "statusCode": 200
+            },
+            {
+              "url": "https://privacy-cs.mail.ru/fp/?id=ricd9ZJH2YqQJe2XgTZDK",
+              "mimeType": "application/octet-stream",
+              "protocol": "http/1.1",
+              "resourceType": "Preflight",
+              "transferSize": 445,
+              "resourceSize": 0,
+              "statusCode": 200
+            },
+            {
+              "url": "https://privacy-cs.mail.ru/fp/?id=ricd9ZJH2YqQJe2XgTZDK",
+              "mimeType": "application/octet-stream",
+              "protocol": "http/1.1",
+              "resourceType": "Fetch",
+              "transferSize": 459,
+              "resourceSize": 0,
+              "statusCode": 200
+            }
+          ],
+          "headings": [
+            {
+              "valueType": "url",
+              "label": "URL",
+              "key": "url"
+            },
+            {
+              "label": "Protocol",
+              "key": "protocol",
+              "valueType": "text"
+            },
+            {
+              "valueType": "ms",
+              "granularity": 1,
+              "key": "networkRequestTime",
+              "label": "Network Request Time"
+            },
+            {
+              "key": "networkEndTime",
+              "label": "Network End Time",
+              "granularity": 1,
+              "valueType": "ms"
+            },
+            {
+              "displayUnit": "kb",
+              "valueType": "bytes",
+              "key": "transferSize",
+              "label": "Transfer Size",
+              "granularity": 1
+            },
+            {
+              "granularity": 1,
+              "displayUnit": "kb",
+              "valueType": "bytes",
+              "label": "Resource Size",
+              "key": "resourceSize"
+            },
+            {
+              "label": "Status Code",
+              "key": "statusCode",
+              "valueType": "text"
+            },
+            {
+              "valueType": "text",
+              "label": "MIME Type",
+              "key": "mimeType"
+            },
+            {
+              "valueType": "text",
+              "label": "Resource Type",
+              "key": "resourceType"
+            }
+          ],
+          "debugData": {
+            "initiators": [
+              {
+                "columnNumber": 97,
+                "lineNumber": 13,
+                "type": "parser",
+                "url": "https://tf-russia.ru/"
+              },
+              {
+                "url": "https://tf-russia.ru/",
+                "lineNumber": 14,
+                "type": "parser",
+                "columnNumber": 120
+              },
+              {
+                "lineNumber": 19,
+                "type": "parser",
+                "url": "https://tf-russia.ru/",
+                "columnNumber": 99
+              },
+              {
+                "lineNumber": 20,
+                "type": "parser",
+                "url": "https://tf-russia.ru/",
+                "columnNumber": 106
+              },
+              {
+                "columnNumber": 107,
+                "url": "https://tf-russia.ru/",
+                "lineNumber": 21,
+                "type": "parser"
+              },
+              {
+                "url": "https://tf-russia.ru/",
+                "type": "parser",
+                "lineNumber": 22,
+                "columnNumber": 99
+              },
+              {
+                "columnNumber": 105,
+                "url": "https://tf-russia.ru/",
+                "lineNumber": 23,
+                "type": "parser"
+              },
+              {
+                "type": "parser",
+                "lineNumber": 24,
+                "url": "https://tf-russia.ru/",
+                "columnNumber": 96
+              },
+              {
+                "columnNumber": 102,
+                "url": "https://tf-russia.ru/",
+                "lineNumber": 25,
+                "type": "parser"
+              },
+              {
+                "type": "parser",
+                "lineNumber": 26,
+                "url": "https://tf-russia.ru/",
+                "columnNumber": 105
+              },
+              {
+                "type": "parser",
+                "lineNumber": 27,
+                "url": "https://tf-russia.ru/",
+                "columnNumber": 81
+              },
+              {
+                "columnNumber": 65,
+                "type": "parser",
+                "lineNumber": 36,
+                "url": "https://tf-russia.ru/"
+              },
+              {
+                "url": "https://tf-russia.ru/",
+                "lineNumber": 64,
+                "type": "parser",
+                "columnNumber": 83
+              },
+              {
+                "url": "https://tf-russia.ru/",
+                "lineNumber": 64,
+                "type": "parser",
+                "columnNumber": 148
+              },
+              {
+                "columnNumber": 149,
+                "type": "parser",
+                "lineNumber": 80,
+                "url": "https://tf-russia.ru/"
+              },
+              {
+                "url": "https://tf-russia.ru/",
+                "lineNumber": 81,
+                "type": "parser",
+                "columnNumber": 153
+              },
+              {
+                "url": "https://tf-russia.ru/",
+                "type": "parser",
+                "lineNumber": 82,
+                "columnNumber": 188
+              },
+              {
+                "columnNumber": 58,
+                "lineNumber": 120,
+                "type": "parser",
+                "url": "https://tf-russia.ru/"
+              },
+              {
+                "lineNumber": 180,
+                "type": "parser",
+                "url": "https://tf-russia.ru/",
+                "columnNumber": 323
+              },
+              {
+                "lineNumber": 237,
+                "type": "parser",
+                "url": "https://tf-russia.ru/",
+                "columnNumber": 277
+              },
+              {
+                "columnNumber": 143,
+                "url": "https://tf-russia.ru/",
+                "lineNumber": 287,
+                "type": "parser"
+              },
+              {
+                "columnNumber": 171,
+                "url": "https://tf-russia.ru/",
+                "lineNumber": 344,
+                "type": "parser"
+              },
+              {
+                "url": "https://tf-russia.ru/",
+                "lineNumber": 401,
+                "type": "parser",
+                "columnNumber": 183
+              },
+              {
+                "columnNumber": 190,
+                "lineNumber": 451,
+                "type": "parser",
+                "url": "https://tf-russia.ru/"
+              },
+              {
+                "lineNumber": 508,
+                "type": "parser",
+                "url": "https://tf-russia.ru/",
+                "columnNumber": 185
+              },
+              {
+                "columnNumber": 271,
+                "url": "https://tf-russia.ru/",
+                "lineNumber": 566,
+                "type": "parser"
+              },
+              {
+                "columnNumber": 292,
+                "url": "https://tf-russia.ru/",
+                "type": "parser",
+                "lineNumber": 624
+              },
+              {
+                "lineNumber": 684,
+                "type": "parser",
+                "url": "https://tf-russia.ru/",
+                "columnNumber": 265
+              },
+              {
+                "columnNumber": 139,
+                "url": "https://tf-russia.ru/",
+                "lineNumber": 805,
+                "type": "parser"
+              },
+              {
+                "columnNumber": 110,
+                "url": "https://tf-russia.ru/",
+                "type": "parser",
+                "lineNumber": 822
+              },
+              {
+                "url": "https://tf-russia.ru/templates/mytemp1/CSS/layout.css",
+                "type": "parser"
+              },
+              {
+                "type": "parser",
+                "url": "https://tf-russia.ru/templates/mytemp1/CSS/layout.css"
+              },
+              {
+                "url": "https://tf-russia.ru/templates/mytemp1/CSS/layout.css",
+                "type": "parser"
+              },
+              {
+                "type": "parser",
+                "url": "https://tf-russia.ru/templates/mytemp1/CSS/layout.css"
+              },
+              {
+                "url": "https://tf-russia.ru/templates/mytemp1/CSS/layout.css",
+                "type": "parser"
+              },
+              {
+                "type": "parser",
+                "url": "https://tf-russia.ru/templates/mytemp1/CSS/layout.css"
+              },
+              {
+                "url": "https://tf-russia.ru/templates/mytemp1/CSS/layout.css",
+                "type": "parser"
+              },
+              {
+                "type": "preflight",
+                "url": "https://privacy-cs.mail.ru/fp/?id=ricd9ZJH2YqQJe2XgTZDK"
+              }
+            ],
+            "type": "debugdata",
+            "networkStartTimeTs": 937939000099.9999
+          },
+          "type": "table"
+        }
+      },
+      "render-blocking-insight": {
+        "id": "render-blocking-insight",
+        "title": "Render-blocking requests",
+        "description": "Requests are blocking the page's initial render, which may delay LCP. [Deferring or inlining](https://developer.chrome.com/docs/performance/insights/render-blocking) can move these network requests out of the critical path.",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 5,460 ms",
+        "metricSavings": {
+          "LCP": 5450,
+          "FCP": 5450
+        },
+        "details": {
+          "headings": [
+            {
+              "valueType": "url",
+              "key": "url",
+              "label": "URL"
+            },
+            {
+              "label": "Transfer Size",
+              "key": "totalBytes",
+              "valueType": "bytes"
+            },
+            {
+              "label": "Duration",
+              "key": "wastedMs",
+              "valueType": "timespanMs"
+            }
+          ],
+          "items": [
+            {
+              "totalBytes": 237098,
+              "url": "https://tf-russia.ru/media/system/js/mootools-more.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "wastedMs": 4373
+            },
+            {
+              "totalBytes": 29397,
+              "url": "https://tf-russia.ru/media/jui/js/bootstrap.min.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "wastedMs": 1097
+            },
+            {
+              "totalBytes": 84165,
+              "url": "https://tf-russia.ru/media/system/js/mootools-core.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "wastedMs": 3125
+            },
+            {
+              "url": "https://tf-russia.ru/plugins/system/rokbox/assets/js/rokbox.js",
+              "wastedMs": 2969,
+              "totalBytes": 106643
+            },
+            {
+              "wastedMs": 3905,
+              "url": "https://tf-russia.ru/media/jui/js/jquery.min.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "totalBytes": 96878
+            },
+            {
+              "totalBytes": 759,
+              "wastedMs": 161,
+              "url": "https://tf-russia.ru/media/system/js/caption.js?6e6c45fb6335c4fb987b7ac6f05e1971"
+            },
+            {
+              "wastedMs": 473,
+              "url": "https://tf-russia.ru/media/system/js/core.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "totalBytes": 9078
+            },
+            {
+              "totalBytes": 10327,
+              "wastedMs": 785,
+              "url": "https://tf-russia.ru/media/jui/js/jquery-migrate.min.js?6e6c45fb6335c4fb987b7ac6f05e1971"
+            },
+            {
+              "totalBytes": 17752,
+              "url": "https://tf-russia.ru/templates/mytemp1/CSS/layout.css",
+              "wastedMs": 941
+            },
+            {
+              "totalBytes": 31496,
+              "wastedMs": 1097,
+              "url": "https://tf-russia.ru/plugins/system/rokbox/assets/styles/rokbox.css"
+            },
+            {
+              "url": "https://tf-russia.ru/media/jui/js/jquery-noconflict.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "wastedMs": 473,
+              "totalBytes": 287
+            },
+            {
+              "totalBytes": 589,
+              "url": "https://tf-russia.ru/media/mod_languages/css/template.css?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "wastedMs": 473
+            }
+          ],
+          "type": "table"
+        }
+      },
+      "network-dependency-tree-insight": {
+        "id": "network-dependency-tree-insight",
+        "title": "Network dependency tree",
+        "description": "[Avoid chaining critical requests](https://developer.chrome.com/docs/performance/insights/network-dependency-tree) by reducing the length of chains, reducing the download size of resources, or deferring the download of unnecessary resources to improve page load.",
+        "score": 0,
+        "scoreDisplayMode": "numeric",
+        "metricSavings": {
+          "LCP": 0
+        },
+        "details": {
+          "items": [
+            {
+              "type": "list-section",
+              "value": {
+                "longestChain": {
+                  "duration": 377
+                },
+                "chains": {
+                  "4A216A2C255148FB433905CAE96D6E9A": {
+                    "transferSize": 11953,
+                    "isLongest": true,
+                    "navStartToEndTime": 176,
+                    "url": "https://tf-russia.ru/",
+                    "children": {
+                      "55.13": {
+                        "children": {
+                          "55.74": {
+                            "transferSize": 159008,
+                            "navStartToEndTime": 377,
+                            "isLongest": true,
+                            "url": "https://tf-russia.ru/templates/mytemp1/fonts/Candara.ttf",
+                            "children": {}
+                          },
+                          "55.82": {
+                            "transferSize": 38634,
+                            "url": "https://tf-russia.ru/templates/mytemp1/fonts/bicubik_central_europe.ttf",
+                            "children": {},
+                            "navStartToEndTime": 376
+                          },
+                          "55.75": {
+                            "children": {},
+                            "transferSize": 161317,
+                            "url": "https://tf-russia.ru/templates/mytemp1/fonts/Candara%20Bold.ttf",
+                            "navStartToEndTime": 377
+                          }
+                        },
+                        "url": "https://tf-russia.ru/templates/mytemp1/CSS/layout.css",
+                        "isLongest": true,
+                        "navStartToEndTime": 195,
+                        "transferSize": 17752
+                      },
+                      "55.3": {
+                        "navStartToEndTime": 177,
+                        "transferSize": 589,
+                        "url": "https://tf-russia.ru/media/mod_languages/css/template.css?6e6c45fb6335c4fb987b7ac6f05e1971",
+                        "children": {}
+                      },
+                      "55.4": {
+                        "url": "https://tf-russia.ru/media/jui/js/jquery.min.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+                        "children": {},
+                        "transferSize": 96878,
+                        "navStartToEndTime": 207
+                      },
+                      "55.5": {
+                        "navStartToEndTime": 190,
+                        "children": {},
+                        "transferSize": 287,
+                        "url": "https://tf-russia.ru/media/jui/js/jquery-noconflict.js?6e6c45fb6335c4fb987b7ac6f05e1971"
+                      },
+                      "55.12": {
+                        "navStartToEndTime": 240,
+                        "children": {},
+                        "transferSize": 106643,
+                        "url": "https://tf-russia.ru/plugins/system/rokbox/assets/js/rokbox.js"
+                      },
+                      "55.10": {
+                        "children": {},
+                        "transferSize": 29397,
+                        "url": "https://tf-russia.ru/media/jui/js/bootstrap.min.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+                        "navStartToEndTime": 241
+                      },
+                      "55.8": {
+                        "url": "https://tf-russia.ru/media/system/js/mootools-core.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+                        "children": {},
+                        "transferSize": 84165,
+                        "navStartToEndTime": 241
+                      },
+                      "55.7": {
+                        "url": "https://tf-russia.ru/media/system/js/caption.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+                        "children": {},
+                        "transferSize": 759,
+                        "navStartToEndTime": 203
+                      },
+                      "55.6": {
+                        "navStartToEndTime": 195,
+                        "children": {},
+                        "transferSize": 10327,
+                        "url": "https://tf-russia.ru/media/jui/js/jquery-migrate.min.js?6e6c45fb6335c4fb987b7ac6f05e1971"
+                      },
+                      "55.2": {
+                        "children": {},
+                        "transferSize": 31496,
+                        "url": "https://tf-russia.ru/plugins/system/rokbox/assets/styles/rokbox.css",
+                        "navStartToEndTime": 193
+                      },
+                      "55.9": {
+                        "navStartToEndTime": 196,
+                        "children": {},
+                        "transferSize": 9078,
+                        "url": "https://tf-russia.ru/media/system/js/core.js?6e6c45fb6335c4fb987b7ac6f05e1971"
+                      },
+                      "55.11": {
+                        "url": "https://tf-russia.ru/media/system/js/mootools-more.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+                        "children": {},
+                        "transferSize": 237098,
+                        "navStartToEndTime": 242
+                      }
+                    }
+                  }
+                },
+                "type": "network-tree"
+              }
+            },
+            {
+              "value": {
+                "type": "text",
+                "value": "no origins were preconnected"
+              },
+              "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request for that origin is made. The following are the origins that the page preconnected to.",
+              "title": "Preconnected origins",
+              "type": "list-section"
+            },
+            {
+              "value": {
+                "value": "No additional origins are good candidates for preconnecting",
+                "type": "text"
+              },
+              "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4.",
+              "type": "list-section",
+              "title": "Preconnect candidates"
+            }
+          ],
+          "type": "list"
+        }
+      },
+      "unminified-css": {
+        "id": "unminified-css",
+        "title": "Minify CSS",
+        "description": "Minifying CSS files can reduce network payload sizes. [Learn how to minify CSS](https://developer.chrome.com/docs/lighthouse/performance/unminified-css/).",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 5 KiB",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 150
+        },
+        "details": {
+          "debugData": {
+            "type": "debugdata",
+            "metricSavings": {
+              "FCP": 150,
+              "LCP": 0
+            }
+          },
+          "overallSavingsBytes": 5322,
+          "items": [
+            {
+              "totalBytes": 17752,
+              "wastedPercent": 17.496427550728775,
+              "wastedBytes": 3106,
+              "url": "https://tf-russia.ru/templates/mytemp1/CSS/layout.css"
+            },
+            {
+              "totalBytes": 31496,
+              "wastedBytes": 2216,
+              "url": "https://tf-russia.ru/plugins/system/rokbox/assets/styles/rokbox.css",
+              "wastedPercent": 7.03607669899805
+            }
+          ],
+          "headings": [
+            {
+              "label": "URL",
+              "key": "url",
+              "valueType": "url"
+            },
+            {
+              "key": "totalBytes",
+              "label": "Transfer Size",
+              "valueType": "bytes"
+            },
+            {
+              "valueType": "bytes",
+              "label": "Est Savings",
+              "key": "wastedBytes"
+            }
+          ],
+          "type": "opportunity",
+          "overallSavingsMs": 0,
+          "sortedBy": [
+            "wastedBytes"
+          ]
+        },
+        "numericValue": 0,
+        "numericUnit": "millisecond"
+      },
+      "mainthread-work-breakdown": {
+        "id": "mainthread-work-breakdown",
+        "title": "Minimizes main-thread work",
+        "description": "Consider reducing the time spent parsing, compiling and executing JS. You may find delivering smaller JS payloads helps with this. [Learn how to minimize main-thread work](https://developer.chrome.com/docs/lighthouse/performance/mainthread-work-breakdown/)",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "0.5 s",
+        "metricSavings": {
+          "TBT": 50
+        },
+        "details": {
+          "type": "table",
+          "headings": [
+            {
+              "valueType": "text",
+              "key": "groupLabel",
+              "label": "Category"
+            },
+            {
+              "granularity": 1,
+              "valueType": "ms",
+              "label": "Time Spent",
+              "key": "duration"
+            }
+          ],
+          "items": [
+            {
+              "duration": 227.54999999999959,
+              "groupLabel": "Script Evaluation",
+              "group": "scriptEvaluation"
+            },
+            {
+              "group": "other",
+              "duration": 91.51440000000024,
+              "groupLabel": "Other"
+            },
+            {
+              "group": "styleLayout",
+              "duration": 59.492399999999996,
+              "groupLabel": "Style & Layout"
+            },
+            {
+              "group": "scriptParseCompile",
+              "duration": 56.7324,
+              "groupLabel": "Script Parsing & Compilation"
+            },
+            {
+              "duration": 16.409999999999997,
+              "groupLabel": "Parse HTML & CSS",
+              "group": "parseHTML"
+            },
+            {
+              "group": "paintCompositeRender",
+              "duration": 8.062799999999998,
+              "groupLabel": "Rendering"
+            },
+            {
+              "duration": 3.8603999999999976,
+              "groupLabel": "Garbage Collection",
+              "group": "garbageCollection"
+            }
+          ],
+          "sortedBy": [
+            "duration"
+          ]
+        },
+        "numericValue": 463.62239999999974,
+        "numericUnit": "millisecond"
+      },
+      "network-rtt": {
+        "id": "network-rtt",
+        "title": "Network Round Trip Times",
+        "description": "Network round trip times (RTT) have a large impact on performance. If the RTT to an origin is high, it's an indication that servers closer to the user could improve performance. [Learn more about the Round Trip Time](https://hpbn.co/primer-on-latency-and-bandwidth/).",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "displayValue": "0 ms",
+        "details": {
+          "items": [
+            {
+              "origin": "https://tf-russia.ru",
+              "rtt": 1.1063024999999995
+            },
+            {
+              "rtt": 0.00516254009961209,
+              "origin": "https://top-fwz1.mail.ru"
+            },
+            {
+              "rtt": 0.0032521954236267893,
+              "origin": "https://privacy-cs.mail.ru"
+            },
+            {
+              "origin": "https://news.tfw2005.com",
+              "rtt": 0.0005304306650337833
+            }
+          ],
+          "headings": [
+            {
+              "label": "URL",
+              "key": "origin",
+              "valueType": "text"
+            },
+            {
+              "key": "rtt",
+              "label": "Time Spent",
+              "granularity": 1,
+              "valueType": "ms"
+            }
+          ],
+          "sortedBy": [
+            "rtt"
+          ],
+          "type": "table"
+        },
+        "numericValue": 1.1063024999999995,
+        "numericUnit": "millisecond"
+      },
+      "image-delivery-insight": {
+        "id": "image-delivery-insight",
+        "title": "Improve image delivery",
+        "description": "Reducing the download time of images can improve the perceived load time of the page and LCP. [Learn more about optimizing image size](https://developer.chrome.com/docs/performance/insights/image-delivery)",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 10,795 KiB",
+        "metricSavings": {
+          "LCP": 7400,
+          "FCP": 0
+        },
+        "details": {
+          "type": "table",
+          "debugData": {
+            "type": "debugdata",
+            "wastedBytes": 11053839
+          },
+          "items": [
+            {
+              "wastedBytes": 6445086,
+              "url": "https://tf-russia.ru/images/RokBox/bee.png",
+              "node": {
+                "selector": "div.leading-2 > div.material > a.imgart > img",
+                "type": "node",
+                "boundingRect": {
+                  "left": 226,
+                  "width": 151,
+                  "height": 100,
+                  "bottom": 1808,
+                  "top": 1708,
+                  "right": 376
+                },
+                "path": "1,HTML,1,BODY,4,DIV,2,DIV,1,DIV,0,DIV,2,DIV,0,DIV,1,DIV,2,DIV,1,DIV,0,A,0,IMG",
+                "nodeLabel": "div.leading-2 > div.material > a.imgart > img",
+                "snippet": "<img src=\"/images/RokBox/bee.png\" alt=\"\" height=\"250px\">",
+                "lhId": "page-0-IMG"
+              },
+              "totalBytes": 6452795,
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "wastedBytes": 6043195,
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size."
+                  },
+                  {
+                    "wastedBytes": 6331349,
+                    "reason": "This image file is larger than it needs to be (1920x1280) for its displayed dimensions (263x176). Use responsive images to reduce the image download size."
+                  }
+                ]
+              }
+            },
+            {
+              "subItems": {
+                "items": [
+                  {
+                    "wastedBytes": 431456,
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size."
+                  },
+                  {
+                    "wastedBytes": 1217689,
+                    "reason": "This image file is larger than it needs to be (2529x1897) for its displayed dimensions (263x198). Use responsive images to reduce the image download size."
+                  }
+                ],
+                "type": "subitems"
+              },
+              "totalBytes": 1231042,
+              "wastedBytes": 1222369,
+              "url": "https://tf-russia.ru/images/RokBox/26-Studio-Series-Group-Shot.jpg",
+              "node": {
+                "boundingRect": {
+                  "right": 376,
+                  "top": 3698,
+                  "height": 113,
+                  "bottom": 3811,
+                  "width": 151,
+                  "left": 226
+                },
+                "path": "1,HTML,1,BODY,4,DIV,2,DIV,1,DIV,0,DIV,2,DIV,0,DIV,1,DIV,5,DIV,1,DIV,0,A,0,IMG",
+                "type": "node",
+                "selector": "div.leading-5 > div.material > a.imgart > img",
+                "nodeLabel": "div.leading-5 > div.material > a.imgart > img",
+                "snippet": "<img src=\"/images/RokBox/26-Studio-Series-Group-Shot.jpg\" alt=\"\" width=\"250px\">",
+                "lhId": "page-1-IMG"
+              }
+            },
+            {
+              "wastedBytes": 880951,
+              "url": "https://tf-russia.ru/templates/mytemp1/img/Background900.png",
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "wastedBytes": 880951,
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size."
+                  }
+                ]
+              },
+              "totalBytes": 955951
+            },
+            {
+              "node": {
+                "nodeLabel": "div.leading-3 > div.material > a.imgart > img",
+                "snippet": "<img src=\"/images/RokBox/Studio-Grimlock-4.jpg\" alt=\"\" height=\"250px\">",
+                "lhId": "page-2-IMG",
+                "boundingRect": {
+                  "width": 151,
+                  "bottom": 2457,
+                  "height": 226,
+                  "left": 226,
+                  "right": 376,
+                  "top": 2231
+                },
+                "path": "1,HTML,1,BODY,4,DIV,2,DIV,1,DIV,0,DIV,2,DIV,0,DIV,1,DIV,3,DIV,1,DIV,0,A,0,IMG",
+                "type": "node",
+                "selector": "div.leading-3 > div.material > a.imgart > img"
+              },
+              "wastedBytes": 655735,
+              "url": "https://tf-russia.ru/images/RokBox/Studio-Grimlock-4.jpg",
+              "subItems": {
+                "items": [
+                  {
+                    "wastedBytes": 410934,
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size."
+                  },
+                  {
+                    "wastedBytes": 628549,
+                    "reason": "This image file is larger than it needs to be (1024x1536) for its displayed dimensions (263x395). Use responsive images to reduce the image download size."
+                  }
+                ],
+                "type": "subitems"
+              },
+              "totalBytes": 673078
+            },
+            {
+              "totalBytes": 411981,
+              "subItems": {
+                "items": [
+                  {
+                    "wastedBytes": 214331,
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size."
+                  },
+                  {
+                    "wastedBytes": 393602,
+                    "reason": "This image file is larger than it needs to be (1247x951) for its displayed dimensions (263x201). Use responsive images to reduce the image download size."
+                  }
+                ],
+                "type": "subitems"
+              },
+              "wastedBytes": 403164,
+              "url": "https://news.tfw2005.com/wp-content/uploads/sites/10/2018/03/IDW-Unicron-By-Alex-Milne.jpg",
+              "node": {
+                "type": "node",
+                "boundingRect": {
+                  "height": 115,
+                  "bottom": 1176,
+                  "width": 151,
+                  "left": 226,
+                  "right": 376,
+                  "top": 1061
+                },
+                "path": "1,HTML,1,BODY,4,DIV,2,DIV,1,DIV,0,DIV,2,DIV,0,DIV,1,DIV,1,DIV,1,DIV,0,A,0,IMG",
+                "selector": "div.leading-1 > div.material > a.imgart > img",
+                "nodeLabel": "div.leading-1 > div.material > a.imgart > img",
+                "snippet": "<img src=\"https://news.tfw2005.com/wp-content/uploads/sites/10/2018/03/IDW-Unicron-B…\" alt=\"\" height=\"250px\">",
+                "lhId": "page-3-IMG"
+              }
+            },
+            {
+              "url": "https://tf-russia.ru/templates/mytemp1/img/Hawk900.png",
+              "node": {
+                "lhId": "page-4-IMG",
+                "nodeLabel": "body > div.pagewr > div.heading > img.background",
+                "snippet": "<img src=\"/templates/mytemp1/img/Hawk900.png\" class=\"background\">",
+                "type": "node",
+                "path": "1,HTML,1,BODY,4,DIV,1,DIV,1,IMG",
+                "boundingRect": {
+                  "top": 25,
+                  "right": 412,
+                  "left": 0,
+                  "width": 412,
+                  "height": 139,
+                  "bottom": 164
+                },
+                "selector": "body > div.pagewr > div.heading > img.background"
+              },
+              "wastedBytes": 333866,
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "wastedBytes": 317060,
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size."
+                  },
+                  {
+                    "wastedBytes": 132636,
+                    "reason": "This image file is larger than it needs to be (905x305) for its displayed dimensions (721x243). Use responsive images to reduce the image download size."
+                  }
+                ]
+              },
+              "totalBytes": 363064
+            },
+            {
+              "url": "https://news.tfw2005.com/wp-content/uploads/sites/10/2018/02/TFW2005-Hasbro-Toy-Fair-2018-11-1.jpg",
+              "node": {
+                "type": "node",
+                "boundingRect": {
+                  "right": 376,
+                  "top": 5621,
+                  "width": 151,
+                  "height": 85,
+                  "bottom": 5705,
+                  "left": 226
+                },
+                "path": "1,HTML,1,BODY,4,DIV,2,DIV,1,DIV,0,DIV,2,DIV,0,DIV,1,DIV,8,DIV,1,DIV,0,A,0,IMG",
+                "selector": "div.leading-8 > div.material > a.imgart > img",
+                "nodeLabel": "div.leading-8 > div.material > a.imgart > img",
+                "snippet": "<img src=\"https://news.tfw2005.com/wp-content/uploads/sites/10/2018/02/TFW2005-Hasbr…\" alt=\"\" width=\"250px\">",
+                "lhId": "page-5-IMG"
+              },
+              "wastedBytes": 306671,
+              "totalBytes": 313175,
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "wastedBytes": 159575,
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size."
+                  },
+                  {
+                    "reason": "This image file is larger than it needs to be (1280x720) for its displayed dimensions (263x148). Use responsive images to reduce the image download size.",
+                    "wastedBytes": 299914
+                  }
+                ]
+              }
+            },
+            {
+              "wastedBytes": 227740,
+              "url": "https://news.tfw2005.com/wp-content/uploads/sites/10/2018/02/TF_LostLight_14-pr.jpeg",
+              "node": {
+                "nodeLabel": "div.leading-9 > div.material > a.imgart > img",
+                "snippet": "<img src=\"https://news.tfw2005.com/wp-content/uploads/sites/10/2018/02/TF_LostLight_…\" alt=\"\" height=\"250px\">",
+                "lhId": "page-6-IMG",
+                "selector": "div.leading-9 > div.material > a.imgart > img",
+                "type": "node",
+                "boundingRect": {
+                  "right": 376,
+                  "top": 6707,
+                  "height": 232,
+                  "bottom": 6938,
+                  "width": 151,
+                  "left": 226
+                },
+                "path": "1,HTML,1,BODY,4,DIV,2,DIV,1,DIV,0,DIV,2,DIV,0,DIV,1,DIV,9,DIV,1,DIV,0,A,0,IMG"
+              },
+              "subItems": {
+                "items": [
+                  {
+                    "wastedBytes": 109637,
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size."
+                  },
+                  {
+                    "reason": "This image file is larger than it needs to be (728x1120) for its displayed dimensions (263x405). Use responsive images to reduce the image download size.",
+                    "wastedBytes": 213387
+                  }
+                ],
+                "type": "subitems"
+              },
+              "totalBytes": 245530
+            },
+            {
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "wastedBytes": 41421,
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size."
+                  },
+                  {
+                    "wastedBytes": 153277,
+                    "reason": "This image file is larger than it needs to be (690x1200) for its displayed dimensions (263x458). Use responsive images to reduce the image download size."
+                  }
+                ]
+              },
+              "totalBytes": 179421,
+              "wastedBytes": 159313,
+              "url": "https://tf-russia.ru/images/RokBox/Requiem-of-The-Wreckers.jpg",
+              "node": {
+                "selector": "div.leading-4 > div.material > a.imgart > img",
+                "boundingRect": {
+                  "top": 2986,
+                  "right": 376,
+                  "left": 226,
+                  "height": 262,
+                  "bottom": 3247,
+                  "width": 151
+                },
+                "path": "1,HTML,1,BODY,4,DIV,2,DIV,1,DIV,0,DIV,2,DIV,0,DIV,1,DIV,4,DIV,1,DIV,0,A,0,IMG",
+                "type": "node",
+                "nodeLabel": "div.leading-4 > div.material > a.imgart > img",
+                "snippet": "<img src=\"/images/RokBox/Requiem-of-The-Wreckers.jpg\" alt=\"\" height=\"250px\">",
+                "lhId": "page-7-IMG"
+              }
+            },
+            {
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "wastedBytes": 30664,
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size."
+                  },
+                  {
+                    "wastedBytes": 128075,
+                    "reason": "This image file is larger than it needs to be (690x1037) for its displayed dimensions (263x396). Use responsive images to reduce the image download size."
+                  }
+                ]
+              },
+              "totalBytes": 149919,
+              "wastedBytes": 132543,
+              "url": "https://news.tfw2005.com/wp-content/uploads/sites/10/2018/03/04-Studio-Series-Voyager-Megatron-In-Hand-Images.jpg",
+              "node": {
+                "path": "1,HTML,1,BODY,4,DIV,2,DIV,1,DIV,0,DIV,2,DIV,0,DIV,1,DIV,0,DIV,1,DIV,0,A,0,IMG",
+                "boundingRect": {
+                  "height": 226,
+                  "bottom": 638,
+                  "width": 151,
+                  "left": 226,
+                  "right": 376,
+                  "top": 412
+                },
+                "type": "node",
+                "selector": "div.leading-0 > div.material > a.imgart > img",
+                "lhId": "page-8-IMG",
+                "nodeLabel": "div.leading-0 > div.material > a.imgart > img",
+                "snippet": "<img src=\"https://news.tfw2005.com/wp-content/uploads/sites/10/2018/03/04-Studio-Ser…\" alt=\"\" height=\"250px\">"
+              }
+            },
+            {
+              "subItems": {
+                "items": [
+                  {
+                    "wastedBytes": 23536,
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size."
+                  },
+                  {
+                    "wastedBytes": 101392,
+                    "reason": "This image file is larger than it needs to be (624x960) for its displayed dimensions (263x405). Use responsive images to reduce the image download size."
+                  }
+                ],
+                "type": "subitems"
+              },
+              "totalBytes": 123376,
+              "wastedBytes": 105586,
+              "url": "https://tf-russia.ru/images/RokBox/Lost-Light-15-Preview-00.jpg",
+              "node": {
+                "path": "1,HTML,1,BODY,4,DIV,2,DIV,1,DIV,0,DIV,2,DIV,0,DIV,1,DIV,6,DIV,1,DIV,0,A,0,IMG",
+                "boundingRect": {
+                  "right": 376,
+                  "top": 4263,
+                  "height": 232,
+                  "bottom": 4494,
+                  "width": 151,
+                  "left": 226
+                },
+                "type": "node",
+                "selector": "div.leading-6 > div.material > a.imgart > img",
+                "lhId": "page-9-IMG",
+                "nodeLabel": "div.leading-6 > div.material > a.imgart > img",
+                "snippet": "<img src=\"/images/RokBox/Lost-Light-15-Preview-00.jpg\" alt=\"\" height=\"250px\">"
+              }
+            },
+            {
+              "url": "https://tf-russia.ru/templates/mytemp1/img/steel.jpg",
+              "node": {
+                "selector": "div.items-leading > div.leading-8 > div.page-header > h2",
+                "path": "1,HTML,1,BODY,4,DIV,2,DIV,1,DIV,0,DIV,2,DIV,0,DIV,1,DIV,8,DIV,0,DIV,0,H2",
+                "boundingRect": {
+                  "top": 5541,
+                  "right": 412,
+                  "left": 0,
+                  "bottom": 5595,
+                  "height": 54,
+                  "width": 412
+                },
+                "type": "node",
+                "lhId": "page-10-H2",
+                "nodeLabel": "Нью-Йоркский ToyFair - будущее вселенной фильмов",
+                "snippet": "<h2>"
+              },
+              "wastedBytes": 94956,
+              "totalBytes": 226028,
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size.",
+                    "wastedBytes": 94956
+                  }
+                ]
+              }
+            },
+            {
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "wastedBytes": 76122,
+                    "reason": "This image file is larger than it needs to be (960x640) for its displayed dimensions (263x176). Use responsive images to reduce the image download size."
+                  }
+                ]
+              },
+              "totalBytes": 82319,
+              "url": "https://news.tfw2005.com/wp-content/uploads/sites/10/2018/02/Studio-Series-Grimlock.jpg",
+              "node": {
+                "lhId": "page-11-IMG",
+                "nodeLabel": "div.leading-7 > div.material > a.imgart > img",
+                "snippet": "<img src=\"https://news.tfw2005.com/wp-content/uploads/sites/10/2018/02/Studio-Series…\" alt=\"\" height=\"250px\">",
+                "selector": "div.leading-7 > div.material > a.imgart > img",
+                "type": "node",
+                "boundingRect": {
+                  "width": 151,
+                  "height": 100,
+                  "bottom": 5074,
+                  "left": 226,
+                  "right": 376,
+                  "top": 4974
+                },
+                "path": "1,HTML,1,BODY,4,DIV,2,DIV,1,DIV,0,DIV,2,DIV,0,DIV,1,DIV,7,DIV,1,DIV,0,A,0,IMG"
+              },
+              "wastedBytes": 76122
+            },
+            {
+              "totalBytes": 18325,
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "wastedBytes": 9737,
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size."
+                  }
+                ]
+              },
+              "wastedBytes": 9737,
+              "url": "https://tf-russia.ru/templates/mytemp1/img/brushed_4X.png",
+              "node": {
+                "selector": "body > div.pagewr > div.footer",
+                "path": "1,HTML,1,BODY,4,DIV,3,DIV",
+                "boundingRect": {
+                  "bottom": 7529,
+                  "height": 133,
+                  "width": 412,
+                  "left": 0,
+                  "right": 412,
+                  "top": 7396
+                },
+                "type": "node",
+                "lhId": "page-12-DIV",
+                "nodeLabel": "Фанаты Трансформеров всех стран - объединяйтесь!\n\nDesign by cybertroner & black…",
+                "snippet": "<div class=\"footer\">"
+              }
+            }
+          ],
+          "headings": [
+            {
+              "key": "node",
+              "valueType": "node"
+            },
+            {
+              "valueType": "url",
+              "label": "URL",
+              "key": "url",
+              "subItemsHeading": {
+                "valueType": "text",
+                "key": "reason"
+              }
+            },
+            {
+              "valueType": "bytes",
+              "key": "totalBytes",
+              "label": "Resource Size"
+            },
+            {
+              "subItemsHeading": {
+                "valueType": "bytes",
+                "key": "wastedBytes"
+              },
+              "key": "wastedBytes",
+              "label": "Est Savings",
+              "valueType": "bytes"
+            }
+          ]
+        }
+      },
+      "unminified-javascript": {
+        "id": "unminified-javascript",
+        "title": "Minify JavaScript",
+        "description": "Minifying JavaScript files can reduce payload sizes and script parse time. [Learn how to minify JavaScript](https://developer.chrome.com/docs/lighthouse/performance/unminified-javascript/).",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 44 KiB",
+        "metricSavings": {
+          "LCP": 300,
+          "FCP": 300
+        },
+        "details": {
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "overallSavingsMs": 300,
+          "type": "opportunity",
+          "items": [
+            {
+              "totalBytes": 106370,
+              "wastedPercent": 42.39541224029332,
+              "wastedBytes": 45096,
+              "url": "https://tf-russia.ru/plugins/system/rokbox/assets/js/rokbox.js"
+            }
+          ],
+          "headings": [
+            {
+              "label": "URL",
+              "key": "url",
+              "valueType": "url"
+            },
+            {
+              "key": "totalBytes",
+              "label": "Transfer Size",
+              "valueType": "bytes"
+            },
+            {
+              "valueType": "bytes",
+              "label": "Est Savings",
+              "key": "wastedBytes"
+            }
+          ],
+          "overallSavingsBytes": 45096,
+          "debugData": {
+            "type": "debugdata",
+            "metricSavings": {
+              "LCP": 300,
+              "FCP": 300
+            }
+          }
+        },
+        "warnings": [],
+        "numericValue": 300,
+        "numericUnit": "millisecond"
+      },
+      "dom-size-insight": {
+        "id": "dom-size-insight",
+        "title": "Optimize DOM size",
+        "description": "A large DOM can increase the duration of style calculations and layout reflows, impacting page responsiveness. A large DOM will also increase memory usage. [Learn how to avoid an excessive DOM size](https://developer.chrome.com/docs/performance/insights/dom-size).",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "metricSavings": {
+          "INP": 0
+        },
+        "details": {
+          "debugData": {
+            "totalElements": 440,
+            "type": "debugdata",
+            "maxChildren": 14,
+            "maxDepth": 13
+          },
+          "type": "table",
+          "items": [
+            {
+              "value": {
+                "type": "numeric",
+                "granularity": 1,
+                "value": 440
+              },
+              "statistic": "Total elements"
+            },
+            {
+              "value": {
+                "value": 13,
+                "granularity": 1,
+                "type": "numeric"
+              },
+              "node": {
+                "type": "node",
+                "boundingRect": {
+                  "left": 0,
+                  "width": 0,
+                  "height": 0,
+                  "bottom": 0,
+                  "top": 0,
+                  "right": 0
+                },
+                "path": "1,HTML,1,BODY,4,DIV,2,DIV,1,DIV,1,DIV,1,DIV,0,TABLE,0,TBODY,0,TR,0,TD,0,DIV,0,FORM,0,LABEL",
+                "selector": "td > div.search > form.form-inline > label.element-invisible",
+                "nodeLabel": "Поиск  ",
+                "snippet": "<label for=\"mod-search-searchword102\" class=\"element-invisible\">",
+                "lhId": "page-16-LABEL"
+              },
+              "statistic": "DOM depth"
+            },
+            {
+              "statistic": "Most children",
+              "node": {
+                "lhId": "page-15-UL",
+                "nodeLabel": "1 2 3 4 5 6 7 8 9 10 Вперёд В конец",
+                "snippet": "<ul>",
+                "path": "1,HTML,1,BODY,4,DIV,2,DIV,1,DIV,0,DIV,2,DIV,0,DIV,4,DIV,1,UL",
+                "boundingRect": {
+                  "bottom": 7366,
+                  "height": 66,
+                  "width": 372,
+                  "left": 20,
+                  "right": 392,
+                  "top": 7300
+                },
+                "type": "node",
+                "selector": "div.content > div.blognews > div.pagination > ul"
+              },
+              "value": {
+                "value": 14,
+                "granularity": 1,
+                "type": "numeric"
+              }
+            }
+          ],
+          "headings": [
+            {
+              "label": "Statistic",
+              "key": "statistic",
+              "valueType": "text"
+            },
+            {
+              "label": "Element",
+              "key": "node",
+              "valueType": "node"
+            },
+            {
+              "label": "Value",
+              "key": "value",
+              "valueType": "numeric"
+            }
+          ]
+        },
+        "numericValue": 440,
+        "numericUnit": "element"
+      },
+      "interactive": {
+        "id": "interactive",
+        "title": "Time to Interactive",
+        "description": "Time to Interactive is the amount of time it takes for the page to become fully interactive. [Learn more about the Time to Interactive metric](https://developer.chrome.com/docs/lighthouse/performance/interactive/).",
+        "score": 0.03,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "19.0 s",
+        "numericValue": 19026.0051593906,
+        "numericUnit": "millisecond"
+      },
+      "viewport-insight": {
+        "id": "viewport-insight",
+        "title": "Optimize viewport for mobile",
+        "description": "Tap interactions may be [delayed by up to 300 ms](https://developer.chrome.com/docs/performance/insights/viewport) if the viewport is not optimized for mobile.",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "metricSavings": {
+          "INP": 0
+        },
+        "details": {
+          "type": "table",
+          "items": [
+            {
+              "node": {
+                "lhId": "page-14-META",
+                "nodeLabel": "head > meta",
+                "snippet": "<meta name=\"viewport\" content=\"width=device-width\">",
+                "selector": "head > meta",
+                "boundingRect": {
+                  "top": 0,
+                  "right": 0,
+                  "left": 0,
+                  "bottom": 0,
+                  "height": 0,
+                  "width": 0
+                },
+                "path": "1,HTML,0,HEAD,26,META",
+                "type": "node"
+              }
+            }
+          ],
+          "headings": [
+            {
+              "key": "node",
+              "valueType": "node"
+            }
+          ]
+        }
+      },
+      "font-display-insight": {
+        "id": "font-display-insight",
+        "title": "Font display",
+        "description": "Consider setting [font-display](https://developer.chrome.com/docs/performance/insights/font-display) to swap or optional to ensure text is consistently visible. swap can be further optimized to mitigate layout shifts with [font metric overrides](https://developer.chrome.com/blog/font-fallbacks).",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 30 ms",
+        "metricSavings": {
+          "FCP": 50,
+          "INP": 0
+        },
+        "details": {
+          "headings": [
+            {
+              "valueType": "url",
+              "label": "URL",
+              "key": "url"
+            },
+            {
+              "valueType": "ms",
+              "label": "Est Savings",
+              "key": "wastedMs"
+            }
+          ],
+          "items": [
+            {
+              "wastedMs": 30,
+              "url": "https://tf-russia.ru/templates/mytemp1/fonts/Candara.ttf"
+            },
+            {
+              "url": "https://tf-russia.ru/templates/mytemp1/fonts/bicubik_central_europe.ttf",
+              "wastedMs": 30
+            },
+            {
+              "wastedMs": 30,
+              "url": "https://tf-russia.ru/templates/mytemp1/fonts/Candara%20Bold.ttf"
+            }
+          ],
+          "type": "table",
+          "skipSumming": [
+            "wastedMs"
+          ]
+        }
+      },
+      "largest-contentful-paint": {
+        "id": "largest-contentful-paint",
+        "title": "Largest Contentful Paint",
+        "description": "Largest Contentful Paint marks the time at which the largest text or image is painted. [Learn more about the Largest Contentful Paint metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/)",
+        "score": 0,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "18.7 s",
+        "numericValue": 18738.90419245886,
+        "numericUnit": "millisecond"
+      },
+      "unused-javascript": {
+        "id": "unused-javascript",
+        "title": "Reduce unused JavaScript",
+        "description": "Reduce unused JavaScript and defer loading scripts until they are required to decrease bytes consumed by network activity. [Learn how to reduce unused JavaScript](https://developer.chrome.com/docs/lighthouse/performance/unused-javascript/).",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 318 KiB",
+        "metricSavings": {
+          "LCP": 1650,
+          "FCP": 1800
+        },
+        "details": {
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "overallSavingsMs": 1660,
+          "type": "opportunity",
+          "items": [
+            {
+              "wastedPercent": 53.063062665295,
+              "wastedBytes": 120182,
+              "url": "https://tf-russia.ru/media/system/js/mootools-more.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "totalBytes": 226489
+            },
+            {
+              "wastedPercent": 73.29228165836233,
+              "wastedBytes": 77961,
+              "url": "https://tf-russia.ru/plugins/system/rokbox/assets/js/rokbox.js",
+              "totalBytes": 106370
+            },
+            {
+              "url": "https://tf-russia.ru/media/jui/js/jquery.min.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "wastedPercent": 62.83046601660352,
+              "wastedBytes": 60698,
+              "totalBytes": 96606
+            },
+            {
+              "totalBytes": 83893,
+              "wastedPercent": 52.79105527278796,
+              "wastedBytes": 44288,
+              "url": "https://tf-russia.ru/media/system/js/mootools-core.js?6e6c45fb6335c4fb987b7ac6f05e1971"
+            },
+            {
+              "totalBytes": 29126,
+              "wastedBytes": 23012,
+              "url": "https://tf-russia.ru/media/jui/js/bootstrap.min.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "wastedPercent": 79.00844606193779
+            }
+          ],
+          "headings": [
+            {
+              "subItemsHeading": {
+                "valueType": "code",
+                "key": "source"
+              },
+              "key": "url",
+              "label": "URL",
+              "valueType": "url"
+            },
+            {
+              "subItemsHeading": {
+                "key": "sourceBytes"
+              },
+              "key": "totalBytes",
+              "label": "Transfer Size",
+              "valueType": "bytes"
+            },
+            {
+              "valueType": "bytes",
+              "subItemsHeading": {
+                "key": "sourceWastedBytes"
+              },
+              "label": "Est Savings",
+              "key": "wastedBytes"
+            }
+          ],
+          "overallSavingsBytes": 326141,
+          "debugData": {
+            "metricSavings": {
+              "LCP": 1660,
+              "FCP": 1810
+            },
+            "type": "debugdata"
+          }
+        },
+        "numericValue": 1660,
+        "numericUnit": "millisecond"
+      },
+      "bootup-time": {
+        "id": "bootup-time",
+        "title": "JavaScript execution time",
+        "description": "Consider reducing the time spent parsing, compiling, and executing JS. You may find delivering smaller JS payloads helps with this. [Learn how to reduce Javascript execution time](https://developer.chrome.com/docs/lighthouse/performance/bootup-time/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "0.2 s",
+        "metricSavings": {
+          "TBT": 50
+        },
+        "details": {
+          "summary": {
+            "wastedMs": 155.75160000000017
+          },
+          "items": [
+            {
+              "url": "https://privacy-cs.mail.ru/static/sync-loader.js",
+              "scripting": 105.97560000000014,
+              "total": 122.37840000000014,
+              "scriptParseCompile": 6.8364
+            },
+            {
+              "scripting": 31.348800000000015,
+              "total": 87.10560000000001,
+              "url": "https://tf-russia.ru/media/jui/js/jquery.min.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "scriptParseCompile": 9.793199999999999
+            },
+            {
+              "scriptParseCompile": 0,
+              "scripting": 1.7975999999999996,
+              "total": 85.81560000000027,
+              "url": "Unattributable"
+            }
+          ],
+          "headings": [
+            {
+              "label": "URL",
+              "key": "url",
+              "valueType": "url"
+            },
+            {
+              "valueType": "ms",
+              "granularity": 1,
+              "label": "Total CPU Time",
+              "key": "total"
+            },
+            {
+              "label": "Script Evaluation",
+              "key": "scripting",
+              "valueType": "ms",
+              "granularity": 1
+            },
+            {
+              "label": "Script Parse",
+              "key": "scriptParseCompile",
+              "valueType": "ms",
+              "granularity": 1
+            }
+          ],
+          "type": "table",
+          "sortedBy": [
+            "total"
+          ]
+        },
+        "numericValue": 155.75160000000017,
+        "numericUnit": "millisecond"
+      },
+      "unused-css-rules": {
+        "id": "unused-css-rules",
+        "title": "Reduce unused CSS",
+        "description": "Reduce unused rules from stylesheets and defer CSS not used for above-the-fold content to decrease bytes consumed by network activity. [Learn how to reduce unused CSS](https://developer.chrome.com/docs/lighthouse/performance/unused-css-rules/).",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 28 KiB",
+        "metricSavings": {
+          "LCP": 150,
+          "FCP": 300
+        },
+        "details": {
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "overallSavingsMs": 150,
+          "type": "opportunity",
+          "items": [
+            {
+              "totalBytes": 31239,
+              "wastedPercent": 92.68862639649157,
+              "wastedBytes": 28955,
+              "url": "https://tf-russia.ru/plugins/system/rokbox/assets/styles/rokbox.css"
+            }
+          ],
+          "headings": [
+            {
+              "valueType": "url",
+              "label": "URL",
+              "key": "url"
+            },
+            {
+              "key": "totalBytes",
+              "label": "Transfer Size",
+              "valueType": "bytes"
+            },
+            {
+              "label": "Est Savings",
+              "key": "wastedBytes",
+              "valueType": "bytes"
+            }
+          ],
+          "overallSavingsBytes": 28955,
+          "debugData": {
+            "metricSavings": {
+              "LCP": 150,
+              "FCP": 300
+            },
+            "type": "debugdata"
+          }
+        },
+        "numericValue": 150,
+        "numericUnit": "millisecond"
+      },
+      "inp-breakdown-insight": {
+        "id": "inp-breakdown-insight",
+        "title": "INP breakdown",
+        "description": "Start investigating [how to improve INP](https://developer.chrome.com/docs/performance/insights/inp-breakdown) by looking at the longest subpart.",
+        "score": null,
+        "scoreDisplayMode": "notApplicable"
+      },
+      "server-response-time": {
+        "id": "server-response-time",
+        "title": "Initial server response time was short",
+        "description": "Keep the server response time for the main document short because all other requests depend on it. [Learn more about the Time to First Byte metric](https://developer.chrome.com/docs/lighthouse/performance/time-to-first-byte/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Root document took 20 ms",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "type": "opportunity",
+          "overallSavingsMs": 0,
+          "items": [
+            {
+              "responseTime": 23,
+              "url": "https://tf-russia.ru/"
+            }
+          ],
+          "headings": [
+            {
+              "valueType": "url",
+              "label": "URL",
+              "key": "url"
+            },
+            {
+              "valueType": "timespanMs",
+              "key": "responseTime",
+              "label": "Time Spent"
+            }
+          ]
+        },
+        "numericValue": 23,
+        "numericUnit": "millisecond"
+      },
+      "network-server-latency": {
+        "id": "network-server-latency",
+        "title": "Server Backend Latencies",
+        "description": "Server latencies can impact web performance. If the server latency of an origin is high, it's an indication the server is overloaded or has poor backend performance. [Learn more about server response time](https://hpbn.co/primer-on-web-performance/#analyzing-the-resource-waterfall).",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "displayValue": "40 ms",
+        "details": {
+          "type": "table",
+          "sortedBy": [
+            "serverResponseTime"
+          ],
+          "items": [
+            {
+              "origin": "https://news.tfw2005.com",
+              "serverResponseTime": 37
+            },
+            {
+              "serverResponseTime": 4,
+              "origin": "https://tf-russia.ru"
+            },
+            {
+              "origin": "https://top-fwz1.mail.ru",
+              "serverResponseTime": 1
+            },
+            {
+              "serverResponseTime": 1,
+              "origin": "https://privacy-cs.mail.ru"
+            }
+          ],
+          "headings": [
+            {
+              "label": "URL",
+              "key": "origin",
+              "valueType": "text"
+            },
+            {
+              "granularity": 1,
+              "valueType": "ms",
+              "label": "Time Spent",
+              "key": "serverResponseTime"
+            }
+          ]
+        },
+        "numericValue": 37,
+        "numericUnit": "millisecond"
+      },
+      "legacy-javascript-insight": {
+        "id": "legacy-javascript-insight",
+        "title": "Legacy JavaScript",
+        "description": "Polyfills and transforms enable older browsers to use new JavaScript features. However, many aren't necessary for modern browsers. Consider modifying your JavaScript build process to not transpile [Baseline](https://web.dev/articles/baseline-and-polyfills) features, unless you know you must support older browsers. [Learn why most sites can deploy ES6+ code without transpiling](https://developer.chrome.com/docs/performance/insights/legacy-javascript)",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 43 KiB",
+        "metricSavings": {
+          "LCP": 450,
+          "FCP": 300
+        },
+        "details": {
+          "debugData": {
+            "type": "debugdata",
+            "wastedBytes": 44439
+          },
+          "type": "table",
+          "items": [
+            {
+              "subItems": {
+                "items": [
+                  {
+                    "signal": "Array.from",
+                    "location": {
+                      "column": 468,
+                      "url": "https://tf-russia.ru/media/system/js/mootools-core.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+                      "urlProvider": "network",
+                      "type": "source-location",
+                      "line": 2
+                    }
+                  }
+                ],
+                "type": "subitems"
+              },
+              "url": "https://tf-russia.ru/media/system/js/mootools-core.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+              "wastedBytes": 34053
+            },
+            {
+              "url": "https://privacy-cs.mail.ru/static/sync-loader.js",
+              "wastedBytes": 10386,
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "signal": "@babel/plugin-transform-classes",
+                    "location": {
+                      "urlProvider": "network",
+                      "line": 8,
+                      "type": "source-location",
+                      "column": 6253,
+                      "url": "https://privacy-cs.mail.ru/static/sync-loader.js"
+                    }
+                  },
+                  {
+                    "signal": "@babel/plugin-transform-spread",
+                    "location": {
+                      "column": 40358,
+                      "url": "https://privacy-cs.mail.ru/static/sync-loader.js",
+                      "urlProvider": "network",
+                      "line": 8,
+                      "type": "source-location"
+                    }
+                  },
+                  {
+                    "location": {
+                      "column": 3567,
+                      "url": "https://privacy-cs.mail.ru/static/sync-loader.js",
+                      "urlProvider": "network",
+                      "line": 8,
+                      "type": "source-location"
+                    },
+                    "signal": "Promise.any"
+                  }
+                ]
+              }
+            }
+          ],
+          "headings": [
+            {
+              "valueType": "url",
+              "subItemsHeading": {
+                "key": "location",
+                "valueType": "source-location"
+              },
+              "label": "URL",
+              "key": "url"
+            },
+            {
+              "subItemsHeading": {
+                "key": "signal"
+              },
+              "key": null,
+              "valueType": "code"
+            },
+            {
+              "label": "Wasted bytes",
+              "key": "wastedBytes",
+              "valueType": "bytes"
+            }
+          ]
+        }
+      },
+      "non-composited-animations": {
+        "id": "non-composited-animations",
+        "title": "Avoid non-composited animations",
+        "description": "Animations which are not composited can be janky and increase CLS. [Learn how to avoid non-composited animations](https://developer.chrome.com/docs/lighthouse/performance/non-composited-animations/)",
+        "score": null,
+        "scoreDisplayMode": "notApplicable",
+        "metricSavings": {
+          "CLS": 0
+        },
+        "details": {
+          "type": "table",
+          "items": [],
+          "headings": [
+            {
+              "label": "Element",
+              "key": "node",
+              "subItemsHeading": {
+                "valueType": "text",
+                "key": "failureReason"
+              },
+              "valueType": "node"
+            }
+          ]
+        }
+      },
+      "layout-shifts": {
+        "id": "layout-shifts",
+        "title": "Avoid large layout shifts",
+        "description": "These are the largest layout shifts observed on the page. Each table item represents a single layout shift, and shows the element that shifted the most. Below each item are possible root causes that led to the layout shift. Some of these layout shifts may not be included in the CLS metric value due to [windowing](https://web.dev/articles/cls#what_is_cls). [Learn how to improve CLS](https://web.dev/articles/optimize-cls)",
+        "score": null,
+        "scoreDisplayMode": "notApplicable",
+        "metricSavings": {
+          "CLS": 0
+        },
+        "details": {
+          "type": "table",
+          "headings": [
+            {
+              "subItemsHeading": {
+                "key": "extra"
+              },
+              "label": "Element",
+              "key": "node",
+              "valueType": "node"
+            },
+            {
+              "valueType": "numeric",
+              "key": "score",
+              "label": "Layout shift score",
+              "granularity": 0.001,
+              "subItemsHeading": {
+                "valueType": "text",
+                "key": "cause"
+              }
+            }
+          ],
+          "items": []
+        }
+      },
+      "cls-culprits-insight": {
+        "id": "cls-culprits-insight",
+        "title": "Layout shift culprits",
+        "description": "Layout shifts occur when elements move absent any user interaction. [Investigate the causes of layout shifts](https://developer.chrome.com/docs/performance/insights/cls-culprit), such as elements being added, removed, or their fonts changing as the page loads.",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "metricSavings": {
+          "CLS": 0
+        },
+        "details": {
+          "type": "list",
+          "items": []
+        }
+      },
+      "lcp-discovery-insight": {
+        "id": "lcp-discovery-insight",
+        "title": "LCP request discovery",
+        "description": "[Optimize LCP](https://developer.chrome.com/docs/performance/insights/lcp-discovery) by making the LCP image discoverable from the HTML immediately, and avoiding lazy-loading",
+        "score": null,
+        "scoreDisplayMode": "notApplicable"
+      },
+      "forced-reflow-insight": {
+        "id": "forced-reflow-insight",
+        "title": "Forced reflow",
+        "description": "A forced reflow occurs when JavaScript queries geometric properties (such as offsetWidth) after styles have been invalidated by a change to the DOM state. This can result in poor performance. Learn more about [forced reflows](https://developer.chrome.com/docs/performance/insights/forced-reflow) and possible mitigations.",
+        "score": 0,
+        "scoreDisplayMode": "numeric",
+        "details": {
+          "type": "list",
+          "items": [
+            {
+              "type": "table",
+              "items": [
+                {
+                  "reflowTime": 35.224,
+                  "source": {
+                    "type": "source-location",
+                    "line": 2,
+                    "urlProvider": "network",
+                    "url": "https://tf-russia.ru/media/jui/js/jquery.min.js?6e6c45fb6335c4fb987b7ac6f05e1971",
+                    "column": 27225
+                  }
+                }
+              ],
+              "headings": [
+                {
+                  "label": "Top function call",
+                  "key": "source",
+                  "valueType": "source-location"
+                },
+                {
+                  "label": "Total reflow time",
+                  "key": "reflowTime",
+                  "granularity": 1,
+                  "valueType": "ms"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "items": [
+                {
+                  "source": {
+                    "urlProvider": "network",
+                    "type": "source-location",
+                    "line": 1,
+                    "column": 31193,
+                    "url": "https://tf-russia.ru/media/jui/js/jquery.min.js?6e6c45fb6335c4fb987b7ac6f05e1971"
+                  },
+                  "reflowTime": 35.224
+                },
+                {
+                  "source": {
+                    "value": "[unattributed]",
+                    "type": "text"
+                  },
+                  "reflowTime": 6.436
+                },
+                {
+                  "reflowTime": 0.269,
+                  "source": {
+                    "url": "https://top-fwz1.mail.ru/js/code.js",
+                    "column": 101,
+                    "type": "source-location",
+                    "line": 33,
+                    "urlProvider": "network"
+                  }
+                },
+                {
+                  "source": {
+                    "column": 136,
+                    "url": "https://top-fwz1.mail.ru/js/code.js",
+                    "urlProvider": "network",
+                    "line": 2,
+                    "type": "source-location"
+                  },
+                  "reflowTime": 0.062
+                }
+              ],
+              "headings": [
+                {
+                  "label": "Source",
+                  "key": "source",
+                  "valueType": "source-location"
+                },
+                {
+                  "label": "Total reflow time",
+                  "key": "reflowTime",
+                  "granularity": 1,
+                  "valueType": "ms"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "lcp-breakdown-insight": {
+        "id": "lcp-breakdown-insight",
+        "title": "LCP breakdown",
+        "description": "Each [subpart has specific improvement strategies](https://developer.chrome.com/docs/performance/insights/lcp-breakdown). Ideally, most of the LCP time should be spent on loading the resources, not within delays.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "metricSavings": {
+          "LCP": 0
+        },
+        "details": {
+          "items": [
+            {
+              "type": "table",
+              "items": [
+                {
+                  "subpart": "timeToFirstByte",
+                  "duration": 23.109,
+                  "label": "Time to first byte"
+                },
+                {
+                  "subpart": "elementRenderDelay",
+                  "label": "Element render delay",
+                  "duration": 2296.353
+                }
+              ],
+              "headings": [
+                {
+                  "valueType": "text",
+                  "label": "Subpart",
+                  "key": "label"
+                },
+                {
+                  "valueType": "ms",
+                  "label": "Duration",
+                  "key": "duration"
+                }
+              ]
+            },
+            {
+              "snippet": "<p>",
+              "lhId": "page-13-P",
+              "nodeLabel": "В сети продолжают появляться фотографии новых Трансформеров из Студио серии! По…",
+              "selector": "div.items-leading > div.leading-0 > div.material > p",
+              "boundingRect": {
+                "left": 20,
+                "height": 421,
+                "bottom": 817,
+                "width": 372,
+                "top": 396,
+                "right": 392
+              },
+              "path": "1,HTML,1,BODY,4,DIV,2,DIV,1,DIV,0,DIV,2,DIV,0,DIV,1,DIV,0,DIV,1,DIV,1,P",
+              "type": "node"
+            }
+          ],
+          "type": "list"
+        }
+      },
+      "duplicated-javascript-insight": {
+        "id": "duplicated-javascript-insight",
+        "title": "Duplicated JavaScript",
+        "description": "Remove large, [duplicate JavaScript modules](https://developer.chrome.com/docs/performance/insights/duplicated-javascript) from bundles to reduce unnecessary bytes consumed by network activity.",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "items": [],
+          "headings": [
+            {
+              "valueType": "code",
+              "subItemsHeading": {
+                "valueType": "url",
+                "key": "url"
+              },
+              "label": "Source",
+              "key": "source"
+            },
+            {
+              "valueType": "bytes",
+              "key": "wastedBytes",
+              "label": "Duplicated bytes",
+              "granularity": 10,
+              "subItemsHeading": {
+                "key": "sourceTransferBytes"
+              }
+            }
+          ],
+          "debugData": {
+            "type": "debugdata",
+            "wastedBytes": 0
+          },
+          "type": "table"
+        }
+      },
+      "resource-summary": {
+        "id": "resource-summary",
+        "title": "Resources Summary",
+        "description": "Aggregates all network requests and groups them by type",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "items": [
+            {
+              "transferSize": 12544578,
+              "requestCount": 46,
+              "label": "Total",
+              "resourceType": "total"
+            },
+            {
+              "resourceType": "image",
+              "requestCount": 23,
+              "label": "Image",
+              "transferSize": 11502222
+            },
+            {
+              "resourceType": "script",
+              "requestCount": 13,
+              "label": "Script",
+              "transferSize": 620245
+            },
+            {
+              "transferSize": 358959,
+              "requestCount": 3,
+              "label": "Font",
+              "resourceType": "font"
+            },
+            {
+              "requestCount": 3,
+              "label": "Stylesheet",
+              "resourceType": "stylesheet",
+              "transferSize": 49837
+            },
+            {
+              "resourceType": "document",
+              "requestCount": 1,
+              "label": "Document",
+              "transferSize": 11953
+            },
+            {
+              "transferSize": 1362,
+              "requestCount": 3,
+              "label": "Other",
+              "resourceType": "other"
+            },
+            {
+              "requestCount": 0,
+              "label": "Media",
+              "resourceType": "media",
+              "transferSize": 0
+            },
+            {
+              "transferSize": 1255263,
+              "requestCount": 14,
+              "label": "Third-party",
+              "resourceType": "third-party"
+            }
+          ],
+          "headings": [
+            {
+              "valueType": "text",
+              "label": "Resource Type",
+              "key": "label"
+            },
+            {
+              "valueType": "numeric",
+              "label": "Requests",
+              "key": "requestCount"
+            },
+            {
+              "valueType": "bytes",
+              "label": "Transfer Size",
+              "key": "transferSize"
+            }
+          ],
+          "type": "table"
+        }
+      },
+      "diagnostics": {
+        "id": "diagnostics",
+        "title": "Diagnostics",
+        "description": "Collection of useful page vitals.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "type": "debugdata",
+          "items": [
+            {
+              "rtt": 0.0005304306650337833,
+              "numTasksOver25ms": 3,
+              "numTasksOver50ms": 1,
+              "numFonts": 3,
+              "numScripts": 13,
+              "numTasksOver100ms": 0,
+              "mainDocumentTransferSize": 11953,
+              "numTasksOver10ms": 9,
+              "throughput": 265473593587.74133,
+              "maxServerLatency": 37,
+              "totalByteWeight": 12544578,
+              "totalTaskTime": 386.35199999999935,
+              "maxRtt": 1.1063024999999995,
+              "numStylesheets": 3,
+              "numTasksOver500ms": 0,
+              "numTasks": 682,
+              "numRequests": 46
+            }
+          ]
+        }
+      },
+      "cumulative-layout-shift": {
+        "id": "cumulative-layout-shift",
+        "title": "Cumulative Layout Shift",
+        "description": "Cumulative Layout Shift measures the movement of visible elements within the viewport. [Learn more about the Cumulative Layout Shift metric](https://web.dev/articles/cls).",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "0",
+        "details": {
+          "items": [
+            {
+              "newEngineResult": {
+                "cumulativeLayoutShift": 0,
+                "cumulativeLayoutShiftMainFrame": 0
+              },
+              "cumulativeLayoutShiftMainFrame": 0,
+              "newEngineResultDiffered": false
+            }
+          ],
+          "type": "debugdata"
+        },
+        "numericValue": 0,
+        "numericUnit": "unitless"
+      }
+    },
+    "categories": {
+      "performance": {
+        "id": "performance",
+        "title": "Performance",
+        "score": 0.59,
+        "auditRefs": [
+          {
+            "id": "first-contentful-paint",
+            "weight": 10,
+            "group": "metrics",
+            "acronym": "FCP"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "weight": 25,
+            "group": "metrics",
+            "acronym": "LCP"
+          },
+          {
+            "id": "total-blocking-time",
+            "weight": 30,
+            "group": "metrics",
+            "acronym": "TBT"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "weight": 25,
+            "group": "metrics",
+            "acronym": "CLS"
+          },
+          {
+            "id": "speed-index",
+            "weight": 10,
+            "group": "metrics",
+            "acronym": "SI"
+          },
+          {
+            "id": "cache-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "cls-culprits-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "document-latency-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "dom-size-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "duplicated-javascript-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "font-display-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "forced-reflow-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "image-delivery-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "inp-breakdown-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "lcp-breakdown-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "lcp-discovery-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "legacy-javascript-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "network-dependency-tree-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "render-blocking-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "third-parties-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "viewport-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "interactive",
+            "weight": 0,
+            "group": "hidden",
+            "acronym": "TTI"
+          },
+          {
+            "id": "max-potential-fid",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "unminified-css",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "unminified-javascript",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "unused-css-rules",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "unused-javascript",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "total-byte-weight",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "user-timings",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "bootup-time",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "mainthread-work-breakdown",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "long-tasks",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "non-composited-animations",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "unsized-images",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "network-requests",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "network-rtt",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "network-server-latency",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "main-thread-tasks",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "diagnostics",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "metrics",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "screenshot-thumbnails",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "final-screenshot",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "script-treemap-data",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "resource-summary",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "redirects",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "server-response-time",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "layout-shifts",
+            "weight": 0,
+            "group": "hidden"
+          }
+        ]
+      }
+    },
+    "categoryGroups": {
+      "agent-accessibility": {
+        "title": "Agent Accessibility",
+        "description": "These audits highlight best practices for improving the accessibility of the website for AI agents."
+      },
+      "webmcp": {
+        "title": "WebMCP",
+        "description": "Audits validating WebMCP integration."
+      },
+      "seo-crawl": {
+        "title": "Crawling and Indexing",
+        "description": "To appear in search results, crawlers need access to your app."
+      },
+      "seo-mobile": {
+        "title": "Mobile Friendly",
+        "description": "Make sure your pages are mobile friendly so users don’t have to pinch or zoom in order to read the content pages. [Learn how to make pages mobile-friendly](https://developers.google.com/search/mobile-sites/)."
+      },
+      "a11y-audio-video": {
+        "title": "Audio and video",
+        "description": "These are opportunities to provide alternative content for audio and video. This may improve the experience for users with hearing or vision impairments."
+      },
+      "metrics": {
+        "title": "Metrics"
+      },
+      "a11y-best-practices": {
+        "title": "Best practices",
+        "description": "These items highlight common accessibility best practices."
+      },
+      "a11y-color-contrast": {
+        "title": "Contrast",
+        "description": "These are opportunities to improve the legibility of your content."
+      },
+      "insights": {
+        "title": "Insights",
+        "description": "These insights are also available in the Chrome DevTools Performance Panel - [record a trace](https://developer.chrome.com/docs/devtools/performance/reference) to view more detailed information."
+      },
+      "a11y-names-labels": {
+        "title": "Names and labels",
+        "description": "These are opportunities to improve the semantics of the controls in your application. This may enhance the experience for users of assistive technology, like a screen reader."
+      },
+      "a11y-tables-lists": {
+        "title": "Tables and lists",
+        "description": "These are opportunities to improve the experience of reading tabular or list data using assistive technology, like a screen reader."
+      },
+      "a11y-navigation": {
+        "title": "Navigation",
+        "description": "These are opportunities to improve keyboard navigation in your application."
+      },
+      "diagnostics": {
+        "title": "Diagnostics",
+        "description": "More information about the performance of your application. These numbers don't [directly affect](https://developer.chrome.com/docs/lighthouse/performance/performance-scoring/) the Performance score."
+      },
+      "seo-content": {
+        "title": "Content Best Practices",
+        "description": "Format your HTML in a way that enables crawlers to better understand your app’s content."
+      },
+      "a11y-language": {
+        "title": "Internationalization and localization",
+        "description": "These are opportunities to improve the interpretation of your content by users in different locales."
+      },
+      "best-practices-general": {
+        "title": "General"
+      },
+      "best-practices-trust-safety": {
+        "title": "Trust and Safety"
+      },
+      "best-practices-browser-compat": {
+        "title": "Browser Compatibility"
+      },
+      "best-practices-ux": {
+        "title": "User Experience"
+      },
+      "a11y-aria": {
+        "title": "ARIA",
+        "description": "These are opportunities to improve the usage of ARIA in your application which may enhance the experience for users of assistive technology, like a screen reader."
+      }
+    },
+    "stackPacks": [
+      {
+        "id": "joomla",
+        "title": "Joomla",
+        "iconDataURL": "data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" preserveAspectRatio=\"xMidYMid\" viewBox=\"0 0 256 258\"><path fill=\"%23F9AE41\" d=\"M255.7 35.6a33.7 33.7 0 0 0-67-4.8l-.4-.2c-27.6-12.4-50.8 9.6-50.8 9.6l-61.4 61.7 24.3 23.4 49.4-48.6c23-23 35.6-7.4 35.6-7.4 17.4 14.6.6 32 .6 32l24.9 24c20.3-22 21.5-41.1 15.3-56.3a33.7 33.7 0 0 0 29.5-33.4\"/><path fill=\"%23EE4035\" d=\"m226.5 190.5.2-.3c12.4-27.6-9.6-50.8-9.6-50.8L155.4 78l-23.3 24.3 48.5 49.4c23 23 7.5 35.6 7.5 35.6-14.7 17.4-32 .6-32 .6l-24 24.9c21.9 20.3 41 21.5 56.2 15.3a33.7 33.7 0 1 0 38.2-37.6\"/><path fill=\"%234F91CD\" d=\"m156 133-49.5 48.6c-23 23-35.6 7.4-35.6 7.4-17.4-14.6-.6-32-.6-32l-24.9-24c-20.3 22-21.4 41.1-15.3 56.3a33.7 33.7 0 1 0 37.6 38.2l.3.2c27.6 12.4 50.8-9.6 50.8-9.6l61.4-61.7-24.3-23.4\"/><path fill=\"%237AC043\" d=\"M75.7 106.6c-23-23-7.4-35.6-7.4-35.6 14.6-17.4 32-.6 32-.6l24-24.9c-22-20.3-41-21.5-56.3-15.3a33.7 33.7 0 1 0-38.2 37.6l-.2.3C17.2 95.7 39.2 119 39.2 119l61.7 61.4 23.4-24.3-48.6-49.4\"/></svg>",
+        "descriptions": {
+          "unminified-css": "A number of [Joomla extensions](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=performance) can speed up your site by concatenating, minifying, and compressing your css styles. There are also templates that provide this functionality.",
+          "uses-text-compression": "You can enable text compression by enabling Gzip Page Compression in Joomla (System > Global configuration > Server).",
+          "modern-image-formats": "Consider using a [plugin](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=webp) or service that will automatically convert your uploaded images to the optimal formats.",
+          "efficient-animated-content": "Consider uploading your GIF to a service which will make it available to embed as an HTML5 video.",
+          "uses-optimized-images": "Consider using an [image optimization plugin](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=performance) that compresses your images while retaining quality.",
+          "unminified-javascript": "A number of [Joomla extensions](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=performance) can speed up your site by concatenating, minifying, and compressing your scripts. There are also templates that provide this functionality.",
+          "render-blocking-resources": "There are a number of Joomla plugins that can help you [inline critical assets](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=performance) or [defer less important resources](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=performance). Beware that optimizations provided by these plugins may break features of your templates or plugins, so you will need to test these thoroughly.",
+          "offscreen-images": "Install a [lazy-load Joomla plugin](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=lazy%20loading) that provides the ability to defer any offscreen images, or switch to a template that provides that functionality. Starting with Joomla 4.0, all new images will [automatically](https://github.com/joomla/joomla-cms/pull/30748) get the `loading` attribute from the core.",
+          "unused-javascript": "Consider reducing, or switching, the number of [Joomla extensions](https://extensions.joomla.org/) loading unused JavaScript in your page. To identify plugins that are adding extraneous JS, try running [code coverage](https://developers.google.com/web/updates/2017/04/devtools-release-notes#coverage) in Chrome DevTools. You can identify the extension responsible from the URL of the script. Look out for extensions that have many scripts in the list which have a lot of red in code coverage. An extension should only enqueue a script if it is actually used on the page.",
+          "server-response-time": "Templates, extensions, and server specifications all contribute to server response time. Consider finding a more optimized template, carefully selecting an optimization extension, and/or upgrading your server.",
+          "unused-css-rules": "Consider reducing, or switching, the number of [Joomla extensions](https://extensions.joomla.org/) loading unused CSS in your page. To identify extensions that are adding extraneous CSS, try running [code coverage](https://developers.google.com/web/updates/2017/04/devtools-release-notes#coverage) in Chrome DevTools. You can identify the theme/plugin responsible from the URL of the stylesheet. Look out for plugins that have many stylesheets in the list which have a lot of red in code coverage. A plugin should only enqueue a stylesheet if it is actually used on the page.",
+          "uses-responsive-images": "Consider using a [responsive images plugin](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=responsive%20images) to use responsive images in your content.",
+          "uses-long-cache-ttl": "Read about [Browser Caching in Joomla](https://docs.joomla.org/Cache).",
+          "total-byte-weight": "Consider showing excerpts in your article categories (e.g. via the read more link), reducing the number of articles shown on a given page, breaking your long posts into multiple pages, or using a plugin to lazy-load comments."
+        }
+      }
+    ],
+    "entities": [
+      {
+        "name": "tf-russia.ru",
+        "isFirstParty": true,
+        "isUnrecognized": true,
+        "origins": [
+          "https://tf-russia.ru"
+        ]
+      },
+      {
+        "name": "tfw2005.com",
+        "isUnrecognized": true,
+        "origins": [
+          "https://news.tfw2005.com"
+        ]
+      },
+      {
+        "name": "mail.ru",
+        "isUnrecognized": true,
+        "origins": [
+          "https://top-fwz1.mail.ru",
+          "https://privacy-cs.mail.ru"
+        ]
+      },
+      {
+        "name": "Rambler",
+        "category": "utility",
+        "origins": [
+          "http://counter.rambler.ru"
+        ]
+      }
+    ]
+  },
+  "analysisUTCTimestamp": "2026-07-11T17:20:50.717Z"
+}
