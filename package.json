@@ -12,6 +12,7 @@
     "check:apis": "node --env-file-if-exists=.env scripts/check-apis.mjs",
     "fetch-psi": "node --env-file-if-exists=.env scripts/fetch-psi.mjs",
     "analyze": "node --env-file-if-exists=.env scripts/analyze.mjs",
-    "cards": "node --env-file-if-exists=.env scripts/cards.mjs"
+    "cards": "node --env-file-if-exists=.env scripts/cards.mjs",
+    "regress": "node --env-file-if-exists=.env scripts/regress.mjs"
   }
 }

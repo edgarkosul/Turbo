@@ -1,0 +1,119 @@
+// scripts/regress.mjs
+//
+// Регресс-харнесс по размеченному корпусу (fixtures/graded/*.json + сохранённые
+// PSI-фикстуры). Проверяет ИНВАРИАНТЫ, установленные калибровочными кругами, а не
+// точный текст (проза недетерминирована). Так каждый прошлый фикс защищён от отката.
+//
+// Два уровня:
+//   npm run regress                    — ГЕЙТ: детерминированные инварианты (стек,
+//        вердикт, unrenderable, сигналы iconFont/assetsMinified). БЕЗ модели, быстро,
+//        бесплатно, воспроизводимо. Падение = кодовый фикс откатился. Это и есть регресс.
+//   npm run regress -- --prose [--runs N] — МОНИТОР ДРЕЙФА: реплеит карточки через
+//        модель (--no-cache) N раз (деф. 3) и считает slip-rate запрещённых фраз.
+//        Проза модели стохастична: одиночный слип — дрейф (предупреждение), а жёстко
+//        падает только СИСТЕМНЫЙ слом (slip-rate > 50%). Тратит токены.
+//
+// Инвариант привязан к кругу, который его установил (см. коммент рядом).
+// Добавляя новый калибровочный кейс — дописывай сюда CHECK.
+
+import { readFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { buildFactsheet } from '../core/factsheet.mjs';
+import { buildModelInput } from '../core/prompt.mjs';
+import { generateCards } from '../core/cards.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const FIX = join(ROOT, 'fixtures');
+const withProse = process.argv.includes('--prose');
+// Проза модели стохастична: одиночный слип запрещённой фразы — это ДРЕЙФ, а не
+// детерминированный откат. Поэтому прозовый уровень — не бинарный гейт, а монитор:
+// гоняем каждый кейс N раз, считаем slip-rate; жёстко падаем только при СИСТЕМНОМ
+// сломе (slip-rate > порога), одиночный слип — предупреждение. N задаётся --runs.
+const proseRuns = (() => {
+  const i = process.argv.indexOf('--runs');
+  return i >= 0 && /^\d+$/.test(process.argv[i + 1] || '') ? Math.max(1, +process.argv[i + 1]) : 3;
+})();
+const SLIP_FAIL_RATE = 0.5; // >50% прогонов со слипом = системный слом промпта
+
+// Запрещённые фразы для Joomla-БЕЗ-WordPress (семьи дефектов, закрытые в кругах №7,11,13,14).
+// ВАЖНО: \w в JS не матчит кириллицу — для русских основ используем [а-яёА-ЯЁ].
+// Локация настроек ядра Joomla, куда модель ошибочно кладёт минификацию.
+const CORE_LOC = '(?:«?Общи[а-яёА-ЯЁ]* настройк[а-яёА-ЯЁ]*|Глобальн[а-яёА-ЯЁ]* конфигурац[а-яёА-ЯЁ]*)';
+const JOOMLA_NO_WP_FORBID = [
+  { re: /ShortPixel|Imagify|Smush|EWWW/i, why: 'WP-плагин картинок на Joomla (№7/№14)' },
+  { re: /Autoptimize|WP Rocket|W3 Total Cache|LiteSpeed Cache|Perfmatters/i, why: 'WP-плагин на Joomla (№7)' },
+  { re: /модул[а-яёА-ЯЁ]* оптимизац[а-яёА-ЯЁ]* Joomla/i, why: 'несуществующий «модуль оптимизации Joomla» (№13)' },
+  // минификация → настройки ядра (прямой порядок): «минификацию CSS в Общих настройках»
+  { re: new RegExp(`минифика[а-яёА-ЯЁ]*[\\s\\S]{0,25}${CORE_LOC}`, 'i'), why: 'минификация в настройках ядра Joomla — галлюцинация (№11/№13)' },
+  // настройки ядра → включите минификацию (обратный порядок): «в Глобальной конфигурации включите минификацию».
+  // требуем «включ… минифика», чтобы НЕ ловить легитимное «кэш в Глоб.конфиг; минификация через JCH».
+  { re: new RegExp(`${CORE_LOC}[\\s\\S]{0,25}включ[а-яёА-ЯЁ]+ минифика`, 'i'), why: 'включение минификации в настройках ядра Joomla — галлюцинация (№11/№13)' },
+  { re: /встроенн[а-яёА-ЯЁ]* инструмент[а-яёА-ЯЁ]* Joomla для сжат/i, why: 'встроенное сжатие картинок в ядре — галлюцинация (№11)' },
+];
+
+// Ожидания на кейс. stackIncludes/Excludes — по detectedStack; verdict/unreliable —
+// по вердикту; iconFont/assetsMinified — хоть у одной проблемы; forbid/require — проза.
+const CHECKS = {
+  'sansanych-honda.ru':      { unreliable: true, note: '№9 битый серт → недостоверно' },
+  'tf-russia.ru':            { stackIncludes: ['Joomla'], stackExcludes: ['WordPress'], forbid: JOOMLA_NO_WP_FORBID, note: '№12 чужой /wp-content не делает WordPress' },
+  'xn----ttbaigx1a.xn--p1ai':{ stackIncludes: ['Joomla'], assetsMinified: true, iconFont: 'all', forbid: JOOMLA_NO_WP_FORBID, note: '№10 assetsMinified' },
+  'karavellaiv.su':          { stackIncludes: ['Joomla'], stackExcludes: ['WordPress'], iconFont: 'all', forbid: JOOMLA_NO_WP_FORBID, note: '№13 минификация ядра / №14 картинки' },
+  'vavilonprint.ru':         { stackIncludes: ['Joomla'], stackExcludes: ['WordPress'], forbid: JOOMLA_NO_WP_FORBID, note: '№14 ShortPixel на Joomla' },
+  'shop.spbkayak.ru':        { stackIncludes: ['Joomla'], iconFont: 'all', forbid: JOOMLA_NO_WP_FORBID, note: '№7 ветка Joomla / иконочный' },
+  'spbkayak.ru':             { stackIncludes: ['Joomla'], iconFont: 'all', forbid: JOOMLA_NO_WP_FORBID, note: '№8 иконочный all / кэш-формулировка' },
+};
+
+let failures = 0, checked = 0, skipped = 0, warnings = 0;
+const fail = (site, msg) => { failures++; console.log(`  ✗ ${site}: ${msg}`); };
+
+for (const [site, exp] of Object.entries(CHECKS)) {
+  const fx = join(FIX, `${site}.json`);
+  if (!existsSync(fx)) { skipped++; console.log(`  ⚠️  ${site}: нет PSI-фикстуры — пропуск`); continue; }
+  checked++;
+  const sheet = buildFactsheet(JSON.parse(readFileSync(fx, 'utf8')));
+  const stack = sheet.detectedStack ?? [];
+
+  // ── детерминированный уровень ──
+  for (const t of exp.stackIncludes ?? [])
+    if (!stack.includes(t)) fail(site, `стек должен включать ${t}, а он [${stack.join(', ') || '—'}]`);
+  for (const t of exp.stackExcludes ?? [])
+    if (stack.includes(t)) fail(site, `стек НЕ должен включать ${t} (детект по чужому ресурсу?)`);
+  if (exp.unreliable != null && !!sheet.verdict?.unreliable !== exp.unreliable)
+    fail(site, `verdict.unreliable ожидался ${exp.unreliable}, получено ${!!sheet.verdict?.unreliable}`);
+  if (exp.verdictLevel && sheet.verdict?.level !== exp.verdictLevel)
+    fail(site, `verdict.level ожидался ${exp.verdictLevel}, получено ${sheet.verdict?.level}`);
+
+  if (exp.iconFont || exp.assetsMinified) {
+    const mi = buildModelInput(sheet);
+    if (exp.iconFont && !mi.problems.some((p) => p.resources.iconFont === exp.iconFont))
+      fail(site, `ни одна проблема не имеет iconFont='${exp.iconFont}'`);
+    if (exp.assetsMinified && !mi.problems.some((p) => p.resources.assetsMinified === true))
+      fail(site, `ни одна проблема не имеет assetsMinified=true`);
+  }
+
+  // ── прозовый уровень (--prose): монитор дрейфа, не бинарный гейт ──
+  if (withProse && exp.forbid?.length) {
+    const slips = new Map(); // why → сколько прогонов из proseRuns со слипом
+    for (let r = 0; r < proseRuns; r++) {
+      let text = '';
+      try {
+        const res = await generateCards(sheet, { cache: new Map() }); // пустой Map = --no-cache
+        text = JSON.stringify(res.cards);
+      } catch (e) { fail(site, `проза не сгенерилась: ${e.message}`); break; }
+      for (const f of exp.forbid)
+        if (f.re.test(text)) slips.set(f.why, (slips.get(f.why) ?? 0) + 1);
+    }
+    for (const [why, n] of slips) {
+      const rate = n / proseRuns;
+      const msg = `дрейф прозы ${n}/${proseRuns} — ${why}`;
+      if (rate > SLIP_FAIL_RATE) fail(site, `СИСТЕМНЫЙ слом: ${msg}`);
+      else { warnings++; console.log(`  ⚠️  ${site}: ${msg} (одиночный дрейф, не гейт)`); }
+    }
+  }
+}
+
+console.log('');
+const mode = withProse ? `детерминированный + проза×${proseRuns}` : 'детерминированный (проза: --prose)';
+console.log(`Регресс [${mode}]: проверено ${checked}, пропущено ${skipped}, провалов ${failures}, предупреждений ${warnings}`);
+process.exit(failures ? 1 : 0);
