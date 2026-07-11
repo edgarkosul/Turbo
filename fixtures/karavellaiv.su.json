@@ -1,0 +1,3979 @@
+{
+  "kind": "pagespeedonline#result",
+  "id": "https://karavellaiv.su/",
+  "loadingExperience": {
+    "initial_url": "https://karavellaiv.su/"
+  },
+  "lighthouseResult": {
+    "requestedUrl": "https://karavellaiv.su/",
+    "finalUrl": "https://karavellaiv.su/",
+    "mainDocumentUrl": "https://karavellaiv.su/",
+    "finalDisplayedUrl": "https://karavellaiv.su/",
+    "lighthouseVersion": "13.4.0",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/149.0.7827.155 Safari/537.36",
+    "fetchTime": "2026-07-11T17:32:49.888Z",
+    "environment": {
+      "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Mobile Safari/537.36",
+      "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/149.0.7827.155 Safari/537.36",
+      "benchmarkIndex": 826
+    },
+    "runWarnings": [],
+    "configSettings": {
+      "emulatedFormFactor": "mobile",
+      "formFactor": "mobile",
+      "locale": "en-US",
+      "onlyCategories": [
+        "performance"
+      ],
+      "channel": "lr"
+    },
+    "audits": {
+      "cache-insight": {
+        "id": "cache-insight",
+        "title": "Use efficient cache lifetimes",
+        "description": "A long cache lifetime can speed up repeat visits to your page. [Learn more about caching](https://developer.chrome.com/docs/performance/insights/cache).",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 5,991 KiB",
+        "metricSavings": {
+          "LCP": 7650,
+          "FCP": 4500
+        },
+        "details": {
+          "items": [
+            {
+              "url": "https://karavellaiv.su/images/2023/05/11/22.jpg",
+              "cacheLifetimeMs": 0,
+              "wastedBytes": 2081644,
+              "totalBytes": 2081644
+            },
+            {
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/images/2022/07/18/k7_k_7_new.jpg",
+              "wastedBytes": 516864,
+              "totalBytes": 516864
+            },
+            {
+              "wastedBytes": 458221,
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/images/2022/07/18/_17new1.jpg",
+              "totalBytes": 458221
+            },
+            {
+              "totalBytes": 432276,
+              "wastedBytes": 432276,
+              "url": "https://karavellaiv.su/images/2022/07/02/k_4_11_1.jpg",
+              "cacheLifetimeMs": 0
+            },
+            {
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/images/2022/07/18/_18new.jpg",
+              "wastedBytes": 423211,
+              "totalBytes": 423211
+            },
+            {
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/images/2022/07/18/k_11_new.jpg",
+              "wastedBytes": 414883,
+              "totalBytes": 414883
+            },
+            {
+              "totalBytes": 410047,
+              "wastedBytes": 410047,
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/images/2022/09/06/k_4_11_1m.jpg"
+            },
+            {
+              "totalBytes": 184658,
+              "wastedBytes": 184658,
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/css/sppagebuilder.css?f7a307d5d6b1748af3468afbea376c25"
+            },
+            {
+              "totalBytes": 121368,
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/templates/shaper_helix3/css/bootstrap.min.css",
+              "wastedBytes": 121368
+            },
+            {
+              "totalBytes": 97872,
+              "wastedBytes": 97872,
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/media/jui/js/jquery.min.js?c7aa932b451a81e311575ec89c30ff9c"
+            },
+            {
+              "totalBytes": 77374,
+              "url": "https://karavellaiv.su/templates/shaper_helix3/fonts/fontawesome-webfont.woff2?v=4.7.0",
+              "cacheLifetimeMs": 0,
+              "wastedBytes": 77374
+            },
+            {
+              "totalBytes": 75300,
+              "wastedBytes": 75300,
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/templates/shaper_helix3/css/template.css"
+            },
+            {
+              "totalBytes": 74254,
+              "wastedBytes": 74254,
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/js/sppagebuilder.js?f7a307d5d6b1748af3468afbea376c25"
+            },
+            {
+              "wastedBytes": 69961,
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/images/2021/08/05/k7_11111.jpg",
+              "totalBytes": 69961
+            },
+            {
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/images/txt.jpg",
+              "wastedBytes": 68057,
+              "totalBytes": 68057
+            },
+            {
+              "totalBytes": 66539,
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/images/2021/08/10/k--17-1.jpg",
+              "wastedBytes": 66539
+            },
+            {
+              "totalBytes": 61394,
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/images/2022/09/06/k4_11111m.jpg",
+              "wastedBytes": 61394
+            },
+            {
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/images/2021/08/10/k-18-1.jpg",
+              "wastedBytes": 60611,
+              "totalBytes": 60611
+            },
+            {
+              "wastedBytes": 58434,
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/css/font-awesome-5.min.css?f7a307d5d6b1748af3468afbea376c25",
+              "totalBytes": 58434
+            },
+            {
+              "wastedBytes": 56756,
+              "url": "https://karavellaiv.su/images/2021/08/10/k-11-02.jpg",
+              "cacheLifetimeMs": 0,
+              "totalBytes": 56756
+            },
+            {
+              "totalBytes": 53642,
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/css/animate.min.css?f7a307d5d6b1748af3468afbea376c25",
+              "wastedBytes": 53642
+            },
+            {
+              "wastedBytes": 53536,
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/images/2021/08/05/k4_11111.jpg",
+              "totalBytes": 53536
+            },
+            {
+              "totalBytes": 37270,
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/templates/shaper_helix3/js/bootstrap.min.js",
+              "wastedBytes": 37270
+            },
+            {
+              "totalBytes": 31211,
+              "wastedBytes": 31211,
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/templates/shaper_helix3/css/font-awesome.min.css"
+            },
+            {
+              "totalBytes": 27720,
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/templates/shaper_helix3/css/legacy.css",
+              "wastedBytes": 27720
+            },
+            {
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/css/font-awesome-v4-shims.css?f7a307d5d6b1748af3468afbea376c25",
+              "wastedBytes": 26912,
+              "totalBytes": 26912
+            },
+            {
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/js/jquery.magnific-popup.min.js",
+              "cacheLifetimeMs": 0,
+              "wastedBytes": 20444,
+              "totalBytes": 20444
+            },
+            {
+              "wastedBytes": 12310,
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/media/system/js/core.js?c7aa932b451a81e311575ec89c30ff9c",
+              "totalBytes": 12310
+            },
+            {
+              "totalBytes": 110644,
+              "wastedBytes": 11064.399999999998,
+              "cacheLifetimeMs": 604800000,
+              "url": "https://cdn.jsdelivr.net/npm/yandex-metrica-watch/tag.js"
+            },
+            {
+              "cacheLifetimeMs": 3600000,
+              "url": "https://mc.yandex.ru/metrika/tag_phono.js",
+              "wastedBytes": 10925.6,
+              "totalBytes": 13657
+            },
+            {
+              "wastedBytes": 10281,
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/media/jui/js/jquery-migrate.min.js?c7aa932b451a81e311575ec89c30ff9c",
+              "totalBytes": 10281
+            },
+            {
+              "totalBytes": 8997,
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/templates/shaper_helix3/js/main.js",
+              "wastedBytes": 8997
+            },
+            {
+              "totalBytes": 6130,
+              "wastedBytes": 6130,
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/css/magnific-popup.css"
+            },
+            {
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/templates/shaper_helix3/js/jquery.sticky.js",
+              "wastedBytes": 5963,
+              "totalBytes": 5963
+            },
+            {
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/templates/shaper_helix3/css/frontend-edit.css",
+              "wastedBytes": 3121,
+              "totalBytes": 3121
+            },
+            {
+              "totalBytes": 2171,
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/templates/shaper_helix3/js/frontend-edit.js",
+              "wastedBytes": 2171
+            },
+            {
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/js/jquery.parallax.js?f7a307d5d6b1748af3468afbea376c25",
+              "wastedBytes": 1120,
+              "totalBytes": 1120
+            },
+            {
+              "cacheLifetimeMs": 0,
+              "url": "https://mc.webvisor.org/sync_cookie_image_decide?cid=93841026&scid=82c9b7b3-ded0-21f4-6452-0782a6097f5e&token=11089.KyA_E2zJTOKbezhjA5JGLZpzLVILjILDpr61xk_hfYwrZsmhop18vTIE3Bm2snf4rZVXjla8lDXOONlMemcg9MVrwlT4s9x68-mynDQ1UJMx8oUDvCAOvH612rfJ7xgOmUS_wrS0Acot-YhQESEP0yjq0xinT_it0X1oPV3SgRXdtfc11O_JnnRPUDmiNqJuXCDF7ANxCwKualipK9ElXjT5NWjswlwVtqQ8mNZmwrE%2C.pJtNttt5GX6gvsStfOFfGP7IXDc%2C",
+              "wastedBytes": 777,
+              "totalBytes": 777
+            },
+            {
+              "totalBytes": 754,
+              "wastedBytes": 754,
+              "url": "https://karavellaiv.su/plugins/system/helix3/assets/css/pagebuilder.css",
+              "cacheLifetimeMs": 0
+            },
+            {
+              "cacheLifetimeMs": 3600000,
+              "url": "https://mc.yandex.ru/metrika/advert.gif?t=gdpr(14)ti(4)",
+              "wastedBytes": 750.4000000000001,
+              "totalBytes": 938
+            },
+            {
+              "totalBytes": 241,
+              "wastedBytes": 241,
+              "cacheLifetimeMs": 0,
+              "url": "https://karavellaiv.su/media/jui/js/jquery-noconflict.js?c7aa932b451a81e311575ec89c30ff9c"
+            }
+          ],
+          "type": "table",
+          "debugData": {
+            "wastedBytes": 6135064.4,
+            "type": "debugdata"
+          },
+          "skipSumming": [
+            "cacheLifetimeMs"
+          ],
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "headings": [
+            {
+              "label": "Request",
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "key": "cacheLifetimeMs",
+              "displayUnit": "duration",
+              "label": "Cache TTL",
+              "valueType": "ms"
+            },
+            {
+              "displayUnit": "kb",
+              "label": "Transfer Size",
+              "valueType": "bytes",
+              "key": "totalBytes",
+              "granularity": 1
+            }
+          ]
+        }
+      },
+      "server-response-time": {
+        "id": "server-response-time",
+        "title": "Initial server response time was short",
+        "description": "Keep the server response time for the main document short because all other requests depend on it. [Learn more about the Time to First Byte metric](https://developer.chrome.com/docs/lighthouse/performance/time-to-first-byte/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Root document took 80 ms",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "items": [
+            {
+              "responseTime": 76,
+              "url": "https://karavellaiv.su/"
+            }
+          ],
+          "headings": [
+            {
+              "label": "URL",
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "key": "responseTime",
+              "label": "Time Spent",
+              "valueType": "timespanMs"
+            }
+          ],
+          "type": "opportunity",
+          "overallSavingsMs": 0
+        },
+        "numericValue": 76,
+        "numericUnit": "millisecond"
+      },
+      "duplicated-javascript-insight": {
+        "id": "duplicated-javascript-insight",
+        "title": "Duplicated JavaScript",
+        "description": "Remove large, [duplicate JavaScript modules](https://developer.chrome.com/docs/performance/insights/duplicated-javascript) from bundles to reduce unnecessary bytes consumed by network activity.",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "headings": [
+            {
+              "key": "source",
+              "label": "Source",
+              "valueType": "code",
+              "subItemsHeading": {
+                "key": "url",
+                "valueType": "url"
+              }
+            },
+            {
+              "subItemsHeading": {
+                "key": "sourceTransferBytes"
+              },
+              "label": "Duplicated bytes",
+              "valueType": "bytes",
+              "key": "wastedBytes",
+              "granularity": 10
+            }
+          ],
+          "debugData": {
+            "wastedBytes": 0,
+            "type": "debugdata"
+          },
+          "items": [],
+          "type": "table"
+        }
+      },
+      "long-tasks": {
+        "id": "long-tasks",
+        "title": "Avoid long main-thread tasks",
+        "description": "Lists the longest tasks on the main thread, useful for identifying worst contributors to input delay. [Learn how to avoid long main-thread tasks](https://web.dev/articles/optimize-long-tasks)",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "displayValue": "1 long task found",
+        "metricSavings": {
+          "TBT": 0
+        },
+        "details": {
+          "items": [
+            {
+              "duration": 88,
+              "url": "https://cdn.jsdelivr.net/npm/yandex-metrica-watch/tag.js",
+              "startTime": 3484.5127290418945
+            }
+          ],
+          "headings": [
+            {
+              "key": "url",
+              "label": "URL",
+              "valueType": "url"
+            },
+            {
+              "granularity": 1,
+              "key": "startTime",
+              "label": "Start Time",
+              "valueType": "ms"
+            },
+            {
+              "valueType": "ms",
+              "label": "Duration",
+              "key": "duration",
+              "granularity": 1
+            }
+          ],
+          "skipSumming": [
+            "startTime"
+          ],
+          "sortedBy": [
+            "duration"
+          ],
+          "debugData": {
+            "tasks": [
+              {
+                "startTime": 3484.5,
+                "scriptEvaluation": 0,
+                "urlIndex": 0,
+                "duration": 88,
+                "other": 88
+              }
+            ],
+            "type": "debugdata",
+            "urls": [
+              "https://cdn.jsdelivr.net/npm/yandex-metrica-watch/tag.js"
+            ]
+          },
+          "type": "table"
+        }
+      },
+      "unused-css-rules": {
+        "id": "unused-css-rules",
+        "title": "Reduce unused CSS",
+        "description": "Reduce unused rules from stylesheets and defer CSS not used for above-the-fold content to decrease bytes consumed by network activity. [Learn how to reduce unused CSS](https://developer.chrome.com/docs/lighthouse/performance/unused-css-rules/).",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 553 KiB",
+        "metricSavings": {
+          "LCP": 2700,
+          "FCP": 2700
+        },
+        "details": {
+          "items": [
+            {
+              "totalBytes": 184445,
+              "wastedPercent": 98.19729458646209,
+              "wastedBytes": 181120,
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/css/sppagebuilder.css?f7a307d5d6b1748af3468afbea376c25"
+            },
+            {
+              "url": "https://karavellaiv.su/templates/shaper_helix3/css/bootstrap.min.css",
+              "wastedBytes": 118150,
+              "totalBytes": 121155,
+              "wastedPercent": 97.51970616152862
+            },
+            {
+              "totalBytes": 75088,
+              "wastedPercent": 94.19614319198807,
+              "url": "https://karavellaiv.su/templates/shaper_helix3/css/template.css",
+              "wastedBytes": 70730
+            },
+            {
+              "wastedPercent": 99.42634354121223,
+              "totalBytes": 58223,
+              "wastedBytes": 57889,
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/css/font-awesome-5.min.css?f7a307d5d6b1748af3468afbea376c25"
+            },
+            {
+              "totalBytes": 53431,
+              "wastedPercent": 99.65375905373286,
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/css/animate.min.css?f7a307d5d6b1748af3468afbea376c25",
+              "wastedBytes": 53246
+            },
+            {
+              "wastedBytes": 30647,
+              "url": "https://karavellaiv.su/templates/shaper_helix3/css/font-awesome.min.css",
+              "totalBytes": 31000,
+              "wastedPercent": 98.86129032258064
+            },
+            {
+              "totalBytes": 27509,
+              "wastedPercent": 99.46562943036824,
+              "url": "https://karavellaiv.su/templates/shaper_helix3/css/legacy.css",
+              "wastedBytes": 27362
+            },
+            {
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/css/font-awesome-v4-shims.css?f7a307d5d6b1748af3468afbea376c25",
+              "wastedBytes": 26644,
+              "totalBytes": 26701,
+              "wastedPercent": 99.78652484925658
+            }
+          ],
+          "overallSavingsBytes": 565788,
+          "debugData": {
+            "metricSavings": {
+              "LCP": 2700,
+              "FCP": 2700
+            },
+            "type": "debugdata"
+          },
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "headings": [
+            {
+              "valueType": "url",
+              "label": "URL",
+              "key": "url"
+            },
+            {
+              "key": "totalBytes",
+              "label": "Transfer Size",
+              "valueType": "bytes"
+            },
+            {
+              "key": "wastedBytes",
+              "label": "Est Savings",
+              "valueType": "bytes"
+            }
+          ],
+          "type": "opportunity",
+          "overallSavingsMs": 2700
+        },
+        "numericValue": 2700,
+        "numericUnit": "millisecond"
+      },
+      "bootup-time": {
+        "id": "bootup-time",
+        "title": "JavaScript execution time",
+        "description": "Consider reducing the time spent parsing, compiling, and executing JS. You may find delivering smaller JS payloads helps with this. [Learn how to reduce Javascript execution time](https://developer.chrome.com/docs/lighthouse/performance/bootup-time/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "0.2 s",
+        "metricSavings": {
+          "TBT": 0
+        },
+        "details": {
+          "items": [
+            {
+              "scripting": 160.4604000000002,
+              "scriptParseCompile": 33.366,
+              "total": 200.2992000000002,
+              "url": "https://cdn.jsdelivr.net/npm/yandex-metrica-watch/tag.js"
+            },
+            {
+              "scriptParseCompile": 0.9803999999999999,
+              "total": 140.3952,
+              "scripting": 7.617599999999999,
+              "url": "https://karavellaiv.su/"
+            },
+            {
+              "url": "Unattributable",
+              "total": 93.65760000000016,
+              "scriptParseCompile": 0,
+              "scripting": 25.664399999999997
+            }
+          ],
+          "summary": {
+            "wastedMs": 228.08880000000022
+          },
+          "type": "table",
+          "headings": [
+            {
+              "key": "url",
+              "label": "URL",
+              "valueType": "url"
+            },
+            {
+              "valueType": "ms",
+              "label": "Total CPU Time",
+              "granularity": 1,
+              "key": "total"
+            },
+            {
+              "label": "Script Evaluation",
+              "valueType": "ms",
+              "granularity": 1,
+              "key": "scripting"
+            },
+            {
+              "granularity": 1,
+              "key": "scriptParseCompile",
+              "valueType": "ms",
+              "label": "Script Parse"
+            }
+          ],
+          "sortedBy": [
+            "total"
+          ]
+        },
+        "numericValue": 228.08880000000022,
+        "numericUnit": "millisecond"
+      },
+      "forced-reflow-insight": {
+        "id": "forced-reflow-insight",
+        "title": "Forced reflow",
+        "description": "A forced reflow occurs when JavaScript queries geometric properties (such as offsetWidth) after styles have been invalidated by a change to the DOM state. This can result in poor performance. Learn more about [forced reflows](https://developer.chrome.com/docs/performance/insights/forced-reflow) and possible mitigations.",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "details": {
+          "type": "list",
+          "items": [
+            {
+              "headings": [
+                {
+                  "key": "source",
+                  "label": "Source",
+                  "valueType": "source-location"
+                },
+                {
+                  "granularity": 1,
+                  "key": "reflowTime",
+                  "label": "Total reflow time",
+                  "valueType": "ms"
+                }
+              ],
+              "items": [],
+              "type": "table"
+            }
+          ]
+        }
+      },
+      "unminified-javascript": {
+        "id": "unminified-javascript",
+        "title": "Minify JavaScript",
+        "description": "Minifying JavaScript files can reduce payload sizes and script parse time. [Learn how to minify JavaScript](https://developer.chrome.com/docs/lighthouse/performance/unminified-javascript/).",
+        "score": 0.5,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 6 KiB",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "type": "opportunity",
+          "overallSavingsMs": 0,
+          "debugData": {
+            "type": "debugdata",
+            "metricSavings": {
+              "LCP": 0,
+              "FCP": 0
+            }
+          },
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "headings": [
+            {
+              "label": "URL",
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "key": "totalBytes",
+              "label": "Transfer Size",
+              "valueType": "bytes"
+            },
+            {
+              "key": "wastedBytes",
+              "label": "Est Savings",
+              "valueType": "bytes"
+            }
+          ],
+          "items": [
+            {
+              "totalBytes": 8773,
+              "wastedPercent": 41.85569360538014,
+              "wastedBytes": 3672,
+              "url": "https://karavellaiv.su/templates/shaper_helix3/js/main.js"
+            },
+            {
+              "wastedBytes": 2210,
+              "url": "https://karavellaiv.su/templates/shaper_helix3/js/jquery.sticky.js",
+              "wastedPercent": 38.50845094964279,
+              "totalBytes": 5739
+            }
+          ],
+          "overallSavingsBytes": 5882
+        },
+        "warnings": [],
+        "numericValue": 0,
+        "numericUnit": "millisecond"
+      },
+      "inp-breakdown-insight": {
+        "id": "inp-breakdown-insight",
+        "title": "INP breakdown",
+        "description": "Start investigating [how to improve INP](https://developer.chrome.com/docs/performance/insights/inp-breakdown) by looking at the longest subpart.",
+        "score": null,
+        "scoreDisplayMode": "notApplicable"
+      },
+      "non-composited-animations": {
+        "id": "non-composited-animations",
+        "title": "Avoid non-composited animations",
+        "description": "Animations which are not composited can be janky and increase CLS. [Learn how to avoid non-composited animations](https://developer.chrome.com/docs/lighthouse/performance/non-composited-animations/)",
+        "score": null,
+        "scoreDisplayMode": "notApplicable",
+        "metricSavings": {
+          "CLS": 0
+        },
+        "details": {
+          "headings": [
+            {
+              "label": "Element",
+              "valueType": "node",
+              "key": "node",
+              "subItemsHeading": {
+                "valueType": "text",
+                "key": "failureReason"
+              }
+            }
+          ],
+          "items": [],
+          "type": "table"
+        }
+      },
+      "metrics": {
+        "id": "metrics",
+        "title": "Metrics",
+        "description": "Collects all available metrics.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "items": [
+            {
+              "firstContentfulPaint": 5432,
+              "observedLargestContentfulPaintAllFrames": 2154,
+              "observedLastVisualChange": 2393,
+              "observedLargestContentfulPaintTs": 416937430635,
+              "observedTimeOriginTs": 416935276832,
+              "observedFirstPaintTs": 416937212694,
+              "observedTraceEndTs": 416939815558,
+              "observedSpeedIndex": 2209,
+              "largestContentfulPaint": 10543,
+              "observedFirstVisualChange": 1936,
+              "observedLargestContentfulPaintAllFramesTs": 416937430635,
+              "lcpLoadDuration": 10150,
+              "observedFirstContentfulPaint": 1991,
+              "observedFirstPaint": 1936,
+              "totalBlockingTime": 0,
+              "observedDomContentLoaded": 2005,
+              "observedLastVisualChangeTs": 416937669832,
+              "observedFirstVisualChangeTs": 416937212832,
+              "cumulativeLayoutShiftMainFrame": 0,
+              "observedTraceEnd": 4539,
+              "observedLoad": 2159,
+              "observedNavigationStartTs": 416935276832,
+              "observedSpeedIndexTs": 416937485886,
+              "maxPotentialFID": 23,
+              "observedLargestContentfulPaint": 2154,
+              "timeToFirstByte": 632,
+              "speedIndex": 6731,
+              "observedDomContentLoadedTs": 416937281751,
+              "observedTimeOrigin": 0,
+              "observedCumulativeLayoutShift": 0,
+              "observedFirstContentfulPaintTs": 416937267453,
+              "interactive": 10543,
+              "observedFirstContentfulPaintAllFramesTs": 416937267453,
+              "observedNavigationStart": 0,
+              "observedCumulativeLayoutShiftMainFrame": 0,
+              "observedFirstContentfulPaintAllFrames": 1991,
+              "lcpLoadDelay": 9737,
+              "observedLoadTs": 416937435598,
+              "cumulativeLayoutShift": 0
+            },
+            {
+              "lcpInvalidated": false
+            }
+          ],
+          "type": "debugdata"
+        },
+        "numericValue": 10543,
+        "numericUnit": "millisecond"
+      },
+      "total-byte-weight": {
+        "id": "total-byte-weight",
+        "title": "Avoid enormous network payloads",
+        "description": "Large network payloads cost users real money and are highly correlated with long load times. [Learn how to reduce payload sizes](https://developer.chrome.com/docs/lighthouse/performance/total-byte-weight/).",
+        "score": 0.5,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Total size was 6,170 KiB",
+        "details": {
+          "type": "table",
+          "headings": [
+            {
+              "label": "URL",
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "key": "totalBytes",
+              "label": "Transfer Size",
+              "valueType": "bytes"
+            }
+          ],
+          "sortedBy": [
+            "totalBytes"
+          ],
+          "items": [
+            {
+              "totalBytes": 2081644,
+              "url": "https://karavellaiv.su/images/2023/05/11/22.jpg"
+            },
+            {
+              "totalBytes": 516864,
+              "url": "https://karavellaiv.su/images/2022/07/18/k7_k_7_new.jpg"
+            },
+            {
+              "totalBytes": 458221,
+              "url": "https://karavellaiv.su/images/2022/07/18/_17new1.jpg"
+            },
+            {
+              "totalBytes": 432276,
+              "url": "https://karavellaiv.su/images/2022/07/02/k_4_11_1.jpg"
+            },
+            {
+              "totalBytes": 423211,
+              "url": "https://karavellaiv.su/images/2022/07/18/_18new.jpg"
+            },
+            {
+              "url": "https://karavellaiv.su/images/2022/07/18/k_11_new.jpg",
+              "totalBytes": 414883
+            },
+            {
+              "totalBytes": 410047,
+              "url": "https://karavellaiv.su/images/2022/09/06/k_4_11_1m.jpg"
+            },
+            {
+              "totalBytes": 184658,
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/css/sppagebuilder.css?f7a307d5d6b1748af3468afbea376c25"
+            },
+            {
+              "totalBytes": 121368,
+              "url": "https://karavellaiv.su/templates/shaper_helix3/css/bootstrap.min.css"
+            },
+            {
+              "totalBytes": 110644,
+              "url": "https://cdn.jsdelivr.net/npm/yandex-metrica-watch/tag.js"
+            }
+          ]
+        },
+        "numericValue": 6317587,
+        "numericUnit": "byte"
+      },
+      "lcp-discovery-insight": {
+        "id": "lcp-discovery-insight",
+        "title": "LCP request discovery",
+        "description": "[Optimize LCP](https://developer.chrome.com/docs/performance/insights/lcp-discovery) by making the LCP image discoverable from the HTML immediately, and avoiding lazy-loading",
+        "score": 0,
+        "scoreDisplayMode": "numeric",
+        "metricSavings": {
+          "LCP": 0
+        },
+        "details": {
+          "items": [
+            {
+              "items": {
+                "requestDiscoverable": {
+                  "label": "Request is discoverable in initial document",
+                  "value": true
+                },
+                "priorityHinted": {
+                  "value": false,
+                  "label": "fetchpriority=high should be applied"
+                },
+                "eagerlyLoaded": {
+                  "label": "LCP resources should not use loading=lazy",
+                  "value": false
+                }
+              },
+              "type": "checklist"
+            },
+            {
+              "path": "1,HTML,1,BODY,0,DIV,0,DIV,2,SECTION,0,DIV,0,DIV,0,DIV,1,DIV,0,DIV,2,SECTION,1,DIV,0,DIV,1,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,A,0,IMG",
+              "lhId": "page-3-IMG",
+              "type": "node",
+              "boundingRect": {
+                "height": 215,
+                "bottom": 808,
+                "top": 593,
+                "width": 382,
+                "left": 15,
+                "right": 397
+              },
+              "selector": "div.sppb-addon-content > div.sppb-addon-single-image-container > a > img.sppb-img-responsive",
+              "snippet": "<img class=\"sppb-img-responsive\" src=\"/images/2022/07/02/k_4_11_1.jpg\" alt=\"Image\" width=\"2000\" height=\"1125\" loading=\"lazy\">",
+              "nodeLabel": "Image"
+            }
+          ],
+          "type": "list"
+        }
+      },
+      "redirects": {
+        "id": "redirects",
+        "title": "Avoid multiple page redirects",
+        "description": "Redirects introduce additional delays before the page can be loaded. [Learn how to avoid page redirects](https://developer.chrome.com/docs/lighthouse/performance/redirects/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "overallSavingsMs": 0,
+          "type": "opportunity",
+          "headings": [],
+          "items": []
+        },
+        "numericValue": 0,
+        "numericUnit": "millisecond"
+      },
+      "largest-contentful-paint": {
+        "id": "largest-contentful-paint",
+        "title": "Largest Contentful Paint",
+        "description": "Largest Contentful Paint marks the time at which the largest text or image is painted. [Learn more about the Largest Contentful Paint metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/)",
+        "score": 0,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "10.5 s",
+        "numericValue": 10542.5,
+        "numericUnit": "millisecond"
+      },
+      "image-delivery-insight": {
+        "id": "image-delivery-insight",
+        "title": "Improve image delivery",
+        "description": "Reducing the download time of images can improve the perceived load time of the page and LCP. [Learn more about optimizing image size](https://developer.chrome.com/docs/performance/insights/image-delivery)",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 4,538 KiB",
+        "metricSavings": {
+          "LCP": 2100,
+          "FCP": 0
+        },
+        "details": {
+          "type": "table",
+          "debugData": {
+            "wastedBytes": 4647009,
+            "type": "debugdata"
+          },
+          "items": [
+            {
+              "url": "https://karavellaiv.su/images/2023/05/11/22.jpg",
+              "subItems": {
+                "items": [
+                  {
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size.",
+                    "wastedBytes": 627427
+                  },
+                  {
+                    "wastedBytes": 2023292,
+                    "reason": "This image file is larger than it needs to be (4000x2181) for its displayed dimensions (669x364). Use responsive images to reduce the image download size."
+                  }
+                ],
+                "type": "subitems"
+              },
+              "totalBytes": 2081427,
+              "node": {
+                "snippet": "<img class=\"sppb-img-responsive\" src=\"/images/2023/05/11/22.jpg\" alt=\"Image\" width=\"4000\" height=\"2181\" loading=\"lazy\">",
+                "nodeLabel": "Image",
+                "selector": "div.sppb-addon > div.sppb-addon-content > div.sppb-addon-single-image-container > img.sppb-img-responsive",
+                "boundingRect": {
+                  "right": 397,
+                  "width": 382,
+                  "left": 15,
+                  "bottom": 298,
+                  "top": 90,
+                  "height": 208
+                },
+                "path": "1,HTML,1,BODY,0,DIV,0,DIV,2,SECTION,0,DIV,0,DIV,0,DIV,1,DIV,0,DIV,1,SECTION,1,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,IMG",
+                "lhId": "page-0-IMG",
+                "type": "node"
+              },
+              "wastedBytes": 2040816
+            },
+            {
+              "totalBytes": 516649,
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size.",
+                    "wastedBytes": 141649
+                  },
+                  {
+                    "wastedBytes": 458927,
+                    "reason": "This image file is larger than it needs to be (2000x1125) for its displayed dimensions (669x376). Use responsive images to reduce the image download size."
+                  }
+                ]
+              },
+              "url": "https://karavellaiv.su/images/2022/07/18/k7_k_7_new.jpg",
+              "wastedBytes": 474753,
+              "node": {
+                "nodeLabel": "Image",
+                "snippet": "<img class=\"sppb-img-responsive\" src=\"/images/2022/07/18/k7_k_7_new.jpg\" alt=\"Image\" width=\"2000\" height=\"1125\" loading=\"lazy\">",
+                "path": "1,HTML,1,BODY,0,DIV,0,DIV,2,SECTION,0,DIV,0,DIV,0,DIV,1,DIV,0,DIV,4,SECTION,1,DIV,0,DIV,1,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,A,0,IMG",
+                "lhId": "page-1-IMG",
+                "type": "node",
+                "boundingRect": {
+                  "bottom": 1988,
+                  "top": 1773,
+                  "height": 215,
+                  "right": 397,
+                  "left": 15,
+                  "width": 382
+                },
+                "selector": "div.sppb-addon-content > div.sppb-addon-single-image-container > a > img.sppb-img-responsive"
+              }
+            },
+            {
+              "node": {
+                "boundingRect": {
+                  "bottom": 3168,
+                  "top": 2953,
+                  "height": 215,
+                  "right": 397,
+                  "width": 382,
+                  "left": 15
+                },
+                "selector": "div.sppb-addon-content > div.sppb-addon-single-image-container > a > img.sppb-img-responsive",
+                "path": "1,HTML,1,BODY,0,DIV,0,DIV,2,SECTION,0,DIV,0,DIV,0,DIV,1,DIV,0,DIV,6,SECTION,1,DIV,0,DIV,1,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,A,0,IMG",
+                "lhId": "page-2-IMG",
+                "type": "node",
+                "nodeLabel": "Image",
+                "snippet": "<img class=\"sppb-img-responsive\" src=\"/images/2022/07/18/_17new1.jpg\" alt=\"Image\" width=\"2000\" height=\"1125\" loading=\"lazy\">"
+              },
+              "wastedBytes": 416110,
+              "totalBytes": 458006,
+              "url": "https://karavellaiv.su/images/2022/07/18/_17new1.jpg",
+              "subItems": {
+                "items": [
+                  {
+                    "wastedBytes": 83006,
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size."
+                  },
+                  {
+                    "wastedBytes": 406836,
+                    "reason": "This image file is larger than it needs to be (2000x1125) for its displayed dimensions (669x376). Use responsive images to reduce the image download size."
+                  }
+                ],
+                "type": "subitems"
+              }
+            },
+            {
+              "node": {
+                "path": "1,HTML,1,BODY,0,DIV,0,DIV,2,SECTION,0,DIV,0,DIV,0,DIV,1,DIV,0,DIV,2,SECTION,1,DIV,0,DIV,1,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,A,0,IMG",
+                "lhId": "page-3-IMG",
+                "type": "node",
+                "selector": "div.sppb-addon-content > div.sppb-addon-single-image-container > a > img.sppb-img-responsive",
+                "boundingRect": {
+                  "height": 215,
+                  "bottom": 808,
+                  "top": 593,
+                  "width": 382,
+                  "left": 15,
+                  "right": 397
+                },
+                "nodeLabel": "Image",
+                "snippet": "<img class=\"sppb-img-responsive\" src=\"/images/2022/07/02/k_4_11_1.jpg\" alt=\"Image\" width=\"2000\" height=\"1125\" loading=\"lazy\">"
+              },
+              "wastedBytes": 390165,
+              "url": "https://karavellaiv.su/images/2022/07/02/k_4_11_1.jpg",
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "wastedBytes": 57061,
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size."
+                  },
+                  {
+                    "wastedBytes": 383790,
+                    "reason": "This image file is larger than it needs to be (2000x1125) for its displayed dimensions (669x376). Use responsive images to reduce the image download size."
+                  }
+                ]
+              },
+              "totalBytes": 432061
+            },
+            {
+              "wastedBytes": 381100,
+              "node": {
+                "path": "1,HTML,1,BODY,0,DIV,0,DIV,2,SECTION,0,DIV,0,DIV,0,DIV,1,DIV,0,DIV,7,SECTION,1,DIV,0,DIV,1,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,A,0,IMG",
+                "lhId": "page-4-IMG",
+                "type": "node",
+                "boundingRect": {
+                  "bottom": 3758,
+                  "top": 3543,
+                  "height": 215,
+                  "right": 397,
+                  "width": 382,
+                  "left": 15
+                },
+                "selector": "div.sppb-addon-content > div.sppb-addon-single-image-container > a > img.sppb-img-responsive",
+                "nodeLabel": "Image",
+                "snippet": "<img class=\"sppb-img-responsive\" src=\"/images/2022/07/18/_18new.jpg\" alt=\"Image\" width=\"2000\" height=\"1125\" loading=\"lazy\">"
+              },
+              "subItems": {
+                "items": [
+                  {
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size.",
+                    "wastedBytes": 47996
+                  },
+                  {
+                    "reason": "This image file is larger than it needs to be (2000x1125) for its displayed dimensions (669x376). Use responsive images to reduce the image download size.",
+                    "wastedBytes": 375738
+                  }
+                ],
+                "type": "subitems"
+              },
+              "url": "https://karavellaiv.su/images/2022/07/18/_18new.jpg",
+              "totalBytes": 422996
+            },
+            {
+              "wastedBytes": 372772,
+              "node": {
+                "boundingRect": {
+                  "width": 382,
+                  "left": 15,
+                  "right": 397,
+                  "height": 215,
+                  "bottom": 2578,
+                  "top": 2363
+                },
+                "selector": "div.sppb-addon-content > div.sppb-addon-single-image-container > a > img.sppb-img-responsive",
+                "path": "1,HTML,1,BODY,0,DIV,0,DIV,2,SECTION,0,DIV,0,DIV,0,DIV,1,DIV,0,DIV,5,SECTION,1,DIV,0,DIV,1,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,A,0,IMG",
+                "lhId": "page-5-IMG",
+                "type": "node",
+                "nodeLabel": "Image",
+                "snippet": "<img class=\"sppb-img-responsive\" src=\"/images/2022/07/18/k_11_new.jpg\" alt=\"Image\" width=\"2000\" height=\"1125\" loading=\"lazy\">"
+              },
+              "totalBytes": 414668,
+              "subItems": {
+                "items": [
+                  {
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size.",
+                    "wastedBytes": 39668
+                  },
+                  {
+                    "wastedBytes": 368340,
+                    "reason": "This image file is larger than it needs to be (2000x1125) for its displayed dimensions (669x376). Use responsive images to reduce the image download size."
+                  }
+                ],
+                "type": "subitems"
+              },
+              "url": "https://karavellaiv.su/images/2022/07/18/k_11_new.jpg"
+            },
+            {
+              "totalBytes": 409832,
+              "subItems": {
+                "items": [
+                  {
+                    "wastedBytes": 34832,
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size."
+                  },
+                  {
+                    "wastedBytes": 364044,
+                    "reason": "This image file is larger than it needs to be (2000x1125) for its displayed dimensions (669x376). Use responsive images to reduce the image download size."
+                  }
+                ],
+                "type": "subitems"
+              },
+              "url": "https://karavellaiv.su/images/2022/09/06/k_4_11_1m.jpg",
+              "wastedBytes": 367936,
+              "node": {
+                "boundingRect": {
+                  "width": 382,
+                  "left": 15,
+                  "right": 397,
+                  "height": 215,
+                  "bottom": 1398,
+                  "top": 1183
+                },
+                "selector": "div.sppb-addon-content > div.sppb-addon-single-image-container > a > img.sppb-img-responsive",
+                "path": "1,HTML,1,BODY,0,DIV,0,DIV,2,SECTION,0,DIV,0,DIV,0,DIV,1,DIV,0,DIV,3,SECTION,1,DIV,0,DIV,1,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,A,0,IMG",
+                "lhId": "page-6-IMG",
+                "type": "node",
+                "nodeLabel": "Image",
+                "snippet": "<img class=\"sppb-img-responsive\" src=\"/images/2022/09/06/k_4_11_1m.jpg\" alt=\"Image\" width=\"2000\" height=\"1125\" loading=\"lazy\">"
+              }
+            },
+            {
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "wastedBytes": 42387,
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size."
+                  }
+                ]
+              },
+              "url": "https://karavellaiv.su/images/2021/08/05/k7_11111.jpg",
+              "totalBytes": 69747,
+              "wastedBytes": 42387,
+              "node": {
+                "nodeLabel": "Image",
+                "snippet": "<img class=\"sppb-img-responsive\" src=\"/images/2021/08/05/k7_11111.jpg\" alt=\"Image\" width=\"540\" height=\"304\" loading=\"lazy\">",
+                "path": "1,HTML,1,BODY,0,DIV,0,DIV,2,SECTION,0,DIV,0,DIV,0,DIV,1,DIV,0,DIV,4,SECTION,1,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,A,0,IMG",
+                "lhId": "page-7-IMG",
+                "type": "node",
+                "selector": "div.sppb-addon-content > div.sppb-addon-single-image-container > a > img.sppb-img-responsive",
+                "boundingRect": {
+                  "bottom": 1743,
+                  "top": 1528,
+                  "height": 215,
+                  "right": 397,
+                  "width": 382,
+                  "left": 15
+                }
+              }
+            },
+            {
+              "node": {
+                "nodeLabel": "Image",
+                "snippet": "<img class=\"sppb-img-responsive\" src=\"/images/2021/08/10/k--17-1.jpg\" alt=\"Image\" width=\"540\" height=\"304\" loading=\"lazy\">",
+                "selector": "div.sppb-addon-content > div.sppb-addon-single-image-container > a > img.sppb-img-responsive",
+                "boundingRect": {
+                  "bottom": 2923,
+                  "top": 2708,
+                  "height": 215,
+                  "right": 397,
+                  "width": 382,
+                  "left": 15
+                },
+                "path": "1,HTML,1,BODY,0,DIV,0,DIV,2,SECTION,0,DIV,0,DIV,0,DIV,1,DIV,0,DIV,6,SECTION,1,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,A,0,IMG",
+                "lhId": "page-8-IMG",
+                "type": "node"
+              },
+              "wastedBytes": 38965,
+              "totalBytes": 66325,
+              "url": "https://karavellaiv.su/images/2021/08/10/k--17-1.jpg",
+              "subItems": {
+                "items": [
+                  {
+                    "wastedBytes": 38965,
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size."
+                  }
+                ],
+                "type": "subitems"
+              }
+            },
+            {
+              "node": {
+                "nodeLabel": "Image",
+                "snippet": "<img class=\"sppb-img-responsive\" src=\"/images/2022/09/06/k4_11111m.jpg\" alt=\"Image\" width=\"540\" height=\"304\" loading=\"lazy\">",
+                "boundingRect": {
+                  "right": 397,
+                  "left": 15,
+                  "width": 382,
+                  "bottom": 1153,
+                  "top": 938,
+                  "height": 215
+                },
+                "selector": "div.sppb-addon-content > div.sppb-addon-single-image-container > a > img.sppb-img-responsive",
+                "path": "1,HTML,1,BODY,0,DIV,0,DIV,2,SECTION,0,DIV,0,DIV,0,DIV,1,DIV,0,DIV,3,SECTION,1,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,A,0,IMG",
+                "lhId": "page-9-IMG",
+                "type": "node"
+              },
+              "wastedBytes": 33821,
+              "url": "https://karavellaiv.su/images/2022/09/06/k4_11111m.jpg",
+              "subItems": {
+                "items": [
+                  {
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size.",
+                    "wastedBytes": 33821
+                  }
+                ],
+                "type": "subitems"
+              },
+              "totalBytes": 61181
+            },
+            {
+              "totalBytes": 60398,
+              "url": "https://karavellaiv.su/images/2021/08/10/k-18-1.jpg",
+              "subItems": {
+                "items": [
+                  {
+                    "wastedBytes": 33038,
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size."
+                  }
+                ],
+                "type": "subitems"
+              },
+              "node": {
+                "path": "1,HTML,1,BODY,0,DIV,0,DIV,2,SECTION,0,DIV,0,DIV,0,DIV,1,DIV,0,DIV,7,SECTION,1,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,A,0,IMG",
+                "lhId": "page-10-IMG",
+                "type": "node",
+                "boundingRect": {
+                  "height": 215,
+                  "bottom": 3513,
+                  "top": 3298,
+                  "left": 15,
+                  "width": 382,
+                  "right": 397
+                },
+                "selector": "div.sppb-addon-content > div.sppb-addon-single-image-container > a > img.sppb-img-responsive",
+                "nodeLabel": "Image",
+                "snippet": "<img class=\"sppb-img-responsive\" src=\"/images/2021/08/10/k-18-1.jpg\" alt=\"Image\" width=\"540\" height=\"304\" loading=\"lazy\">"
+              },
+              "wastedBytes": 33038
+            },
+            {
+              "wastedBytes": 29183,
+              "node": {
+                "nodeLabel": "Image",
+                "snippet": "<img class=\"sppb-img-responsive\" src=\"/images/2021/08/10/k-11-02.jpg\" alt=\"Image\" width=\"540\" height=\"304\" loading=\"lazy\">",
+                "boundingRect": {
+                  "bottom": 2333,
+                  "top": 2118,
+                  "height": 215,
+                  "right": 397,
+                  "left": 15,
+                  "width": 382
+                },
+                "selector": "div.sppb-addon-content > div.sppb-addon-single-image-container > a > img.sppb-img-responsive",
+                "path": "1,HTML,1,BODY,0,DIV,0,DIV,2,SECTION,0,DIV,0,DIV,0,DIV,1,DIV,0,DIV,5,SECTION,1,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,A,0,IMG",
+                "lhId": "page-11-IMG",
+                "type": "node"
+              },
+              "totalBytes": 56543,
+              "subItems": {
+                "items": [
+                  {
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size.",
+                    "wastedBytes": 29183
+                  }
+                ],
+                "type": "subitems"
+              },
+              "url": "https://karavellaiv.su/images/2021/08/10/k-11-02.jpg"
+            },
+            {
+              "wastedBytes": 25963,
+              "node": {
+                "boundingRect": {
+                  "right": 397,
+                  "width": 382,
+                  "left": 15,
+                  "top": 348,
+                  "bottom": 563,
+                  "height": 215
+                },
+                "selector": "div.sppb-addon-content > div.sppb-addon-single-image-container > a > img.sppb-img-responsive",
+                "type": "node",
+                "path": "1,HTML,1,BODY,0,DIV,0,DIV,2,SECTION,0,DIV,0,DIV,0,DIV,1,DIV,0,DIV,2,SECTION,1,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,A,0,IMG",
+                "lhId": "page-12-IMG",
+                "nodeLabel": "Image",
+                "snippet": "<img class=\"sppb-img-responsive\" src=\"/images/2021/08/05/k4_11111.jpg\" alt=\"Image\" width=\"540\" height=\"304\" loading=\"lazy\">"
+              },
+              "subItems": {
+                "items": [
+                  {
+                    "wastedBytes": 25963,
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size."
+                  }
+                ],
+                "type": "subitems"
+              },
+              "url": "https://karavellaiv.su/images/2021/08/05/k4_11111.jpg",
+              "totalBytes": 53323
+            }
+          ],
+          "headings": [
+            {
+              "valueType": "node",
+              "key": "node"
+            },
+            {
+              "subItemsHeading": {
+                "valueType": "text",
+                "key": "reason"
+              },
+              "key": "url",
+              "label": "URL",
+              "valueType": "url"
+            },
+            {
+              "label": "Resource Size",
+              "valueType": "bytes",
+              "key": "totalBytes"
+            },
+            {
+              "subItemsHeading": {
+                "key": "wastedBytes",
+                "valueType": "bytes"
+              },
+              "label": "Est Savings",
+              "valueType": "bytes",
+              "key": "wastedBytes"
+            }
+          ]
+        }
+      },
+      "viewport-insight": {
+        "id": "viewport-insight",
+        "title": "Optimize viewport for mobile",
+        "description": "Tap interactions may be [delayed by up to 300 ms](https://developer.chrome.com/docs/performance/insights/viewport) if the viewport is not optimized for mobile.",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "metricSavings": {
+          "INP": 0
+        },
+        "details": {
+          "type": "table",
+          "items": [
+            {
+              "node": {
+                "selector": "head > meta",
+                "boundingRect": {
+                  "bottom": 0,
+                  "top": 0,
+                  "height": 0,
+                  "right": 0,
+                  "left": 0,
+                  "width": 0
+                },
+                "path": "1,HTML,0,HEAD,2,META",
+                "lhId": "page-13-META",
+                "type": "node",
+                "nodeLabel": "head > meta",
+                "snippet": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+              }
+            }
+          ],
+          "headings": [
+            {
+              "valueType": "node",
+              "key": "node"
+            }
+          ]
+        }
+      },
+      "unminified-css": {
+        "id": "unminified-css",
+        "title": "Minify CSS",
+        "description": "Minifying CSS files can reduce network payload sizes. [Learn how to minify CSS](https://developer.chrome.com/docs/lighthouse/performance/unminified-css/).",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 15 KiB",
+        "metricSavings": {
+          "LCP": 150,
+          "FCP": 0
+        },
+        "details": {
+          "items": [
+            {
+              "url": "https://karavellaiv.su/templates/shaper_helix3/css/template.css",
+              "wastedBytes": 11520,
+              "wastedPercent": 15.299382058384825,
+              "totalBytes": 75300
+            },
+            {
+              "url": "https://karavellaiv.su/templates/shaper_helix3/css/legacy.css",
+              "wastedBytes": 3473,
+              "wastedPercent": 12.530444581773237,
+              "totalBytes": 27720
+            }
+          ],
+          "overallSavingsBytes": 14993,
+          "type": "opportunity",
+          "overallSavingsMs": 150,
+          "debugData": {
+            "metricSavings": {
+              "LCP": 150,
+              "FCP": 0
+            },
+            "type": "debugdata"
+          },
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "headings": [
+            {
+              "valueType": "url",
+              "label": "URL",
+              "key": "url"
+            },
+            {
+              "key": "totalBytes",
+              "label": "Transfer Size",
+              "valueType": "bytes"
+            },
+            {
+              "label": "Est Savings",
+              "valueType": "bytes",
+              "key": "wastedBytes"
+            }
+          ]
+        },
+        "numericValue": 150,
+        "numericUnit": "millisecond"
+      },
+      "network-rtt": {
+        "id": "network-rtt",
+        "title": "Network Round Trip Times",
+        "description": "Network round trip times (RTT) have a large impact on performance. If the RTT to an origin is high, it's an indication that servers closer to the user could improve performance. [Learn more about the Round Trip Time](https://hpbn.co/primer-on-latency-and-bandwidth/).",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "displayValue": "40 ms",
+        "details": {
+          "headings": [
+            {
+              "key": "origin",
+              "label": "URL",
+              "valueType": "text"
+            },
+            {
+              "key": "rtt",
+              "granularity": 1,
+              "valueType": "ms",
+              "label": "Time Spent"
+            }
+          ],
+          "sortedBy": [
+            "rtt"
+          ],
+          "items": [
+            {
+              "rtt": 36.96552,
+              "origin": "https://mc.webvisor.org"
+            },
+            {
+              "rtt": 11.642309999999998,
+              "origin": "https://metrika-informer.com"
+            },
+            {
+              "rtt": 1.6048800000000008,
+              "origin": "https://mc.yandex.ru"
+            },
+            {
+              "rtt": 1.3560899999999996,
+              "origin": "https://bsc-testnet-rpc.publicnode.com"
+            },
+            {
+              "rtt": 0.001729856978584024,
+              "origin": "https://cdn.jsdelivr.net"
+            },
+            {
+              "rtt": 0.0008206397003761367,
+              "origin": "https://karavellaiv.su"
+            }
+          ],
+          "type": "table"
+        },
+        "numericValue": 36.96552,
+        "numericUnit": "millisecond"
+      },
+      "cls-culprits-insight": {
+        "id": "cls-culprits-insight",
+        "title": "Layout shift culprits",
+        "description": "Layout shifts occur when elements move absent any user interaction. [Investigate the causes of layout shifts](https://developer.chrome.com/docs/performance/insights/cls-culprit), such as elements being added, removed, or their fonts changing as the page loads.",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "metricSavings": {
+          "CLS": 0
+        },
+        "details": {
+          "type": "list",
+          "items": []
+        }
+      },
+      "total-blocking-time": {
+        "id": "total-blocking-time",
+        "title": "Total Blocking Time",
+        "description": "Sum of all time periods between FCP and Time to Interactive, when task length exceeded 50ms, expressed in milliseconds. [Learn more about the Total Blocking Time metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/).",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "0 ms",
+        "numericValue": 0,
+        "numericUnit": "millisecond"
+      },
+      "mainthread-work-breakdown": {
+        "id": "mainthread-work-breakdown",
+        "title": "Minimizes main-thread work",
+        "description": "Consider reducing the time spent parsing, compiling and executing JS. You may find delivering smaller JS payloads helps with this. [Learn how to minimize main-thread work](https://developer.chrome.com/docs/lighthouse/performance/mainthread-work-breakdown/)",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "0.6 s",
+        "metricSavings": {
+          "TBT": 0
+        },
+        "details": {
+          "type": "table",
+          "sortedBy": [
+            "duration"
+          ],
+          "items": [
+            {
+              "groupLabel": "Script Evaluation",
+              "duration": 244.9451999999991,
+              "group": "scriptEvaluation"
+            },
+            {
+              "groupLabel": "Other",
+              "duration": 141.3876000000005,
+              "group": "other"
+            },
+            {
+              "duration": 65.46600000000001,
+              "group": "scriptParseCompile",
+              "groupLabel": "Script Parsing & Compilation"
+            },
+            {
+              "groupLabel": "Style & Layout",
+              "duration": 63.797999999999995,
+              "group": "styleLayout"
+            },
+            {
+              "groupLabel": "Parse HTML & CSS",
+              "duration": 30.8508,
+              "group": "parseHTML"
+            },
+            {
+              "groupLabel": "Rendering",
+              "group": "paintCompositeRender",
+              "duration": 8.947200000000004
+            }
+          ],
+          "headings": [
+            {
+              "key": "groupLabel",
+              "label": "Category",
+              "valueType": "text"
+            },
+            {
+              "granularity": 1,
+              "key": "duration",
+              "label": "Time Spent",
+              "valueType": "ms"
+            }
+          ]
+        },
+        "numericValue": 555.3947999999996,
+        "numericUnit": "millisecond"
+      },
+      "network-requests": {
+        "id": "network-requests",
+        "title": "Network Requests",
+        "description": "Lists the network requests that were made during page load.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "type": "table",
+          "headings": [
+            {
+              "label": "URL",
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "key": "protocol",
+              "label": "Protocol",
+              "valueType": "text"
+            },
+            {
+              "label": "Network Request Time",
+              "valueType": "ms",
+              "granularity": 1,
+              "key": "networkRequestTime"
+            },
+            {
+              "granularity": 1,
+              "key": "networkEndTime",
+              "valueType": "ms",
+              "label": "Network End Time"
+            },
+            {
+              "granularity": 1,
+              "label": "Transfer Size",
+              "displayUnit": "kb",
+              "valueType": "bytes",
+              "key": "transferSize"
+            },
+            {
+              "label": "Resource Size",
+              "displayUnit": "kb",
+              "valueType": "bytes",
+              "key": "resourceSize",
+              "granularity": 1
+            },
+            {
+              "key": "statusCode",
+              "label": "Status Code",
+              "valueType": "text"
+            },
+            {
+              "valueType": "text",
+              "label": "MIME Type",
+              "key": "mimeType"
+            },
+            {
+              "key": "resourceType",
+              "label": "Resource Type",
+              "valueType": "text"
+            }
+          ],
+          "debugData": {
+            "initiators": [
+              {
+                "lineNumber": 12,
+                "type": "parser",
+                "columnNumber": 146,
+                "url": "https://karavellaiv.su/"
+              },
+              {
+                "lineNumber": 13,
+                "type": "parser",
+                "url": "https://karavellaiv.su/",
+                "columnNumber": 149
+              },
+              {
+                "columnNumber": 139,
+                "url": "https://karavellaiv.su/",
+                "lineNumber": 14,
+                "type": "parser"
+              },
+              {
+                "type": "parser",
+                "lineNumber": 15,
+                "columnNumber": 141,
+                "url": "https://karavellaiv.su/"
+              },
+              {
+                "type": "parser",
+                "lineNumber": 16,
+                "columnNumber": 109,
+                "url": "https://karavellaiv.su/"
+              },
+              {
+                "columnNumber": 96,
+                "url": "https://karavellaiv.su/",
+                "lineNumber": 17,
+                "type": "parser"
+              },
+              {
+                "lineNumber": 18,
+                "type": "parser",
+                "columnNumber": 99,
+                "url": "https://karavellaiv.su/"
+              },
+              {
+                "lineNumber": 19,
+                "type": "parser",
+                "columnNumber": 89,
+                "url": "https://karavellaiv.su/"
+              },
+              {
+                "columnNumber": 91,
+                "url": "https://karavellaiv.su/",
+                "lineNumber": 20,
+                "type": "parser"
+              },
+              {
+                "lineNumber": 21,
+                "type": "parser",
+                "url": "https://karavellaiv.su/",
+                "columnNumber": 78
+              },
+              {
+                "url": "https://karavellaiv.su/",
+                "columnNumber": 99,
+                "lineNumber": 22,
+                "type": "parser"
+              },
+              {
+                "type": "parser",
+                "lineNumber": 23,
+                "columnNumber": 96,
+                "url": "https://karavellaiv.su/"
+              },
+              {
+                "columnNumber": 99,
+                "url": "https://karavellaiv.su/",
+                "lineNumber": 28,
+                "type": "parser"
+              },
+              {
+                "columnNumber": 106,
+                "url": "https://karavellaiv.su/",
+                "type": "parser",
+                "lineNumber": 29
+              },
+              {
+                "lineNumber": 30,
+                "type": "parser",
+                "columnNumber": 107,
+                "url": "https://karavellaiv.su/"
+              },
+              {
+                "columnNumber": 130,
+                "url": "https://karavellaiv.su/",
+                "lineNumber": 31,
+                "type": "parser"
+              },
+              {
+                "lineNumber": 32,
+                "type": "parser",
+                "columnNumber": 142,
+                "url": "https://karavellaiv.su/"
+              },
+              {
+                "url": "https://karavellaiv.su/",
+                "columnNumber": 107,
+                "lineNumber": 33,
+                "type": "parser"
+              },
+              {
+                "columnNumber": 83,
+                "url": "https://karavellaiv.su/",
+                "lineNumber": 34,
+                "type": "parser"
+              },
+              {
+                "lineNumber": 35,
+                "type": "parser",
+                "columnNumber": 83,
+                "url": "https://karavellaiv.su/"
+              },
+              {
+                "columnNumber": 74,
+                "url": "https://karavellaiv.su/",
+                "type": "parser",
+                "lineNumber": 36
+              },
+              {
+                "columnNumber": 83,
+                "url": "https://karavellaiv.su/",
+                "type": "parser",
+                "lineNumber": 37
+              },
+              {
+                "columnNumber": 96,
+                "url": "https://karavellaiv.su/",
+                "type": "parser",
+                "lineNumber": 38
+              },
+              {
+                "lineNumber": 78,
+                "type": "parser",
+                "columnNumber": 92,
+                "url": "https://karavellaiv.su/"
+              },
+              {
+                "lineNumber": 103,
+                "type": "parser",
+                "columnNumber": 349,
+                "url": "https://karavellaiv.su/"
+              },
+              {
+                "url": "https://karavellaiv.su/templates/shaper_helix3/css/font-awesome.min.css",
+                "type": "parser"
+              },
+              {
+                "columnNumber": 8,
+                "url": "https://karavellaiv.su/",
+                "lineNumber": 132,
+                "type": "parser"
+              },
+              {
+                "columnNumber": 8,
+                "url": "https://karavellaiv.su/",
+                "lineNumber": 132,
+                "type": "parser"
+              },
+              {
+                "lineNumber": 132,
+                "type": "parser",
+                "columnNumber": 8,
+                "url": "https://karavellaiv.su/"
+              },
+              {
+                "url": "https://karavellaiv.su/",
+                "columnNumber": 8,
+                "lineNumber": 132,
+                "type": "parser"
+              },
+              {
+                "url": "https://karavellaiv.su/",
+                "columnNumber": 8,
+                "lineNumber": 132,
+                "type": "parser"
+              },
+              {
+                "lineNumber": 132,
+                "type": "parser",
+                "columnNumber": 8,
+                "url": "https://karavellaiv.su/"
+              },
+              {
+                "columnNumber": 8,
+                "url": "https://karavellaiv.su/",
+                "lineNumber": 132,
+                "type": "parser"
+              },
+              {
+                "url": "https://karavellaiv.su/",
+                "columnNumber": 8,
+                "type": "parser",
+                "lineNumber": 132
+              },
+              {
+                "lineNumber": 132,
+                "type": "parser",
+                "columnNumber": 8,
+                "url": "https://karavellaiv.su/"
+              },
+              {
+                "columnNumber": 8,
+                "url": "https://karavellaiv.su/",
+                "lineNumber": 132,
+                "type": "parser"
+              },
+              {
+                "lineNumber": 132,
+                "type": "parser",
+                "columnNumber": 8,
+                "url": "https://karavellaiv.su/"
+              },
+              {
+                "columnNumber": 8,
+                "url": "https://karavellaiv.su/",
+                "lineNumber": 132,
+                "type": "parser"
+              },
+              {
+                "columnNumber": 8,
+                "url": "https://karavellaiv.su/",
+                "lineNumber": 132,
+                "type": "parser"
+              },
+              {
+                "url": "https://bsc-testnet-rpc.publicnode.com/",
+                "type": "preflight"
+              }
+            ],
+            "networkStartTimeTs": 416935276972,
+            "type": "debugdata"
+          },
+          "items": [
+            {
+              "url": "https://karavellaiv.su/",
+              "mimeType": "text/html",
+              "protocol": "h2",
+              "resourceType": "Document",
+              "transferSize": 65571,
+              "resourceSize": 65101,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/css/font-awesome-5.min.css?f7a307d5d6b1748af3468afbea376c25",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 58434,
+              "resourceSize": 58223,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/css/font-awesome-v4-shims.css?f7a307d5d6b1748af3468afbea376c25",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 26912,
+              "resourceSize": 26701,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/css/animate.min.css?f7a307d5d6b1748af3468afbea376c25",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 53642,
+              "resourceSize": 53431,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/css/sppagebuilder.css?f7a307d5d6b1748af3468afbea376c25",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 184658,
+              "resourceSize": 184445,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/css/magnific-popup.css",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 6130,
+              "resourceSize": 5920,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/templates/shaper_helix3/css/bootstrap.min.css",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 121368,
+              "resourceSize": 121155,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/templates/shaper_helix3/css/font-awesome.min.css",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 31211,
+              "resourceSize": 31000,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/templates/shaper_helix3/css/legacy.css",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 27720,
+              "resourceSize": 27509,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/templates/shaper_helix3/css/template.css",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 75300,
+              "resourceSize": 75088,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/presets/.css",
+              "mimeType": "text/html",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 314,
+              "resourceSize": 0,
+              "statusCode": 404
+            },
+            {
+              "url": "https://karavellaiv.su/plugins/system/helix3/assets/css/pagebuilder.css",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 754,
+              "resourceSize": 546,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/templates/shaper_helix3/css/frontend-edit.css",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 3121,
+              "resourceSize": 2912,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/media/jui/js/jquery.min.js?c7aa932b451a81e311575ec89c30ff9c",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 97872,
+              "resourceSize": 97646,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/media/jui/js/jquery-noconflict.js?c7aa932b451a81e311575ec89c30ff9c",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 241,
+              "resourceSize": 21,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/media/jui/js/jquery-migrate.min.js?c7aa932b451a81e311575ec89c30ff9c",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 10281,
+              "resourceSize": 10056,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/js/jquery.parallax.js?f7a307d5d6b1748af3468afbea376c25",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 1120,
+              "resourceSize": 898,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/js/sppagebuilder.js?f7a307d5d6b1748af3468afbea376c25",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 74254,
+              "resourceSize": 74028,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/js/jquery.magnific-popup.min.js",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 20444,
+              "resourceSize": 20219,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/templates/shaper_helix3/js/bootstrap.min.js",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 37270,
+              "resourceSize": 37045,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/templates/shaper_helix3/js/jquery.sticky.js",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 5963,
+              "resourceSize": 5739,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/templates/shaper_helix3/js/main.js",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 8997,
+              "resourceSize": 8773,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/templates/shaper_helix3/js/frontend-edit.js",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 2171,
+              "resourceSize": 1948,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/media/system/js/core.js?c7aa932b451a81e311575ec89c30ff9c",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 12310,
+              "resourceSize": 12085,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/images/txt.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 68057,
+              "resourceSize": 67843,
+              "statusCode": 200
+            },
+            {
+              "url": "https://metrika-informer.com/informer/93841026/1_0_000000FF_000000FF_1_pageviews",
+              "mimeType": "image/png",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 1129,
+              "resourceSize": 554,
+              "statusCode": 200
+            },
+            {
+              "url": "data:text/javascript;base64,CihmdW5jdGlvbihfMHg0MTFjMTEsXzB4NDJlNmM1KXtjb25zdCBfMHg1YTMxY2U9e18weDY…",
+              "mimeType": "text/javascript",
+              "protocol": "data",
+              "resourceType": "Script",
+              "transferSize": 0,
+              "resourceSize": 3777,
+              "statusCode": 200
+            },
+            {
+              "url": "https://cdn.jsdelivr.net/npm/yandex-metrica-watch/tag.js",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 110644,
+              "resourceSize": 286150,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/templates/shaper_helix3/fonts/fontawesome-webfont.woff2?v=4.7.0",
+              "mimeType": "font/woff2",
+              "protocol": "h2",
+              "resourceType": "Font",
+              "transferSize": 77374,
+              "resourceSize": 77160,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/images/2023/05/11/22.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 2081644,
+              "resourceSize": 2081427,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/images/2021/08/05/k4_11111.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 53536,
+              "resourceSize": 53323,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/images/2022/07/02/k_4_11_1.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 432276,
+              "resourceSize": 432061,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/images/2022/09/06/k4_11111m.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 61394,
+              "resourceSize": 61181,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/images/2022/09/06/k_4_11_1m.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 410047,
+              "resourceSize": 409832,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/images/2021/08/05/k7_11111.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 69961,
+              "resourceSize": 69747,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/images/2022/07/18/k7_k_7_new.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 516864,
+              "resourceSize": 516649,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/images/2021/08/10/k-11-02.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 56756,
+              "resourceSize": 56543,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/images/2022/07/18/k_11_new.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 414883,
+              "resourceSize": 414668,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/images/2021/08/10/k--17-1.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 66539,
+              "resourceSize": 66325,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/images/2022/07/18/_17new1.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 458221,
+              "resourceSize": 458006,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/images/2021/08/10/k-18-1.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 60611,
+              "resourceSize": 60398,
+              "statusCode": 200
+            },
+            {
+              "url": "https://karavellaiv.su/images/2022/07/18/_18new.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 423211,
+              "resourceSize": 422996,
+              "statusCode": 200
+            },
+            {
+              "url": "https://bsc-testnet-rpc.publicnode.com/",
+              "protocol": "h2",
+              "resourceType": "Preflight",
+              "transferSize": 595,
+              "resourceSize": 0,
+              "statusCode": 204
+            },
+            {
+              "url": "https://bsc-testnet-rpc.publicnode.com/",
+              "mimeType": "application/json",
+              "protocol": "h2",
+              "resourceType": "Fetch",
+              "transferSize": 2407,
+              "resourceSize": 5416,
+              "statusCode": 200
+            },
+            {
+              "url": "https://mc.yandex.ru/watch/3?wmode=7&page-url=https%3A%2F%2Fkaravellaiv.su%2F&page-ref=&charset=utf-8&browser-info=pv%3A1%3Avf%3Acxcvitzjebteuconvmxido06qczj3%3Afu%3A0%3Aen%3Autf-8%3Ala%3Aen-US%3Av%3A2581%3Acn%3A2%3Adp%3A0%3Als%3A120383699689%3Ahid%3A727045952%3Az%3A-420%3Ai%3A20260711103252%3Aet%3A1783791172%3Ac%3A1%3Arn%3A952787076%3Arqn%3A1%3Au%3A1783791172693062356%3Aw%3A412x823%3As%3A412x823x24%3Ask%3A1.75%3Afp%3A1992%3Awv%3A2%3Ads%3A0%2C0%2C1593%2C0%2C0%2C0%2C%2C394%2C9%2C%2C%2C%2C1996%3Aco%3A0%3Antf%3A1%3Ans%3A1783791169971%3Ast%3A1783791172&t=clc(0-0-0)rqnt(1)aw(1)rcm(1)cdl(na)eco(65536)ti(1)",
+              "protocol": "http/1.1",
+              "transferSize": 2552,
+              "resourceSize": 0,
+              "statusCode": 302
+            },
+            {
+              "url": "https://mc.yandex.ru/metrika/advert.gif?t=gdpr(14)ti(4)",
+              "mimeType": "image/gif",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 938,
+              "resourceSize": 43,
+              "statusCode": 200
+            },
+            {
+              "url": "https://mc.yandex.ru/watch/93841026?wmode=7&page-url=https%3A%2F%2Fkaravellaiv.su%2F&charset=utf-8&uah=chu%0A%22Chromium%22%3Bv%3D%22149%22%2C%22Google%20Chrome%22%3Bv%3D%22149%22%0Achb%0A64%0Achf%0A149.0.0.0%0Achl%0A%22HeadlessChrome%22%3Bv%3D%22149.0.7827.155%22%2C%22Chromium%22%3Bv%3D%22149.0.7827.155%22%2C%22Not)A%3BBrand%22%3Bv%3D%2224.0.0.0%22%0Achm%0A%3F1%0Acho%0Amoto%20g%20power%20(2022)%0Achp%0AAndroid%0Achv%0A11.0&browser-info=pv%3A1%3Avf%3Acxcvitzjebteuconvmxido06qczj3%3Afu%3A0%3Aen%3Autf-8%3Ala%3Aen-US%3Av%3A2581%3Acn%3A1%3Adp%3A0%3Als%3A1043440523988%3Ahid%3A727045952%3Az%3A-420%3Ai%3A20260711103252%3Aet%3A1783791172%3Ac%3A1%3Arn%3A513036092%3Arqn%3A1%3Au%3A1783791172693062356%3Aw%3A412x823%3As%3A412x823x24%3Ask%3A1.75%3Afp%3A1992%3Awv%3A2%3Ads%3A0%2C0%2C1593%2C0%2C0%2C0%2C%2C394%2C9%2C%2C%2C%2C1996%3Aco%3A0%3Antf%3A1%3Ans%3A1783791169971%3Arqnl%3A1%3Ast%3A1783791172%3At%3A%D0%9E%D0%B1%D0%B5%D0%B4%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%B7%D0%BE%D0%BD%D1%8B&t=clt(118)gdpr(14)clc(0-0-0)rqnt(1)aw(1)rcm(1)cdl(na)eco(42009092)ti(1)",
+              "protocol": "http/1.1",
+              "transferSize": 3191,
+              "resourceSize": 0,
+              "statusCode": 302
+            },
+            {
+              "url": "https://mc.yandex.ru/watch/3/1?wmode=7&page-url=https%3A%2F%2Fkaravellaiv.su%2F&page-ref&charset=utf-8&browser-info=pv%3A1%3Avf%3Acxcvitzjebteuconvmxido06qczj3%3Afu%3A0%3Aen%3Autf-8%3Ala%3Aen-US%3Av%3A2581%3Acn%3A2%3Adp%3A0%3Als%3A120383699689%3Ahid%3A727045952%3Az%3A-420%3Ai%3A20260711103252%3Aet%3A1783791172%3Ac%3A1%3Arn%3A952787076%3Arqn%3A1%3Au%3A1783791172693062356%3Aw%3A412x823%3As%3A412x823x24%3Ask%3A1.75%3Afp%3A1992%3Awv%3A2%3Ads%3A0%2C0%2C1593%2C0%2C0%2C0%2C%2C394%2C9%2C%2C%2C%2C1996%3Aco%3A0%3Antf%3A1%3Ans%3A1783791169971%3Ast%3A1783791172&t=clc%280-0-0%29rqnt%281%29aw%281%29rcm%281%29cdl%28na%29eco%2865536%29ti%281%29&redirnss=1",
+              "mimeType": "application/json",
+              "protocol": "h2",
+              "resourceType": "Fetch",
+              "transferSize": 1277,
+              "resourceSize": 525,
+              "statusCode": 200
+            },
+            {
+              "url": "https://mc.yandex.ru/watch/93841026/1?wmode=7&page-url=https%3A%2F%2Fkaravellaiv.su%2F&charset=utf-8&uah=chu%0A%22Chromium%22%3Bv%3D%22149%22%2C%22Google%20Chrome%22%3Bv%3D%22149%22%0Achb%0A64%0Achf%0A149.0.0.0%0Achl%0A%22HeadlessChrome%22%3Bv%3D%22149.0.7827.155%22%2C%22Chromium%22%3Bv%3D%22149.0.7827.155%22%2C%22Not%29A%3BBrand%22%3Bv%3D%2224.0.0.0%22%0Achm%0A%3F1%0Acho%0Amoto%20g%20power%20%282022%29%0Achp%0AAndroid%0Achv%0A11.0&browser-info=pv%3A1%3Avf%3Acxcvitzjebteuconvmxido06qczj3%3Afu%3A0%3Aen%3Autf-8%3Ala%3Aen-US%3Av%3A2581%3Acn%3A1%3Adp%3A0%3Als%3A1043440523988%3Ahid%3A727045952%3Az%3A-420%3Ai%3A20260711103252%3Aet%3A1783791172%3Ac%3A1%3Arn%3A513036092%3Arqn%3A1%3Au%3A1783791172693062356%3Aw%3A412x823%3As%3A412x823x24%3Ask%3A1.75%3Afp%3A1992%3Awv%3A2%3Ads%3A0%2C0%2C1593%2C0%2C0%2C0%2C%2C394%2C9%2C%2C%2C%2C1996%3Aco%3A0%3Antf%3A1%3Ans%3A1783791169971%3Arqnl%3A1%3Ast%3A1783791172%3At%3A%D0%9E%D0%B1%D0%B5%D0%B4%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%B7%D0%BE%D0%BD%D1%8B&t=clt%28118%29gdpr%2814%29clc%280-0-0%29rqnt%281%29aw%281%29rcm%281%29cdl%28na%29eco%2842009092%29ti%281%29&redirnss=1",
+              "mimeType": "application/json",
+              "protocol": "h2",
+              "resourceType": "Fetch",
+              "transferSize": 1476,
+              "resourceSize": 724,
+              "statusCode": 200
+            },
+            {
+              "url": "https://mc.webvisor.org/sync_cookie_image_check?scid=82c9b7b3-ded0-21f4-6452-0782a6097f5e&cid=93841026",
+              "mimeType": "text/plain",
+              "protocol": "http/1.1",
+              "transferSize": 802,
+              "resourceSize": 0,
+              "statusCode": 302
+            },
+            {
+              "url": "https://mc.yandex.ru/sync_cookie_image_start?cid=93841026&redirect_domain=mc.webvisor.org&scid=82c9b7b3-ded0-21f4-6452-0782a6097f5e&token=11089.TT0WjdDinigIOk7T8MZkS3LVJZe1a3VfUZdeA7kcOh0fqWKAqWXs4sUe-bqroWVe.4XjttjCatPcFv0eeEk1On0-lKak%2C",
+              "mimeType": "text/plain",
+              "protocol": "http/1.1",
+              "transferSize": 710,
+              "resourceSize": 0,
+              "statusCode": 302
+            },
+            {
+              "url": "https://mc.webvisor.org/sync_cookie_image_decide?cid=93841026&scid=82c9b7b3-ded0-21f4-6452-0782a6097f5e&token=11089.KyA_E2zJTOKbezhjA5JGLZpzLVILjILDpr61xk_hfYwrZsmhop18vTIE3Bm2snf4rZVXjla8lDXOONlMemcg9MVrwlT4s9x68-mynDQ1UJMx8oUDvCAOvH612rfJ7xgOmUS_wrS0Acot-YhQESEP0yjq0xinT_it0X1oPV3SgRXdtfc11O_JnnRPUDmiNqJuXCDF7ANxCwKualipK9ElXjT5NWjswlwVtqQ8mNZmwrE%2C.pJtNttt5GX6gvsStfOFfGP7IXDc%2C",
+              "mimeType": "image/gif",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 777,
+              "resourceSize": 43,
+              "statusCode": 200
+            },
+            {
+              "url": "https://mc.yandex.ru/metrika/tag_phono.js",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 13657,
+              "resourceSize": 55164,
+              "statusCode": 200
+            }
+          ]
+        }
+      },
+      "document-latency-insight": {
+        "id": "document-latency-insight",
+        "title": "Document request latency",
+        "description": "Your first network request is the most important. [Reduce its latency](https://developer.chrome.com/docs/performance/insights/document-latency) by avoiding redirects, ensuring a fast server response, and enabling text compression.",
+        "score": 0.5,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 43 KiB",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "debugData": {
+            "type": "debugdata",
+            "uncompressedResponseBytes": 43618,
+            "redirectDuration": 0,
+            "wastedBytes": 43618,
+            "serverResponseTime": 76
+          },
+          "items": {
+            "usesCompression": {
+              "label": "No compression applied",
+              "value": false
+            },
+            "serverResponseIsFast": {
+              "label": "Server responds quickly (observed 76 ms)",
+              "value": true
+            },
+            "noRedirects": {
+              "label": "Avoids redirects",
+              "value": true
+            }
+          },
+          "type": "checklist"
+        }
+      },
+      "unused-javascript": {
+        "id": "unused-javascript",
+        "title": "Reduce unused JavaScript",
+        "description": "Reduce unused JavaScript and defer loading scripts until they are required to decrease bytes consumed by network activity. [Learn how to reduce unused JavaScript](https://developer.chrome.com/docs/lighthouse/performance/unused-javascript/).",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 200 KiB",
+        "metricSavings": {
+          "LCP": 1050,
+          "FCP": 450
+        },
+        "details": {
+          "type": "opportunity",
+          "overallSavingsMs": 1050,
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "debugData": {
+            "metricSavings": {
+              "FCP": 450,
+              "LCP": 1050
+            },
+            "type": "debugdata"
+          },
+          "headings": [
+            {
+              "subItemsHeading": {
+                "valueType": "code",
+                "key": "source"
+              },
+              "key": "url",
+              "label": "URL",
+              "valueType": "url"
+            },
+            {
+              "key": "totalBytes",
+              "label": "Transfer Size",
+              "valueType": "bytes",
+              "subItemsHeading": {
+                "key": "sourceBytes"
+              }
+            },
+            {
+              "label": "Est Savings",
+              "valueType": "bytes",
+              "key": "wastedBytes",
+              "subItemsHeading": {
+                "key": "sourceWastedBytes"
+              }
+            }
+          ],
+          "items": [
+            {
+              "wastedPercent": 54.09387482657515,
+              "totalBytes": 109795,
+              "url": "https://cdn.jsdelivr.net/npm/yandex-metrica-watch/tag.js",
+              "wastedBytes": 59392
+            },
+            {
+              "totalBytes": 74028,
+              "wastedPercent": 78.88636732047334,
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/js/sppagebuilder.js?f7a307d5d6b1748af3468afbea376c25",
+              "wastedBytes": 58398
+            },
+            {
+              "wastedBytes": 56966,
+              "url": "https://karavellaiv.su/media/jui/js/jquery.min.js?c7aa932b451a81e311575ec89c30ff9c",
+              "wastedPercent": 58.339307293693544,
+              "totalBytes": 97646
+            },
+            {
+              "wastedPercent": 81.96787690646511,
+              "totalBytes": 37045,
+              "url": "https://karavellaiv.su/templates/shaper_helix3/js/bootstrap.min.js",
+              "wastedBytes": 30365
+            }
+          ],
+          "overallSavingsBytes": 205121
+        },
+        "numericValue": 1050,
+        "numericUnit": "millisecond"
+      },
+      "network-dependency-tree-insight": {
+        "id": "network-dependency-tree-insight",
+        "title": "Network dependency tree",
+        "description": "[Avoid chaining critical requests](https://developer.chrome.com/docs/performance/insights/network-dependency-tree) by reducing the length of chains, reducing the download size of resources, or deferring the download of unnecessary resources to improve page load.",
+        "score": 0,
+        "scoreDisplayMode": "numeric",
+        "metricSavings": {
+          "LCP": 0
+        },
+        "details": {
+          "items": [
+            {
+              "value": {
+                "type": "network-tree",
+                "longestChain": {
+                  "duration": 2109
+                },
+                "chains": {
+                  "EA7EC7DF28B6131F0F3716EC2939CE73": {
+                    "children": {
+                      "54.11": {
+                        "url": "https://karavellaiv.su/presets/.css",
+                        "navStartToEndTime": 1871,
+                        "children": {},
+                        "transferSize": 314
+                      },
+                      "54.19": {
+                        "children": {},
+                        "transferSize": 20444,
+                        "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/js/jquery.magnific-popup.min.js",
+                        "navStartToEndTime": 1804
+                      },
+                      "54.14": {
+                        "navStartToEndTime": 1728,
+                        "url": "https://karavellaiv.su/media/jui/js/jquery.min.js?c7aa932b451a81e311575ec89c30ff9c",
+                        "children": {},
+                        "transferSize": 97872
+                      },
+                      "54.126": {
+                        "navStartToEndTime": 2109,
+                        "url": "https://bsc-testnet-rpc.publicnode.com/",
+                        "children": {},
+                        "isLongest": true,
+                        "transferSize": 2407
+                      },
+                      "54.9": {
+                        "children": {},
+                        "transferSize": 27720,
+                        "url": "https://karavellaiv.su/templates/shaper_helix3/css/legacy.css",
+                        "navStartToEndTime": 1834
+                      },
+                      "54.23": {
+                        "url": "https://karavellaiv.su/templates/shaper_helix3/js/frontend-edit.js",
+                        "navStartToEndTime": 1688,
+                        "children": {},
+                        "transferSize": 2171
+                      },
+                      "54.4": {
+                        "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/css/animate.min.css?f7a307d5d6b1748af3468afbea376c25",
+                        "navStartToEndTime": 1801,
+                        "children": {},
+                        "transferSize": 53642
+                      },
+                      "54.24": {
+                        "url": "https://karavellaiv.su/media/system/js/core.js?c7aa932b451a81e311575ec89c30ff9c",
+                        "navStartToEndTime": 1723,
+                        "transferSize": 12310,
+                        "children": {}
+                      },
+                      "54.7": {
+                        "navStartToEndTime": 1732,
+                        "url": "https://karavellaiv.su/templates/shaper_helix3/css/bootstrap.min.css",
+                        "children": {},
+                        "transferSize": 121368
+                      },
+                      "54.22": {
+                        "children": {},
+                        "transferSize": 8997,
+                        "navStartToEndTime": 1733,
+                        "url": "https://karavellaiv.su/templates/shaper_helix3/js/main.js"
+                      },
+                      "54.6": {
+                        "navStartToEndTime": 1733,
+                        "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/css/magnific-popup.css",
+                        "children": {},
+                        "transferSize": 6130
+                      },
+                      "54.5": {
+                        "navStartToEndTime": 1884,
+                        "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/css/sppagebuilder.css?f7a307d5d6b1748af3468afbea376c25",
+                        "children": {},
+                        "transferSize": 184658
+                      },
+                      "54.16": {
+                        "url": "https://karavellaiv.su/media/jui/js/jquery-migrate.min.js?c7aa932b451a81e311575ec89c30ff9c",
+                        "navStartToEndTime": 1842,
+                        "children": {},
+                        "transferSize": 10281
+                      },
+                      "54.17": {
+                        "children": {},
+                        "transferSize": 1120,
+                        "navStartToEndTime": 1725,
+                        "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/js/jquery.parallax.js?f7a307d5d6b1748af3468afbea376c25"
+                      },
+                      "54.2": {
+                        "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/css/font-awesome-5.min.css?f7a307d5d6b1748af3468afbea376c25",
+                        "navStartToEndTime": 1694,
+                        "children": {},
+                        "transferSize": 58434
+                      },
+                      "54.10": {
+                        "children": {},
+                        "transferSize": 75300,
+                        "navStartToEndTime": 1875,
+                        "url": "https://karavellaiv.su/templates/shaper_helix3/css/template.css"
+                      },
+                      "54.21": {
+                        "children": {},
+                        "transferSize": 5963,
+                        "url": "https://karavellaiv.su/templates/shaper_helix3/js/jquery.sticky.js",
+                        "navStartToEndTime": 1724
+                      },
+                      "54.8": {
+                        "url": "https://karavellaiv.su/templates/shaper_helix3/css/font-awesome.min.css",
+                        "navStartToEndTime": 1728,
+                        "children": {
+                          "54.60": {
+                            "navStartToEndTime": 2006,
+                            "url": "https://karavellaiv.su/templates/shaper_helix3/fonts/fontawesome-webfont.woff2?v=4.7.0",
+                            "children": {},
+                            "transferSize": 77374
+                          }
+                        },
+                        "transferSize": 31211
+                      },
+                      "54.3": {
+                        "children": {},
+                        "transferSize": 26912,
+                        "navStartToEndTime": 1763,
+                        "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/css/font-awesome-v4-shims.css?f7a307d5d6b1748af3468afbea376c25"
+                      },
+                      "54.15": {
+                        "navStartToEndTime": 1840,
+                        "url": "https://karavellaiv.su/media/jui/js/jquery-noconflict.js?c7aa932b451a81e311575ec89c30ff9c",
+                        "children": {},
+                        "transferSize": 241
+                      },
+                      "54.20": {
+                        "transferSize": 37270,
+                        "children": {},
+                        "navStartToEndTime": 1804,
+                        "url": "https://karavellaiv.su/templates/shaper_helix3/js/bootstrap.min.js"
+                      },
+                      "54.13": {
+                        "children": {},
+                        "transferSize": 3121,
+                        "url": "https://karavellaiv.su/templates/shaper_helix3/css/frontend-edit.css",
+                        "navStartToEndTime": 1841
+                      },
+                      "54.12": {
+                        "children": {},
+                        "transferSize": 754,
+                        "url": "https://karavellaiv.su/plugins/system/helix3/assets/css/pagebuilder.css",
+                        "navStartToEndTime": 1804
+                      }
+                    },
+                    "isLongest": true,
+                    "transferSize": 65571,
+                    "url": "https://karavellaiv.su/",
+                    "navStartToEndTime": 1612
+                  }
+                }
+              },
+              "type": "list-section"
+            },
+            {
+              "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request for that origin is made. The following are the origins that the page preconnected to.",
+              "title": "Preconnected origins",
+              "type": "list-section",
+              "value": {
+                "value": "no origins were preconnected",
+                "type": "text"
+              }
+            },
+            {
+              "value": {
+                "type": "table",
+                "headings": [
+                  {
+                    "label": "Origin",
+                    "valueType": "text",
+                    "key": "origin"
+                  },
+                  {
+                    "label": "Est LCP savings",
+                    "valueType": "ms",
+                    "key": "wastedMs"
+                  }
+                ],
+                "items": [
+                  {
+                    "wastedMs": 318,
+                    "origin": "https://bsc-testnet-rpc.publicnode.com"
+                  }
+                ]
+              },
+              "title": "Preconnect candidates",
+              "type": "list-section",
+              "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4."
+            }
+          ],
+          "type": "list"
+        }
+      },
+      "diagnostics": {
+        "id": "diagnostics",
+        "title": "Diagnostics",
+        "description": "Collection of useful page vitals.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "type": "debugdata",
+          "items": [
+            {
+              "numTasksOver10ms": 10,
+              "numRequests": 53,
+              "numFonts": 1,
+              "numTasksOver500ms": 0,
+              "numTasksOver50ms": 1,
+              "numStylesheets": 12,
+              "throughput": 114988855734.93318,
+              "numTasksOver25ms": 3,
+              "maxServerLatency": 31.5,
+              "numScripts": 14,
+              "maxRtt": 36.96552,
+              "rtt": 0.0008206397003761367,
+              "numTasks": 971,
+              "numTasksOver100ms": 0,
+              "totalTaskTime": 462.8289999999992,
+              "mainDocumentTransferSize": 65571,
+              "totalByteWeight": 6317587
+            }
+          ]
+        }
+      },
+      "font-display-insight": {
+        "id": "font-display-insight",
+        "title": "Font display",
+        "description": "Consider setting [font-display](https://developer.chrome.com/docs/performance/insights/font-display) to swap or optional to ensure text is consistently visible. swap can be further optimized to mitigate layout shifts with [font metric overrides](https://developer.chrome.com/blog/font-fallbacks).",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 40 ms",
+        "metricSavings": {
+          "FCP": 50,
+          "INP": 0
+        },
+        "details": {
+          "type": "table",
+          "skipSumming": [
+            "wastedMs"
+          ],
+          "items": [
+            {
+              "wastedMs": 40,
+              "url": "https://karavellaiv.su/templates/shaper_helix3/fonts/fontawesome-webfont.woff2?v=4.7.0"
+            }
+          ],
+          "headings": [
+            {
+              "label": "URL",
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "label": "Est Savings",
+              "valueType": "ms",
+              "key": "wastedMs"
+            }
+          ]
+        }
+      },
+      "third-parties-insight": {
+        "id": "third-parties-insight",
+        "title": "3rd parties",
+        "description": "3rd party code can significantly impact load performance. [Reduce and defer loading of 3rd party code](https://developer.chrome.com/docs/performance/insights/third-parties) to prioritize your page's content.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "headings": [
+            {
+              "label": "3rd party",
+              "valueType": "text",
+              "key": "entity",
+              "subItemsHeading": {
+                "key": "url",
+                "valueType": "url"
+              }
+            },
+            {
+              "subItemsHeading": {
+                "key": "transferSize"
+              },
+              "label": "Transfer size",
+              "valueType": "bytes",
+              "key": "transferSize",
+              "granularity": 1
+            },
+            {
+              "valueType": "ms",
+              "label": "Main thread time",
+              "key": "mainThreadTime",
+              "subItemsHeading": {
+                "key": "mainThreadTime"
+              },
+              "granularity": 1
+            }
+          ],
+          "isEntityGrouped": true,
+          "items": [
+            {
+              "transferSize": 110644,
+              "mainThreadTime": 131.88000005483627,
+              "entity": "JSDelivr CDN",
+              "subItems": {
+                "items": [
+                  {
+                    "url": "https://cdn.jsdelivr.net/npm/yandex-metrica-watch/tag.js",
+                    "transferSize": 110644,
+                    "mainThreadTime": 131.88000005483627
+                  }
+                ],
+                "type": "subitems"
+              }
+            },
+            {
+              "subItems": {
+                "items": [
+                  {
+                    "transferSize": 13657,
+                    "mainThreadTime": 4.987999975681305,
+                    "url": "https://mc.yandex.ru/metrika/tag_phono.js"
+                  },
+                  {
+                    "url": "https://mc.yandex.ru/watch/93841026/1?wmode=7&page-url=https%3A%2F%2Fkaravellaiv.su%2F&charset=utf-8&uah=chu%0A%22Chromium%22%3Bv%3D%22149%22%2C%22Google%20Chrome%22%3Bv%3D%22149%22%0Achb%0A64%0Achf%0A149.0.0.0%0Achl%0A%22HeadlessChrome%22%3Bv%3D%22149.0.7827.155%22%2C%22Chromium%22%3Bv%3D%22149.0.7827.155%22%2C%22Not%29A%3BBrand%22%3Bv%3D%2224.0.0.0%22%0Achm%0A%3F1%0Acho%0Amoto%20g%20power%20%282022%29%0Achp%0AAndroid%0Achv%0A11.0&browser-info=pv%3A1%3Avf%3Acxcvitzjebteuconvmxido06qczj3%3Afu%3A0%3Aen%3Autf-8%3Ala%3Aen-US%3Av%3A2581%3Acn%3A1%3Adp%3A0%3Als%3A1043440523988%3Ahid%3A727045952%3Az%3A-420%3Ai%3A20260711103252%3Aet%3A1783791172%3Ac%3A1%3Arn%3A513036092%3Arqn%3A1%3Au%3A1783791172693062356%3Aw%3A412x823%3As%3A412x823x24%3Ask%3A1.75%3Afp%3A1992%3Awv%3A2%3Ads%3A0%2C0%2C1593%2C0%2C0%2C0%2C%2C394%2C9%2C%2C%2C%2C1996%3Aco%3A0%3Antf%3A1%3Ans%3A1783791169971%3Arqnl%3A1%3Ast%3A1783791172%3At%3A%D0%9E%D0%B1%D0%B5%D0%B4%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%B7%D0%BE%D0%BD%D1%8B&t=clt%28118%29gdpr%2814%29clc%280-0-0%29rqnt%281%29aw%281%29rcm%281%29cdl%28na%29eco%2842009092%29ti%281%29&redirnss=1",
+                    "transferSize": 1476,
+                    "mainThreadTime": 0
+                  },
+                  {
+                    "url": "https://mc.yandex.ru/watch/3/1?wmode=7&page-url=https%3A%2F%2Fkaravellaiv.su%2F&page-ref&charset=utf-8&browser-info=pv%3A1%3Avf%3Acxcvitzjebteuconvmxido06qczj3%3Afu%3A0%3Aen%3Autf-8%3Ala%3Aen-US%3Av%3A2581%3Acn%3A2%3Adp%3A0%3Als%3A120383699689%3Ahid%3A727045952%3Az%3A-420%3Ai%3A20260711103252%3Aet%3A1783791172%3Ac%3A1%3Arn%3A952787076%3Arqn%3A1%3Au%3A1783791172693062356%3Aw%3A412x823%3As%3A412x823x24%3Ask%3A1.75%3Afp%3A1992%3Awv%3A2%3Ads%3A0%2C0%2C1593%2C0%2C0%2C0%2C%2C394%2C9%2C%2C%2C%2C1996%3Aco%3A0%3Antf%3A1%3Ans%3A1783791169971%3Ast%3A1783791172&t=clc%280-0-0%29rqnt%281%29aw%281%29rcm%281%29cdl%28na%29eco%2865536%29ti%281%29&redirnss=1",
+                    "mainThreadTime": 0,
+                    "transferSize": 1277
+                  },
+                  {
+                    "url": "https://mc.yandex.ru/metrika/advert.gif?t=gdpr(14)ti(4)",
+                    "transferSize": 938,
+                    "mainThreadTime": 0
+                  }
+                ],
+                "type": "subitems"
+              },
+              "transferSize": 17348,
+              "mainThreadTime": 4.987999975681305,
+              "entity": "Yandex Metrica"
+            },
+            {
+              "transferSize": 1129,
+              "mainThreadTime": 0,
+              "entity": "metrika-informer.com",
+              "subItems": {
+                "items": [
+                  {
+                    "url": "https://metrika-informer.com/informer/93841026/1_0_000000FF_000000FF_1_pageviews",
+                    "transferSize": 1129,
+                    "mainThreadTime": 0
+                  }
+                ],
+                "type": "subitems"
+              }
+            },
+            {
+              "entity": "publicnode.com",
+              "transferSize": 2407,
+              "mainThreadTime": 0,
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "transferSize": 2407,
+                    "mainThreadTime": 0,
+                    "url": "https://bsc-testnet-rpc.publicnode.com/"
+                  }
+                ]
+              }
+            },
+            {
+              "transferSize": 777,
+              "mainThreadTime": 0,
+              "entity": "webvisor.org",
+              "subItems": {
+                "items": [
+                  {
+                    "transferSize": 777,
+                    "mainThreadTime": 0,
+                    "url": "https://mc.webvisor.org/sync_cookie_image_decide?cid=93841026&scid=82c9b7b3-ded0-21f4-6452-0782a6097f5e&token=11089.KyA_E2zJTOKbezhjA5JGLZpzLVILjILDpr61xk_hfYwrZsmhop18vTIE3Bm2snf4rZVXjla8lDXOONlMemcg9MVrwlT4s9x68-mynDQ1UJMx8oUDvCAOvH612rfJ7xgOmUS_wrS0Acot-YhQESEP0yjq0xinT_it0X1oPV3SgRXdtfc11O_JnnRPUDmiNqJuXCDF7ANxCwKualipK9ElXjT5NWjswlwVtqQ8mNZmwrE%2C.pJtNttt5GX6gvsStfOFfGP7IXDc%2C"
+                  }
+                ],
+                "type": "subitems"
+              }
+            }
+          ],
+          "type": "table"
+        }
+      },
+      "first-contentful-paint": {
+        "id": "first-contentful-paint",
+        "title": "First Contentful Paint",
+        "description": "First Contentful Paint marks the time at which the first text or image is painted. [Learn more about the First Contentful Paint metric](https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/).",
+        "score": 0.06,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "5.4 s",
+        "numericValue": 5431.5,
+        "numericUnit": "millisecond"
+      },
+      "speed-index": {
+        "id": "speed-index",
+        "title": "Speed Index",
+        "description": "Speed Index shows how quickly the contents of a page are visibly populated. [Learn more about the Speed Index metric](https://developer.chrome.com/docs/lighthouse/performance/speed-index/).",
+        "score": 0.36,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "6.7 s",
+        "numericValue": 6731.008694543612,
+        "numericUnit": "millisecond"
+      },
+      "unsized-images": {
+        "id": "unsized-images",
+        "title": "Image elements have explicit `width` and `height`",
+        "description": "Set an explicit width and height on image elements to reduce layout shifts and improve CLS. [Learn how to set image dimensions](https://web.dev/articles/optimize-cls#images_without_dimensions)",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "CLS": 0
+        },
+        "details": {
+          "headings": [
+            {
+              "key": "node",
+              "valueType": "node"
+            },
+            {
+              "key": "url",
+              "label": "URL",
+              "valueType": "url"
+            }
+          ],
+          "items": [],
+          "type": "table"
+        }
+      },
+      "legacy-javascript-insight": {
+        "id": "legacy-javascript-insight",
+        "title": "Legacy JavaScript",
+        "description": "Polyfills and transforms enable older browsers to use new JavaScript features. However, many aren't necessary for modern browsers. Consider modifying your JavaScript build process to not transpile [Baseline](https://web.dev/articles/baseline-and-polyfills) features, unless you know you must support older browsers. [Learn why most sites can deploy ES6+ code without transpiling](https://developer.chrome.com/docs/performance/insights/legacy-javascript)",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "type": "table",
+          "debugData": {
+            "wastedBytes": 0,
+            "type": "debugdata"
+          },
+          "items": [],
+          "headings": [
+            {
+              "key": "url",
+              "label": "URL",
+              "valueType": "url",
+              "subItemsHeading": {
+                "valueType": "source-location",
+                "key": "location"
+              }
+            },
+            {
+              "valueType": "code",
+              "key": null,
+              "subItemsHeading": {
+                "key": "signal"
+              }
+            },
+            {
+              "label": "Wasted bytes",
+              "valueType": "bytes",
+              "key": "wastedBytes"
+            }
+          ]
+        }
+      },
+      "network-server-latency": {
+        "id": "network-server-latency",
+        "title": "Server Backend Latencies",
+        "description": "Server latencies can impact web performance. If the server latency of an origin is high, it's an indication the server is overloaded or has poor backend performance. [Learn more about server response time](https://hpbn.co/primer-on-web-performance/#analyzing-the-resource-waterfall).",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "displayValue": "30 ms",
+        "details": {
+          "headings": [
+            {
+              "label": "URL",
+              "valueType": "text",
+              "key": "origin"
+            },
+            {
+              "granularity": 1,
+              "key": "serverResponseTime",
+              "label": "Time Spent",
+              "valueType": "ms"
+            }
+          ],
+          "items": [
+            {
+              "serverResponseTime": 31.5,
+              "origin": "https://karavellaiv.su"
+            },
+            {
+              "serverResponseTime": 3,
+              "origin": "https://cdn.jsdelivr.net"
+            },
+            {
+              "serverResponseTime": 1,
+              "origin": "https://bsc-testnet-rpc.publicnode.com"
+            },
+            {
+              "serverResponseTime": 1,
+              "origin": "https://mc.yandex.ru"
+            },
+            {
+              "origin": "https://mc.webvisor.org",
+              "serverResponseTime": 1
+            },
+            {
+              "serverResponseTime": 0,
+              "origin": "https://metrika-informer.com"
+            }
+          ],
+          "sortedBy": [
+            "serverResponseTime"
+          ],
+          "type": "table"
+        },
+        "numericValue": 31.5,
+        "numericUnit": "millisecond"
+      },
+      "layout-shifts": {
+        "id": "layout-shifts",
+        "title": "Avoid large layout shifts",
+        "description": "These are the largest layout shifts observed on the page. Each table item represents a single layout shift, and shows the element that shifted the most. Below each item are possible root causes that led to the layout shift. Some of these layout shifts may not be included in the CLS metric value due to [windowing](https://web.dev/articles/cls#what_is_cls). [Learn how to improve CLS](https://web.dev/articles/optimize-cls)",
+        "score": null,
+        "scoreDisplayMode": "notApplicable",
+        "metricSavings": {
+          "CLS": 0
+        },
+        "details": {
+          "type": "table",
+          "headings": [
+            {
+              "valueType": "node",
+              "label": "Element",
+              "key": "node",
+              "subItemsHeading": {
+                "key": "extra"
+              }
+            },
+            {
+              "key": "score",
+              "valueType": "numeric",
+              "label": "Layout shift score",
+              "subItemsHeading": {
+                "key": "cause",
+                "valueType": "text"
+              },
+              "granularity": 0.001
+            }
+          ],
+          "items": []
+        }
+      },
+      "resource-summary": {
+        "id": "resource-summary",
+        "title": "Resources Summary",
+        "description": "Aggregates all network requests and groups them by type",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "label": "Resource Type",
+              "valueType": "text"
+            },
+            {
+              "label": "Requests",
+              "valueType": "numeric",
+              "key": "requestCount"
+            },
+            {
+              "label": "Transfer Size",
+              "valueType": "bytes",
+              "key": "transferSize"
+            }
+          ],
+          "items": [
+            {
+              "resourceType": "total",
+              "transferSize": 6317587,
+              "requestCount": 52,
+              "label": "Total"
+            },
+            {
+              "label": "Image",
+              "transferSize": 5176844,
+              "requestCount": 17,
+              "resourceType": "image"
+            },
+            {
+              "label": "Stylesheet",
+              "resourceType": "stylesheet",
+              "transferSize": 589564,
+              "requestCount": 12
+            },
+            {
+              "transferSize": 395224,
+              "requestCount": 13,
+              "resourceType": "script",
+              "label": "Script"
+            },
+            {
+              "resourceType": "font",
+              "transferSize": 77374,
+              "requestCount": 1,
+              "label": "Font"
+            },
+            {
+              "resourceType": "document",
+              "transferSize": 65571,
+              "requestCount": 1,
+              "label": "Document"
+            },
+            {
+              "label": "Other",
+              "requestCount": 8,
+              "resourceType": "other",
+              "transferSize": 13010
+            },
+            {
+              "label": "Media",
+              "resourceType": "media",
+              "transferSize": 0,
+              "requestCount": 0
+            },
+            {
+              "label": "Third-party",
+              "transferSize": 140155,
+              "requestCount": 13,
+              "resourceType": "third-party"
+            }
+          ]
+        }
+      },
+      "cumulative-layout-shift": {
+        "id": "cumulative-layout-shift",
+        "title": "Cumulative Layout Shift",
+        "description": "Cumulative Layout Shift measures the movement of visible elements within the viewport. [Learn more about the Cumulative Layout Shift metric](https://web.dev/articles/cls).",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "0",
+        "details": {
+          "items": [
+            {
+              "newEngineResultDiffered": false,
+              "cumulativeLayoutShiftMainFrame": 0,
+              "newEngineResult": {
+                "cumulativeLayoutShiftMainFrame": 0,
+                "cumulativeLayoutShift": 0
+              }
+            }
+          ],
+          "type": "debugdata"
+        },
+        "numericValue": 0,
+        "numericUnit": "unitless"
+      },
+      "render-blocking-insight": {
+        "id": "render-blocking-insight",
+        "title": "Render-blocking requests",
+        "description": "Requests are blocking the page's initial render, which may delay LCP. [Deferring or inlining](https://developer.chrome.com/docs/performance/insights/render-blocking) can move these network requests out of the critical path.",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 5,730 ms",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 5750
+        },
+        "details": {
+          "items": [
+            {
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/css/sppagebuilder.css?f7a307d5d6b1748af3468afbea376c25",
+              "wastedMs": 5471,
+              "totalBytes": 184658
+            },
+            {
+              "wastedMs": 2471,
+              "totalBytes": 75300,
+              "url": "https://karavellaiv.su/templates/shaper_helix3/css/template.css"
+            },
+            {
+              "url": "https://karavellaiv.su/presets/.css",
+              "wastedMs": 221,
+              "totalBytes": 314
+            },
+            {
+              "totalBytes": 3121,
+              "wastedMs": 221,
+              "url": "https://karavellaiv.su/templates/shaper_helix3/css/frontend-edit.css"
+            },
+            {
+              "wastedMs": 408,
+              "totalBytes": 10281,
+              "url": "https://karavellaiv.su/media/jui/js/jquery-migrate.min.js?c7aa932b451a81e311575ec89c30ff9c"
+            },
+            {
+              "url": "https://karavellaiv.su/media/jui/js/jquery-noconflict.js?c7aa932b451a81e311575ec89c30ff9c",
+              "wastedMs": 221,
+              "totalBytes": 241
+            },
+            {
+              "wastedMs": 971,
+              "totalBytes": 27720,
+              "url": "https://karavellaiv.su/templates/shaper_helix3/css/legacy.css"
+            },
+            {
+              "url": "https://karavellaiv.su/plugins/system/helix3/assets/css/pagebuilder.css",
+              "wastedMs": 221,
+              "totalBytes": 754
+            },
+            {
+              "url": "https://karavellaiv.su/templates/shaper_helix3/js/bootstrap.min.js",
+              "wastedMs": 1346,
+              "totalBytes": 37270
+            },
+            {
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/js/jquery.magnific-popup.min.js",
+              "wastedMs": 783,
+              "totalBytes": 20444
+            },
+            {
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/css/animate.min.css?f7a307d5d6b1748af3468afbea376c25",
+              "wastedMs": 2283,
+              "totalBytes": 53642
+            },
+            {
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/css/font-awesome-v4-shims.css?f7a307d5d6b1748af3468afbea376c25",
+              "wastedMs": 1346,
+              "totalBytes": 26912
+            },
+            {
+              "wastedMs": 783,
+              "totalBytes": 6130,
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/css/magnific-popup.css"
+            },
+            {
+              "url": "https://karavellaiv.su/templates/shaper_helix3/css/bootstrap.min.css",
+              "wastedMs": 4346,
+              "totalBytes": 121368
+            },
+            {
+              "wastedMs": 408,
+              "totalBytes": 8997,
+              "url": "https://karavellaiv.su/templates/shaper_helix3/js/main.js"
+            },
+            {
+              "url": "https://karavellaiv.su/media/jui/js/jquery.min.js?c7aa932b451a81e311575ec89c30ff9c",
+              "wastedMs": 2846,
+              "totalBytes": 97872
+            },
+            {
+              "totalBytes": 31211,
+              "wastedMs": 1158,
+              "url": "https://karavellaiv.su/templates/shaper_helix3/css/font-awesome.min.css"
+            },
+            {
+              "totalBytes": 1120,
+              "wastedMs": 221,
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/js/jquery.parallax.js?f7a307d5d6b1748af3468afbea376c25"
+            },
+            {
+              "url": "https://karavellaiv.su/templates/shaper_helix3/js/jquery.sticky.js",
+              "wastedMs": 408,
+              "totalBytes": 5963
+            },
+            {
+              "wastedMs": 408,
+              "totalBytes": 12310,
+              "url": "https://karavellaiv.su/media/system/js/core.js?c7aa932b451a81e311575ec89c30ff9c"
+            },
+            {
+              "wastedMs": 2096,
+              "totalBytes": 58434,
+              "url": "https://karavellaiv.su/components/com_sppagebuilder/assets/css/font-awesome-5.min.css?f7a307d5d6b1748af3468afbea376c25"
+            },
+            {
+              "wastedMs": 221,
+              "totalBytes": 2171,
+              "url": "https://karavellaiv.su/templates/shaper_helix3/js/frontend-edit.js"
+            }
+          ],
+          "headings": [
+            {
+              "label": "URL",
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "key": "totalBytes",
+              "label": "Transfer Size",
+              "valueType": "bytes"
+            },
+            {
+              "label": "Duration",
+              "valueType": "timespanMs",
+              "key": "wastedMs"
+            }
+          ],
+          "type": "table"
+        }
+      },
+      "lcp-breakdown-insight": {
+        "id": "lcp-breakdown-insight",
+        "title": "LCP breakdown",
+        "description": "Each [subpart has specific improvement strategies](https://developer.chrome.com/docs/performance/insights/lcp-breakdown). Ideally, most of the LCP time should be spent on loading the resources, not within delays.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "metricSavings": {
+          "LCP": 0
+        },
+        "details": {
+          "items": [
+            {
+              "items": [
+                {
+                  "duration": 76.14,
+                  "label": "Time to first byte",
+                  "subpart": "timeToFirstByte"
+                },
+                {
+                  "subpart": "resourceLoadDelay",
+                  "duration": 1908.5,
+                  "label": "Resource load delay"
+                },
+                {
+                  "subpart": "resourceLoadDuration",
+                  "duration": 88.968,
+                  "label": "Resource load duration"
+                },
+                {
+                  "duration": 80.195,
+                  "label": "Element render delay",
+                  "subpart": "elementRenderDelay"
+                }
+              ],
+              "headings": [
+                {
+                  "key": "label",
+                  "label": "Subpart",
+                  "valueType": "text"
+                },
+                {
+                  "valueType": "ms",
+                  "label": "Duration",
+                  "key": "duration"
+                }
+              ],
+              "type": "table"
+            },
+            {
+              "nodeLabel": "Image",
+              "snippet": "<img class=\"sppb-img-responsive\" src=\"/images/2022/07/02/k_4_11_1.jpg\" alt=\"Image\" width=\"2000\" height=\"1125\" loading=\"lazy\">",
+              "lhId": "page-3-IMG",
+              "type": "node",
+              "path": "1,HTML,1,BODY,0,DIV,0,DIV,2,SECTION,0,DIV,0,DIV,0,DIV,1,DIV,0,DIV,2,SECTION,1,DIV,0,DIV,1,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,A,0,IMG",
+              "boundingRect": {
+                "right": 397,
+                "width": 382,
+                "left": 15,
+                "bottom": 808,
+                "top": 593,
+                "height": 215
+              },
+              "selector": "div.sppb-addon-content > div.sppb-addon-single-image-container > a > img.sppb-img-responsive"
+            }
+          ],
+          "type": "list"
+        }
+      },
+      "max-potential-fid": {
+        "id": "max-potential-fid",
+        "title": "Max Potential First Input Delay",
+        "description": "The maximum potential First Input Delay that your users could experience is the duration of the longest task. [Learn more about the Maximum Potential First Input Delay metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-max-potential-fid/).",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "20 ms",
+        "numericValue": 23,
+        "numericUnit": "millisecond"
+      },
+      "dom-size-insight": {
+        "id": "dom-size-insight",
+        "title": "Optimize DOM size",
+        "description": "A large DOM can increase the duration of style calculations and layout reflows, impacting page responsiveness. A large DOM will also increase memory usage. [Learn how to avoid an excessive DOM size](https://developer.chrome.com/docs/performance/insights/dom-size).",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "metricSavings": {
+          "INP": 0
+        },
+        "details": {
+          "debugData": {
+            "maxDepth": 22,
+            "maxChildren": 25,
+            "type": "debugdata",
+            "totalElements": 668
+          },
+          "items": [
+            {
+              "statistic": "Total elements",
+              "value": {
+                "granularity": 1,
+                "type": "numeric",
+                "value": 668
+              }
+            },
+            {
+              "value": {
+                "value": 22,
+                "type": "numeric",
+                "granularity": 1
+              },
+              "node": {
+                "nodeLabel": "Image",
+                "snippet": "<img class=\"sppb-img-responsive\" src=\"/images/2021/08/05/k4_11111.jpg\" alt=\"Image\" width=\"540\" height=\"304\" loading=\"lazy\">",
+                "path": "1,HTML,1,BODY,0,DIV,0,DIV,2,SECTION,0,DIV,0,DIV,0,DIV,1,DIV,0,DIV,2,SECTION,1,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,A,0,IMG",
+                "lhId": "page-12-IMG",
+                "type": "node",
+                "boundingRect": {
+                  "right": 397,
+                  "width": 382,
+                  "left": 15,
+                  "bottom": 563,
+                  "top": 348,
+                  "height": 215
+                },
+                "selector": "div.sppb-addon-content > div.sppb-addon-single-image-container > a > img.sppb-img-responsive"
+              },
+              "statistic": "DOM depth"
+            },
+            {
+              "node": {
+                "path": "1,HTML,1,BODY,0,DIV,0,DIV,2,SECTION,0,DIV,0,DIV,0,DIV,1,DIV,0,DIV",
+                "lhId": "page-14-DIV",
+                "type": "node",
+                "selector": "div#sp-component > div.sp-column > div#sp-page-builder > div.page-content",
+                "boundingRect": {
+                  "width": 412,
+                  "left": 0,
+                  "right": 412,
+                  "height": 14278,
+                  "bottom": 14368,
+                  "top": 90
+                },
+                "nodeLabel": "Мебель фабрики Каравелла изготавливается из экологически чистых материалов, на …",
+                "snippet": "<div class=\"page-content\">"
+              },
+              "statistic": "Most children",
+              "value": {
+                "value": 25,
+                "type": "numeric",
+                "granularity": 1
+              }
+            }
+          ],
+          "headings": [
+            {
+              "key": "statistic",
+              "label": "Statistic",
+              "valueType": "text"
+            },
+            {
+              "label": "Element",
+              "valueType": "node",
+              "key": "node"
+            },
+            {
+              "key": "value",
+              "valueType": "numeric",
+              "label": "Value"
+            }
+          ],
+          "type": "table"
+        },
+        "numericValue": 668,
+        "numericUnit": "element"
+      },
+      "interactive": {
+        "id": "interactive",
+        "title": "Time to Interactive",
+        "description": "Time to Interactive is the amount of time it takes for the page to become fully interactive. [Learn more about the Time to Interactive metric](https://developer.chrome.com/docs/lighthouse/performance/interactive/).",
+        "score": 0.23,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "10.5 s",
+        "numericValue": 10542.5,
+        "numericUnit": "millisecond"
+      }
+    },
+    "categories": {
+      "performance": {
+        "id": "performance",
+        "title": "Performance",
+        "score": 0.59,
+        "auditRefs": [
+          {
+            "id": "first-contentful-paint",
+            "weight": 10,
+            "group": "metrics",
+            "acronym": "FCP"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "weight": 25,
+            "group": "metrics",
+            "acronym": "LCP"
+          },
+          {
+            "id": "total-blocking-time",
+            "weight": 30,
+            "group": "metrics",
+            "acronym": "TBT"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "weight": 25,
+            "group": "metrics",
+            "acronym": "CLS"
+          },
+          {
+            "id": "speed-index",
+            "weight": 10,
+            "group": "metrics",
+            "acronym": "SI"
+          },
+          {
+            "id": "cache-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "cls-culprits-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "document-latency-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "dom-size-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "duplicated-javascript-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "font-display-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "forced-reflow-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "image-delivery-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "inp-breakdown-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "lcp-breakdown-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "lcp-discovery-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "legacy-javascript-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "network-dependency-tree-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "render-blocking-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "third-parties-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "viewport-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "interactive",
+            "weight": 0,
+            "group": "hidden",
+            "acronym": "TTI"
+          },
+          {
+            "id": "max-potential-fid",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "unminified-css",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "unminified-javascript",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "unused-css-rules",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "unused-javascript",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "total-byte-weight",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "user-timings",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "bootup-time",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "mainthread-work-breakdown",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "long-tasks",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "non-composited-animations",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "unsized-images",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "network-requests",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "network-rtt",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "network-server-latency",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "main-thread-tasks",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "diagnostics",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "metrics",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "screenshot-thumbnails",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "final-screenshot",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "script-treemap-data",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "resource-summary",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "redirects",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "server-response-time",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "layout-shifts",
+            "weight": 0,
+            "group": "hidden"
+          }
+        ]
+      }
+    },
+    "categoryGroups": {
+      "a11y-language": {
+        "title": "Internationalization and localization",
+        "description": "These are opportunities to improve the interpretation of your content by users in different locales."
+      },
+      "a11y-color-contrast": {
+        "title": "Contrast",
+        "description": "These are opportunities to improve the legibility of your content."
+      },
+      "agent-accessibility": {
+        "title": "Agent Accessibility",
+        "description": "These audits highlight best practices for improving the accessibility of the website for AI agents."
+      },
+      "a11y-names-labels": {
+        "title": "Names and labels",
+        "description": "These are opportunities to improve the semantics of the controls in your application. This may enhance the experience for users of assistive technology, like a screen reader."
+      },
+      "a11y-aria": {
+        "title": "ARIA",
+        "description": "These are opportunities to improve the usage of ARIA in your application which may enhance the experience for users of assistive technology, like a screen reader."
+      },
+      "best-practices-ux": {
+        "title": "User Experience"
+      },
+      "best-practices-browser-compat": {
+        "title": "Browser Compatibility"
+      },
+      "a11y-best-practices": {
+        "title": "Best practices",
+        "description": "These items highlight common accessibility best practices."
+      },
+      "webmcp": {
+        "title": "WebMCP",
+        "description": "Audits validating WebMCP integration."
+      },
+      "diagnostics": {
+        "title": "Diagnostics",
+        "description": "More information about the performance of your application. These numbers don't [directly affect](https://developer.chrome.com/docs/lighthouse/performance/performance-scoring/) the Performance score."
+      },
+      "best-practices-general": {
+        "title": "General"
+      },
+      "seo-content": {
+        "title": "Content Best Practices",
+        "description": "Format your HTML in a way that enables crawlers to better understand your app’s content."
+      },
+      "seo-mobile": {
+        "title": "Mobile Friendly",
+        "description": "Make sure your pages are mobile friendly so users don’t have to pinch or zoom in order to read the content pages. [Learn how to make pages mobile-friendly](https://developers.google.com/search/mobile-sites/)."
+      },
+      "best-practices-trust-safety": {
+        "title": "Trust and Safety"
+      },
+      "a11y-tables-lists": {
+        "title": "Tables and lists",
+        "description": "These are opportunities to improve the experience of reading tabular or list data using assistive technology, like a screen reader."
+      },
+      "metrics": {
+        "title": "Metrics"
+      },
+      "a11y-navigation": {
+        "title": "Navigation",
+        "description": "These are opportunities to improve keyboard navigation in your application."
+      },
+      "insights": {
+        "title": "Insights",
+        "description": "These insights are also available in the Chrome DevTools Performance Panel - [record a trace](https://developer.chrome.com/docs/devtools/performance/reference) to view more detailed information."
+      },
+      "seo-crawl": {
+        "title": "Crawling and Indexing",
+        "description": "To appear in search results, crawlers need access to your app."
+      },
+      "a11y-audio-video": {
+        "title": "Audio and video",
+        "description": "These are opportunities to provide alternative content for audio and video. This may improve the experience for users with hearing or vision impairments."
+      }
+    },
+    "stackPacks": [
+      {
+        "id": "joomla",
+        "title": "Joomla",
+        "iconDataURL": "data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" preserveAspectRatio=\"xMidYMid\" viewBox=\"0 0 256 258\"><path fill=\"%23F9AE41\" d=\"M255.7 35.6a33.7 33.7 0 0 0-67-4.8l-.4-.2c-27.6-12.4-50.8 9.6-50.8 9.6l-61.4 61.7 24.3 23.4 49.4-48.6c23-23 35.6-7.4 35.6-7.4 17.4 14.6.6 32 .6 32l24.9 24c20.3-22 21.5-41.1 15.3-56.3a33.7 33.7 0 0 0 29.5-33.4\"/><path fill=\"%23EE4035\" d=\"m226.5 190.5.2-.3c12.4-27.6-9.6-50.8-9.6-50.8L155.4 78l-23.3 24.3 48.5 49.4c23 23 7.5 35.6 7.5 35.6-14.7 17.4-32 .6-32 .6l-24 24.9c21.9 20.3 41 21.5 56.2 15.3a33.7 33.7 0 1 0 38.2-37.6\"/><path fill=\"%234F91CD\" d=\"m156 133-49.5 48.6c-23 23-35.6 7.4-35.6 7.4-17.4-14.6-.6-32-.6-32l-24.9-24c-20.3 22-21.4 41.1-15.3 56.3a33.7 33.7 0 1 0 37.6 38.2l.3.2c27.6 12.4 50.8-9.6 50.8-9.6l61.4-61.7-24.3-23.4\"/><path fill=\"%237AC043\" d=\"M75.7 106.6c-23-23-7.4-35.6-7.4-35.6 14.6-17.4 32-.6 32-.6l24-24.9c-22-20.3-41-21.5-56.3-15.3a33.7 33.7 0 1 0-38.2 37.6l-.2.3C17.2 95.7 39.2 119 39.2 119l61.7 61.4 23.4-24.3-48.6-49.4\"/></svg>",
+        "descriptions": {
+          "unminified-css": "A number of [Joomla extensions](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=performance) can speed up your site by concatenating, minifying, and compressing your css styles. There are also templates that provide this functionality.",
+          "uses-long-cache-ttl": "Read about [Browser Caching in Joomla](https://docs.joomla.org/Cache).",
+          "render-blocking-resources": "There are a number of Joomla plugins that can help you [inline critical assets](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=performance) or [defer less important resources](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=performance). Beware that optimizations provided by these plugins may break features of your templates or plugins, so you will need to test these thoroughly.",
+          "uses-responsive-images": "Consider using a [responsive images plugin](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=responsive%20images) to use responsive images in your content.",
+          "uses-optimized-images": "Consider using an [image optimization plugin](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=performance) that compresses your images while retaining quality.",
+          "offscreen-images": "Install a [lazy-load Joomla plugin](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=lazy%20loading) that provides the ability to defer any offscreen images, or switch to a template that provides that functionality. Starting with Joomla 4.0, all new images will [automatically](https://github.com/joomla/joomla-cms/pull/30748) get the `loading` attribute from the core.",
+          "unused-css-rules": "Consider reducing, or switching, the number of [Joomla extensions](https://extensions.joomla.org/) loading unused CSS in your page. To identify extensions that are adding extraneous CSS, try running [code coverage](https://developers.google.com/web/updates/2017/04/devtools-release-notes#coverage) in Chrome DevTools. You can identify the theme/plugin responsible from the URL of the stylesheet. Look out for plugins that have many stylesheets in the list which have a lot of red in code coverage. A plugin should only enqueue a stylesheet if it is actually used on the page.",
+          "unused-javascript": "Consider reducing, or switching, the number of [Joomla extensions](https://extensions.joomla.org/) loading unused JavaScript in your page. To identify plugins that are adding extraneous JS, try running [code coverage](https://developers.google.com/web/updates/2017/04/devtools-release-notes#coverage) in Chrome DevTools. You can identify the extension responsible from the URL of the script. Look out for extensions that have many scripts in the list which have a lot of red in code coverage. An extension should only enqueue a script if it is actually used on the page.",
+          "server-response-time": "Templates, extensions, and server specifications all contribute to server response time. Consider finding a more optimized template, carefully selecting an optimization extension, and/or upgrading your server.",
+          "uses-text-compression": "You can enable text compression by enabling Gzip Page Compression in Joomla (System > Global configuration > Server).",
+          "total-byte-weight": "Consider showing excerpts in your article categories (e.g. via the read more link), reducing the number of articles shown on a given page, breaking your long posts into multiple pages, or using a plugin to lazy-load comments.",
+          "modern-image-formats": "Consider using a [plugin](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=webp) or service that will automatically convert your uploaded images to the optimal formats.",
+          "unminified-javascript": "A number of [Joomla extensions](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=performance) can speed up your site by concatenating, minifying, and compressing your scripts. There are also templates that provide this functionality.",
+          "efficient-animated-content": "Consider uploading your GIF to a service which will make it available to embed as an HTML5 video."
+        }
+      }
+    ],
+    "entities": [
+      {
+        "name": "karavellaiv.su",
+        "isFirstParty": true,
+        "isUnrecognized": true,
+        "origins": [
+          "https://karavellaiv.su"
+        ]
+      },
+      {
+        "name": "metrika-informer.com",
+        "isUnrecognized": true,
+        "origins": [
+          "https://metrika-informer.com"
+        ]
+      },
+      {
+        "name": "JSDelivr CDN",
+        "homepage": "https://www.jsdelivr.com/",
+        "category": "cdn",
+        "origins": [
+          "https://cdn.jsdelivr.net"
+        ]
+      },
+      {
+        "name": "publicnode.com",
+        "isUnrecognized": true,
+        "origins": [
+          "https://bsc-testnet-rpc.publicnode.com"
+        ]
+      },
+      {
+        "name": "Yandex Metrica",
+        "homepage": "https://metrica.yandex.com/about?",
+        "category": "analytics",
+        "origins": [
+          "https://mc.yandex.ru"
+        ]
+      },
+      {
+        "name": "webvisor.org",
+        "isUnrecognized": true,
+        "origins": [
+          "https://mc.webvisor.org"
+        ]
+      }
+    ]
+  },
+  "analysisUTCTimestamp": "2026-07-11T17:32:49.888Z"
+}
