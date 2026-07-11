@@ -33,6 +33,17 @@ test('80+ с аккуратными внутренностями — solid, «у
   assert.equal(isGoodSite(v), true);
 });
 
+test('unreliable: идеальный скор при недостоверном измерении не хвалим', () => {
+  // Битый HTTPS-серт: PSI видит заглушку → perf 100, но unrenderable=true.
+  const v = buildVerdict({ performanceScore: 100, coreWebVitals: {}, unreliable: true });
+  assert.equal(v.unreliable, true);
+  assert.equal(isGoodSite(v), false, 'нечего хвалить — измерение недостоверно');
+  const lines = verdictBanner({ verdict: v, field: null });
+  assert.ok(lines.some((l) => /не удалось достоверно измерить/i.test(l)), 'предупреждение о недостоверности');
+  assert.ok(lines.some((l) => /сертификат/i.test(l)), 'называет вероятную причину — сертификат');
+  assert.ok(!lines.some((l) => /100\/100|сайт быстрый/i.test(l)), 'НЕ показывает балл и не хвалит');
+});
+
 test('verdictBanner(moderate): НЕ «крепко/не срочно», а слабые метрики прямо', () => {
   const lines = verdictBanner({
     verdict: buildVerdict({ performanceScore: 60, coreWebVitals: cleanInsideSlowPaint, field: null }),

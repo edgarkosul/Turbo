@@ -39,7 +39,7 @@ export function scoreLevel(score) {
   return 'slow';
 }
 
-export function buildVerdict({ performanceScore = null, coreWebVitals = {}, field = null } = {}) {
+export function buildVerdict({ performanceScore = null, coreWebVitals = {}, field = null, unreliable = false } = {}) {
   const scoreOf = (m) => coreWebVitals[m]?.score;
   const good = (m) => (scoreOf(m) ?? 0) >= 0.9;
 
@@ -51,6 +51,9 @@ export function buildVerdict({ performanceScore = null, coreWebVitals = {}, fiel
     level: scoreLevel(performanceScore),
     score: performanceScore,
     hasField: !!field,
+    // Измерение недостоверно (страница не отрендерилась — ресурсы заблокированы,
+    // вероятен битый HTTPS-серт). Скор здесь артефакт, хвалить и «не срочно» нельзя.
+    unreliable: unreliable === true,
     // Внутренности аккуратны (лёгкий JS + стабильная вёрстка) — ФАКТ, но НЕ синоним
     // «сайт быстрый». Поведение «уже хороший» держим на level (fast/solid), не на нём.
     wellBuilt: good('tbt') && good('cls'),
@@ -60,8 +63,10 @@ export function buildVerdict({ performanceScore = null, coreWebVitals = {}, fiel
 }
 
 // «Уже хороший» сайт: тон «не срочно» и жёсткая фильтрация проблем — только для
-// реально высокого скора, а не просто аккуратных внутренностей.
+// реально высокого скора, а не просто аккуратных внутренностей. Недостоверное
+// измерение (unreliable) «хорошим» не считается — там нечего хвалить.
 export function isGoodSite(verdict) {
+  if (verdict?.unreliable) return false;
   return verdict?.level === 'fast' || verdict?.level === 'solid';
 }
 
@@ -69,6 +74,17 @@ export function isGoodSite(verdict) {
 export function verdictBanner(fs) {
   const v = fs.verdict ?? buildVerdict(fs);
   const lines = [];
+
+  // 0) Измерение недостоверно: страница не отрендерилась (0 подресурсов при крупном
+  // HTML). Скор — артефакт заглушки, а не сайта. Не показываем ни балл, ни похвалу —
+  // называем вероятную причину и что проверить. Всё остальное ниже опускаем.
+  if (v.unreliable) {
+    return [
+      '⚠️ Не удалось достоверно измерить сайт: браузер открыл страницу, но не подгрузил ни одного ресурса (стили, скрипты, картинки).',
+      'Частая причина — невалидный HTTPS-сертификат (не совпадает с доменом) или блокировка запроса. Оценка скорости здесь недоказательна.',
+      'Что проверить: открывается ли сайт по https без предупреждения браузера и совпадает ли SSL-сертификат с доменом.',
+    ];
+  }
 
   // 1) Условия теста — чтобы «4 секунды» не пугали владельца, у которого «моментально».
   lines.push('Тест PageSpeed: медленный мобильный (Slow 4G, throttled CPU) — не ваш опыт на быстром интернете.');

@@ -29,7 +29,10 @@ export function buildFactsheet(input) {
   // LCP-элемент в новой схеме Lighthouse — из DOM-узла картиночного инсайта.
   const lcpElement = base.problems.find((p) => p.lcpNode)?.lcpNode ?? null;
 
-  const verdict = buildVerdict({ performanceScore, coreWebVitals: base.coreWebVitals, field: base.field });
+  const verdict = buildVerdict({
+    performanceScore, coreWebVitals: base.coreWebVitals, field: base.field,
+    unreliable: base.network?.unrenderable === true,
+  });
 
   // Чистим состав картиночных проблем (убираем уже-webp / почти оптимальные),
   // затем отсеиваем нерелевантное для этого сайта (чужие серверы, ложный «главный

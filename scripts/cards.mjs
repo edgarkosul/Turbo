@@ -114,7 +114,11 @@ function printCards(fs, cards) {
   console.log('─'.repeat(64));
   for (const line of verdictBanner(fs)) console.log(line);
   console.log('═'.repeat(64));
-  if (!cards.length) { console.log('\n✅ Провальных проблем нет — сайт можно честно похвалить.'); return; }
+  if (!cards.length) {
+    // При недостоверном измерении шапка уже предупредила — не хвалим пустую заглушку.
+    if (!fs.verdict?.unreliable) console.log('\n✅ Провальных проблем нет — сайт можно честно похвалить.');
+    return;
+  }
   if (isGoodSite(fs.verdict)) {
     console.log('\nНиже — куда можно ещё выжать на медленном мобильном (не срочно):');
   }

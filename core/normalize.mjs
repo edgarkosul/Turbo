@@ -86,11 +86,24 @@ function isModernProtocol(p) {
 // по первой стороне, иначе совет «включите HTTP/2» ложно подавлялся бы.
 function networkSummary(lhr, pageUrl) {
   const items = lhr.audits?.['network-requests']?.details?.items;
-  if (!Array.isArray(items) || !items.length) return { http2: null };
+  if (!Array.isArray(items) || !items.length) return { http2: null, unrenderable: false };
+
+  // Признак «страница не отрендерилась»: PSI открыл документ (крупный HTML), но не
+  // загрузил НИ ОДНОГО подресурса (стили/скрипты/картинки). Так выглядит блокировка
+  // ресурсов — частая причина невалидный HTTPS-сертификат / mixed content. Тривиальный
+  // 100/100 тогда меряет пустую страницу-заглушку, а не сайт. Родилось на калибровке
+  // Joomla (sansanych-honda.ru): битый серт → PSI видит 1 запрос, perf 100.
+  // Порог docBytes>4096 отсекает легитимно-минимальные самодостаточные страницы
+  // (example.com — крошечный HTML без подресурсов, честные 100/100).
+  const doc = items.find((i) => /document/i.test(i.resourceType || '')) || items[0];
+  const subResources = items.filter((i) => i !== doc);
+  const docBytes = doc?.resourceSize ?? 0;
+  const unrenderable = subResources.length === 0 && docBytes > 4096;
+
   const own = items.filter((i) => i?.protocol && i.url && partyOf(i.url, pageUrl) === 'first');
-  if (!own.length) return { http2: null };
+  if (!own.length) return { http2: null, unrenderable };
   const modern = own.filter((i) => isModernProtocol(i.protocol)).length;
-  return { http2: modern / own.length >= 0.5 };
+  return { http2: modern / own.length >= 0.5, unrenderable };
 }
 
 // Некоторые аудиты (image-delivery-insight) несут DOM-узел — лучший доступный
