@@ -1,0 +1,72 @@
+{
+  "site": "shop.spbkayak.ru",
+  "date": "2026-07-11",
+  "stack": "Joomla 6.1.1 (Cassiopeia, дефолтный шаблон)",
+  "turboScoreRuns": [87, 94],
+  "verdictLevel": "solid",
+  "findings": [
+    {
+      "groupId": "cache",
+      "title": "Кэшировать файлы при повторных визитах",
+      "rating": "верно",
+      "party": "свой",
+      "alreadyDone": "нет",
+      "actionableByOwner": true,
+      "class": "correct",
+      "evidence": "curl -I по статике: у template.min.css, core.min.js, laguna.png нет ни Cache-Control, ни Expires — только ETag/Last-Modified",
+      "reason": "PSI-аудит efficient cache policy горит законно; заголовки правятся в конфиге сервера/панели",
+      "action": "—"
+    },
+    {
+      "groupId": "unused-css",
+      "title": "Убрать ненужные стили со страниц",
+      "rating": "верно",
+      "party": "свой",
+      "alreadyDone": "нет",
+      "actionableByOwner": false,
+      "class": "correct",
+      "evidence": "template.min.css = 253 КБ, joomla-fontawesome.min.css = 102 КБ (content-length); Cassiopeia + полный FontAwesome",
+      "reason": "крупный CSS дефолтного шаблона — реальный рычаг на throttled-мобильном",
+      "action": "—"
+    },
+    {
+      "groupId": "images",
+      "title": "Лёгкие и быстрые картинки",
+      "rating": "частично",
+      "party": "свой",
+      "alreadyDone": "нет",
+      "actionableByOwner": true,
+      "class": "tool-bug",
+      "evidence": "laguna.png = 287 КБ, kayak_2.png = 204 КБ — тяжёлые PNG-фото (диагноз верен); но рекомендация советовала WordPress-плагины ShortPixel/Imagify/EWWW на Joomla-сайте",
+      "reason": "диагноз верный, ремедиация под чужой стек: в prompt.mjs не было ветки Joomla, модель свалилась в WP-белый список",
+      "action": "ветка Joomla в prompt.mjs (JCH Optimize + Global Config) + явное ограничение WP-белого списка только WordPress"
+    },
+    {
+      "groupId": "render-blocking",
+      "title": "Стили и скрипты не блокируют показ",
+      "rating": "верно",
+      "party": "свой",
+      "alreadyDone": "нет",
+      "actionableByOwner": true,
+      "class": "correct",
+      "evidence": "template.min.css/core.min.js/joomla-alert.min.css в head; в Joomla Global Config есть минификация и перенос JS в конец",
+      "reason": "стандартный рычаг рендер-блокировки, выполним штатными настройками Joomla",
+      "action": "—"
+    },
+    {
+      "groupId": "fonts",
+      "title": "Шрифты не задерживают текст",
+      "rating": "частично",
+      "party": "свой",
+      "alreadyDone": "нет",
+      "actionableByOwner": false,
+      "class": "tool-bug",
+      "evidence": "единственный флагнутый шрифт — fa-solid-900.woff2, иконочный FontAwesome; совет 'сабсет под кириллицу / убрать начертания' к иконочному шрифту неприменим",
+      "reason": "иконочный шрифт лечился как текстовый — не было сигнала, отличающего icon-font от text-font",
+      "action": "сигнал resources.iconFont в prompt.mjs + правило в промпте: рычаг = только используемые иконки / инлайн-SVG, а не языковой сабсет"
+    }
+  ],
+  "missed": [],
+  "verdictFair": "уровень solid (87/100) справедлив: дефолтный Cassiopeia на Joomla 6.1.1, лёгкий JS, стабильная вёрстка; слабые LCP/FCP на throttled-мобильном объясняются тяжёлыми PNG (287/204 КБ) и крупным template.min.css (253 КБ) — код это подтверждает",
+  "summary": "3 верно / 2 частично; 2 дефекта инструмента (WP-плагины на Joomla; иконочный шрифт как текстовый) — оба исправлены и проверены регрессией на woocommerce.com. Остаточный шум: карточка шрифтов всё ещё ведёт с советом по текстовым шрифтам, хотя единственный шрифт — иконочный."
+}

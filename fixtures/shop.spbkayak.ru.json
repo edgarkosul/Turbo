@@ -1,0 +1,2370 @@
+{
+  "kind": "pagespeedonline#result",
+  "id": "https://shop.spbkayak.ru/",
+  "loadingExperience": {
+    "initial_url": "https://shop.spbkayak.ru/"
+  },
+  "lighthouseResult": {
+    "requestedUrl": "https://shop.spbkayak.ru/",
+    "finalUrl": "https://shop.spbkayak.ru/",
+    "mainDocumentUrl": "https://shop.spbkayak.ru/",
+    "finalDisplayedUrl": "https://shop.spbkayak.ru/",
+    "lighthouseVersion": "13.4.0",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/149.0.7827.155 Safari/537.36",
+    "fetchTime": "2026-07-11T13:44:52.351Z",
+    "environment": {
+      "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Mobile Safari/537.36",
+      "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/149.0.7827.155 Safari/537.36",
+      "benchmarkIndex": 747.5
+    },
+    "runWarnings": [],
+    "configSettings": {
+      "emulatedFormFactor": "mobile",
+      "formFactor": "mobile",
+      "locale": "en-US",
+      "onlyCategories": [
+        "performance"
+      ],
+      "channel": "lr"
+    },
+    "audits": {
+      "metrics": {
+        "id": "metrics",
+        "title": "Metrics",
+        "description": "Collects all available metrics.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "type": "debugdata",
+          "items": [
+            {
+              "observedLastVisualChangeTs": 123092134468,
+              "totalBlockingTime": 0,
+              "observedDomContentLoaded": 829,
+              "lcpLoadDuration": 2666,
+              "observedFirstContentfulPaint": 1161,
+              "observedFirstPaint": 1161,
+              "observedSpeedIndex": 1234,
+              "observedLargestContentfulPaintAllFramesTs": 123092054630,
+              "largestContentfulPaint": 2701,
+              "observedFirstVisualChange": 1161,
+              "observedTimeOriginTs": 123090803468,
+              "observedFirstPaintTs": 123091964751,
+              "observedTraceEndTs": 123094441818,
+              "observedLargestContentfulPaintAllFrames": 1251,
+              "firstContentfulPaint": 2251,
+              "observedLastVisualChange": 1331,
+              "observedLargestContentfulPaintTs": 123092054630,
+              "cumulativeLayoutShift": 0,
+              "observedLoadTs": 123092048331,
+              "observedCumulativeLayoutShiftMainFrame": 0,
+              "observedFirstContentfulPaintAllFrames": 1161,
+              "lcpLoadDelay": 2486,
+              "observedFirstContentfulPaintAllFramesTs": 123091964751,
+              "observedNavigationStart": 0,
+              "speedIndex": 2628,
+              "observedDomContentLoadedTs": 123091632744,
+              "observedCumulativeLayoutShift": 0,
+              "observedFirstContentfulPaintTs": 123091964751,
+              "observedTimeOrigin": 0,
+              "interactive": 2701,
+              "observedTraceEnd": 3638,
+              "cumulativeLayoutShiftMainFrame": 0,
+              "observedLoad": 1245,
+              "observedSpeedIndexTs": 123092037205,
+              "observedNavigationStartTs": 123090803468,
+              "maxPotentialFID": 16,
+              "timeToFirstByte": 601,
+              "observedLargestContentfulPaint": 1251,
+              "observedFirstVisualChangeTs": 123091964468
+            },
+            {
+              "lcpInvalidated": false
+            }
+          ]
+        },
+        "numericValue": 2701,
+        "numericUnit": "millisecond"
+      },
+      "total-byte-weight": {
+        "id": "total-byte-weight",
+        "title": "Avoids enormous network payloads",
+        "description": "Large network payloads cost users real money and are highly correlated with long load times. [Learn how to reduce payload sizes](https://developer.chrome.com/docs/lighthouse/performance/total-byte-weight/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Total size was 1,021 KiB",
+        "details": {
+          "sortedBy": [
+            "totalBytes"
+          ],
+          "items": [
+            {
+              "url": "https://shop.spbkayak.ru/images/arenda/laguna.png",
+              "totalBytes": 287293
+            },
+            {
+              "totalBytes": 253410,
+              "url": "https://shop.spbkayak.ru/media/templates/site/cassiopeia/css/template.min.css?59098c"
+            },
+            {
+              "totalBytes": 204634,
+              "url": "https://shop.spbkayak.ru/images/arenda/kayak_2.png"
+            },
+            {
+              "totalBytes": 158481,
+              "url": "https://shop.spbkayak.ru/media/vendor/fontawesome-free/webfonts/fa-solid-900.woff2?v=4a6591"
+            },
+            {
+              "totalBytes": 102911,
+              "url": "https://shop.spbkayak.ru/media/system/css/joomla-fontawesome.min.css?59098c"
+            },
+            {
+              "totalBytes": 8056,
+              "url": "https://shop.spbkayak.ru/media/system/js/core.min.js?a3d8f8"
+            },
+            {
+              "totalBytes": 6331,
+              "url": "https://shop.spbkayak.ru/media/templates/site/cassiopeia/css/vendor/joomla-custom-elements/joomla-alert.min.css?0.4.1"
+            },
+            {
+              "totalBytes": 6192,
+              "url": "https://shop.spbkayak.ru/"
+            },
+            {
+              "totalBytes": 5812,
+              "url": "https://shop.spbkayak.ru/media/system/js/messages.min.js?9a4811"
+            },
+            {
+              "totalBytes": 5374,
+              "url": "https://shop.spbkayak.ru/media/mod_menu/js/menu.min.js?5a565f"
+            }
+          ],
+          "headings": [
+            {
+              "key": "url",
+              "label": "URL",
+              "valueType": "url"
+            },
+            {
+              "label": "Transfer Size",
+              "valueType": "bytes",
+              "key": "totalBytes"
+            }
+          ],
+          "type": "table"
+        },
+        "numericValue": 1045325,
+        "numericUnit": "byte"
+      },
+      "non-composited-animations": {
+        "id": "non-composited-animations",
+        "title": "Avoid non-composited animations",
+        "description": "Animations which are not composited can be janky and increase CLS. [Learn how to avoid non-composited animations](https://developer.chrome.com/docs/lighthouse/performance/non-composited-animations/)",
+        "score": null,
+        "scoreDisplayMode": "notApplicable",
+        "metricSavings": {
+          "CLS": 0
+        },
+        "details": {
+          "headings": [
+            {
+              "subItemsHeading": {
+                "valueType": "text",
+                "key": "failureReason"
+              },
+              "key": "node",
+              "label": "Element",
+              "valueType": "node"
+            }
+          ],
+          "items": [],
+          "type": "table"
+        }
+      },
+      "unminified-javascript": {
+        "id": "unminified-javascript",
+        "title": "Minify JavaScript",
+        "description": "Minifying JavaScript files can reduce payload sizes and script parse time. [Learn how to minify JavaScript](https://developer.chrome.com/docs/lighthouse/performance/unminified-javascript/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "items": [],
+          "overallSavingsBytes": 0,
+          "debugData": {
+            "metricSavings": {
+              "LCP": 0,
+              "FCP": 0
+            },
+            "type": "debugdata"
+          },
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "headings": [],
+          "type": "opportunity",
+          "overallSavingsMs": 0
+        },
+        "warnings": [],
+        "numericValue": 0,
+        "numericUnit": "millisecond"
+      },
+      "inp-breakdown-insight": {
+        "id": "inp-breakdown-insight",
+        "title": "INP breakdown",
+        "description": "Start investigating [how to improve INP](https://developer.chrome.com/docs/performance/insights/inp-breakdown) by looking at the longest subpart.",
+        "score": null,
+        "scoreDisplayMode": "notApplicable"
+      },
+      "bootup-time": {
+        "id": "bootup-time",
+        "title": "JavaScript execution time",
+        "description": "Consider reducing the time spent parsing, compiling, and executing JS. You may find delivering smaller JS payloads helps with this. [Learn how to reduce Javascript execution time](https://developer.chrome.com/docs/lighthouse/performance/bootup-time/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "0.0 s",
+        "metricSavings": {
+          "TBT": 0
+        },
+        "details": {
+          "summary": {
+            "wastedMs": 5.218799999999999
+          },
+          "type": "table",
+          "headings": [
+            {
+              "key": "url",
+              "label": "URL",
+              "valueType": "url"
+            },
+            {
+              "label": "Total CPU Time",
+              "valueType": "ms",
+              "granularity": 1,
+              "key": "total"
+            },
+            {
+              "granularity": 1,
+              "key": "scripting",
+              "label": "Script Evaluation",
+              "valueType": "ms"
+            },
+            {
+              "granularity": 1,
+              "key": "scriptParseCompile",
+              "label": "Script Parse",
+              "valueType": "ms"
+            }
+          ],
+          "sortedBy": [
+            "total"
+          ],
+          "items": [
+            {
+              "url": "https://shop.spbkayak.ru/",
+              "scriptParseCompile": 0.1956,
+              "total": 54.4476,
+              "scripting": 2.548799999999999
+            },
+            {
+              "scriptParseCompile": 0,
+              "total": 50.06159999999996,
+              "scripting": 2.4744,
+              "url": "Unattributable"
+            }
+          ]
+        },
+        "numericValue": 5.218799999999999,
+        "numericUnit": "millisecond"
+      },
+      "forced-reflow-insight": {
+        "id": "forced-reflow-insight",
+        "title": "Forced reflow",
+        "description": "A forced reflow occurs when JavaScript queries geometric properties (such as offsetWidth) after styles have been invalidated by a change to the DOM state. This can result in poor performance. Learn more about [forced reflows](https://developer.chrome.com/docs/performance/insights/forced-reflow) and possible mitigations.",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "details": {
+          "items": [
+            {
+              "headings": [
+                {
+                  "label": "Source",
+                  "valueType": "source-location",
+                  "key": "source"
+                },
+                {
+                  "label": "Total reflow time",
+                  "valueType": "ms",
+                  "granularity": 1,
+                  "key": "reflowTime"
+                }
+              ],
+              "items": [],
+              "type": "table"
+            }
+          ],
+          "type": "list"
+        }
+      },
+      "duplicated-javascript-insight": {
+        "id": "duplicated-javascript-insight",
+        "title": "Duplicated JavaScript",
+        "description": "Remove large, [duplicate JavaScript modules](https://developer.chrome.com/docs/performance/insights/duplicated-javascript) from bundles to reduce unnecessary bytes consumed by network activity.",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "headings": [
+            {
+              "subItemsHeading": {
+                "valueType": "url",
+                "key": "url"
+              },
+              "label": "Source",
+              "valueType": "code",
+              "key": "source"
+            },
+            {
+              "granularity": 10,
+              "subItemsHeading": {
+                "key": "sourceTransferBytes"
+              },
+              "label": "Duplicated bytes",
+              "valueType": "bytes",
+              "key": "wastedBytes"
+            }
+          ],
+          "debugData": {
+            "wastedBytes": 0,
+            "type": "debugdata"
+          },
+          "items": [],
+          "type": "table"
+        }
+      },
+      "long-tasks": {
+        "id": "long-tasks",
+        "title": "Avoid long main-thread tasks",
+        "description": "Lists the longest tasks on the main thread, useful for identifying worst contributors to input delay. [Learn how to avoid long main-thread tasks](https://web.dev/articles/optimize-long-tasks)",
+        "score": null,
+        "scoreDisplayMode": "notApplicable",
+        "metricSavings": {
+          "TBT": 0
+        },
+        "details": {
+          "headings": [
+            {
+              "label": "URL",
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "label": "Start Time",
+              "valueType": "ms",
+              "granularity": 1,
+              "key": "startTime"
+            },
+            {
+              "key": "duration",
+              "granularity": 1,
+              "label": "Duration",
+              "valueType": "ms"
+            }
+          ],
+          "debugData": {
+            "urls": [],
+            "tasks": [],
+            "type": "debugdata"
+          },
+          "items": [],
+          "type": "table"
+        }
+      },
+      "unused-css-rules": {
+        "id": "unused-css-rules",
+        "title": "Reduce unused CSS",
+        "description": "Reduce unused rules from stylesheets and defer CSS not used for above-the-fold content to decrease bytes consumed by network activity. [Learn how to reduce unused CSS](https://developer.chrome.com/docs/lighthouse/performance/unused-css-rules/).",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 336 KiB",
+        "metricSavings": {
+          "LCP": 1500,
+          "FCP": 1050
+        },
+        "details": {
+          "type": "opportunity",
+          "overallSavingsMs": 1500,
+          "debugData": {
+            "metricSavings": {
+              "LCP": 1500,
+              "FCP": 1050
+            },
+            "type": "debugdata"
+          },
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "headings": [
+            {
+              "label": "URL",
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "key": "totalBytes",
+              "label": "Transfer Size",
+              "valueType": "bytes"
+            },
+            {
+              "label": "Est Savings",
+              "valueType": "bytes",
+              "key": "wastedBytes"
+            }
+          ],
+          "items": [
+            {
+              "url": "https://shop.spbkayak.ru/media/templates/site/cassiopeia/css/template.min.css?59098c",
+              "wastedBytes": 242659,
+              "totalBytes": 253151,
+              "wastedPercent": 95.85535619760928
+            },
+            {
+              "url": "https://shop.spbkayak.ru/media/system/css/joomla-fontawesome.min.css?59098c",
+              "wastedBytes": 101274,
+              "totalBytes": 102652,
+              "wastedPercent": 98.65749166683709
+            }
+          ],
+          "overallSavingsBytes": 343933
+        },
+        "numericValue": 1500,
+        "numericUnit": "millisecond"
+      },
+      "server-response-time": {
+        "id": "server-response-time",
+        "title": "Initial server response time was short",
+        "description": "Keep the server response time for the main document short because all other requests depend on it. [Learn more about the Time to First Byte metric](https://developer.chrome.com/docs/lighthouse/performance/time-to-first-byte/).",
+        "score": null,
+        "scoreDisplayMode": "error",
+        "errorMessage": "no timing found for main resource"
+      },
+      "cache-insight": {
+        "id": "cache-insight",
+        "title": "Use efficient cache lifetimes",
+        "description": "A long cache lifetime can speed up repeat visits to your page. [Learn more about caching](https://developer.chrome.com/docs/performance/insights/cache).",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 1,015 KiB",
+        "metricSavings": {
+          "LCP": 2050,
+          "FCP": 1500
+        },
+        "details": {
+          "type": "table",
+          "headings": [
+            {
+              "label": "Request",
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "key": "cacheLifetimeMs",
+              "displayUnit": "duration",
+              "label": "Cache TTL",
+              "valueType": "ms"
+            },
+            {
+              "granularity": 1,
+              "key": "totalBytes",
+              "displayUnit": "kb",
+              "label": "Transfer Size",
+              "valueType": "bytes"
+            }
+          ],
+          "debugData": {
+            "wastedBytes": 1039133,
+            "type": "debugdata"
+          },
+          "skipSumming": [
+            "cacheLifetimeMs"
+          ],
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "items": [
+            {
+              "wastedBytes": 287293,
+              "cacheLifetimeMs": 0,
+              "url": "https://shop.spbkayak.ru/images/arenda/laguna.png",
+              "totalBytes": 287293
+            },
+            {
+              "cacheLifetimeMs": 0,
+              "url": "https://shop.spbkayak.ru/media/templates/site/cassiopeia/css/template.min.css?59098c",
+              "wastedBytes": 253410,
+              "totalBytes": 253410
+            },
+            {
+              "cacheLifetimeMs": 0,
+              "url": "https://shop.spbkayak.ru/images/arenda/kayak_2.png",
+              "wastedBytes": 204634,
+              "totalBytes": 204634
+            },
+            {
+              "totalBytes": 158481,
+              "cacheLifetimeMs": 0,
+              "url": "https://shop.spbkayak.ru/media/vendor/fontawesome-free/webfonts/fa-solid-900.woff2?v=4a6591",
+              "wastedBytes": 158481
+            },
+            {
+              "cacheLifetimeMs": 0,
+              "url": "https://shop.spbkayak.ru/media/system/css/joomla-fontawesome.min.css?59098c",
+              "wastedBytes": 102911,
+              "totalBytes": 102911
+            },
+            {
+              "wastedBytes": 8056,
+              "cacheLifetimeMs": 0,
+              "url": "https://shop.spbkayak.ru/media/system/js/core.min.js?a3d8f8",
+              "totalBytes": 8056
+            },
+            {
+              "url": "https://shop.spbkayak.ru/media/templates/site/cassiopeia/css/vendor/joomla-custom-elements/joomla-alert.min.css?0.4.1",
+              "cacheLifetimeMs": 0,
+              "wastedBytes": 6331,
+              "totalBytes": 6331
+            },
+            {
+              "wastedBytes": 5812,
+              "cacheLifetimeMs": 0,
+              "url": "https://shop.spbkayak.ru/media/system/js/messages.min.js?9a4811",
+              "totalBytes": 5812
+            },
+            {
+              "cacheLifetimeMs": 0,
+              "url": "https://shop.spbkayak.ru/media/mod_menu/js/menu.min.js?5a565f",
+              "wastedBytes": 5374,
+              "totalBytes": 5374
+            },
+            {
+              "cacheLifetimeMs": 0,
+              "url": "https://shop.spbkayak.ru/media/vendor/joomla-custom-elements/css/joomla-alert.css",
+              "wastedBytes": 4416,
+              "totalBytes": 4416
+            },
+            {
+              "totalBytes": 1247,
+              "cacheLifetimeMs": 0,
+              "url": "https://shop.spbkayak.ru/media/templates/site/cassiopeia/js/template.min.js?59098c",
+              "wastedBytes": 1247
+            },
+            {
+              "wastedBytes": 680,
+              "cacheLifetimeMs": 0,
+              "url": "https://shop.spbkayak.ru/media/mod_menu/css/mod-menu.min.css?a45ede",
+              "totalBytes": 680
+            },
+            {
+              "totalBytes": 488,
+              "wastedBytes": 488,
+              "cacheLifetimeMs": 0,
+              "url": "https://shop.spbkayak.ru/media/templates/site/cassiopeia/css/global/colors_standard.min.css?59098c"
+            }
+          ]
+        }
+      },
+      "network-requests": {
+        "id": "network-requests",
+        "title": "Network Requests",
+        "description": "Lists the network requests that were made during page load.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "type": "table",
+          "headings": [
+            {
+              "label": "URL",
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "key": "protocol",
+              "label": "Protocol",
+              "valueType": "text"
+            },
+            {
+              "key": "networkRequestTime",
+              "granularity": 1,
+              "valueType": "ms",
+              "label": "Network Request Time"
+            },
+            {
+              "label": "Network End Time",
+              "valueType": "ms",
+              "granularity": 1,
+              "key": "networkEndTime"
+            },
+            {
+              "key": "transferSize",
+              "label": "Transfer Size",
+              "displayUnit": "kb",
+              "valueType": "bytes",
+              "granularity": 1
+            },
+            {
+              "granularity": 1,
+              "displayUnit": "kb",
+              "valueType": "bytes",
+              "label": "Resource Size",
+              "key": "resourceSize"
+            },
+            {
+              "label": "Status Code",
+              "valueType": "text",
+              "key": "statusCode"
+            },
+            {
+              "key": "mimeType",
+              "valueType": "text",
+              "label": "MIME Type"
+            },
+            {
+              "key": "resourceType",
+              "valueType": "text",
+              "label": "Resource Type"
+            }
+          ],
+          "debugData": {
+            "initiators": [
+              {
+                "lineNumber": 15,
+                "type": "parser",
+                "columnNumber": 92,
+                "url": "https://shop.spbkayak.ru/"
+              },
+              {
+                "url": "https://shop.spbkayak.ru/",
+                "columnNumber": 106,
+                "lineNumber": 16,
+                "type": "parser"
+              },
+              {
+                "url": "https://shop.spbkayak.ru/",
+                "columnNumber": 75,
+                "type": "parser",
+                "lineNumber": 17
+              },
+              {
+                "url": "https://shop.spbkayak.ru/",
+                "columnNumber": 125,
+                "type": "parser",
+                "lineNumber": 18
+              },
+              {
+                "columnNumber": 51,
+                "url": "https://shop.spbkayak.ru/",
+                "lineNumber": 30,
+                "type": "parser"
+              },
+              {
+                "columnNumber": 88,
+                "url": "https://shop.spbkayak.ru/",
+                "type": "parser",
+                "lineNumber": 31
+              },
+              {
+                "columnNumber": 67,
+                "url": "https://shop.spbkayak.ru/",
+                "lineNumber": 32,
+                "type": "parser"
+              },
+              {
+                "columnNumber": 69,
+                "url": "https://shop.spbkayak.ru/",
+                "lineNumber": 33,
+                "type": "parser"
+              },
+              {
+                "type": "parser",
+                "lineNumber": 0,
+                "url": "https://shop.spbkayak.ru/media/templates/site/cassiopeia/css/vendor/joomla-custom-elements/joomla-alert.min.css?0.4.1",
+                "columnNumber": 0
+              },
+              {
+                "columnNumber": 1,
+                "url": "https://shop.spbkayak.ru/",
+                "lineNumber": 153,
+                "type": "parser"
+              },
+              {
+                "lineNumber": 153,
+                "type": "parser",
+                "columnNumber": 1,
+                "url": "https://shop.spbkayak.ru/"
+              },
+              {
+                "url": "https://shop.spbkayak.ru/media/system/css/joomla-fontawesome.min.css?59098c",
+                "type": "parser"
+              }
+            ],
+            "networkStartTimeTs": 123090803603,
+            "type": "debugdata"
+          },
+          "items": [
+            {
+              "url": "https://shop.spbkayak.ru/",
+              "mimeType": "text/html",
+              "protocol": "h2",
+              "resourceType": "Document",
+              "transferSize": 6192,
+              "resourceSize": 5659,
+              "statusCode": 200
+            },
+            {
+              "url": "https://shop.spbkayak.ru/media/templates/site/cassiopeia/css/template.min.css?59098c",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 253410,
+              "resourceSize": 253151,
+              "statusCode": 200
+            },
+            {
+              "url": "https://shop.spbkayak.ru/media/templates/site/cassiopeia/css/global/colors_standard.min.css?59098c",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 488,
+              "resourceSize": 235,
+              "statusCode": 200
+            },
+            {
+              "url": "https://shop.spbkayak.ru/media/mod_menu/css/mod-menu.min.css?a45ede",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 680,
+              "resourceSize": 426,
+              "statusCode": 200
+            },
+            {
+              "url": "https://shop.spbkayak.ru/media/templates/site/cassiopeia/css/vendor/joomla-custom-elements/joomla-alert.min.css?0.4.1",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 6331,
+              "resourceSize": 6075,
+              "statusCode": 200
+            },
+            {
+              "url": "https://shop.spbkayak.ru/media/system/js/core.min.js?a3d8f8",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 8056,
+              "resourceSize": 7786,
+              "statusCode": 200
+            },
+            {
+              "url": "https://shop.spbkayak.ru/media/templates/site/cassiopeia/js/template.min.js?59098c",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 1247,
+              "resourceSize": 979,
+              "statusCode": 200
+            },
+            {
+              "url": "https://shop.spbkayak.ru/media/mod_menu/js/menu.min.js?5a565f",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 5374,
+              "resourceSize": 5104,
+              "statusCode": 200
+            },
+            {
+              "url": "https://shop.spbkayak.ru/media/system/js/messages.min.js?9a4811",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 5812,
+              "resourceSize": 5542,
+              "statusCode": 200
+            },
+            {
+              "url": "https://shop.spbkayak.ru/media/vendor/joomla-custom-elements/css/joomla-alert.css",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 4416,
+              "resourceSize": 4160,
+              "statusCode": 200
+            },
+            {
+              "url": "https://shop.spbkayak.ru/images/arenda/kayak_2.png",
+              "mimeType": "image/png",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 204634,
+              "resourceSize": 204374,
+              "statusCode": 200
+            },
+            {
+              "url": "https://shop.spbkayak.ru/images/arenda/laguna.png",
+              "mimeType": "image/png",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 287293,
+              "resourceSize": 287033,
+              "statusCode": 200
+            },
+            {
+              "url": "https://shop.spbkayak.ru/media/system/css/joomla-fontawesome.min.css?59098c",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 102911,
+              "resourceSize": 102652,
+              "statusCode": 200
+            },
+            {
+              "url": "https://shop.spbkayak.ru/media/vendor/fontawesome-free/webfonts/fa-solid-900.woff2?v=4a6591",
+              "mimeType": "font/woff2",
+              "protocol": "h2",
+              "resourceType": "Font",
+              "transferSize": 158481,
+              "resourceSize": 158220,
+              "statusCode": 200
+            }
+          ]
+        }
+      },
+      "mainthread-work-breakdown": {
+        "id": "mainthread-work-breakdown",
+        "title": "Minimizes main-thread work",
+        "description": "Consider reducing the time spent parsing, compiling and executing JS. You may find delivering smaller JS payloads helps with this. [Learn how to minimize main-thread work](https://developer.chrome.com/docs/lighthouse/performance/mainthread-work-breakdown/)",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "0.1 s",
+        "metricSavings": {
+          "TBT": 0
+        },
+        "details": {
+          "type": "table",
+          "headings": [
+            {
+              "key": "groupLabel",
+              "label": "Category",
+              "valueType": "text"
+            },
+            {
+              "valueType": "ms",
+              "label": "Time Spent",
+              "granularity": 1,
+              "key": "duration"
+            }
+          ],
+          "sortedBy": [
+            "duration"
+          ],
+          "items": [
+            {
+              "groupLabel": "Other",
+              "duration": 71.02920000000007,
+              "group": "other"
+            },
+            {
+              "duration": 29.465999999999998,
+              "group": "styleLayout",
+              "groupLabel": "Style & Layout"
+            },
+            {
+              "groupLabel": "Parse HTML & CSS",
+              "duration": 15.155999999999999,
+              "group": "parseHTML"
+            },
+            {
+              "duration": 9.308399999999997,
+              "group": "scriptEvaluation",
+              "groupLabel": "Script Evaluation"
+            },
+            {
+              "groupLabel": "Rendering",
+              "duration": 4.024799999999999,
+              "group": "paintCompositeRender"
+            },
+            {
+              "groupLabel": "Script Parsing & Compilation",
+              "duration": 2.4383999999999992,
+              "group": "scriptParseCompile"
+            }
+          ]
+        },
+        "numericValue": 131.42280000000005,
+        "numericUnit": "millisecond"
+      },
+      "cls-culprits-insight": {
+        "id": "cls-culprits-insight",
+        "title": "Layout shift culprits",
+        "description": "Layout shifts occur when elements move absent any user interaction. [Investigate the causes of layout shifts](https://developer.chrome.com/docs/performance/insights/cls-culprit), such as elements being added, removed, or their fonts changing as the page loads.",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "metricSavings": {
+          "CLS": 0
+        },
+        "details": {
+          "items": [],
+          "type": "list"
+        }
+      },
+      "total-blocking-time": {
+        "id": "total-blocking-time",
+        "title": "Total Blocking Time",
+        "description": "Sum of all time periods between FCP and Time to Interactive, when task length exceeded 50ms, expressed in milliseconds. [Learn more about the Total Blocking Time metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/).",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "0 ms",
+        "numericValue": 0,
+        "numericUnit": "millisecond"
+      },
+      "unminified-css": {
+        "id": "unminified-css",
+        "title": "Minify CSS",
+        "description": "Minifying CSS files can reduce network payload sizes. [Learn how to minify CSS](https://developer.chrome.com/docs/lighthouse/performance/unminified-css/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "type": "opportunity",
+          "overallSavingsMs": 0,
+          "debugData": {
+            "metricSavings": {
+              "LCP": 0,
+              "FCP": 0
+            },
+            "type": "debugdata"
+          },
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "headings": [],
+          "items": [],
+          "overallSavingsBytes": 0
+        },
+        "numericValue": 0,
+        "numericUnit": "millisecond"
+      },
+      "network-rtt": {
+        "id": "network-rtt",
+        "title": "Network Round Trip Times",
+        "description": "Network round trip times (RTT) have a large impact on performance. If the RTT to an origin is high, it's an indication that servers closer to the user could improve performance. [Learn more about the Round Trip Time](https://hpbn.co/primer-on-latency-and-bandwidth/).",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "displayValue": "10 ms",
+        "details": {
+          "type": "table",
+          "sortedBy": [
+            "rtt"
+          ],
+          "items": [
+            {
+              "rtt": 6.0235725,
+              "origin": "https://shop.spbkayak.ru"
+            }
+          ],
+          "headings": [
+            {
+              "label": "URL",
+              "valueType": "text",
+              "key": "origin"
+            },
+            {
+              "granularity": 1,
+              "key": "rtt",
+              "label": "Time Spent",
+              "valueType": "ms"
+            }
+          ]
+        },
+        "numericValue": 6.0235725,
+        "numericUnit": "millisecond"
+      },
+      "viewport-insight": {
+        "id": "viewport-insight",
+        "title": "Optimize viewport for mobile",
+        "description": "Tap interactions may be [delayed by up to 300 ms](https://developer.chrome.com/docs/performance/insights/viewport) if the viewport is not optimized for mobile.",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "metricSavings": {
+          "INP": 0
+        },
+        "details": {
+          "type": "table",
+          "headings": [
+            {
+              "key": "node",
+              "valueType": "node"
+            }
+          ],
+          "items": [
+            {
+              "node": {
+                "selector": "head > meta",
+                "boundingRect": {
+                  "left": 0,
+                  "width": 0,
+                  "right": 0,
+                  "height": 0,
+                  "bottom": 0,
+                  "top": 0
+                },
+                "path": "1,HTML,0,HEAD,1,META",
+                "lhId": "page-2-META",
+                "type": "node",
+                "nodeLabel": "head > meta",
+                "snippet": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+              }
+            }
+          ]
+        }
+      },
+      "largest-contentful-paint": {
+        "id": "largest-contentful-paint",
+        "title": "Largest Contentful Paint",
+        "description": "Largest Contentful Paint marks the time at which the largest text or image is painted. [Learn more about the Largest Contentful Paint metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/)",
+        "score": 0.85,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "2.7 s",
+        "numericValue": 2701,
+        "numericUnit": "millisecond"
+      },
+      "image-delivery-insight": {
+        "id": "image-delivery-insight",
+        "title": "Improve image delivery",
+        "description": "Reducing the download time of images can improve the perceived load time of the page and LCP. [Learn more about optimizing image size](https://developer.chrome.com/docs/performance/insights/image-delivery)",
+        "score": 0.5,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 429 KiB",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "type": "table",
+          "headings": [
+            {
+              "key": "node",
+              "valueType": "node"
+            },
+            {
+              "key": "url",
+              "label": "URL",
+              "valueType": "url",
+              "subItemsHeading": {
+                "valueType": "text",
+                "key": "reason"
+              }
+            },
+            {
+              "label": "Resource Size",
+              "valueType": "bytes",
+              "key": "totalBytes"
+            },
+            {
+              "label": "Est Savings",
+              "valueType": "bytes",
+              "key": "wastedBytes",
+              "subItemsHeading": {
+                "valueType": "bytes",
+                "key": "wastedBytes"
+              }
+            }
+          ],
+          "debugData": {
+            "type": "debugdata",
+            "wastedBytes": 439407
+          },
+          "items": [
+            {
+              "wastedBytes": 256533,
+              "node": {
+                "nodeLabel": "Лагуна-Комби",
+                "snippet": "<img src=\"/images/arenda/laguna.png\" alt=\"Лагуна-Комби\" width=\"600\" height=\"305\" loading=\"lazy\">",
+                "path": "1,HTML,1,BODY,1,DIV,0,DIV,1,MAIN,0,DIV,0,DIV,1,DIV,0,FIGURE,0,IMG",
+                "lhId": "page-0-IMG",
+                "type": "node",
+                "selector": "div.com-content-category-blog__items > div.com-content-category-blog__item > figure.left > img",
+                "boundingRect": {
+                  "bottom": 550,
+                  "top": 357,
+                  "height": 193,
+                  "right": 396,
+                  "left": 16,
+                  "width": 380
+                }
+              },
+              "subItems": {
+                "items": [
+                  {
+                    "wastedBytes": 256533,
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size."
+                  }
+                ],
+                "type": "subitems"
+              },
+              "url": "https://shop.spbkayak.ru/images/arenda/laguna.png",
+              "totalBytes": 287033
+            },
+            {
+              "totalBytes": 204374,
+              "url": "https://shop.spbkayak.ru/images/arenda/kayak_2.png",
+              "subItems": {
+                "items": [
+                  {
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size.",
+                    "wastedBytes": 182874
+                  }
+                ],
+                "type": "subitems"
+              },
+              "node": {
+                "snippet": "<img src=\"/images/arenda/kayak_2.png\" alt=\"Каяк двухместный tahe marine lifestyle duo \" width=\"600\" height=\"215\" loading=\"lazy\">",
+                "nodeLabel": "Каяк двухместный tahe marine lifestyle duo ",
+                "boundingRect": {
+                  "width": 380,
+                  "left": 16,
+                  "right": 396,
+                  "height": 136,
+                  "bottom": 285,
+                  "top": 149
+                },
+                "selector": "div.com-content-category-blog__items > div.com-content-category-blog__item > figure.left > img",
+                "path": "1,HTML,1,BODY,1,DIV,0,DIV,1,MAIN,0,DIV,0,DIV,0,DIV,0,FIGURE,0,IMG",
+                "lhId": "page-1-IMG",
+                "type": "node"
+              },
+              "wastedBytes": 182874
+            }
+          ]
+        }
+      },
+      "redirects": {
+        "id": "redirects",
+        "title": "Avoid multiple page redirects",
+        "description": "Redirects introduce additional delays before the page can be loaded. [Learn how to avoid page redirects](https://developer.chrome.com/docs/lighthouse/performance/redirects/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "type": "opportunity",
+          "overallSavingsMs": 0,
+          "items": [],
+          "headings": []
+        },
+        "numericValue": 0,
+        "numericUnit": "millisecond"
+      },
+      "lcp-discovery-insight": {
+        "id": "lcp-discovery-insight",
+        "title": "LCP request discovery",
+        "description": "[Optimize LCP](https://developer.chrome.com/docs/performance/insights/lcp-discovery) by making the LCP image discoverable from the HTML immediately, and avoiding lazy-loading",
+        "score": 0,
+        "scoreDisplayMode": "numeric",
+        "metricSavings": {
+          "LCP": 0
+        },
+        "details": {
+          "items": [
+            {
+              "items": {
+                "requestDiscoverable": {
+                  "label": "Request is discoverable in initial document",
+                  "value": true
+                },
+                "priorityHinted": {
+                  "value": false,
+                  "label": "fetchpriority=high should be applied"
+                },
+                "eagerlyLoaded": {
+                  "label": "LCP resources should not use loading=lazy",
+                  "value": false
+                }
+              },
+              "type": "checklist"
+            },
+            {
+              "boundingRect": {
+                "bottom": 550,
+                "top": 357,
+                "height": 193,
+                "right": 396,
+                "width": 380,
+                "left": 16
+              },
+              "selector": "div.com-content-category-blog__items > div.com-content-category-blog__item > figure.left > img",
+              "lhId": "page-0-IMG",
+              "type": "node",
+              "path": "1,HTML,1,BODY,1,DIV,0,DIV,1,MAIN,0,DIV,0,DIV,1,DIV,0,FIGURE,0,IMG",
+              "nodeLabel": "Лагуна-Комби",
+              "snippet": "<img src=\"/images/arenda/laguna.png\" alt=\"Лагуна-Комби\" width=\"600\" height=\"305\" loading=\"lazy\">"
+            }
+          ],
+          "type": "list"
+        }
+      },
+      "legacy-javascript-insight": {
+        "id": "legacy-javascript-insight",
+        "title": "Legacy JavaScript",
+        "description": "Polyfills and transforms enable older browsers to use new JavaScript features. However, many aren't necessary for modern browsers. Consider modifying your JavaScript build process to not transpile [Baseline](https://web.dev/articles/baseline-and-polyfills) features, unless you know you must support older browsers. [Learn why most sites can deploy ES6+ code without transpiling](https://developer.chrome.com/docs/performance/insights/legacy-javascript)",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "type": "table",
+          "debugData": {
+            "wastedBytes": 0,
+            "type": "debugdata"
+          },
+          "items": [],
+          "headings": [
+            {
+              "key": "url",
+              "label": "URL",
+              "valueType": "url",
+              "subItemsHeading": {
+                "key": "location",
+                "valueType": "source-location"
+              }
+            },
+            {
+              "subItemsHeading": {
+                "key": "signal"
+              },
+              "key": null,
+              "valueType": "code"
+            },
+            {
+              "valueType": "bytes",
+              "label": "Wasted bytes",
+              "key": "wastedBytes"
+            }
+          ]
+        }
+      },
+      "network-server-latency": {
+        "id": "network-server-latency",
+        "title": "Server Backend Latencies",
+        "description": "Server latencies can impact web performance. If the server latency of an origin is high, it's an indication the server is overloaded or has poor backend performance. [Learn more about server response time](https://hpbn.co/primer-on-web-performance/#analyzing-the-resource-waterfall).",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "displayValue": "0 ms",
+        "details": {
+          "type": "table",
+          "headings": [
+            {
+              "key": "origin",
+              "label": "URL",
+              "valueType": "text"
+            },
+            {
+              "granularity": 1,
+              "key": "serverResponseTime",
+              "label": "Time Spent",
+              "valueType": "ms"
+            }
+          ],
+          "sortedBy": [
+            "serverResponseTime"
+          ],
+          "items": [
+            {
+              "serverResponseTime": 1,
+              "origin": "https://shop.spbkayak.ru"
+            }
+          ]
+        },
+        "numericValue": 1,
+        "numericUnit": "millisecond"
+      },
+      "unsized-images": {
+        "id": "unsized-images",
+        "title": "Image elements have explicit `width` and `height`",
+        "description": "Set an explicit width and height on image elements to reduce layout shifts and improve CLS. [Learn how to set image dimensions](https://web.dev/articles/optimize-cls#images_without_dimensions)",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "CLS": 0
+        },
+        "details": {
+          "items": [],
+          "headings": [
+            {
+              "valueType": "node",
+              "key": "node"
+            },
+            {
+              "label": "URL",
+              "valueType": "url",
+              "key": "url"
+            }
+          ],
+          "type": "table"
+        }
+      },
+      "speed-index": {
+        "id": "speed-index",
+        "title": "Speed Index",
+        "description": "Speed Index shows how quickly the contents of a page are visibly populated. [Learn more about the Speed Index metric](https://developer.chrome.com/docs/lighthouse/performance/speed-index/).",
+        "score": 0.97,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "2.6 s",
+        "numericValue": 2627.632122003406,
+        "numericUnit": "millisecond"
+      },
+      "third-parties-insight": {
+        "id": "third-parties-insight",
+        "title": "3rd parties",
+        "description": "3rd party code can significantly impact load performance. [Reduce and defer loading of 3rd party code](https://developer.chrome.com/docs/performance/insights/third-parties) to prioritize your page's content.",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "details": {
+          "items": [],
+          "headings": [
+            {
+              "subItemsHeading": {
+                "key": "url",
+                "valueType": "url"
+              },
+              "label": "3rd party",
+              "valueType": "text",
+              "key": "entity"
+            },
+            {
+              "granularity": 1,
+              "subItemsHeading": {
+                "key": "transferSize"
+              },
+              "label": "Transfer size",
+              "valueType": "bytes",
+              "key": "transferSize"
+            },
+            {
+              "subItemsHeading": {
+                "key": "mainThreadTime"
+              },
+              "key": "mainThreadTime",
+              "label": "Main thread time",
+              "valueType": "ms",
+              "granularity": 1
+            }
+          ],
+          "type": "table"
+        }
+      },
+      "first-contentful-paint": {
+        "id": "first-contentful-paint",
+        "title": "First Contentful Paint",
+        "description": "First Contentful Paint marks the time at which the first text or image is painted. [Learn more about the First Contentful Paint metric](https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/).",
+        "score": 0.76,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "2.3 s",
+        "numericValue": 2251,
+        "numericUnit": "millisecond"
+      },
+      "diagnostics": {
+        "id": "diagnostics",
+        "title": "Diagnostics",
+        "description": "Collection of useful page vitals.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "type": "debugdata",
+          "items": [
+            {
+              "totalByteWeight": 1045325,
+              "mainDocumentTransferSize": 6192,
+              "totalTaskTime": 109.51900000000005,
+              "numTasks": 354,
+              "rtt": 6.0235725,
+              "maxRtt": 6.0235725,
+              "numScripts": 4,
+              "numTasksOver100ms": 0,
+              "numFonts": 1,
+              "maxServerLatency": 1,
+              "numTasksOver25ms": 0,
+              "numTasksOver50ms": 0,
+              "numStylesheets": 6,
+              "throughput": 122979422766.66035,
+              "numTasksOver500ms": 0,
+              "numRequests": 14,
+              "numTasksOver10ms": 2
+            }
+          ]
+        }
+      },
+      "font-display-insight": {
+        "id": "font-display-insight",
+        "title": "Font display",
+        "description": "Consider setting [font-display](https://developer.chrome.com/docs/performance/insights/font-display) to swap or optional to ensure text is consistently visible. swap can be further optimized to mitigate layout shifts with [font metric overrides](https://developer.chrome.com/blog/font-fallbacks).",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 50 ms",
+        "metricSavings": {
+          "FCP": 50,
+          "INP": 0
+        },
+        "details": {
+          "type": "table",
+          "headings": [
+            {
+              "label": "URL",
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "key": "wastedMs",
+              "label": "Est Savings",
+              "valueType": "ms"
+            }
+          ],
+          "skipSumming": [
+            "wastedMs"
+          ],
+          "items": [
+            {
+              "wastedMs": 45,
+              "url": "https://shop.spbkayak.ru/media/vendor/fontawesome-free/webfonts/fa-solid-900.woff2?v=4a6591"
+            }
+          ]
+        }
+      },
+      "document-latency-insight": {
+        "id": "document-latency-insight",
+        "title": "Document request latency",
+        "description": "Your first network request is the most important. [Reduce its latency](https://developer.chrome.com/docs/performance/insights/document-latency) by avoiding redirects, ensuring a fast server response, and enabling text compression.",
+        "score": null,
+        "scoreDisplayMode": "error",
+        "errorMessage": "missing document request timing"
+      },
+      "unused-javascript": {
+        "id": "unused-javascript",
+        "title": "Reduce unused JavaScript",
+        "description": "Reduce unused JavaScript and defer loading scripts until they are required to decrease bytes consumed by network activity. [Learn how to reduce unused JavaScript](https://developer.chrome.com/docs/lighthouse/performance/unused-javascript/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "debugData": {
+            "metricSavings": {
+              "LCP": 0,
+              "FCP": 0
+            },
+            "type": "debugdata"
+          },
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "headings": [],
+          "type": "opportunity",
+          "overallSavingsMs": 0,
+          "items": [],
+          "overallSavingsBytes": 0
+        },
+        "numericValue": 0,
+        "numericUnit": "millisecond"
+      },
+      "network-dependency-tree-insight": {
+        "id": "network-dependency-tree-insight",
+        "title": "Network dependency tree",
+        "description": "[Avoid chaining critical requests](https://developer.chrome.com/docs/performance/insights/network-dependency-tree) by reducing the length of chains, reducing the download size of resources, or deferring the download of unnecessary resources to improve page load.",
+        "score": 0,
+        "scoreDisplayMode": "numeric",
+        "metricSavings": {
+          "LCP": 0
+        },
+        "details": {
+          "items": [
+            {
+              "value": {
+                "type": "network-tree",
+                "longestChain": {
+                  "duration": 1305
+                },
+                "chains": {
+                  "85E874345D6569F6EABBA164F4FFED4D": {
+                    "children": {
+                      "68.9": {
+                        "children": {},
+                        "transferSize": 5812,
+                        "navStartToEndTime": 984,
+                        "url": "https://shop.spbkayak.ru/media/system/js/messages.min.js?9a4811"
+                      },
+                      "68.3": {
+                        "children": {},
+                        "transferSize": 488,
+                        "navStartToEndTime": 902,
+                        "url": "https://shop.spbkayak.ru/media/templates/site/cassiopeia/css/global/colors_standard.min.css?59098c"
+                      },
+                      "68.4": {
+                        "url": "https://shop.spbkayak.ru/media/mod_menu/css/mod-menu.min.css?a45ede",
+                        "navStartToEndTime": 951,
+                        "transferSize": 680,
+                        "children": {}
+                      },
+                      "68.2": {
+                        "children": {},
+                        "transferSize": 253410,
+                        "navStartToEndTime": 1127,
+                        "url": "https://shop.spbkayak.ru/media/templates/site/cassiopeia/css/template.min.css?59098c"
+                      },
+                      "68.6": {
+                        "url": "https://shop.spbkayak.ru/media/system/js/core.min.js?a3d8f8",
+                        "navStartToEndTime": 1006,
+                        "children": {},
+                        "transferSize": 8056
+                      },
+                      "68.5": {
+                        "children": {
+                          "68.15": {
+                            "children": {},
+                            "transferSize": 4416,
+                            "navStartToEndTime": 1054,
+                            "url": "https://shop.spbkayak.ru/media/vendor/joomla-custom-elements/css/joomla-alert.css"
+                          }
+                        },
+                        "transferSize": 6331,
+                        "url": "https://shop.spbkayak.ru/media/templates/site/cassiopeia/css/vendor/joomla-custom-elements/joomla-alert.min.css?0.4.1",
+                        "navStartToEndTime": 1005
+                      },
+                      "68.8": {
+                        "navStartToEndTime": 970,
+                        "url": "https://shop.spbkayak.ru/media/mod_menu/js/menu.min.js?5a565f",
+                        "children": {},
+                        "transferSize": 5374
+                      },
+                      "68.7": {
+                        "navStartToEndTime": 981,
+                        "url": "https://shop.spbkayak.ru/media/templates/site/cassiopeia/js/template.min.js?59098c",
+                        "children": {
+                          "68.23": {
+                            "navStartToEndTime": 1244,
+                            "url": "https://shop.spbkayak.ru/media/system/css/joomla-fontawesome.min.css?59098c",
+                            "children": {
+                              "68.26": {
+                                "navStartToEndTime": 1305,
+                                "url": "https://shop.spbkayak.ru/media/vendor/fontawesome-free/webfonts/fa-solid-900.woff2?v=4a6591",
+                                "isLongest": true,
+                                "transferSize": 158481,
+                                "children": {}
+                              }
+                            },
+                            "isLongest": true,
+                            "transferSize": 102911
+                          }
+                        },
+                        "isLongest": true,
+                        "transferSize": 1247
+                      }
+                    },
+                    "isLongest": true,
+                    "transferSize": 6192,
+                    "url": "https://shop.spbkayak.ru/",
+                    "navStartToEndTime": 856
+                  }
+                }
+              },
+              "type": "list-section"
+            },
+            {
+              "value": {
+                "value": "no origins were preconnected",
+                "type": "text"
+              },
+              "title": "Preconnected origins",
+              "type": "list-section",
+              "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request for that origin is made. The following are the origins that the page preconnected to."
+            },
+            {
+              "type": "list-section",
+              "title": "Preconnect candidates",
+              "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4.",
+              "value": {
+                "value": "No additional origins are good candidates for preconnecting",
+                "type": "text"
+              }
+            }
+          ],
+          "type": "list"
+        }
+      },
+      "dom-size-insight": {
+        "id": "dom-size-insight",
+        "title": "Optimize DOM size",
+        "description": "A large DOM can increase the duration of style calculations and layout reflows, impacting page responsiveness. A large DOM will also increase memory usage. [Learn how to avoid an excessive DOM size](https://developer.chrome.com/docs/performance/insights/dom-size).",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "metricSavings": {
+          "INP": 0
+        },
+        "details": {
+          "type": "table",
+          "debugData": {
+            "maxDepth": 11,
+            "maxChildren": 3,
+            "type": "debugdata",
+            "totalElements": 34
+          },
+          "items": [
+            {
+              "value": {
+                "value": 34,
+                "granularity": 1,
+                "type": "numeric"
+              },
+              "statistic": "Total elements"
+            },
+            {
+              "value": {
+                "granularity": 1,
+                "type": "numeric",
+                "value": 11
+              },
+              "statistic": "DOM depth",
+              "node": {
+                "snippet": "<a href=\"/index.php/arenda-dvukhmestnogo-kayaka\">",
+                "nodeLabel": "Аренда двухместного каяка",
+                "path": "1,HTML,1,BODY,1,DIV,0,DIV,1,MAIN,0,DIV,0,DIV,0,DIV,1,DIV,0,DIV,0,H2,0,A",
+                "lhId": "page-4-A",
+                "type": "node",
+                "selector": "div.item-content > div.page-header > h2 > a",
+                "boundingRect": {
+                  "width": 345,
+                  "left": 16,
+                  "right": 361,
+                  "height": 28,
+                  "bottom": 328,
+                  "top": 300
+                }
+              }
+            },
+            {
+              "value": {
+                "value": 3,
+                "granularity": 1,
+                "type": "numeric"
+              },
+              "node": {
+                "nodeLabel": "body#top",
+                "snippet": "<body id=\"top\" class=\"site com_content wrapper-static view-category layout-blog no-task itemid-1…\">",
+                "selector": "body#top",
+                "boundingRect": {
+                  "right": 412,
+                  "width": 412,
+                  "left": 0,
+                  "bottom": 823,
+                  "top": 0,
+                  "height": 823
+                },
+                "path": "1,HTML,1,BODY",
+                "lhId": "page-3-BODY",
+                "type": "node"
+              },
+              "statistic": "Most children"
+            }
+          ],
+          "headings": [
+            {
+              "label": "Statistic",
+              "valueType": "text",
+              "key": "statistic"
+            },
+            {
+              "key": "node",
+              "label": "Element",
+              "valueType": "node"
+            },
+            {
+              "label": "Value",
+              "valueType": "numeric",
+              "key": "value"
+            }
+          ]
+        },
+        "numericValue": 34,
+        "numericUnit": "element"
+      },
+      "max-potential-fid": {
+        "id": "max-potential-fid",
+        "title": "Max Potential First Input Delay",
+        "description": "The maximum potential First Input Delay that your users could experience is the duration of the longest task. [Learn more about the Maximum Potential First Input Delay metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-max-potential-fid/).",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "20 ms",
+        "numericValue": 16,
+        "numericUnit": "millisecond"
+      },
+      "interactive": {
+        "id": "interactive",
+        "title": "Time to Interactive",
+        "description": "Time to Interactive is the amount of time it takes for the page to become fully interactive. [Learn more about the Time to Interactive metric](https://developer.chrome.com/docs/lighthouse/performance/interactive/).",
+        "score": 0.97,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "2.7 s",
+        "numericValue": 2701,
+        "numericUnit": "millisecond"
+      },
+      "render-blocking-insight": {
+        "id": "render-blocking-insight",
+        "title": "Render-blocking requests",
+        "description": "Requests are blocking the page's initial render, which may delay LCP. [Deferring or inlining](https://developer.chrome.com/docs/performance/insights/render-blocking) can move these network requests out of the critical path.",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 1,620 ms",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 1600
+        },
+        "details": {
+          "type": "table",
+          "items": [
+            {
+              "wastedMs": 2102,
+              "totalBytes": 253410,
+              "url": "https://shop.spbkayak.ru/media/templates/site/cassiopeia/css/template.min.css?59098c"
+            },
+            {
+              "wastedMs": 602,
+              "totalBytes": 8056,
+              "url": "https://shop.spbkayak.ru/media/system/js/core.min.js?a3d8f8"
+            },
+            {
+              "url": "https://shop.spbkayak.ru/media/templates/site/cassiopeia/css/vendor/joomla-custom-elements/joomla-alert.min.css?0.4.1",
+              "wastedMs": 452,
+              "totalBytes": 6331
+            },
+            {
+              "url": "https://shop.spbkayak.ru/media/mod_menu/css/mod-menu.min.css?a45ede",
+              "wastedMs": 452,
+              "totalBytes": 680
+            },
+            {
+              "wastedMs": 452,
+              "totalBytes": 488,
+              "url": "https://shop.spbkayak.ru/media/templates/site/cassiopeia/css/global/colors_standard.min.css?59098c"
+            },
+            {
+              "url": "https://shop.spbkayak.ru/media/vendor/joomla-custom-elements/css/joomla-alert.css",
+              "wastedMs": 302,
+              "totalBytes": 4416
+            }
+          ],
+          "headings": [
+            {
+              "label": "URL",
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "label": "Transfer Size",
+              "valueType": "bytes",
+              "key": "totalBytes"
+            },
+            {
+              "key": "wastedMs",
+              "label": "Duration",
+              "valueType": "timespanMs"
+            }
+          ]
+        }
+      },
+      "lcp-breakdown-insight": {
+        "id": "lcp-breakdown-insight",
+        "title": "LCP breakdown",
+        "description": "Each [subpart has specific improvement strategies](https://developer.chrome.com/docs/performance/insights/lcp-breakdown). Ideally, most of the LCP time should be spent on loading the resources, not within delays.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "metricSavings": {
+          "LCP": 0
+        },
+        "details": {
+          "items": [
+            {
+              "items": [
+                {
+                  "subpart": "timeToFirstByte",
+                  "duration": 0.197,
+                  "label": "Time to first byte"
+                },
+                {
+                  "subpart": "resourceLoadDelay",
+                  "duration": 1150.455,
+                  "label": "Resource load delay"
+                },
+                {
+                  "duration": 84.242,
+                  "label": "Resource load duration",
+                  "subpart": "resourceLoadDuration"
+                },
+                {
+                  "subpart": "elementRenderDelay",
+                  "duration": 16.268,
+                  "label": "Element render delay"
+                }
+              ],
+              "headings": [
+                {
+                  "label": "Subpart",
+                  "valueType": "text",
+                  "key": "label"
+                },
+                {
+                  "label": "Duration",
+                  "valueType": "ms",
+                  "key": "duration"
+                }
+              ],
+              "type": "table"
+            },
+            {
+              "snippet": "<img src=\"/images/arenda/laguna.png\" alt=\"Лагуна-Комби\" width=\"600\" height=\"305\" loading=\"lazy\">",
+              "nodeLabel": "Лагуна-Комби",
+              "boundingRect": {
+                "height": 193,
+                "top": 357,
+                "bottom": 550,
+                "width": 380,
+                "left": 16,
+                "right": 396
+              },
+              "selector": "div.com-content-category-blog__items > div.com-content-category-blog__item > figure.left > img",
+              "path": "1,HTML,1,BODY,1,DIV,0,DIV,1,MAIN,0,DIV,0,DIV,1,DIV,0,FIGURE,0,IMG",
+              "lhId": "page-0-IMG",
+              "type": "node"
+            }
+          ],
+          "type": "list"
+        }
+      },
+      "resource-summary": {
+        "id": "resource-summary",
+        "title": "Resources Summary",
+        "description": "Aggregates all network requests and groups them by type",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "items": [
+            {
+              "resourceType": "total",
+              "transferSize": 1045325,
+              "requestCount": 14,
+              "label": "Total"
+            },
+            {
+              "label": "Image",
+              "transferSize": 491927,
+              "requestCount": 2,
+              "resourceType": "image"
+            },
+            {
+              "label": "Stylesheet",
+              "transferSize": 368236,
+              "requestCount": 6,
+              "resourceType": "stylesheet"
+            },
+            {
+              "label": "Font",
+              "transferSize": 158481,
+              "requestCount": 1,
+              "resourceType": "font"
+            },
+            {
+              "resourceType": "script",
+              "transferSize": 20489,
+              "requestCount": 4,
+              "label": "Script"
+            },
+            {
+              "label": "Document",
+              "transferSize": 6192,
+              "requestCount": 1,
+              "resourceType": "document"
+            },
+            {
+              "label": "Media",
+              "resourceType": "media",
+              "transferSize": 0,
+              "requestCount": 0
+            },
+            {
+              "requestCount": 0,
+              "resourceType": "other",
+              "transferSize": 0,
+              "label": "Other"
+            },
+            {
+              "resourceType": "third-party",
+              "transferSize": 0,
+              "requestCount": 0,
+              "label": "Third-party"
+            }
+          ],
+          "headings": [
+            {
+              "key": "label",
+              "label": "Resource Type",
+              "valueType": "text"
+            },
+            {
+              "label": "Requests",
+              "valueType": "numeric",
+              "key": "requestCount"
+            },
+            {
+              "label": "Transfer Size",
+              "valueType": "bytes",
+              "key": "transferSize"
+            }
+          ],
+          "type": "table"
+        }
+      },
+      "cumulative-layout-shift": {
+        "id": "cumulative-layout-shift",
+        "title": "Cumulative Layout Shift",
+        "description": "Cumulative Layout Shift measures the movement of visible elements within the viewport. [Learn more about the Cumulative Layout Shift metric](https://web.dev/articles/cls).",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "0",
+        "details": {
+          "items": [
+            {
+              "newEngineResult": {
+                "cumulativeLayoutShiftMainFrame": 0,
+                "cumulativeLayoutShift": 0
+              },
+              "cumulativeLayoutShiftMainFrame": 0,
+              "newEngineResultDiffered": false
+            }
+          ],
+          "type": "debugdata"
+        },
+        "numericValue": 0,
+        "numericUnit": "unitless"
+      },
+      "layout-shifts": {
+        "id": "layout-shifts",
+        "title": "Avoid large layout shifts",
+        "description": "These are the largest layout shifts observed on the page. Each table item represents a single layout shift, and shows the element that shifted the most. Below each item are possible root causes that led to the layout shift. Some of these layout shifts may not be included in the CLS metric value due to [windowing](https://web.dev/articles/cls#what_is_cls). [Learn how to improve CLS](https://web.dev/articles/optimize-cls)",
+        "score": null,
+        "scoreDisplayMode": "notApplicable",
+        "metricSavings": {
+          "CLS": 0
+        },
+        "details": {
+          "type": "table",
+          "headings": [
+            {
+              "subItemsHeading": {
+                "key": "extra"
+              },
+              "key": "node",
+              "label": "Element",
+              "valueType": "node"
+            },
+            {
+              "granularity": 0.001,
+              "subItemsHeading": {
+                "valueType": "text",
+                "key": "cause"
+              },
+              "key": "score",
+              "label": "Layout shift score",
+              "valueType": "numeric"
+            }
+          ],
+          "items": []
+        }
+      }
+    },
+    "categories": {
+      "performance": {
+        "id": "performance",
+        "title": "Performance",
+        "score": 0.94,
+        "auditRefs": [
+          {
+            "id": "first-contentful-paint",
+            "weight": 10,
+            "group": "metrics",
+            "acronym": "FCP"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "weight": 25,
+            "group": "metrics",
+            "acronym": "LCP"
+          },
+          {
+            "id": "total-blocking-time",
+            "weight": 30,
+            "group": "metrics",
+            "acronym": "TBT"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "weight": 25,
+            "group": "metrics",
+            "acronym": "CLS"
+          },
+          {
+            "id": "speed-index",
+            "weight": 10,
+            "group": "metrics",
+            "acronym": "SI"
+          },
+          {
+            "id": "cache-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "cls-culprits-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "document-latency-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "dom-size-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "duplicated-javascript-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "font-display-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "forced-reflow-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "image-delivery-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "inp-breakdown-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "lcp-breakdown-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "lcp-discovery-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "legacy-javascript-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "network-dependency-tree-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "render-blocking-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "third-parties-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "viewport-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "interactive",
+            "weight": 0,
+            "group": "hidden",
+            "acronym": "TTI"
+          },
+          {
+            "id": "max-potential-fid",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "unminified-css",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "unminified-javascript",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "unused-css-rules",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "unused-javascript",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "total-byte-weight",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "user-timings",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "bootup-time",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "mainthread-work-breakdown",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "long-tasks",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "non-composited-animations",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "unsized-images",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "network-requests",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "network-rtt",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "network-server-latency",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "main-thread-tasks",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "diagnostics",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "metrics",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "screenshot-thumbnails",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "final-screenshot",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "script-treemap-data",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "resource-summary",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "redirects",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "server-response-time",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "layout-shifts",
+            "weight": 0,
+            "group": "hidden"
+          }
+        ]
+      }
+    },
+    "categoryGroups": {
+      "diagnostics": {
+        "title": "Diagnostics",
+        "description": "More information about the performance of your application. These numbers don't [directly affect](https://developer.chrome.com/docs/lighthouse/performance/performance-scoring/) the Performance score."
+      },
+      "best-practices-general": {
+        "title": "General"
+      },
+      "webmcp": {
+        "title": "WebMCP",
+        "description": "Audits validating WebMCP integration."
+      },
+      "metrics": {
+        "title": "Metrics"
+      },
+      "a11y-tables-lists": {
+        "title": "Tables and lists",
+        "description": "These are opportunities to improve the experience of reading tabular or list data using assistive technology, like a screen reader."
+      },
+      "a11y-navigation": {
+        "title": "Navigation",
+        "description": "These are opportunities to improve keyboard navigation in your application."
+      },
+      "insights": {
+        "title": "Insights",
+        "description": "These insights are also available in the Chrome DevTools Performance Panel - [record a trace](https://developer.chrome.com/docs/devtools/performance/reference) to view more detailed information."
+      },
+      "seo-crawl": {
+        "title": "Crawling and Indexing",
+        "description": "To appear in search results, crawlers need access to your app."
+      },
+      "a11y-audio-video": {
+        "title": "Audio and video",
+        "description": "These are opportunities to provide alternative content for audio and video. This may improve the experience for users with hearing or vision impairments."
+      },
+      "seo-content": {
+        "title": "Content Best Practices",
+        "description": "Format your HTML in a way that enables crawlers to better understand your app’s content."
+      },
+      "seo-mobile": {
+        "title": "Mobile Friendly",
+        "description": "Make sure your pages are mobile friendly so users don’t have to pinch or zoom in order to read the content pages. [Learn how to make pages mobile-friendly](https://developers.google.com/search/mobile-sites/)."
+      },
+      "best-practices-trust-safety": {
+        "title": "Trust and Safety"
+      },
+      "agent-accessibility": {
+        "title": "Agent Accessibility",
+        "description": "These audits highlight best practices for improving the accessibility of the website for AI agents."
+      },
+      "a11y-color-contrast": {
+        "title": "Contrast",
+        "description": "These are opportunities to improve the legibility of your content."
+      },
+      "a11y-language": {
+        "title": "Internationalization and localization",
+        "description": "These are opportunities to improve the interpretation of your content by users in different locales."
+      },
+      "a11y-aria": {
+        "title": "ARIA",
+        "description": "These are opportunities to improve the usage of ARIA in your application which may enhance the experience for users of assistive technology, like a screen reader."
+      },
+      "best-practices-browser-compat": {
+        "title": "Browser Compatibility"
+      },
+      "best-practices-ux": {
+        "title": "User Experience"
+      },
+      "a11y-best-practices": {
+        "title": "Best practices",
+        "description": "These items highlight common accessibility best practices."
+      },
+      "a11y-names-labels": {
+        "title": "Names and labels",
+        "description": "These are opportunities to improve the semantics of the controls in your application. This may enhance the experience for users of assistive technology, like a screen reader."
+      }
+    },
+    "stackPacks": [
+      {
+        "id": "joomla",
+        "title": "Joomla",
+        "iconDataURL": "data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" preserveAspectRatio=\"xMidYMid\" viewBox=\"0 0 256 258\"><path fill=\"%23F9AE41\" d=\"M255.7 35.6a33.7 33.7 0 0 0-67-4.8l-.4-.2c-27.6-12.4-50.8 9.6-50.8 9.6l-61.4 61.7 24.3 23.4 49.4-48.6c23-23 35.6-7.4 35.6-7.4 17.4 14.6.6 32 .6 32l24.9 24c20.3-22 21.5-41.1 15.3-56.3a33.7 33.7 0 0 0 29.5-33.4\"/><path fill=\"%23EE4035\" d=\"m226.5 190.5.2-.3c12.4-27.6-9.6-50.8-9.6-50.8L155.4 78l-23.3 24.3 48.5 49.4c23 23 7.5 35.6 7.5 35.6-14.7 17.4-32 .6-32 .6l-24 24.9c21.9 20.3 41 21.5 56.2 15.3a33.7 33.7 0 1 0 38.2-37.6\"/><path fill=\"%234F91CD\" d=\"m156 133-49.5 48.6c-23 23-35.6 7.4-35.6 7.4-17.4-14.6-.6-32-.6-32l-24.9-24c-20.3 22-21.4 41.1-15.3 56.3a33.7 33.7 0 1 0 37.6 38.2l.3.2c27.6 12.4 50.8-9.6 50.8-9.6l61.4-61.7-24.3-23.4\"/><path fill=\"%237AC043\" d=\"M75.7 106.6c-23-23-7.4-35.6-7.4-35.6 14.6-17.4 32-.6 32-.6l24-24.9c-22-20.3-41-21.5-56.3-15.3a33.7 33.7 0 1 0-38.2 37.6l-.2.3C17.2 95.7 39.2 119 39.2 119l61.7 61.4 23.4-24.3-48.6-49.4\"/></svg>",
+        "descriptions": {
+          "unminified-css": "A number of [Joomla extensions](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=performance) can speed up your site by concatenating, minifying, and compressing your css styles. There are also templates that provide this functionality.",
+          "uses-long-cache-ttl": "Read about [Browser Caching in Joomla](https://docs.joomla.org/Cache).",
+          "unused-css-rules": "Consider reducing, or switching, the number of [Joomla extensions](https://extensions.joomla.org/) loading unused CSS in your page. To identify extensions that are adding extraneous CSS, try running [code coverage](https://developers.google.com/web/updates/2017/04/devtools-release-notes#coverage) in Chrome DevTools. You can identify the theme/plugin responsible from the URL of the stylesheet. Look out for plugins that have many stylesheets in the list which have a lot of red in code coverage. A plugin should only enqueue a stylesheet if it is actually used on the page.",
+          "offscreen-images": "Install a [lazy-load Joomla plugin](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=lazy%20loading) that provides the ability to defer any offscreen images, or switch to a template that provides that functionality. Starting with Joomla 4.0, all new images will [automatically](https://github.com/joomla/joomla-cms/pull/30748) get the `loading` attribute from the core.",
+          "uses-responsive-images": "Consider using a [responsive images plugin](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=responsive%20images) to use responsive images in your content.",
+          "render-blocking-resources": "There are a number of Joomla plugins that can help you [inline critical assets](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=performance) or [defer less important resources](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=performance). Beware that optimizations provided by these plugins may break features of your templates or plugins, so you will need to test these thoroughly.",
+          "uses-optimized-images": "Consider using an [image optimization plugin](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=performance) that compresses your images while retaining quality.",
+          "unused-javascript": "Consider reducing, or switching, the number of [Joomla extensions](https://extensions.joomla.org/) loading unused JavaScript in your page. To identify plugins that are adding extraneous JS, try running [code coverage](https://developers.google.com/web/updates/2017/04/devtools-release-notes#coverage) in Chrome DevTools. You can identify the extension responsible from the URL of the script. Look out for extensions that have many scripts in the list which have a lot of red in code coverage. An extension should only enqueue a script if it is actually used on the page.",
+          "server-response-time": "Templates, extensions, and server specifications all contribute to server response time. Consider finding a more optimized template, carefully selecting an optimization extension, and/or upgrading your server.",
+          "uses-text-compression": "You can enable text compression by enabling Gzip Page Compression in Joomla (System > Global configuration > Server).",
+          "modern-image-formats": "Consider using a [plugin](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=webp) or service that will automatically convert your uploaded images to the optimal formats.",
+          "total-byte-weight": "Consider showing excerpts in your article categories (e.g. via the read more link), reducing the number of articles shown on a given page, breaking your long posts into multiple pages, or using a plugin to lazy-load comments.",
+          "efficient-animated-content": "Consider uploading your GIF to a service which will make it available to embed as an HTML5 video.",
+          "unminified-javascript": "A number of [Joomla extensions](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=performance) can speed up your site by concatenating, minifying, and compressing your scripts. There are also templates that provide this functionality."
+        }
+      }
+    ],
+    "entities": [
+      {
+        "name": "spbkayak.ru",
+        "isFirstParty": true,
+        "isUnrecognized": true,
+        "origins": [
+          "https://shop.spbkayak.ru"
+        ]
+      }
+    ]
+  },
+  "analysisUTCTimestamp": "2026-07-11T13:44:52.351Z"
+}
