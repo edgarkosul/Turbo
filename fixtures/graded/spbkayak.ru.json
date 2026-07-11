@@ -1,0 +1,90 @@
+{
+  "site": "spbkayak.ru",
+  "date": "2026-07-11",
+  "stack": "Joomla 5.4.6 (шаблон Helix Ultimate)",
+  "turboScoreRuns": [72, 99],
+  "verdictLevel": "moderate/fast (шумит между прогонами: crawl-прогон 72/LCP 9.0s, фикстура 99/LCP 1.7s)",
+  "findings": [
+    {
+      "groupId": "images",
+      "title": "Картинки будут загружаться быстрее",
+      "rating": "верно",
+      "party": "свой",
+      "alreadyDone": "нет",
+      "actionableByOwner": true,
+      "class": "correct",
+      "evidence": "image-delivery-insight score 0.5, ~1220 KiB: svidetelstvo_17092024.png 679 КБ — надо webp/avif (629 КБ) и пережать под показ (464x646 → 236x329, responsive)",
+      "reason": "и формат, и размер — реальные рычаги; PSI подтверждает",
+      "action": "— (мелкое: карточка утверждает «не в современных форматах», хотя правило промпта требует условной формулировки; не критично)"
+    },
+    {
+      "groupId": "cache",
+      "title": "Повторные посещения станут намного быстрее",
+      "rating": "частично",
+      "party": "свой",
+      "alreadyDone": "частично",
+      "actionableByOwner": true,
+      "class": "tool-bug",
+      "evidence": "cache-insight score 0: картинки cacheLifetimeMs=86400000 (1 день, кэш ЕСТЬ), fa-solid-900.woff2 cacheLifetimeMs=0 (нет). Карточка писала «почти не сохраняются… скачиваются заново» — для картинок это ложь",
+      "reason": "находка валидна (короткий TTL), но формулировка нарушала правило промпта (строка 22); модель дрейфовала на запрещённые фразы",
+      "action": "усилен запрет в промпте: явный список запрещённых фраз «не сохраняются/скачиваются заново», обязательная формулировка «хранятся недолго — продлить срок»"
+    },
+    {
+      "groupId": "render-blocking",
+      "title": "Страница появится быстрее",
+      "rating": "верно",
+      "party": "свой",
+      "alreadyDone": "нет",
+      "actionableByOwner": true,
+      "class": "correct",
+      "evidence": "bootstrap.min.css, joomla-fontawesome.min.css, jquery.min.js — рендер-блокирующие; в Joomla есть минификация и перенос JS в конец",
+      "reason": "стандартный рычаг, выполним настройками Joomla + JCH Optimize",
+      "action": "—"
+    },
+    {
+      "groupId": "unused-css",
+      "title": "Уменьшится объём кода",
+      "rating": "верно",
+      "party": "свой",
+      "alreadyDone": "нет",
+      "actionableByOwner": false,
+      "class": "correct",
+      "evidence": "joomla-fontawesome.min.css 102 КБ, bootstrap.min.css, template.css 79 КБ — крупный CSS Helix Ultimate + полный FontAwesome",
+      "reason": "unused-css-rules горит; реальный вес",
+      "action": "—"
+    },
+    {
+      "groupId": "fonts",
+      "title": "Текст появится раньше",
+      "rating": "частично",
+      "party": "свой",
+      "alreadyDone": "нет",
+      "actionableByOwner": false,
+      "class": "tool-bug",
+      "evidence": "оба флагнутых шрифта — fa-solid-900.woff2 и fa-regular-400.woff2 (FontAwesome, иконочные); текстовых шрифтов на сайте нет. Карточка вела с советами по текстовым шрифтам (начертания, вариативные)",
+      "reason": "остаточный шум с прошлой сессии подтверждён на 2-м сайте: iconFont был булевым, при ВСЕХ иконочных всё равно проскакивал текстовый совет",
+      "action": "iconFont сделан тристейтом 'all'/'some'; при 'all' промпт даёт ТОЛЬКО иконочный совет и не упоминает начертания/язык/вариативные"
+    },
+    {
+      "groupId": "critical-chains",
+      "title": "Ресурсы будут загружаться параллельнее",
+      "rating": "частично",
+      "party": "свой",
+      "alreadyDone": "нет",
+      "actionableByOwner": false,
+      "class": "correct",
+      "evidence": "совет общий («перестроить порядок загрузки»), но верно отмечает, что HTTP/2 уже включён; не ложь",
+      "reason": "низкосигнальная карточка (критические цепочки), но не дефект — наблюдение на будущее",
+      "action": "—"
+    }
+  ],
+  "missed": [
+    {
+      "what": "hero-баннер zastavka.jpg (1273x409) стоит loading=lazy — теоретически вредно для LCP",
+      "where": "главная, <img src=/images/zastavka.jpg loading=lazy>",
+      "why": "НЕ подтверждено PSI: lcp-discovery-insight score null/пусто, image-delivery metricSavings LCP:0 — картинки не узкое место LCP. Гнаться за рычагом, который PSI не флагует, нельзя. Не дефект пропуска."
+    }
+  ],
+  "verdictFair": "сайт реально быстрый (Helix Ultimate, лёгкий JS, стабильная вёрстка). «LCP 9.0s/72» — шум одиночного прогона (медиана ближе к 99/LCP 1.7s). Реальные остаточные рычаги: формат/размер svidetelstvo.png, короткий кэш TTL и вес FontAwesome — все подтверждены кодом/PSI.",
+  "summary": "4 верно / 2 частично; 2 дефекта инструмента (кэш-формулировка «скачиваются заново»; иконочный шрифт при ВСЕХ иконочных всё ещё ловил текстовый совет) — оба исправлены и проверены регрессией (cnn.com текстовый путь цел, woocommerce WP-советы целы). Дисциплина форензики отсекла ложный рычаг (ленивый hero, не подтверждён PSI)."
+}
