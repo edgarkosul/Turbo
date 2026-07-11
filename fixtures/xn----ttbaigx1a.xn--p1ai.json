@@ -1,0 +1,2993 @@
+{
+  "kind": "pagespeedonline#result",
+  "id": "https://xn----ttbaigx1a.xn--p1ai/",
+  "loadingExperience": {
+    "initial_url": "https://xn----ttbaigx1a.xn--p1ai/"
+  },
+  "lighthouseResult": {
+    "requestedUrl": "https://xn----ttbaigx1a.xn--p1ai/",
+    "finalUrl": "https://xn----ttbaigx1a.xn--p1ai/",
+    "mainDocumentUrl": "https://xn----ttbaigx1a.xn--p1ai/",
+    "finalDisplayedUrl": "https://xn----ttbaigx1a.xn--p1ai/",
+    "lighthouseVersion": "13.4.0",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/149.0.7827.155 Safari/537.36",
+    "fetchTime": "2026-07-11T16:15:16.754Z",
+    "environment": {
+      "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Mobile Safari/537.36",
+      "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/149.0.7827.155 Safari/537.36",
+      "benchmarkIndex": 1109
+    },
+    "runWarnings": [],
+    "configSettings": {
+      "emulatedFormFactor": "mobile",
+      "formFactor": "mobile",
+      "locale": "en-US",
+      "onlyCategories": [
+        "performance"
+      ],
+      "channel": "lr"
+    },
+    "audits": {
+      "server-response-time": {
+        "id": "server-response-time",
+        "title": "Initial server response time was short",
+        "description": "Keep the server response time for the main document short because all other requests depend on it. [Learn more about the Time to First Byte metric](https://developer.chrome.com/docs/lighthouse/performance/time-to-first-byte/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Root document took 20 ms",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "overallSavingsMs": 0,
+          "type": "opportunity",
+          "items": [
+            {
+              "responseTime": 21,
+              "url": "https://xn----ttbaigx1a.xn--p1ai/"
+            }
+          ],
+          "headings": [
+            {
+              "label": "URL",
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "label": "Time Spent",
+              "valueType": "timespanMs",
+              "key": "responseTime"
+            }
+          ]
+        },
+        "numericValue": 21,
+        "numericUnit": "millisecond"
+      },
+      "mainthread-work-breakdown": {
+        "id": "mainthread-work-breakdown",
+        "title": "Minimizes main-thread work",
+        "description": "Consider reducing the time spent parsing, compiling and executing JS. You may find delivering smaller JS payloads helps with this. [Learn how to minimize main-thread work](https://developer.chrome.com/docs/lighthouse/performance/mainthread-work-breakdown/)",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "0.7 s",
+        "metricSavings": {
+          "TBT": 50
+        },
+        "details": {
+          "items": [
+            {
+              "groupLabel": "Script Evaluation",
+              "duration": 434.6255999999916,
+              "group": "scriptEvaluation"
+            },
+            {
+              "groupLabel": "Script Parsing & Compilation",
+              "group": "scriptParseCompile",
+              "duration": 112.9128
+            },
+            {
+              "groupLabel": "Other",
+              "duration": 74.88360000000011,
+              "group": "other"
+            },
+            {
+              "groupLabel": "Style & Layout",
+              "duration": 46.39560000000002,
+              "group": "styleLayout"
+            },
+            {
+              "groupLabel": "Parse HTML & CSS",
+              "duration": 13.1028,
+              "group": "parseHTML"
+            },
+            {
+              "group": "garbageCollection",
+              "duration": 10.135200000000001,
+              "groupLabel": "Garbage Collection"
+            },
+            {
+              "groupLabel": "Rendering",
+              "duration": 6.296399999999996,
+              "group": "paintCompositeRender"
+            }
+          ],
+          "headings": [
+            {
+              "label": "Category",
+              "valueType": "text",
+              "key": "groupLabel"
+            },
+            {
+              "granularity": 1,
+              "label": "Time Spent",
+              "valueType": "ms",
+              "key": "duration"
+            }
+          ],
+          "type": "table",
+          "sortedBy": [
+            "duration"
+          ]
+        },
+        "numericValue": 698.3519999999918,
+        "numericUnit": "millisecond"
+      },
+      "third-parties-insight": {
+        "id": "third-parties-insight",
+        "title": "3rd parties",
+        "description": "3rd party code can significantly impact load performance. [Reduce and defer loading of 3rd party code](https://developer.chrome.com/docs/performance/insights/third-parties) to prioritize your page's content.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "type": "table",
+          "items": [
+            {
+              "transferSize": 256108,
+              "mainThreadTime": 109.39100006222725,
+              "entity": "Google/Doubleclick Ads",
+              "subItems": {
+                "items": [
+                  {
+                    "transferSize": 170277,
+                    "mainThreadTime": 61.338000029325485,
+                    "url": "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202607070101/show_ads_impl_fy2021.js"
+                  },
+                  {
+                    "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+                    "transferSize": 56550,
+                    "mainThreadTime": 37.63800001144409
+                  },
+                  {
+                    "transferSize": 23052,
+                    "mainThreadTime": 8.648000001907349,
+                    "url": "https://pagead2.googlesyndication.com/bg/wlKzlVUu3UcsPDhynnMJE0ofob0Apdbg_MKf5In0fM0.js"
+                  },
+                  {
+                    "transferSize": 4488,
+                    "mainThreadTime": 1.684000015258789,
+                    "url": "https://googleads.g.doubleclick.net/pagead/html/r20260709/r20190131/zrt_lookup_fy2021.html"
+                  },
+                  {
+                    "transferSize": 687,
+                    "mainThreadTime": 0.04800000786781311,
+                    "url": "https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-0176158965993255&output=html&h=50&slotname=3317081646&adk=735302749&adf=75220550&pi=t.ma~as.3317081646&abgtt=1&w=412&lmt=1783786518&format=412x50&url=https%3A%2F%2Fxn----ttbaigx1a.xn--p1ai%2F&alternate_ad_url=https%3A%2F%2Fads.mobilejoomla.com%2Fhideme.html&fwrattr=true&asro=0&aimartd=4&aieuf=1&aicrs=1&uach=WyJBbmRyb2lkIiwiMTEuMCIsIiIsIm1vdG8gZyBwb3dlciAoMjAyMikiLCIxNDkuMC4wLjAiLG51bGwsMSxudWxsLCI2NCIsW1siSGVhZGxlc3NDaHJvbWUiLCIxNDkuMC43ODI3LjE1NSJdLFsiQ2hyb21pdW0iLCIxNDkuMC43ODI3LjE1NSJdLFsiTm90KUE7QnJhbmQiLCIyNC4wLjAuMCJdXSwwXQ..&dt=1783786518309&bpp=4&bdt=470&idt=73&shv=r20260709&mjsv=m202607070101&ptt=9&saldr=aa&abxe=1&cookie_enabled=1&eoidce=1&correlator=4636436222140&frm=20&pv=2&u_tz=-420&u_his=2&u_h=823&u_w=412&u_ah=823&u_aw=412&u_cd=24&u_sd=1.75&dmc=32&adx=0&ady=0&biw=412&bih=823&scr_x=0&scr_y=0&eid=95340253%2C95340255&oid=2&pvsid=1956063213297785&tmod=1426543335&uas=0&nvt=1&fc=896&brdim=0%2C0%2C0%2C0%2C412%2C0%2C412%2C823%2C412%2C823&vis=1&rsz=%7C%7CaeoE%7C&abl=CA&pfx=0&fu=0&bc=31&bz=1&pgls=CAA.&ifi=1&uci=a!1&fsb=1&dtd=95"
+                  },
+                  {
+                    "transferSize": 672,
+                    "mainThreadTime": 0.034999996423721313,
+                    "url": "https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-0176158965993255&output=html&adk=1812271804&adf=3025194257&abgtt=1&lmt=1783786518&plat=3%3A65536%2C4%3A65536%2C16%3A8388608%2C17%3A32%2C24%3A32%2C25%3A32%2C32%3A32%2C41%3A32%2C42%3A32%2C43%3A32%2C44%3A32&format=0x0&url=https%3A%2F%2Fxn----ttbaigx1a.xn--p1ai%2F&pra=7&asro=0&aimartd=4&aieuf=1&aicrs=1&uach=WyJBbmRyb2lkIiwiMTEuMCIsIiIsIm1vdG8gZyBwb3dlciAoMjAyMikiLCIxNDkuMC4wLjAiLG51bGwsMSxudWxsLCI2NCIsW1siSGVhZGxlc3NDaHJvbWUiLCIxNDkuMC43ODI3LjE1NSJdLFsiQ2hyb21pdW0iLCIxNDkuMC43ODI3LjE1NSJdLFsiTm90KUE7QnJhbmQiLCIyNC4wLjAuMCJdXSwwXQ..&dt=1783786518316&bpp=1&bdt=477&idt=121&shv=r20260709&mjsv=m202607070101&ptt=9&saldr=aa&abxe=1&cookie_enabled=1&eoidce=1&prev_fmts=412x50&nras=1&correlator=4636436222140&frm=20&pv=1&u_tz=-420&u_his=2&u_h=823&u_w=412&u_ah=823&u_aw=412&u_cd=24&u_sd=1.75&dmc=32&adx=-12245933&ady=-12245933&biw=412&bih=823&scr_x=0&scr_y=0&eid=95340253%2C95340255&oid=2&pvsid=1956063213297785&tmod=1426543335&uas=0&nvt=1&fsapi=1&fc=896&brdim=0%2C0%2C0%2C0%2C412%2C0%2C412%2C823%2C412%2C823&vis=1&rsz=%7C%7Cs%7C&abl=NS&fu=32768&bc=31&bz=1&pgls=CAA.&bisch=1&blev=1&ifi=3&uci=a!3&fsb=1&dtd=129"
+                  },
+                  {
+                    "transferSize": 382,
+                    "mainThreadTime": 0,
+                    "url": "https://pagead2.googlesyndication.com/pagead/sodar?id=sodar2&v=255&li=gda_r20260709&jk=1956063213297785&rc="
+                  }
+                ],
+                "type": "subitems"
+              }
+            },
+            {
+              "mainThreadTime": 10.291999876499176,
+              "entity": "adtrafficquality.google",
+              "transferSize": 29108,
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "transferSize": 8290,
+                    "mainThreadTime": 6.635999917984009,
+                    "url": "https://ep2.adtrafficquality.google/sodar/sodar2.js"
+                  },
+                  {
+                    "transferSize": 6145,
+                    "mainThreadTime": 3.580999970436096,
+                    "url": "https://ep2.adtrafficquality.google/sodar/sodar2/255/runner.html"
+                  },
+                  {
+                    "transferSize": 14139,
+                    "mainThreadTime": 0.07499998807907104,
+                    "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20260709&st=env&sjk=1956063213297785"
+                  },
+                  {
+                    "transferSize": 382,
+                    "mainThreadTime": 0,
+                    "url": "https://ep1.adtrafficquality.google/pagead/sodar?id=sodar2&v=255&t=2&li=gda_r20260709&jk=1956063213297785&bg=!aWqlagjNAAZqC91nSgs7AEcBe5WfOPftNWgBYkSlo3PJRt5LKESM6Woh8MV0nDeSMbeZWKv6lX8bKEyUFLwqm8abLGK_EeUOKs1EIjGTSXBRqlhUnHHO6QIAAACIUgAAAARoAQd-ADas9aMsVGohju7Nbc4uPY0ReurHPUmwiYcuQijTF3xZjcx1OtXtWypPCMqnoq-dy0-rDNFJUniZAp-QAcbN5DgamQq5z7jH0VE3Wor_deqcCTGGAqhHx8hv2guJmzcJqQxxyS14Vkxkaq59Er5FjGj4afdwLcO7dcOWv66R0QiT7puaLQ2w-q7cEHmgPa0E-V7BfLVdq3kcYD8sU8QmujYbJdhuoFF4hmsoQrRgpfbbbquQp1WDxjTcag2t6BIikIPn60M5XOnxqScTNVC8fUvb6f-CTQqgb1p4N6Z4NKqFeiN7Y-7Y_UPFmL_zyw0Co9E95dbCirA3z-1ZuOMpnTF4XuuOpmGRwTUAuY63l9grs6_VpV4AFyz0w-P5RMz-ek4nbWAjajl4SUaeB_9KPbFZpqJAThtqOH-enIHZWXx1rf_tVtj7rQGMpBbmEts6wasjf-wDY8HDEEzwVNwClMNj6Lh5Ri5ag64CGL7fIMeXg31z3orrvOfHh0x3DvtG643ZscRdZ66Xh42tuigC7E74txX2Omz-h30CQDHGiu8pda8yvXrcbCyjVmMyVJ21RnJhjeg3DUvNZfo0Z_YhFbpagz-J-yYdTawva2GS6nMeUuqJHfNYpVvAd-YAKQ867lLiHtHn5K4UyKybt-DLy-7btAeg8mEeWZgygRVgOzP6q-AJH9N-H4ll23TSdCBY3_20_16sOXu8jHtebyDtf2z2l6jSIIflNpnMsGIkk3dsnmk778lJr4Ao6Ai4f6t7t9gxN-RCsuCz7y4uGhNsOEQckL4n5h9UVWzXavwgo6d9eGhYVzcapBrMRPZhQooQCU27O-S6EX-sbrPcgn666iwpGBR1ILNLbKtx0oSrpUV3Mk8TLlT350VfL2PcFV7eKAOzvysklHiEiVari_g464p7kMQPTlpN5zZbWgXsF4IO2YecEapBEZl6iz6LLno976mVHHuD6Ij2RA"
+                  },
+                  {
+                    "transferSize": 152,
+                    "mainThreadTime": 0,
+                    "url": "https://ep2.adtrafficquality.google/generate_204?56LOUw"
+                  }
+                ]
+              }
+            },
+            {
+              "subItems": {
+                "items": [
+                  {
+                    "transferSize": 1589,
+                    "mainThreadTime": 0.902999997138977,
+                    "url": "https://www.google.com/recaptcha/api2/aframe"
+                  }
+                ],
+                "type": "subitems"
+              },
+              "transferSize": 1589,
+              "mainThreadTime": 0.902999997138977,
+              "entity": "Other Google APIs/SDKs"
+            },
+            {
+              "transferSize": 2133,
+              "mainThreadTime": 0.4989999532699585,
+              "entity": "mobilejoomla.com",
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "transferSize": 2133,
+                    "mainThreadTime": 0.4989999532699585,
+                    "url": "https://ads.mobilejoomla.com/ad.js?domain=xn----ttbaigx1a.xn--p1ai"
+                  }
+                ]
+              }
+            }
+          ],
+          "headings": [
+            {
+              "label": "3rd party",
+              "subItemsHeading": {
+                "key": "url",
+                "valueType": "url"
+              },
+              "key": "entity",
+              "valueType": "text"
+            },
+            {
+              "subItemsHeading": {
+                "key": "transferSize"
+              },
+              "key": "transferSize",
+              "valueType": "bytes",
+              "label": "Transfer size",
+              "granularity": 1
+            },
+            {
+              "subItemsHeading": {
+                "key": "mainThreadTime"
+              },
+              "valueType": "ms",
+              "key": "mainThreadTime",
+              "granularity": 1,
+              "label": "Main thread time"
+            }
+          ],
+          "isEntityGrouped": true
+        }
+      },
+      "redirects": {
+        "id": "redirects",
+        "title": "Avoid multiple page redirects",
+        "description": "Redirects introduce additional delays before the page can be loaded. [Learn how to avoid page redirects](https://developer.chrome.com/docs/lighthouse/performance/redirects/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "items": [],
+          "headings": [],
+          "type": "opportunity",
+          "overallSavingsMs": 0
+        },
+        "numericValue": 0,
+        "numericUnit": "millisecond"
+      },
+      "first-contentful-paint": {
+        "id": "first-contentful-paint",
+        "title": "First Contentful Paint",
+        "description": "First Contentful Paint marks the time at which the first text or image is painted. [Learn more about the First Contentful Paint metric](https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/).",
+        "score": 0.81,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "2.1 s",
+        "numericValue": 2102.567319404221,
+        "numericUnit": "millisecond"
+      },
+      "duplicated-javascript-insight": {
+        "id": "duplicated-javascript-insight",
+        "title": "Duplicated JavaScript",
+        "description": "Remove large, [duplicate JavaScript modules](https://developer.chrome.com/docs/performance/insights/duplicated-javascript) from bundles to reduce unnecessary bytes consumed by network activity.",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "type": "table",
+          "debugData": {
+            "wastedBytes": 0,
+            "type": "debugdata"
+          },
+          "items": [],
+          "headings": [
+            {
+              "label": "Source",
+              "subItemsHeading": {
+                "valueType": "url",
+                "key": "url"
+              },
+              "key": "source",
+              "valueType": "code"
+            },
+            {
+              "subItemsHeading": {
+                "key": "sourceTransferBytes"
+              },
+              "granularity": 10,
+              "label": "Duplicated bytes",
+              "valueType": "bytes",
+              "key": "wastedBytes"
+            }
+          ]
+        }
+      },
+      "forced-reflow-insight": {
+        "id": "forced-reflow-insight",
+        "title": "Forced reflow",
+        "description": "A forced reflow occurs when JavaScript queries geometric properties (such as offsetWidth) after styles have been invalidated by a change to the DOM state. This can result in poor performance. Learn more about [forced reflows](https://developer.chrome.com/docs/performance/insights/forced-reflow) and possible mitigations.",
+        "score": 0,
+        "scoreDisplayMode": "numeric",
+        "details": {
+          "type": "list",
+          "items": [
+            {
+              "type": "table",
+              "items": [
+                {
+                  "reflowTime": 29.451,
+                  "source": {
+                    "column": 616,
+                    "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/e915b2.js",
+                    "type": "source-location",
+                    "line": 1,
+                    "urlProvider": "network"
+                  }
+                }
+              ],
+              "headings": [
+                {
+                  "label": "Top function call",
+                  "valueType": "source-location",
+                  "key": "source"
+                },
+                {
+                  "key": "reflowTime",
+                  "valueType": "ms",
+                  "label": "Total reflow time",
+                  "granularity": 1
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "reflowTime": 2.492,
+                  "source": {
+                    "column": 114277,
+                    "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/e915b2.js",
+                    "type": "source-location",
+                    "line": 0,
+                    "urlProvider": "network"
+                  }
+                },
+                {
+                  "reflowTime": 0.829,
+                  "source": {
+                    "type": "text",
+                    "value": "[unattributed]"
+                  }
+                },
+                {
+                  "reflowTime": 1.586,
+                  "source": {
+                    "urlProvider": "network",
+                    "line": 0,
+                    "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/e915b2.js",
+                    "type": "source-location",
+                    "column": 12654
+                  }
+                },
+                {
+                  "reflowTime": 0.12,
+                  "source": {
+                    "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/e915b2.js",
+                    "type": "source-location",
+                    "column": 12751,
+                    "line": 0,
+                    "urlProvider": "network"
+                  }
+                },
+                {
+                  "reflowTime": 0.059,
+                  "source": {
+                    "line": 0,
+                    "urlProvider": "network",
+                    "column": 12981,
+                    "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/e915b2.js",
+                    "type": "source-location"
+                  }
+                },
+                {
+                  "reflowTime": 0.051,
+                  "source": {
+                    "line": 0,
+                    "urlProvider": "network",
+                    "type": "source-location",
+                    "column": 13402,
+                    "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/e915b2.js"
+                  }
+                },
+                {
+                  "reflowTime": 0.107,
+                  "source": {
+                    "column": 13552,
+                    "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/e915b2.js",
+                    "type": "source-location",
+                    "line": 0,
+                    "urlProvider": "network"
+                  }
+                },
+                {
+                  "reflowTime": 0.074,
+                  "source": {
+                    "line": 0,
+                    "urlProvider": "network",
+                    "column": 13670,
+                    "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/e915b2.js",
+                    "type": "source-location"
+                  }
+                },
+                {
+                  "reflowTime": 0.064,
+                  "source": {
+                    "line": 0,
+                    "urlProvider": "network",
+                    "column": 292425,
+                    "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/e915b2.js",
+                    "type": "source-location"
+                  }
+                },
+                {
+                  "reflowTime": 1.234,
+                  "source": {
+                    "column": 90244,
+                    "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/e915b2.js",
+                    "type": "source-location",
+                    "line": 0,
+                    "urlProvider": "network"
+                  }
+                },
+                {
+                  "source": {
+                    "line": 0,
+                    "urlProvider": "network",
+                    "column": 98924,
+                    "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/e915b2.js",
+                    "type": "source-location"
+                  },
+                  "reflowTime": 0.653
+                },
+                {
+                  "reflowTime": 11.124,
+                  "source": {
+                    "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/e915b2.js",
+                    "type": "source-location",
+                    "column": 67793,
+                    "line": 0,
+                    "urlProvider": "network"
+                  }
+                },
+                {
+                  "reflowTime": 13.344,
+                  "source": {
+                    "line": 0,
+                    "urlProvider": "network",
+                    "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/e915b2.js",
+                    "type": "source-location",
+                    "column": 91645
+                  }
+                },
+                {
+                  "reflowTime": 0.9,
+                  "source": {
+                    "column": 70791,
+                    "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/e915b2.js",
+                    "type": "source-location",
+                    "line": 0,
+                    "urlProvider": "network"
+                  }
+                },
+                {
+                  "reflowTime": 0.135,
+                  "source": {
+                    "column": 67771,
+                    "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/e915b2.js",
+                    "type": "source-location",
+                    "line": 0,
+                    "urlProvider": "network"
+                  }
+                },
+                {
+                  "reflowTime": 0.819,
+                  "source": {
+                    "column": 834,
+                    "type": "source-location",
+                    "line": 0,
+                    "urlProvider": "network"
+                  }
+                },
+                {
+                  "reflowTime": 0.076,
+                  "source": {
+                    "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/b30c8d.js",
+                    "type": "source-location",
+                    "column": 876,
+                    "line": 0,
+                    "urlProvider": "network"
+                  }
+                },
+                {
+                  "reflowTime": 0.333,
+                  "source": {
+                    "line": 182,
+                    "urlProvider": "network",
+                    "column": 25,
+                    "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+                    "type": "source-location"
+                  }
+                },
+                {
+                  "reflowTime": 0.11,
+                  "source": {
+                    "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+                    "type": "source-location",
+                    "column": 602,
+                    "line": 71,
+                    "urlProvider": "network"
+                  }
+                },
+                {
+                  "reflowTime": 0.206,
+                  "source": {
+                    "line": 71,
+                    "urlProvider": "network",
+                    "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+                    "type": "source-location",
+                    "column": 676
+                  }
+                },
+                {
+                  "reflowTime": 0.075,
+                  "source": {
+                    "line": 184,
+                    "urlProvider": "network",
+                    "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+                    "type": "source-location",
+                    "column": 399
+                  }
+                },
+                {
+                  "reflowTime": 0.203,
+                  "source": {
+                    "line": 211,
+                    "urlProvider": "network",
+                    "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+                    "type": "source-location",
+                    "column": 35
+                  }
+                }
+              ],
+              "headings": [
+                {
+                  "label": "Source",
+                  "key": "source",
+                  "valueType": "source-location"
+                },
+                {
+                  "granularity": 1,
+                  "label": "Total reflow time",
+                  "valueType": "ms",
+                  "key": "reflowTime"
+                }
+              ],
+              "type": "table"
+            }
+          ]
+        }
+      },
+      "unsized-images": {
+        "id": "unsized-images",
+        "title": "Image elements do not have explicit `width` and `height`",
+        "description": "Set an explicit width and height on image elements to reduce layout shifts and improve CLS. [Learn how to set image dimensions](https://web.dev/articles/optimize-cls#images_without_dimensions)",
+        "score": 0.5,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "CLS": 0
+        },
+        "details": {
+          "items": [
+            {
+              "node": {
+                "lhId": "1-2-IMG",
+                "nodeLabel": "Оформление ЭЦП",
+                "boundingRect": {
+                  "bottom": 1288,
+                  "width": 100,
+                  "right": 256,
+                  "top": 1188,
+                  "height": 100,
+                  "left": 156
+                },
+                "selector": "div.su-column-content > figure.pull-center > a.ui-link > img",
+                "type": "node",
+                "path": "1,HTML,1,BODY,0,DIV,1,DIV,1,MAIN,0,DIV,0,DIV,0,DIV,2,DIV,2,DIV,2,DIV,0,DIV,0,DIV,0,FIGURE,0,A,0,IMG",
+                "snippet": "<img src=\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIB…\" style=\"margin: 5px auto; display: block;\" alt=\"Оформление ЭЦП\" width=\"100\" class=\"\" data-src=\"/images/Ikonki/klyuch-etsp.webp\">"
+              },
+              "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            },
+            {
+              "node": {
+                "lhId": "1-3-IMG",
+                "nodeLabel": "Регистрация в ФНС",
+                "boundingRect": {
+                  "bottom": 1444,
+                  "width": 100,
+                  "right": 256,
+                  "top": 1344,
+                  "left": 156,
+                  "height": 100
+                },
+                "type": "node",
+                "selector": "div.su-column-content > figure.pull-center > a.ui-link > img",
+                "snippet": "<img src=\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIB…\" style=\"margin: 5px auto; display: block;\" alt=\"Регистрация в ФНС\" width=\"100\" class=\"\" data-src=\"/images/Ikonki/FNS_2.webp\">",
+                "path": "1,HTML,1,BODY,0,DIV,1,DIV,1,MAIN,0,DIV,0,DIV,0,DIV,2,DIV,3,DIV,0,DIV,0,DIV,0,DIV,0,FIGURE,0,A,0,IMG"
+              },
+              "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            },
+            {
+              "node": {
+                "boundingRect": {
+                  "width": 100,
+                  "bottom": 1600,
+                  "left": 156,
+                  "height": 100,
+                  "top": 1500,
+                  "right": 256
+                },
+                "lhId": "1-4-IMG",
+                "nodeLabel": "Подключение к ОФД",
+                "snippet": "<img src=\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIB…\" style=\"margin: 5px auto; display: block;\" alt=\"Подключение к ОФД\" width=\"100\" class=\"\" data-src=\"/images/Ikonki/OFD_.webp\">",
+                "path": "1,HTML,1,BODY,0,DIV,1,DIV,1,MAIN,0,DIV,0,DIV,0,DIV,2,DIV,3,DIV,1,DIV,0,DIV,0,DIV,0,FIGURE,0,IMG",
+                "type": "node",
+                "selector": "div.su-column-inner > div.su-column-content > figure.pull-center > img"
+              },
+              "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            },
+            {
+              "node": {
+                "boundingRect": {
+                  "top": 2625,
+                  "right": 236,
+                  "height": 200,
+                  "left": 36,
+                  "bottom": 2825,
+                  "width": 200
+                },
+                "lhId": "1-6-IMG",
+                "nodeLabel": "Обслуживание кассы , гарантийный ремонт кассы",
+                "path": "1,HTML,1,BODY,0,DIV,1,DIV,1,MAIN,0,DIV,0,DIV,0,DIV,5,DIV,0,DIV,0,DIV,0,IMG",
+                "snippet": "<img src=\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIB…\" style=\"float: left; margin: 15px;\" alt=\"Обслуживание кассы , гарантийный ремонт кассы\" width=\"200\" class=\"\" data-src=\"/images/KKM/Atol/91f.webp\">",
+                "selector": "div#sua6a526c15b71d7 > div#supnl6a526c15b7204 > div.su-panel-content > img",
+                "type": "node"
+              },
+              "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            },
+            {
+              "node": {
+                "selector": "div#sua6a526c15b7226 > div#supnl6a526c15b724b > div.su-panel-content > img",
+                "type": "node",
+                "path": "1,HTML,1,BODY,0,DIV,1,DIV,1,MAIN,0,DIV,0,DIV,0,DIV,6,DIV,0,DIV,0,DIV,0,IMG",
+                "snippet": "<img src=\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIB…\" style=\"float: left; margin: 15px;\" alt=\"ФР Гарантийный ремонт и обслуживание\" width=\"200\" class=\"\" data-src=\"https://цто-ккм.рф/images/KKM/FR/Atol_11F.webp\">",
+                "lhId": "1-7-IMG",
+                "nodeLabel": "ФР Гарантийный ремонт и обслуживание",
+                "boundingRect": {
+                  "bottom": 3363,
+                  "width": 200,
+                  "right": 236,
+                  "top": 3163,
+                  "left": 36,
+                  "height": 200
+                }
+              },
+              "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            }
+          ],
+          "headings": [
+            {
+              "key": "node",
+              "valueType": "node"
+            },
+            {
+              "key": "url",
+              "valueType": "url",
+              "label": "URL"
+            }
+          ],
+          "type": "table"
+        }
+      },
+      "cache-insight": {
+        "id": "cache-insight",
+        "title": "Use efficient cache lifetimes",
+        "description": "A long cache lifetime can speed up repeat visits to your page. [Learn more about caching](https://developer.chrome.com/docs/performance/insights/cache).",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 144 KiB",
+        "metricSavings": {
+          "LCP": 150,
+          "FCP": 200
+        },
+        "details": {
+          "items": [
+            {
+              "wastedBytes": 77486,
+              "cacheLifetimeMs": 0,
+              "url": "https://xn----ttbaigx1a.xn--p1ai/plugins/system/bdthemes_shortcodes/fonts/fontawesome-webfont.woff2?v=4.7.0",
+              "totalBytes": 77486
+            },
+            {
+              "cacheLifetimeMs": 142478000,
+              "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/e915b2.js",
+              "wastedBytes": 35074.04886342593,
+              "totalBytes": 104669
+            },
+            {
+              "totalBytes": 50685,
+              "cacheLifetimeMs": 142477000,
+              "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/7e4186.css",
+              "wastedBytes": 16984.344045138892
+            },
+            {
+              "cacheLifetimeMs": 1209600000,
+              "url": "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202607070101/show_ads_impl_fy2021.js",
+              "wastedBytes": 16694.756145251387,
+              "totalBytes": 170277
+            },
+            {
+              "totalBytes": 2936,
+              "cacheLifetimeMs": 142478000,
+              "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/b30c8d.js",
+              "wastedBytes": 983.8386481481482
+            },
+            {
+              "totalBytes": 419,
+              "cacheLifetimeMs": 0,
+              "url": "https://xn----ttbaigx1a.xn--p1ai/images/glass.webp",
+              "wastedBytes": 419
+            }
+          ],
+          "headings": [
+            {
+              "label": "Request",
+              "key": "url",
+              "valueType": "url"
+            },
+            {
+              "displayUnit": "duration",
+              "valueType": "ms",
+              "key": "cacheLifetimeMs",
+              "label": "Cache TTL"
+            },
+            {
+              "displayUnit": "kb",
+              "granularity": 1,
+              "label": "Transfer Size",
+              "valueType": "bytes",
+              "key": "totalBytes"
+            }
+          ],
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "skipSumming": [
+            "cacheLifetimeMs"
+          ],
+          "debugData": {
+            "wastedBytes": 147641.98770196436,
+            "type": "debugdata"
+          },
+          "type": "table"
+        }
+      },
+      "total-blocking-time": {
+        "id": "total-blocking-time",
+        "title": "Total Blocking Time",
+        "description": "Sum of all time periods between FCP and Time to Interactive, when task length exceeded 50ms, expressed in milliseconds. [Learn more about the Total Blocking Time metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/).",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "40 ms",
+        "numericValue": 42.5,
+        "numericUnit": "millisecond"
+      },
+      "lcp-discovery-insight": {
+        "id": "lcp-discovery-insight",
+        "title": "LCP request discovery",
+        "description": "[Optimize LCP](https://developer.chrome.com/docs/performance/insights/lcp-discovery) by making the LCP image discoverable from the HTML immediately, and avoiding lazy-loading",
+        "score": null,
+        "scoreDisplayMode": "notApplicable"
+      },
+      "unused-javascript": {
+        "id": "unused-javascript",
+        "title": "Reduce unused JavaScript",
+        "description": "Reduce unused JavaScript and defer loading scripts until they are required to decrease bytes consumed by network activity. [Learn how to reduce unused JavaScript](https://developer.chrome.com/docs/lighthouse/performance/unused-javascript/).",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 203 KiB",
+        "metricSavings": {
+          "LCP": 300,
+          "FCP": 250
+        },
+        "details": {
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "debugData": {
+            "metricSavings": {
+              "FCP": 230,
+              "LCP": 310
+            },
+            "type": "debugdata"
+          },
+          "items": [
+            {
+              "wastedBytes": 124112,
+              "url": "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202607070101/show_ads_impl_fy2021.js",
+              "totalBytes": 169522,
+              "wastedPercent": 73.21285148297454
+            },
+            {
+              "wastedBytes": 58227,
+              "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/e915b2.js",
+              "totalBytes": 104222,
+              "wastedPercent": 55.86832609345193
+            },
+            {
+              "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+              "wastedBytes": 25281,
+              "totalBytes": 55684,
+              "wastedPercent": 45.40006940485338
+            }
+          ],
+          "headings": [
+            {
+              "valueType": "url",
+              "key": "url",
+              "subItemsHeading": {
+                "key": "source",
+                "valueType": "code"
+              },
+              "label": "URL"
+            },
+            {
+              "subItemsHeading": {
+                "key": "sourceBytes"
+              },
+              "key": "totalBytes",
+              "valueType": "bytes",
+              "label": "Transfer Size"
+            },
+            {
+              "key": "wastedBytes",
+              "subItemsHeading": {
+                "key": "sourceWastedBytes"
+              },
+              "valueType": "bytes",
+              "label": "Est Savings"
+            }
+          ],
+          "type": "opportunity",
+          "overallSavingsBytes": 207620,
+          "overallSavingsMs": 310
+        },
+        "numericValue": 310,
+        "numericUnit": "millisecond"
+      },
+      "network-dependency-tree-insight": {
+        "id": "network-dependency-tree-insight",
+        "title": "Network dependency tree",
+        "description": "[Avoid chaining critical requests](https://developer.chrome.com/docs/performance/insights/network-dependency-tree) by reducing the length of chains, reducing the download size of resources, or deferring the download of unnecessary resources to improve page load.",
+        "score": 0,
+        "scoreDisplayMode": "numeric",
+        "metricSavings": {
+          "LCP": 0
+        },
+        "details": {
+          "type": "list",
+          "items": [
+            {
+              "value": {
+                "longestChain": {
+                  "duration": 1683
+                },
+                "type": "network-tree",
+                "chains": {
+                  "0A5838CAA3AEC47327DE76265422525C": {
+                    "isLongest": true,
+                    "url": "https://xn----ttbaigx1a.xn--p1ai/",
+                    "children": {
+                      "54.5": {
+                        "transferSize": 2133,
+                        "url": "https://ads.mobilejoomla.com/ad.js?domain=xn----ttbaigx1a.xn--p1ai",
+                        "navStartToEndTime": 1112,
+                        "children": {}
+                      },
+                      "54.4": {
+                        "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/b30c8d.js",
+                        "transferSize": 2936,
+                        "children": {},
+                        "navStartToEndTime": 1206
+                      },
+                      "54.2": {
+                        "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/7e4186.css",
+                        "isLongest": true,
+                        "navStartToEndTime": 1300,
+                        "children": {
+                          "54.8": {
+                            "isLongest": true,
+                            "url": "https://xn----ttbaigx1a.xn--p1ai/plugins/system/bdthemes_shortcodes/fonts/fontawesome-webfont.woff2?v=4.7.0",
+                            "children": {},
+                            "navStartToEndTime": 1683,
+                            "transferSize": 77486
+                          }
+                        },
+                        "transferSize": 50685
+                      },
+                      "54.3": {
+                        "transferSize": 104669,
+                        "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/e915b2.js",
+                        "children": {
+                          "54.13": {
+                            "transferSize": 1386,
+                            "url": "https://xn----ttbaigx1a.xn--p1ai/media/widgetkit/widgets/spotlight/js/spotlight.js?wkv=1.4.9",
+                            "children": {},
+                            "navStartToEndTime": 1633
+                          },
+                          "54.11": {
+                            "children": {},
+                            "navStartToEndTime": 1632,
+                            "url": "https://xn----ttbaigx1a.xn--p1ai/media/widgetkit/widgets/lightbox/js/lightbox.js?wkv=1.4.9",
+                            "transferSize": 7153
+                          },
+                          "54.12": {
+                            "transferSize": 23839,
+                            "url": "https://xn----ttbaigx1a.xn--p1ai/media/widgetkit/widgets/mediaplayer/mediaelement/mediaelement-and-player.js?wkv=1.4.9",
+                            "children": {},
+                            "navStartToEndTime": 1641
+                          }
+                        },
+                        "navStartToEndTime": 1284
+                      }
+                    },
+                    "navStartToEndTime": 1057,
+                    "transferSize": 12503
+                  }
+                }
+              },
+              "type": "list-section"
+            },
+            {
+              "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request for that origin is made. The following are the origins that the page preconnected to.",
+              "title": "Preconnected origins",
+              "type": "list-section",
+              "value": {
+                "type": "text",
+                "value": "no origins were preconnected"
+              }
+            },
+            {
+              "title": "Preconnect candidates",
+              "type": "list-section",
+              "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4.",
+              "value": {
+                "value": "No additional origins are good candidates for preconnecting",
+                "type": "text"
+              }
+            }
+          ]
+        }
+      },
+      "cumulative-layout-shift": {
+        "id": "cumulative-layout-shift",
+        "title": "Cumulative Layout Shift",
+        "description": "Cumulative Layout Shift measures the movement of visible elements within the viewport. [Learn more about the Cumulative Layout Shift metric](https://web.dev/articles/cls).",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "0",
+        "details": {
+          "items": [
+            {
+              "newEngineResultDiffered": false,
+              "newEngineResult": {
+                "cumulativeLayoutShift": 0,
+                "cumulativeLayoutShiftMainFrame": 0
+              },
+              "cumulativeLayoutShiftMainFrame": 0
+            }
+          ],
+          "type": "debugdata"
+        },
+        "numericValue": 0,
+        "numericUnit": "unitless"
+      },
+      "network-rtt": {
+        "id": "network-rtt",
+        "title": "Network Round Trip Times",
+        "description": "Network round trip times (RTT) have a large impact on performance. If the RTT to an origin is high, it's an indication that servers closer to the user could improve performance. [Learn more about the Round Trip Time](https://hpbn.co/primer-on-latency-and-bandwidth/).",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "displayValue": "10 ms",
+        "details": {
+          "sortedBy": [
+            "rtt"
+          ],
+          "type": "table",
+          "items": [
+            {
+              "origin": "https://xn----ttbaigx1a.xn--p1ai",
+              "rtt": 7.416119999999995
+            },
+            {
+              "rtt": 2.50956,
+              "origin": "https://ads.mobilejoomla.com"
+            },
+            {
+              "origin": "https://googleads.g.doubleclick.net",
+              "rtt": 0.8999999999999999
+            },
+            {
+              "rtt": 0.8999999999999999,
+              "origin": "https://ep1.adtrafficquality.google"
+            },
+            {
+              "origin": "https://ep2.adtrafficquality.google",
+              "rtt": 0.8999999999999999
+            },
+            {
+              "origin": "https://www.google.com",
+              "rtt": 0.8999999999999999
+            },
+            {
+              "origin": "https://pagead2.googlesyndication.com",
+              "rtt": 0.0009091450707978816
+            }
+          ],
+          "headings": [
+            {
+              "key": "origin",
+              "valueType": "text",
+              "label": "URL"
+            },
+            {
+              "granularity": 1,
+              "label": "Time Spent",
+              "valueType": "ms",
+              "key": "rtt"
+            }
+          ]
+        },
+        "numericValue": 7.416119999999995,
+        "numericUnit": "millisecond"
+      },
+      "render-blocking-insight": {
+        "id": "render-blocking-insight",
+        "title": "Render-blocking requests",
+        "description": "Requests are blocking the page's initial render, which may delay LCP. [Deferring or inlining](https://developer.chrome.com/docs/performance/insights/render-blocking) can move these network requests out of the critical path.",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 1,570 ms",
+        "metricSavings": {
+          "LCP": 1550,
+          "FCP": 1550
+        },
+        "details": {
+          "headings": [
+            {
+              "key": "url",
+              "valueType": "url",
+              "label": "URL"
+            },
+            {
+              "valueType": "bytes",
+              "key": "totalBytes",
+              "label": "Transfer Size"
+            },
+            {
+              "valueType": "timespanMs",
+              "key": "wastedMs",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "totalBytes": 50685,
+              "wastedMs": 1126,
+              "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/7e4186.css"
+            },
+            {
+              "totalBytes": 104669,
+              "wastedMs": 1501,
+              "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/e915b2.js"
+            },
+            {
+              "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/b30c8d.js",
+              "totalBytes": 2936,
+              "wastedMs": 564
+            },
+            {
+              "wastedMs": 793,
+              "totalBytes": 2133,
+              "url": "https://ads.mobilejoomla.com/ad.js?domain=xn----ttbaigx1a.xn--p1ai"
+            }
+          ],
+          "type": "table"
+        }
+      },
+      "legacy-javascript-insight": {
+        "id": "legacy-javascript-insight",
+        "title": "Legacy JavaScript",
+        "description": "Polyfills and transforms enable older browsers to use new JavaScript features. However, many aren't necessary for modern browsers. Consider modifying your JavaScript build process to not transpile [Baseline](https://web.dev/articles/baseline-and-polyfills) features, unless you know you must support older browsers. [Learn why most sites can deploy ES6+ code without transpiling](https://developer.chrome.com/docs/performance/insights/legacy-javascript)",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "items": [],
+          "headings": [
+            {
+              "subItemsHeading": {
+                "key": "location",
+                "valueType": "source-location"
+              },
+              "key": "url",
+              "valueType": "url",
+              "label": "URL"
+            },
+            {
+              "subItemsHeading": {
+                "key": "signal"
+              },
+              "key": null,
+              "valueType": "code"
+            },
+            {
+              "valueType": "bytes",
+              "key": "wastedBytes",
+              "label": "Wasted bytes"
+            }
+          ],
+          "debugData": {
+            "wastedBytes": 0,
+            "type": "debugdata"
+          },
+          "type": "table"
+        }
+      },
+      "image-delivery-insight": {
+        "id": "image-delivery-insight",
+        "title": "Improve image delivery",
+        "description": "Reducing the download time of images can improve the perceived load time of the page and LCP. [Learn more about optimizing image size](https://developer.chrome.com/docs/performance/insights/image-delivery)",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "items": [],
+          "headings": [
+            {
+              "valueType": "node",
+              "key": "node"
+            },
+            {
+              "subItemsHeading": {
+                "key": "reason",
+                "valueType": "text"
+              },
+              "key": "url",
+              "valueType": "url",
+              "label": "URL"
+            },
+            {
+              "valueType": "bytes",
+              "key": "totalBytes",
+              "label": "Resource Size"
+            },
+            {
+              "valueType": "bytes",
+              "subItemsHeading": {
+                "valueType": "bytes",
+                "key": "wastedBytes"
+              },
+              "key": "wastedBytes",
+              "label": "Est Savings"
+            }
+          ],
+          "debugData": {
+            "wastedBytes": 0,
+            "type": "debugdata"
+          },
+          "type": "table"
+        }
+      },
+      "max-potential-fid": {
+        "id": "max-potential-fid",
+        "title": "Max Potential First Input Delay",
+        "description": "The maximum potential First Input Delay that your users could experience is the duration of the longest task. [Learn more about the Maximum Potential First Input Delay metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-max-potential-fid/).",
+        "score": 0.99,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "70 ms",
+        "numericValue": 71,
+        "numericUnit": "millisecond"
+      },
+      "unminified-javascript": {
+        "id": "unminified-javascript",
+        "title": "Minify JavaScript",
+        "description": "Minifying JavaScript files can reduce payload sizes and script parse time. [Learn how to minify JavaScript](https://developer.chrome.com/docs/lighthouse/performance/unminified-javascript/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "items": [],
+          "headings": [],
+          "debugData": {
+            "type": "debugdata",
+            "metricSavings": {
+              "FCP": 0,
+              "LCP": 0
+            }
+          },
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "overallSavingsBytes": 0,
+          "overallSavingsMs": 0,
+          "type": "opportunity"
+        },
+        "warnings": [],
+        "numericValue": 0,
+        "numericUnit": "millisecond"
+      },
+      "total-byte-weight": {
+        "id": "total-byte-weight",
+        "title": "Avoids enormous network payloads",
+        "description": "Large network payloads cost users real money and are highly correlated with long load times. [Learn how to reduce payload sizes](https://developer.chrome.com/docs/lighthouse/performance/total-byte-weight/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Total size was 563 KiB",
+        "details": {
+          "sortedBy": [
+            "totalBytes"
+          ],
+          "type": "table",
+          "items": [
+            {
+              "url": "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202607070101/show_ads_impl_fy2021.js",
+              "totalBytes": 170277
+            },
+            {
+              "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/e915b2.js",
+              "totalBytes": 104669
+            },
+            {
+              "totalBytes": 77486,
+              "url": "https://xn----ttbaigx1a.xn--p1ai/plugins/system/bdthemes_shortcodes/fonts/fontawesome-webfont.woff2?v=4.7.0"
+            },
+            {
+              "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+              "totalBytes": 56550
+            },
+            {
+              "totalBytes": 50685,
+              "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/7e4186.css"
+            },
+            {
+              "url": "https://xn----ttbaigx1a.xn--p1ai/media/widgetkit/widgets/mediaplayer/mediaelement/mediaelement-and-player.js?wkv=1.4.9",
+              "totalBytes": 23839
+            },
+            {
+              "totalBytes": 23052,
+              "url": "https://pagead2.googlesyndication.com/bg/wlKzlVUu3UcsPDhynnMJE0ofob0Apdbg_MKf5In0fM0.js"
+            },
+            {
+              "totalBytes": 14139,
+              "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20260709&st=env&sjk=1956063213297785"
+            },
+            {
+              "url": "https://xn----ttbaigx1a.xn--p1ai/",
+              "totalBytes": 12503
+            },
+            {
+              "totalBytes": 8290,
+              "url": "https://ep2.adtrafficquality.google/sodar/sodar2.js"
+            }
+          ],
+          "headings": [
+            {
+              "valueType": "url",
+              "key": "url",
+              "label": "URL"
+            },
+            {
+              "key": "totalBytes",
+              "valueType": "bytes",
+              "label": "Transfer Size"
+            }
+          ]
+        },
+        "numericValue": 576706,
+        "numericUnit": "byte"
+      },
+      "diagnostics": {
+        "id": "diagnostics",
+        "title": "Diagnostics",
+        "description": "Collection of useful page vitals.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "type": "debugdata",
+          "items": [
+            {
+              "numScripts": 7,
+              "totalByteWeight": 576706,
+              "numTasksOver500ms": 0,
+              "maxRtt": 7.416119999999995,
+              "rtt": 0.0009091450707978816,
+              "numStylesheets": 1,
+              "totalTaskTime": 581.9599999999999,
+              "numFonts": 1,
+              "numTasksOver25ms": 5,
+              "numTasks": 743,
+              "numTasksOver100ms": 1,
+              "numRequests": 29,
+              "mainDocumentTransferSize": 12503,
+              "numTasksOver10ms": 14,
+              "numTasksOver50ms": 3,
+              "throughput": 63125191199.65488,
+              "maxServerLatency": 2
+            }
+          ]
+        }
+      },
+      "unminified-css": {
+        "id": "unminified-css",
+        "title": "Minify CSS",
+        "description": "Minifying CSS files can reduce network payload sizes. [Learn how to minify CSS](https://developer.chrome.com/docs/lighthouse/performance/unminified-css/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "items": [],
+          "headings": [],
+          "debugData": {
+            "type": "debugdata",
+            "metricSavings": {
+              "FCP": 0,
+              "LCP": 0
+            }
+          },
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "overallSavingsBytes": 0,
+          "overallSavingsMs": 0,
+          "type": "opportunity"
+        },
+        "numericValue": 0,
+        "numericUnit": "millisecond"
+      },
+      "largest-contentful-paint": {
+        "id": "largest-contentful-paint",
+        "title": "Largest Contentful Paint",
+        "description": "Largest Contentful Paint marks the time at which the largest text or image is painted. [Learn more about the Largest Contentful Paint metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/)",
+        "score": 0.71,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "3.3 s",
+        "numericValue": 3263.9825302591507,
+        "numericUnit": "millisecond"
+      },
+      "cls-culprits-insight": {
+        "id": "cls-culprits-insight",
+        "title": "Layout shift culprits",
+        "description": "Layout shifts occur when elements move absent any user interaction. [Investigate the causes of layout shifts](https://developer.chrome.com/docs/performance/insights/cls-culprit), such as elements being added, removed, or their fonts changing as the page loads.",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "metricSavings": {
+          "CLS": 0
+        },
+        "details": {
+          "items": [],
+          "type": "list"
+        }
+      },
+      "long-tasks": {
+        "id": "long-tasks",
+        "title": "Avoid long main-thread tasks",
+        "description": "Lists the longest tasks on the main thread, useful for identifying worst contributors to input delay. [Learn how to avoid long main-thread tasks](https://web.dev/articles/optimize-long-tasks)",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "displayValue": "3 long tasks found",
+        "metricSavings": {
+          "TBT": 50
+        },
+        "details": {
+          "type": "table",
+          "items": [
+            {
+              "startTime": 2574.8129519690087,
+              "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/e915b2.js",
+              "duration": 71
+            },
+            {
+              "duration": 70,
+              "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/e915b2.js",
+              "startTime": 2504.8129519690087
+            },
+            {
+              "startTime": 4928.812951969009,
+              "url": "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202607070101/show_ads_impl_fy2021.js",
+              "duration": 53
+            }
+          ],
+          "headings": [
+            {
+              "key": "url",
+              "valueType": "url",
+              "label": "URL"
+            },
+            {
+              "valueType": "ms",
+              "key": "startTime",
+              "granularity": 1,
+              "label": "Start Time"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration",
+              "granularity": 1
+            }
+          ],
+          "skipSumming": [
+            "startTime"
+          ],
+          "sortedBy": [
+            "duration"
+          ],
+          "debugData": {
+            "urls": [
+              "https://xn----ttbaigx1a.xn--p1ai/media/mj/e915b2.js",
+              "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202607070101/show_ads_impl_fy2021.js"
+            ],
+            "tasks": [
+              {
+                "duration": 71,
+                "styleLayout": 0,
+                "scriptEvaluation": 0,
+                "other": 71,
+                "urlIndex": 0,
+                "parseHTML": 0,
+                "startTime": 2574.8
+              },
+              {
+                "startTime": 2504.8,
+                "duration": 70,
+                "urlIndex": 0,
+                "scriptEvaluation": 0,
+                "other": 70
+              },
+              {
+                "startTime": 4928.8,
+                "urlIndex": 1,
+                "scriptEvaluation": 0,
+                "other": 53,
+                "duration": 53
+              }
+            ],
+            "type": "debugdata"
+          }
+        }
+      },
+      "network-requests": {
+        "id": "network-requests",
+        "title": "Network Requests",
+        "description": "Lists the network requests that were made during page load.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "type": "table",
+          "debugData": {
+            "initiators": [
+              {
+                "lineNumber": 0,
+                "columnNumber": 826,
+                "url": "https://xn----ttbaigx1a.xn--p1ai/",
+                "type": "parser"
+              },
+              {
+                "columnNumber": 43,
+                "url": "https://xn----ttbaigx1a.xn--p1ai/",
+                "type": "parser",
+                "lineNumber": 20
+              },
+              {
+                "columnNumber": 92,
+                "url": "https://xn----ttbaigx1a.xn--p1ai/",
+                "type": "parser",
+                "lineNumber": 28
+              },
+              {
+                "lineNumber": 28,
+                "columnNumber": 29420,
+                "url": "https://xn----ttbaigx1a.xn--p1ai/",
+                "type": "parser"
+              },
+              {
+                "lineNumber": 28,
+                "url": "https://xn----ttbaigx1a.xn--p1ai/",
+                "type": "parser",
+                "columnNumber": 29429
+              },
+              {
+                "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/7e4186.css",
+                "type": "parser"
+              },
+              {
+                "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/7e4186.css",
+                "type": "parser"
+              },
+              {
+                "lineNumber": 28,
+                "columnNumber": 32269,
+                "url": "https://xn----ttbaigx1a.xn--p1ai/",
+                "type": "parser"
+              },
+              {
+                "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/7e4186.css",
+                "type": "parser"
+              },
+              {
+                "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/7e4186.css",
+                "type": "parser"
+              },
+              {
+                "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/7e4186.css",
+                "type": "parser"
+              }
+            ],
+            "networkStartTimeTs": 169358624293,
+            "type": "debugdata"
+          },
+          "items": [
+            {
+              "url": "https://xn----ttbaigx1a.xn--p1ai/",
+              "mimeType": "text/html",
+              "protocol": "h2",
+              "resourceType": "Document",
+              "transferSize": 12503,
+              "resourceSize": 49501,
+              "statusCode": 200
+            },
+            {
+              "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/7e4186.css",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 50685,
+              "resourceSize": 399588,
+              "statusCode": 200
+            },
+            {
+              "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/e915b2.js",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 104669,
+              "resourceSize": 348077,
+              "statusCode": 200
+            },
+            {
+              "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/b30c8d.js",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 2936,
+              "resourceSize": 5411,
+              "statusCode": 200
+            },
+            {
+              "url": "https://ads.mobilejoomla.com/ad.js?domain=xn----ttbaigx1a.xn--p1ai",
+              "mimeType": "text/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 2133,
+              "resourceSize": 1908,
+              "statusCode": 200
+            },
+            {
+              "url": "https://xn----ttbaigx1a.xn--p1ai/media/widgetkit/widgets/lightbox/js/lightbox.js?wkv=1.4.9",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "XHR",
+              "transferSize": 7153,
+              "resourceSize": 24644,
+              "statusCode": 200
+            },
+            {
+              "url": "https://xn----ttbaigx1a.xn--p1ai/media/widgetkit/widgets/mediaplayer/mediaelement/mediaelement-and-player.js?wkv=1.4.9",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "XHR",
+              "transferSize": 23839,
+              "resourceSize": 97465,
+              "statusCode": 200
+            },
+            {
+              "url": "https://xn----ttbaigx1a.xn--p1ai/media/widgetkit/widgets/spotlight/js/spotlight.js?wkv=1.4.9",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "XHR",
+              "transferSize": 1386,
+              "resourceSize": 2984,
+              "statusCode": 200
+            },
+            {
+              "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+              "mimeType": "image/gif",
+              "protocol": "data",
+              "resourceType": "Image",
+              "transferSize": 0,
+              "resourceSize": 42,
+              "statusCode": 200
+            },
+            {
+              "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+              "mimeType": "text/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 56550,
+              "resourceSize": 161372,
+              "statusCode": 200
+            },
+            {
+              "url": "https://xn----ttbaigx1a.xn--p1ai/templates/mobile_basic/vendor/jqm/images/ajax-loader.gif.pagespeed.ce.j9fnGbBs0_.gif",
+              "mimeType": "image/gif",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 6692,
+              "resourceSize": 6242,
+              "statusCode": 200
+            },
+            {
+              "url": "data:image/svg+xml;charset=US-ASCII,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22iso-8859-1%22%3…",
+              "mimeType": "image/svg+xml",
+              "protocol": "data",
+              "resourceType": "Image",
+              "transferSize": 0,
+              "resourceSize": 671,
+              "statusCode": 200
+            },
+            {
+              "url": "https://xn----ttbaigx1a.xn--p1ai/images/glass.webp",
+              "mimeType": "image/webp",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 419,
+              "resourceSize": 126,
+              "statusCode": 200
+            },
+            {
+              "url": "data:image/svg+xml;charset=US-ASCII,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22iso-8859-1%22%3…",
+              "mimeType": "image/svg+xml",
+              "protocol": "data",
+              "resourceType": "Image",
+              "transferSize": 0,
+              "resourceSize": 572,
+              "statusCode": 200
+            },
+            {
+              "url": "data:image/svg+xml;charset=US-ASCII,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22iso-8859-1%22%3…",
+              "mimeType": "image/svg+xml",
+              "protocol": "data",
+              "resourceType": "Image",
+              "transferSize": 0,
+              "resourceSize": 491,
+              "statusCode": 200
+            },
+            {
+              "url": "https://xn----ttbaigx1a.xn--p1ai/plugins/system/bdthemes_shortcodes/fonts/fontawesome-webfont.woff2?v=4.7.0",
+              "mimeType": "font/woff2",
+              "protocol": "h2",
+              "resourceType": "Font",
+              "transferSize": 77486,
+              "resourceSize": 77160,
+              "statusCode": 200
+            },
+            {
+              "url": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==",
+              "mimeType": "image/gif",
+              "protocol": "data",
+              "resourceType": "Image",
+              "transferSize": 0,
+              "resourceSize": 34,
+              "statusCode": 200
+            },
+            {
+              "url": "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202607070101/show_ads_impl_fy2021.js",
+              "mimeType": "text/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 170277,
+              "resourceSize": 519193,
+              "statusCode": 200
+            },
+            {
+              "url": "https://googleads.g.doubleclick.net/pagead/html/r20260709/r20190131/zrt_lookup_fy2021.html",
+              "mimeType": "text/html",
+              "protocol": "h2",
+              "resourceType": "Document",
+              "transferSize": 4488,
+              "resourceSize": 8479,
+              "statusCode": 200
+            },
+            {
+              "url": "https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-0176158965993255&output=html&h=50&slotname=3317081646&adk=735302749&adf=75220550&pi=t.ma~as.3317081646&abgtt=1&w=412&lmt=1783786518&format=412x50&url=https%3A%2F%2Fxn----ttbaigx1a.xn--p1ai%2F&alternate_ad_url=https%3A%2F%2Fads.mobilejoomla.com%2Fhideme.html&fwrattr=true&asro=0&aimartd=4&aieuf=1&aicrs=1&uach=WyJBbmRyb2lkIiwiMTEuMCIsIiIsIm1vdG8gZyBwb3dlciAoMjAyMikiLCIxNDkuMC4wLjAiLG51bGwsMSxudWxsLCI2NCIsW1siSGVhZGxlc3NDaHJvbWUiLCIxNDkuMC43ODI3LjE1NSJdLFsiQ2hyb21pdW0iLCIxNDkuMC43ODI3LjE1NSJdLFsiTm90KUE7QnJhbmQiLCIyNC4wLjAuMCJdXSwwXQ..&dt=1783786518309&bpp=4&bdt=470&idt=73&shv=r20260709&mjsv=m202607070101&ptt=9&saldr=aa&abxe=1&cookie_enabled=1&eoidce=1&correlator=4636436222140&frm=20&pv=2&u_tz=-420&u_his=2&u_h=823&u_w=412&u_ah=823&u_aw=412&u_cd=24&u_sd=1.75&dmc=32&adx=0&ady=0&biw=412&bih=823&scr_x=0&scr_y=0&eid=95340253%2C95340255&oid=2&pvsid=1956063213297785&tmod=1426543335&uas=0&nvt=1&fc=896&brdim=0%2C0%2C0%2C0%2C412%2C0%2C412%2C823%2C412%2C823&vis=1&rsz=%7C%7CaeoE%7C&abl=CA&pfx=0&fu=0&bc=31&bz=1&pgls=CAA.&ifi=1&uci=a!1&fsb=1&dtd=95",
+              "mimeType": "text/html",
+              "protocol": "h2",
+              "resourceType": "Document",
+              "transferSize": 687,
+              "resourceSize": 603,
+              "statusCode": 403
+            },
+            {
+              "url": "https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-0176158965993255&output=html&adk=1812271804&adf=3025194257&abgtt=1&lmt=1783786518&plat=3%3A65536%2C4%3A65536%2C16%3A8388608%2C17%3A32%2C24%3A32%2C25%3A32%2C32%3A32%2C41%3A32%2C42%3A32%2C43%3A32%2C44%3A32&format=0x0&url=https%3A%2F%2Fxn----ttbaigx1a.xn--p1ai%2F&pra=7&asro=0&aimartd=4&aieuf=1&aicrs=1&uach=WyJBbmRyb2lkIiwiMTEuMCIsIiIsIm1vdG8gZyBwb3dlciAoMjAyMikiLCIxNDkuMC4wLjAiLG51bGwsMSxudWxsLCI2NCIsW1siSGVhZGxlc3NDaHJvbWUiLCIxNDkuMC43ODI3LjE1NSJdLFsiQ2hyb21pdW0iLCIxNDkuMC43ODI3LjE1NSJdLFsiTm90KUE7QnJhbmQiLCIyNC4wLjAuMCJdXSwwXQ..&dt=1783786518316&bpp=1&bdt=477&idt=121&shv=r20260709&mjsv=m202607070101&ptt=9&saldr=aa&abxe=1&cookie_enabled=1&eoidce=1&prev_fmts=412x50&nras=1&correlator=4636436222140&frm=20&pv=1&u_tz=-420&u_his=2&u_h=823&u_w=412&u_ah=823&u_aw=412&u_cd=24&u_sd=1.75&dmc=32&adx=-12245933&ady=-12245933&biw=412&bih=823&scr_x=0&scr_y=0&eid=95340253%2C95340255&oid=2&pvsid=1956063213297785&tmod=1426543335&uas=0&nvt=1&fsapi=1&fc=896&brdim=0%2C0%2C0%2C0%2C412%2C0%2C412%2C823%2C412%2C823&vis=1&rsz=%7C%7Cs%7C&abl=NS&fu=32768&bc=31&bz=1&pgls=CAA.&bisch=1&blev=1&ifi=3&uci=a!3&fsb=1&dtd=129",
+              "mimeType": "text/html",
+              "protocol": "h2",
+              "resourceType": "Document",
+              "transferSize": 672,
+              "resourceSize": 0,
+              "statusCode": 200
+            },
+            {
+              "url": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20260709&st=env&sjk=1956063213297785",
+              "mimeType": "application/json",
+              "protocol": "h2",
+              "resourceType": "XHR",
+              "transferSize": 14139,
+              "resourceSize": 18034,
+              "statusCode": 200
+            },
+            {
+              "url": "https://ep2.adtrafficquality.google/sodar/sodar2.js",
+              "mimeType": "text/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 8290,
+              "resourceSize": 21546,
+              "statusCode": 200
+            },
+            {
+              "url": "https://ep2.adtrafficquality.google/sodar/sodar2/255/runner.html",
+              "mimeType": "text/html",
+              "protocol": "h2",
+              "resourceType": "Document",
+              "transferSize": 6145,
+              "resourceSize": 14627,
+              "statusCode": 200
+            },
+            {
+              "url": "https://www.google.com/recaptcha/api2/aframe",
+              "mimeType": "text/html",
+              "protocol": "h2",
+              "resourceType": "Document",
+              "transferSize": 1589,
+              "resourceSize": 829,
+              "statusCode": 200
+            },
+            {
+              "url": "https://pagead2.googlesyndication.com/pagead/sodar?id=sodar2&v=255&li=gda_r20260709&jk=1956063213297785&rc=",
+              "mimeType": "image/",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 382,
+              "resourceSize": 0,
+              "statusCode": 204
+            },
+            {
+              "url": "https://pagead2.googlesyndication.com/bg/wlKzlVUu3UcsPDhynnMJE0ofob0Apdbg_MKf5In0fM0.js",
+              "mimeType": "text/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 23052,
+              "resourceSize": 58588,
+              "statusCode": 200
+            },
+            {
+              "url": "https://ep2.adtrafficquality.google/generate_204?56LOUw",
+              "mimeType": "text/plain",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 152,
+              "resourceSize": 0,
+              "statusCode": 204
+            },
+            {
+              "url": "https://ep1.adtrafficquality.google/pagead/sodar?id=sodar2&v=255&t=2&li=gda_r20260709&jk=1956063213297785&bg=!aWqlagjNAAZqC91nSgs7AEcBe5WfOPftNWgBYkSlo3PJRt5LKESM6Woh8MV0nDeSMbeZWKv6lX8bKEyUFLwqm8abLGK_EeUOKs1EIjGTSXBRqlhUnHHO6QIAAACIUgAAAARoAQd-ADas9aMsVGohju7Nbc4uPY0ReurHPUmwiYcuQijTF3xZjcx1OtXtWypPCMqnoq-dy0-rDNFJUniZAp-QAcbN5DgamQq5z7jH0VE3Wor_deqcCTGGAqhHx8hv2guJmzcJqQxxyS14Vkxkaq59Er5FjGj4afdwLcO7dcOWv66R0QiT7puaLQ2w-q7cEHmgPa0E-V7BfLVdq3kcYD8sU8QmujYbJdhuoFF4hmsoQrRgpfbbbquQp1WDxjTcag2t6BIikIPn60M5XOnxqScTNVC8fUvb6f-CTQqgb1p4N6Z4NKqFeiN7Y-7Y_UPFmL_zyw0Co9E95dbCirA3z-1ZuOMpnTF4XuuOpmGRwTUAuY63l9grs6_VpV4AFyz0w-P5RMz-ek4nbWAjajl4SUaeB_9KPbFZpqJAThtqOH-enIHZWXx1rf_tVtj7rQGMpBbmEts6wasjf-wDY8HDEEzwVNwClMNj6Lh5Ri5ag64CGL7fIMeXg31z3orrvOfHh0x3DvtG643ZscRdZ66Xh42tuigC7E74txX2Omz-h30CQDHGiu8pda8yvXrcbCyjVmMyVJ21RnJhjeg3DUvNZfo0Z_YhFbpagz-J-yYdTawva2GS6nMeUuqJHfNYpVvAd-YAKQ867lLiHtHn5K4UyKybt-DLy-7btAeg8mEeWZgygRVgOzP6q-AJH9N-H4ll23TSdCBY3_20_16sOXu8jHtebyDtf2z2l6jSIIflNpnMsGIkk3dsnmk778lJr4Ao6Ai4f6t7t9gxN-RCsuCz7y4uGhNsOEQckL4n5h9UVWzXavwgo6d9eGhYVzcapBrMRPZhQooQCU27O-S6EX-sbrPcgn666iwpGBR1ILNLbKtx0oSrpUV3Mk8TLlT350VfL2PcFV7eKAOzvysklHiEiVari_g464p7kMQPTlpN5zZbWgXsF4IO2YecEapBEZl6iz6LLno976mVHHuD6Ij2RA",
+              "mimeType": "image/",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 382,
+              "resourceSize": 0,
+              "statusCode": 204
+            }
+          ],
+          "headings": [
+            {
+              "key": "url",
+              "valueType": "url",
+              "label": "URL"
+            },
+            {
+              "label": "Protocol",
+              "key": "protocol",
+              "valueType": "text"
+            },
+            {
+              "valueType": "ms",
+              "key": "networkRequestTime",
+              "granularity": 1,
+              "label": "Network Request Time"
+            },
+            {
+              "granularity": 1,
+              "label": "Network End Time",
+              "valueType": "ms",
+              "key": "networkEndTime"
+            },
+            {
+              "key": "transferSize",
+              "valueType": "bytes",
+              "label": "Transfer Size",
+              "granularity": 1,
+              "displayUnit": "kb"
+            },
+            {
+              "granularity": 1,
+              "label": "Resource Size",
+              "valueType": "bytes",
+              "key": "resourceSize",
+              "displayUnit": "kb"
+            },
+            {
+              "label": "Status Code",
+              "valueType": "text",
+              "key": "statusCode"
+            },
+            {
+              "valueType": "text",
+              "key": "mimeType",
+              "label": "MIME Type"
+            },
+            {
+              "key": "resourceType",
+              "valueType": "text",
+              "label": "Resource Type"
+            }
+          ]
+        }
+      },
+      "interactive": {
+        "id": "interactive",
+        "title": "Time to Interactive",
+        "description": "Time to Interactive is the amount of time it takes for the page to become fully interactive. [Learn more about the Time to Interactive metric](https://developer.chrome.com/docs/lighthouse/performance/interactive/).",
+        "score": 0.81,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "4.6 s",
+        "numericValue": 4634.302417314855,
+        "numericUnit": "millisecond"
+      },
+      "inp-breakdown-insight": {
+        "id": "inp-breakdown-insight",
+        "title": "INP breakdown",
+        "description": "Start investigating [how to improve INP](https://developer.chrome.com/docs/performance/insights/inp-breakdown) by looking at the longest subpart.",
+        "score": null,
+        "scoreDisplayMode": "notApplicable"
+      },
+      "network-server-latency": {
+        "id": "network-server-latency",
+        "title": "Server Backend Latencies",
+        "description": "Server latencies can impact web performance. If the server latency of an origin is high, it's an indication the server is overloaded or has poor backend performance. [Learn more about server response time](https://hpbn.co/primer-on-web-performance/#analyzing-the-resource-waterfall).",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "displayValue": "0 ms",
+        "details": {
+          "items": [
+            {
+              "origin": "https://pagead2.googlesyndication.com",
+              "serverResponseTime": 2
+            },
+            {
+              "serverResponseTime": 1.5,
+              "origin": "https://ep1.adtrafficquality.google"
+            },
+            {
+              "serverResponseTime": 1,
+              "origin": "https://xn----ttbaigx1a.xn--p1ai"
+            },
+            {
+              "serverResponseTime": 1,
+              "origin": "https://ads.mobilejoomla.com"
+            },
+            {
+              "serverResponseTime": 1,
+              "origin": "https://googleads.g.doubleclick.net"
+            },
+            {
+              "origin": "https://www.google.com",
+              "serverResponseTime": 1
+            },
+            {
+              "origin": "https://ep2.adtrafficquality.google",
+              "serverResponseTime": 0
+            }
+          ],
+          "headings": [
+            {
+              "valueType": "text",
+              "key": "origin",
+              "label": "URL"
+            },
+            {
+              "granularity": 1,
+              "label": "Time Spent",
+              "valueType": "ms",
+              "key": "serverResponseTime"
+            }
+          ],
+          "sortedBy": [
+            "serverResponseTime"
+          ],
+          "type": "table"
+        },
+        "numericValue": 2,
+        "numericUnit": "millisecond"
+      },
+      "non-composited-animations": {
+        "id": "non-composited-animations",
+        "title": "Avoid non-composited animations",
+        "description": "Animations which are not composited can be janky and increase CLS. [Learn how to avoid non-composited animations](https://developer.chrome.com/docs/lighthouse/performance/non-composited-animations/)",
+        "score": null,
+        "scoreDisplayMode": "notApplicable",
+        "metricSavings": {
+          "CLS": 0
+        },
+        "details": {
+          "type": "table",
+          "items": [],
+          "headings": [
+            {
+              "label": "Element",
+              "subItemsHeading": {
+                "key": "failureReason",
+                "valueType": "text"
+              },
+              "key": "node",
+              "valueType": "node"
+            }
+          ]
+        }
+      },
+      "metrics": {
+        "id": "metrics",
+        "title": "Metrics",
+        "description": "Collects all available metrics.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "items": [
+            {
+              "observedTimeOrigin": 0,
+              "observedLargestContentfulPaintTs": 169360121656,
+              "observedCumulativeLayoutShiftMainFrame": 0,
+              "observedDomContentLoadedTs": 169360106469,
+              "observedTimeOriginTs": 169358624208,
+              "observedTraceEndTs": 169362650355,
+              "observedFirstPaint": 1497,
+              "observedNavigationStartTs": 169358624208,
+              "observedNavigationStart": 0,
+              "observedSpeedIndex": 1499,
+              "observedFirstContentfulPaint": 1497,
+              "observedLoadTs": 169360315998,
+              "observedDomContentLoaded": 1482,
+              "observedFirstVisualChange": 1367,
+              "observedLargestContentfulPaint": 1497,
+              "observedFirstVisualChangeTs": 169359991208,
+              "cumulativeLayoutShift": 0,
+              "observedLastVisualChangeTs": 169360121208,
+              "observedSpeedIndexTs": 169360123465,
+              "interactive": 4634,
+              "observedTraceEnd": 4026,
+              "largestContentfulPaint": 3264,
+              "firstContentfulPaint": 2103,
+              "observedFirstContentfulPaintAllFramesTs": 169360121656,
+              "observedFirstPaintTs": 169360121656,
+              "observedLargestContentfulPaintAllFrames": 1497,
+              "maxPotentialFID": 71,
+              "observedLargestContentfulPaintAllFramesTs": 169360121656,
+              "observedFirstContentfulPaintTs": 169360121656,
+              "observedCumulativeLayoutShift": 0,
+              "speedIndex": 3666,
+              "observedLastVisualChange": 1497,
+              "timeToFirstByte": 601,
+              "totalBlockingTime": 43,
+              "observedFirstContentfulPaintAllFrames": 1497,
+              "cumulativeLayoutShiftMainFrame": 0,
+              "observedLoad": 1692
+            },
+            {
+              "lcpInvalidated": false
+            }
+          ],
+          "type": "debugdata"
+        },
+        "numericValue": 4634,
+        "numericUnit": "millisecond"
+      },
+      "font-display-insight": {
+        "id": "font-display-insight",
+        "title": "Font display",
+        "description": "Consider setting [font-display](https://developer.chrome.com/docs/performance/insights/font-display) to swap or optional to ensure text is consistently visible. swap can be further optimized to mitigate layout shifts with [font metric overrides](https://developer.chrome.com/blog/font-fallbacks).",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 230 ms",
+        "metricSavings": {
+          "FCP": 250,
+          "INP": 0
+        },
+        "details": {
+          "items": [
+            {
+              "wastedMs": 225,
+              "url": "https://xn----ttbaigx1a.xn--p1ai/plugins/system/bdthemes_shortcodes/fonts/fontawesome-webfont.woff2?v=4.7.0"
+            }
+          ],
+          "headings": [
+            {
+              "label": "URL",
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "label": "Est Savings",
+              "key": "wastedMs",
+              "valueType": "ms"
+            }
+          ],
+          "skipSumming": [
+            "wastedMs"
+          ],
+          "type": "table"
+        }
+      },
+      "resource-summary": {
+        "id": "resource-summary",
+        "title": "Resources Summary",
+        "description": "Aggregates all network requests and groups them by type",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "items": [
+            {
+              "label": "Total",
+              "resourceType": "total",
+              "transferSize": 576706,
+              "requestCount": 24
+            },
+            {
+              "label": "Script",
+              "resourceType": "script",
+              "transferSize": 367907,
+              "requestCount": 7
+            },
+            {
+              "transferSize": 77486,
+              "requestCount": 1,
+              "resourceType": "font",
+              "label": "Font"
+            },
+            {
+              "transferSize": 50685,
+              "requestCount": 1,
+              "label": "Stylesheet",
+              "resourceType": "stylesheet"
+            },
+            {
+              "resourceType": "other",
+              "label": "Other",
+              "transferSize": 46517,
+              "requestCount": 4
+            },
+            {
+              "label": "Document",
+              "resourceType": "document",
+              "transferSize": 26084,
+              "requestCount": 6
+            },
+            {
+              "transferSize": 8027,
+              "requestCount": 5,
+              "label": "Image",
+              "resourceType": "image"
+            },
+            {
+              "resourceType": "media",
+              "label": "Media",
+              "transferSize": 0,
+              "requestCount": 0
+            },
+            {
+              "label": "Third-party",
+              "resourceType": "third-party",
+              "requestCount": 14,
+              "transferSize": 288938
+            }
+          ],
+          "headings": [
+            {
+              "label": "Resource Type",
+              "valueType": "text",
+              "key": "label"
+            },
+            {
+              "label": "Requests",
+              "key": "requestCount",
+              "valueType": "numeric"
+            },
+            {
+              "key": "transferSize",
+              "valueType": "bytes",
+              "label": "Transfer Size"
+            }
+          ],
+          "type": "table"
+        }
+      },
+      "lcp-breakdown-insight": {
+        "id": "lcp-breakdown-insight",
+        "title": "LCP breakdown",
+        "description": "Each [subpart has specific improvement strategies](https://developer.chrome.com/docs/performance/insights/lcp-breakdown). Ideally, most of the LCP time should be spent on loading the resources, not within delays.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "metricSavings": {
+          "LCP": 0
+        },
+        "details": {
+          "items": [
+            {
+              "type": "table",
+              "items": [
+                {
+                  "subpart": "timeToFirstByte",
+                  "duration": 21.085,
+                  "label": "Time to first byte"
+                },
+                {
+                  "subpart": "elementRenderDelay",
+                  "duration": 1476.363,
+                  "label": "Element render delay"
+                }
+              ],
+              "headings": [
+                {
+                  "label": "Subpart",
+                  "valueType": "text",
+                  "key": "label"
+                },
+                {
+                  "label": "Duration",
+                  "key": "duration",
+                  "valueType": "ms"
+                }
+              ]
+            },
+            {
+              "selector": "div.content > div.jcomponent > div.item-page > p",
+              "type": "node",
+              "path": "1,HTML,1,BODY,0,DIV,1,DIV,1,MAIN,0,DIV,0,DIV,0,DIV,1,P",
+              "snippet": "<p>",
+              "lhId": "page-0-P",
+              "nodeLabel": "ЦТО Сервисный центр гарантийного ремонта, обслуживания кассовой техники в Нижне…",
+              "boundingRect": {
+                "top": 159,
+                "right": 402,
+                "height": 291,
+                "left": 10,
+                "bottom": 450,
+                "width": 392
+              }
+            }
+          ],
+          "type": "list"
+        }
+      },
+      "layout-shifts": {
+        "id": "layout-shifts",
+        "title": "Avoid large layout shifts",
+        "description": "These are the largest layout shifts observed on the page. Each table item represents a single layout shift, and shows the element that shifted the most. Below each item are possible root causes that led to the layout shift. Some of these layout shifts may not be included in the CLS metric value due to [windowing](https://web.dev/articles/cls#what_is_cls). [Learn how to improve CLS](https://web.dev/articles/optimize-cls)",
+        "score": null,
+        "scoreDisplayMode": "notApplicable",
+        "metricSavings": {
+          "CLS": 0
+        },
+        "details": {
+          "items": [],
+          "headings": [
+            {
+              "valueType": "node",
+              "key": "node",
+              "subItemsHeading": {
+                "key": "extra"
+              },
+              "label": "Element"
+            },
+            {
+              "key": "score",
+              "valueType": "numeric",
+              "label": "Layout shift score",
+              "granularity": 0.001,
+              "subItemsHeading": {
+                "valueType": "text",
+                "key": "cause"
+              }
+            }
+          ],
+          "type": "table"
+        }
+      },
+      "speed-index": {
+        "id": "speed-index",
+        "title": "Speed Index",
+        "description": "Speed Index shows how quickly the contents of a page are visibly populated. [Learn more about the Speed Index metric](https://developer.chrome.com/docs/lighthouse/performance/speed-index/).",
+        "score": 0.86,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "3.7 s",
+        "numericValue": 3665.5841022394047,
+        "numericUnit": "millisecond"
+      },
+      "dom-size-insight": {
+        "id": "dom-size-insight",
+        "title": "Optimize DOM size",
+        "description": "A large DOM can increase the duration of style calculations and layout reflows, impacting page responsiveness. A large DOM will also increase memory usage. [Learn how to avoid an excessive DOM size](https://developer.chrome.com/docs/performance/insights/dom-size).",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "metricSavings": {
+          "INP": 0
+        },
+        "details": {
+          "items": [
+            {
+              "statistic": "Total elements",
+              "value": {
+                "type": "numeric",
+                "value": 395,
+                "granularity": 1
+              }
+            },
+            {
+              "node": {
+                "lhId": "page-3-STRONG",
+                "nodeLabel": "Онлайн касса ",
+                "boundingRect": {
+                  "height": 17,
+                  "left": 93,
+                  "right": 206,
+                  "top": 7464,
+                  "width": 113,
+                  "bottom": 7481
+                },
+                "type": "node",
+                "selector": "ul > li > strong > strong",
+                "snippet": "<strong>",
+                "path": "1,HTML,1,BODY,0,DIV,1,DIV,1,MAIN,0,DIV,0,DIV,0,DIV,13,DIV,1,DIV,1,TABLE,0,TBODY,3,TR,0,TD,2,UL,3,LI,0,STRONG,0,STRONG"
+              },
+              "statistic": "DOM depth",
+              "value": {
+                "granularity": 1,
+                "value": 17,
+                "type": "numeric"
+              }
+            },
+            {
+              "value": {
+                "value": 19,
+                "granularity": 1,
+                "type": "numeric"
+              },
+              "node": {
+                "path": "1,HTML,1,BODY,0,DIV,1,DIV,1,MAIN,0,DIV,0,DIV,0,DIV,13,DIV,1,DIV",
+                "snippet": "<div class=\"su-spoiler-content su-clearfix\">",
+                "selector": "div.jcomponent > div.item-page > div.su-spoiler > div.su-spoiler-content",
+                "type": "node",
+                "boundingRect": {
+                  "bottom": 6143,
+                  "width": 390,
+                  "top": 6143,
+                  "right": 401,
+                  "left": 11,
+                  "height": 0
+                },
+                "nodeLabel": "Гарантийный ремонт и обслуживание\n\nЛюбое устройство для долговечного пользовани…",
+                "lhId": "page-2-DIV"
+              },
+              "statistic": "Most children"
+            }
+          ],
+          "headings": [
+            {
+              "key": "statistic",
+              "valueType": "text",
+              "label": "Statistic"
+            },
+            {
+              "key": "node",
+              "valueType": "node",
+              "label": "Element"
+            },
+            {
+              "valueType": "numeric",
+              "key": "value",
+              "label": "Value"
+            }
+          ],
+          "debugData": {
+            "totalElements": 395,
+            "maxDepth": 17,
+            "type": "debugdata",
+            "maxChildren": 19
+          },
+          "type": "table"
+        },
+        "numericValue": 395,
+        "numericUnit": "element"
+      },
+      "unused-css-rules": {
+        "id": "unused-css-rules",
+        "title": "Reduce unused CSS",
+        "description": "Reduce unused rules from stylesheets and defer CSS not used for above-the-fold content to decrease bytes consumed by network activity. [Learn how to reduce unused CSS](https://developer.chrome.com/docs/lighthouse/performance/unused-css-rules/).",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 46 KiB",
+        "metricSavings": {
+          "LCP": 150,
+          "FCP": 150
+        },
+        "details": {
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "debugData": {
+            "type": "debugdata",
+            "metricSavings": {
+              "LCP": 160,
+              "FCP": 160
+            }
+          },
+          "items": [
+            {
+              "wastedPercent": 94.47355776449743,
+              "totalBytes": 50257,
+              "wastedBytes": 47480,
+              "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/7e4186.css"
+            }
+          ],
+          "headings": [
+            {
+              "label": "URL",
+              "key": "url",
+              "valueType": "url"
+            },
+            {
+              "valueType": "bytes",
+              "key": "totalBytes",
+              "label": "Transfer Size"
+            },
+            {
+              "key": "wastedBytes",
+              "valueType": "bytes",
+              "label": "Est Savings"
+            }
+          ],
+          "type": "opportunity",
+          "overallSavingsBytes": 47480,
+          "overallSavingsMs": 160
+        },
+        "numericValue": 160,
+        "numericUnit": "millisecond"
+      },
+      "bootup-time": {
+        "id": "bootup-time",
+        "title": "JavaScript execution time",
+        "description": "Consider reducing the time spent parsing, compiling, and executing JS. You may find delivering smaller JS payloads helps with this. [Learn how to reduce Javascript execution time](https://developer.chrome.com/docs/lighthouse/performance/bootup-time/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "0.3 s",
+        "metricSavings": {
+          "TBT": 50
+        },
+        "details": {
+          "sortedBy": [
+            "total"
+          ],
+          "summary": {
+            "wastedMs": 329.87760000000014
+          },
+          "items": [
+            {
+              "scriptParseCompile": 25.0272,
+              "total": 250.08120000000014,
+              "url": "https://xn----ttbaigx1a.xn--p1ai/media/mj/e915b2.js",
+              "scripting": 174.97080000000014
+            },
+            {
+              "scripting": 63.50160000000005,
+              "total": 130.45200000000006,
+              "url": "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202607070101/show_ads_impl_fy2021.js",
+              "scriptParseCompile": 64.0128
+            },
+            {
+              "scripting": 2.3651999999999997,
+              "url": "Unattributable",
+              "scriptParseCompile": 0,
+              "total": 71.12640000000012
+            }
+          ],
+          "headings": [
+            {
+              "key": "url",
+              "valueType": "url",
+              "label": "URL"
+            },
+            {
+              "granularity": 1,
+              "label": "Total CPU Time",
+              "valueType": "ms",
+              "key": "total"
+            },
+            {
+              "label": "Script Evaluation",
+              "granularity": 1,
+              "key": "scripting",
+              "valueType": "ms"
+            },
+            {
+              "label": "Script Parse",
+              "granularity": 1,
+              "key": "scriptParseCompile",
+              "valueType": "ms"
+            }
+          ],
+          "type": "table"
+        },
+        "numericValue": 329.87760000000014,
+        "numericUnit": "millisecond"
+      },
+      "document-latency-insight": {
+        "id": "document-latency-insight",
+        "title": "Document request latency",
+        "description": "Your first network request is the most important. [Reduce its latency](https://developer.chrome.com/docs/performance/insights/document-latency) by avoiding redirects, ensuring a fast server response, and enabling text compression.",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "type": "checklist",
+          "debugData": {
+            "uncompressedResponseBytes": 0,
+            "serverResponseTime": 21,
+            "redirectDuration": 0,
+            "type": "debugdata",
+            "wastedBytes": 0
+          },
+          "items": {
+            "noRedirects": {
+              "value": true,
+              "label": "Avoids redirects"
+            },
+            "usesCompression": {
+              "value": true,
+              "label": "Applies text compression"
+            },
+            "serverResponseIsFast": {
+              "label": "Server responds quickly (observed 21 ms)",
+              "value": true
+            }
+          }
+        }
+      },
+      "viewport-insight": {
+        "id": "viewport-insight",
+        "title": "Optimize viewport for mobile",
+        "description": "Tap interactions may be [delayed by up to 300 ms](https://developer.chrome.com/docs/performance/insights/viewport) if the viewport is not optimized for mobile.",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "metricSavings": {
+          "INP": 0
+        },
+        "details": {
+          "type": "table",
+          "items": [
+            {
+              "node": {
+                "nodeLabel": "head > meta",
+                "lhId": "page-1-META",
+                "boundingRect": {
+                  "height": 0,
+                  "left": 0,
+                  "top": 0,
+                  "right": 0,
+                  "width": 0,
+                  "bottom": 0
+                },
+                "selector": "head > meta",
+                "type": "node",
+                "path": "1,HTML,0,HEAD,1,META",
+                "snippet": "<meta name=\"HandheldFriendly\" content=\"True\">"
+              }
+            }
+          ],
+          "headings": [
+            {
+              "valueType": "node",
+              "key": "node"
+            }
+          ]
+        }
+      }
+    },
+    "categories": {
+      "performance": {
+        "id": "performance",
+        "title": "Performance",
+        "score": 0.89,
+        "auditRefs": [
+          {
+            "id": "first-contentful-paint",
+            "weight": 10,
+            "group": "metrics",
+            "acronym": "FCP"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "weight": 25,
+            "group": "metrics",
+            "acronym": "LCP"
+          },
+          {
+            "id": "total-blocking-time",
+            "weight": 30,
+            "group": "metrics",
+            "acronym": "TBT"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "weight": 25,
+            "group": "metrics",
+            "acronym": "CLS"
+          },
+          {
+            "id": "speed-index",
+            "weight": 10,
+            "group": "metrics",
+            "acronym": "SI"
+          },
+          {
+            "id": "cache-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "cls-culprits-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "document-latency-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "dom-size-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "duplicated-javascript-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "font-display-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "forced-reflow-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "image-delivery-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "inp-breakdown-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "lcp-breakdown-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "lcp-discovery-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "legacy-javascript-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "network-dependency-tree-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "render-blocking-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "third-parties-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "viewport-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "interactive",
+            "weight": 0,
+            "group": "hidden",
+            "acronym": "TTI"
+          },
+          {
+            "id": "max-potential-fid",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "unminified-css",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "unminified-javascript",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "unused-css-rules",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "unused-javascript",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "total-byte-weight",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "user-timings",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "bootup-time",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "mainthread-work-breakdown",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "long-tasks",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "non-composited-animations",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "unsized-images",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "network-requests",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "network-rtt",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "network-server-latency",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "main-thread-tasks",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "diagnostics",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "metrics",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "screenshot-thumbnails",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "final-screenshot",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "script-treemap-data",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "resource-summary",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "redirects",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "server-response-time",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "layout-shifts",
+            "weight": 0,
+            "group": "hidden"
+          }
+        ]
+      }
+    },
+    "categoryGroups": {
+      "a11y-names-labels": {
+        "title": "Names and labels",
+        "description": "These are opportunities to improve the semantics of the controls in your application. This may enhance the experience for users of assistive technology, like a screen reader."
+      },
+      "a11y-navigation": {
+        "title": "Navigation",
+        "description": "These are opportunities to improve keyboard navigation in your application."
+      },
+      "a11y-best-practices": {
+        "title": "Best practices",
+        "description": "These items highlight common accessibility best practices."
+      },
+      "a11y-color-contrast": {
+        "title": "Contrast",
+        "description": "These are opportunities to improve the legibility of your content."
+      },
+      "seo-mobile": {
+        "title": "Mobile Friendly",
+        "description": "Make sure your pages are mobile friendly so users don’t have to pinch or zoom in order to read the content pages. [Learn how to make pages mobile-friendly](https://developers.google.com/search/mobile-sites/)."
+      },
+      "seo-content": {
+        "title": "Content Best Practices",
+        "description": "Format your HTML in a way that enables crawlers to better understand your app’s content."
+      },
+      "seo-crawl": {
+        "title": "Crawling and Indexing",
+        "description": "To appear in search results, crawlers need access to your app."
+      },
+      "best-practices-ux": {
+        "title": "User Experience"
+      },
+      "agent-accessibility": {
+        "title": "Agent Accessibility",
+        "description": "These audits highlight best practices for improving the accessibility of the website for AI agents."
+      },
+      "diagnostics": {
+        "title": "Diagnostics",
+        "description": "More information about the performance of your application. These numbers don't [directly affect](https://developer.chrome.com/docs/lighthouse/performance/performance-scoring/) the Performance score."
+      },
+      "a11y-tables-lists": {
+        "title": "Tables and lists",
+        "description": "These are opportunities to improve the experience of reading tabular or list data using assistive technology, like a screen reader."
+      },
+      "insights": {
+        "title": "Insights",
+        "description": "These insights are also available in the Chrome DevTools Performance Panel - [record a trace](https://developer.chrome.com/docs/devtools/performance/reference) to view more detailed information."
+      },
+      "a11y-aria": {
+        "title": "ARIA",
+        "description": "These are opportunities to improve the usage of ARIA in your application which may enhance the experience for users of assistive technology, like a screen reader."
+      },
+      "a11y-audio-video": {
+        "title": "Audio and video",
+        "description": "These are opportunities to provide alternative content for audio and video. This may improve the experience for users with hearing or vision impairments."
+      },
+      "metrics": {
+        "title": "Metrics"
+      },
+      "a11y-language": {
+        "title": "Internationalization and localization",
+        "description": "These are opportunities to improve the interpretation of your content by users in different locales."
+      },
+      "best-practices-browser-compat": {
+        "title": "Browser Compatibility"
+      },
+      "best-practices-trust-safety": {
+        "title": "Trust and Safety"
+      },
+      "best-practices-general": {
+        "title": "General"
+      },
+      "webmcp": {
+        "title": "WebMCP",
+        "description": "Audits validating WebMCP integration."
+      }
+    },
+    "stackPacks": [
+      {
+        "id": "joomla",
+        "title": "Joomla",
+        "iconDataURL": "data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" preserveAspectRatio=\"xMidYMid\" viewBox=\"0 0 256 258\"><path fill=\"%23F9AE41\" d=\"M255.7 35.6a33.7 33.7 0 0 0-67-4.8l-.4-.2c-27.6-12.4-50.8 9.6-50.8 9.6l-61.4 61.7 24.3 23.4 49.4-48.6c23-23 35.6-7.4 35.6-7.4 17.4 14.6.6 32 .6 32l24.9 24c20.3-22 21.5-41.1 15.3-56.3a33.7 33.7 0 0 0 29.5-33.4\"/><path fill=\"%23EE4035\" d=\"m226.5 190.5.2-.3c12.4-27.6-9.6-50.8-9.6-50.8L155.4 78l-23.3 24.3 48.5 49.4c23 23 7.5 35.6 7.5 35.6-14.7 17.4-32 .6-32 .6l-24 24.9c21.9 20.3 41 21.5 56.2 15.3a33.7 33.7 0 1 0 38.2-37.6\"/><path fill=\"%234F91CD\" d=\"m156 133-49.5 48.6c-23 23-35.6 7.4-35.6 7.4-17.4-14.6-.6-32-.6-32l-24.9-24c-20.3 22-21.4 41.1-15.3 56.3a33.7 33.7 0 1 0 37.6 38.2l.3.2c27.6 12.4 50.8-9.6 50.8-9.6l61.4-61.7-24.3-23.4\"/><path fill=\"%237AC043\" d=\"M75.7 106.6c-23-23-7.4-35.6-7.4-35.6 14.6-17.4 32-.6 32-.6l24-24.9c-22-20.3-41-21.5-56.3-15.3a33.7 33.7 0 1 0-38.2 37.6l-.2.3C17.2 95.7 39.2 119 39.2 119l61.7 61.4 23.4-24.3-48.6-49.4\"/></svg>",
+        "descriptions": {
+          "unused-javascript": "Consider reducing, or switching, the number of [Joomla extensions](https://extensions.joomla.org/) loading unused JavaScript in your page. To identify plugins that are adding extraneous JS, try running [code coverage](https://developers.google.com/web/updates/2017/04/devtools-release-notes#coverage) in Chrome DevTools. You can identify the extension responsible from the URL of the script. Look out for extensions that have many scripts in the list which have a lot of red in code coverage. An extension should only enqueue a script if it is actually used on the page.",
+          "unminified-javascript": "A number of [Joomla extensions](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=performance) can speed up your site by concatenating, minifying, and compressing your scripts. There are also templates that provide this functionality.",
+          "uses-long-cache-ttl": "Read about [Browser Caching in Joomla](https://docs.joomla.org/Cache).",
+          "total-byte-weight": "Consider showing excerpts in your article categories (e.g. via the read more link), reducing the number of articles shown on a given page, breaking your long posts into multiple pages, or using a plugin to lazy-load comments.",
+          "efficient-animated-content": "Consider uploading your GIF to a service which will make it available to embed as an HTML5 video.",
+          "unminified-css": "A number of [Joomla extensions](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=performance) can speed up your site by concatenating, minifying, and compressing your css styles. There are also templates that provide this functionality.",
+          "unused-css-rules": "Consider reducing, or switching, the number of [Joomla extensions](https://extensions.joomla.org/) loading unused CSS in your page. To identify extensions that are adding extraneous CSS, try running [code coverage](https://developers.google.com/web/updates/2017/04/devtools-release-notes#coverage) in Chrome DevTools. You can identify the theme/plugin responsible from the URL of the stylesheet. Look out for plugins that have many stylesheets in the list which have a lot of red in code coverage. A plugin should only enqueue a stylesheet if it is actually used on the page.",
+          "render-blocking-resources": "There are a number of Joomla plugins that can help you [inline critical assets](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=performance) or [defer less important resources](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=performance). Beware that optimizations provided by these plugins may break features of your templates or plugins, so you will need to test these thoroughly.",
+          "offscreen-images": "Install a [lazy-load Joomla plugin](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=lazy%20loading) that provides the ability to defer any offscreen images, or switch to a template that provides that functionality. Starting with Joomla 4.0, all new images will [automatically](https://github.com/joomla/joomla-cms/pull/30748) get the `loading` attribute from the core.",
+          "server-response-time": "Templates, extensions, and server specifications all contribute to server response time. Consider finding a more optimized template, carefully selecting an optimization extension, and/or upgrading your server.",
+          "modern-image-formats": "Consider using a [plugin](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=webp) or service that will automatically convert your uploaded images to the optimal formats.",
+          "uses-responsive-images": "Consider using a [responsive images plugin](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=responsive%20images) to use responsive images in your content.",
+          "uses-optimized-images": "Consider using an [image optimization plugin](https://extensions.joomla.org/instant-search/?jed_live%5Bquery%5D=performance) that compresses your images while retaining quality.",
+          "uses-text-compression": "You can enable text compression by enabling Gzip Page Compression in Joomla (System > Global configuration > Server)."
+        }
+      }
+    ],
+    "entities": [
+      {
+        "name": "xn----ttbaigx1a.xn--p1ai",
+        "isFirstParty": true,
+        "isUnrecognized": true,
+        "origins": [
+          "https://xn----ttbaigx1a.xn--p1ai"
+        ]
+      },
+      {
+        "name": "mobilejoomla.com",
+        "isUnrecognized": true,
+        "origins": [
+          "https://ads.mobilejoomla.com"
+        ]
+      },
+      {
+        "name": "Google/Doubleclick Ads",
+        "homepage": "https://marketingplatform.google.com/about/enterprise/",
+        "category": "ad",
+        "origins": [
+          "https://pagead2.googlesyndication.com",
+          "https://googleads.g.doubleclick.net"
+        ]
+      },
+      {
+        "name": "adtrafficquality.google",
+        "isUnrecognized": true,
+        "origins": [
+          "https://ep1.adtrafficquality.google",
+          "https://ep2.adtrafficquality.google"
+        ]
+      },
+      {
+        "name": "Other Google APIs/SDKs",
+        "homepage": "https://developers.google.com/apis-explorer/#p/",
+        "category": "utility",
+        "origins": [
+          "https://www.google.com"
+        ]
+      }
+    ]
+  },
+  "analysisUTCTimestamp": "2026-07-11T16:15:16.754Z"
+}

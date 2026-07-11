@@ -1,0 +1,60 @@
+{
+  "site": "цто-ккм.рф (xn----ttbaigx1a.xn--p1ai)",
+  "date": "2026-07-11",
+  "stack": "Joomla 3.10.12 (шаблон rt_sirocco/Gantry, mod_pagespeed + Mobile Joomla, WidgetKit)",
+  "turboScoreRuns": [90, 89],
+  "verdictLevel": "fast/solid (89-90) — справедливо: сайт тяжело оптимизирован",
+  "findings": [
+    {
+      "groupId": "render-blocking",
+      "title": "Стили и скрипты не дают странице быстро появиться",
+      "rating": "частично",
+      "party": "смешанный",
+      "alreadyDone": "частично",
+      "actionableByOwner": true,
+      "class": "tool-bug",
+      "evidence": "render-blocking-insight: /media/mj/7e4186.css, e915b2.js (348КБ, 2 строки → минифицированный объединённый бандл Mobile Joomla) + /ad.js (сторонний). Карточка советовала «включите минификацию CSS/JS, объедините файлы» — уже сделано (Mobile Joomla + mod_pagespeed)",
+      "reason": "находка (render-blocking) валидна, но ремедиация — already-done: минификация и объединение уже включены",
+      "action": "сигнал resources.assetsMinified (сигнатуры .pagespeed./​/media/mj//jch/autoptimize) → промпт не советует включать минификацию/объединение; остаётся критический CSS, defer/async, отложить сторонний render-blocking"
+    },
+    {
+      "groupId": "unused-code",
+      "title": "Ненужный код замедляет загрузку",
+      "rating": "верно",
+      "party": "смешанный",
+      "alreadyDone": "нет",
+      "actionableByOwner": true,
+      "class": "correct",
+      "evidence": "unused JS в основном Google AdSense (pagead2.googlesyndication.com) + ads.mobilejoomla.com — сторонняя реклама",
+      "reason": "корректно опознал сторонние рекламные скрипты, советует условную/ленивую загрузку, не «удалить рантайм»",
+      "action": "—"
+    },
+    {
+      "groupId": "caching",
+      "title": "Повторные визиты загружаются дольше, чем нужно",
+      "rating": "верно",
+      "party": "смешанный",
+      "alreadyDone": "частично",
+      "actionableByOwner": true,
+      "class": "correct",
+      "evidence": "cache-insight: fontawesome-webfont.woff2 TTL 0h (cache-control: s-maxage=10 — нет браузерного кэша), /media/mj/*.js|css TTL 40h (коротко). Формулировка «хранятся недолго — продлить» корректна (фикс прошлой сессии держится)",
+      "reason": "короткий/нулевой TTL подтверждён; правильно ушёл в конфиг сервера/хостинга для статики",
+      "action": "—"
+    },
+    {
+      "groupId": "fonts",
+      "title": "Текст появляется раньше, пока грузятся шрифты",
+      "rating": "верно",
+      "party": "свой",
+      "alreadyDone": "нет",
+      "actionableByOwner": false,
+      "class": "correct",
+      "evidence": "единственный шрифт fontawesome-webfont.woff2 (75КБ, иконочный FontAwesome 4). iconFont='all' → только иконочные советы (used-icons/SVG/defer), без языкового сабсета. Фикс прошлой сессии держится",
+      "reason": "иконочный шрифт обработан верно; 75КБ < порога 80КБ → fontsHeavy=false, «тяжёлые» не форсируется",
+      "action": "—"
+    }
+  ],
+  "missed": [],
+  "verdictFair": "89-90 (fast/solid) справедливо: сайт тяжело оптимизирован — mod_pagespeed + Mobile Joomla минифицируют и объединяют CSS/JS, картинки уже в WebP, pagespeed-бандлы кэшируются на год. Реальные остаточные рычаги мелкие: короткий TTL на шрифте и /media/mj/ бандлах, render-blocking критический путь, и сторонняя реклама (AdSense + mobilejoomla).",
+  "summary": "3 верно / 1 частично; 1 дефект инструмента (совет включить уже-включённую минификацию/объединение) — исправлен сигналом assetsMinified, проверен регрессией (fires только на этой фикстуре). Первая СОДЕРЖАТЕЛЬНАЯ калибровка Joomla 3.10.12. Прошлые фиксы (кэш-формулировка, иконочный шрифт, ветка Joomla) держатся."
+}

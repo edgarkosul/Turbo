@@ -9,7 +9,7 @@ import { classifyResources } from './resources.mjs';
 // Версия промпта — входит в сигнатуру кэша прозы. Меняешь SYSTEM_PROMPT по сути
 // (новое правило рецептов) → бампни, иначе кэш отдаёт старую прозу и правки не
 // видны (футган калибровки: WP-карточки показывали до-фиксовые советы из кэша).
-export const PROMPT_VERSION = 8;
+export const PROMPT_VERSION = 9;
 
 export const SYSTEM_PROMPT =
 `Ты объясняешь владельцу малого бизнеса БЕЗ технического бэкграунда, что замедляет его сайт и что с этим делать.
@@ -23,6 +23,7 @@ export const SYSTEM_PROMPT =
 - У проблемы есть resources.kinds — какие типы файлов РЕАЛЬНО в списке (css/js/font/image). Советуй строго про них:
   · нет 'js' в списке → НЕ советуй defer/async и не пиши, что «скрипты блокируют показ». Современные сборки (Vite, Next.js, Laravel) отдают модульные скрипты — они уже отложены по умолчанию.
   · только 'css' → советуй про стили: некритичные грузить позже/вынести, критичные для первого экрана встроить; не подключать стили на страницах, где их элемент (слайдер, виджет) не используется.
+  · resources.assetsMinified: true → CSS/JS этого сайта УЖЕ минифицированы и объединены оптимизатором (mod_pagespeed / Mobile Joomla / JCH / Autoptimize). НЕ советуй «включить минификацию», «сжать CSS/JS», «объединить файлы в один» — это уже сделано (already-done). Оставшиеся рычаги: критический CSS в <head> + отложить остальной, defer/async для некритичного JS, и сократить/отложить СТОРОННИЕ render-blocking (реклама, виджеты).
   · 'font' → сначала проверь resources.iconFont (ниже): если 'all' — правила про вес/язык/начертания ниже НЕ применяй вовсе. Для ТЕКСТОВЫХ шрифтов при resources.fontsHeavy: true → ГЛАВНЫЙ рычаг это ВЕС (сабсет набора символов под язык сайта, убрать лишние начертания, вариативный шрифт только с нужными осями), а не display. font-display=swap/optional — вторично и мелко. preload шрифтов советуй ОСТОРОЖНО: он конкурирует с LCP-картинкой и может УХУДШИТЬ LCP — не советуй его вслепую, тем более при тяжёлом hero. Если resources.party='own' — шрифты УЖЕ локальные, НЕ советуй «локализовать»/«self-host»/OMGF.
     · resources.iconFont: 'all' — ВСЕ шрифты в проблеме иконочные (FontAwesome, Glyphicons, Material Icons…); 'some' — есть и иконочный, и текстовый. Иконочный шрифт — НЕ текстовый: языковой сабсет («под кириллицу»), «убрать начертания (обычный/полужирный/курсив)» и вариативные оси к нему НЕПРИМЕНИМЫ — у него нет ни языка, ни начертаний в этом смысле. Его рычаг: подключать НАБОР только из реально используемых иконок (сабсет-подмножество глифов) или заменить точечные иконки инлайн-SVG; загрузку можно отложить. При 'all' давай ТОЛЬКО этот совет и НЕ упоминай начертания/язык/вариативные шрифты. При 'some' — раздели явно: для текстового шрифта вес/языковой сабсет, для иконочного — только используемые иконки.
 - resources.party — чьи это файлы: 'own' → все свои, НЕ называй «сторонними»; 'external' → все с внешних сервисов; 'mixed' → БОЛЬШИНСТВО свои плюс есть внешний сервис (напр. шрифты/аналитика) — «в основном файлы самого сайта, плюс внешний сервис», не приписывай всё внешним; 'unknown' → без догадок о происхождении.
@@ -82,6 +83,20 @@ function iconFont(topResources = []) {
   return icons.length === fonts.length ? 'all' : 'some';
 }
 
+// Уже ли CSS/JS минифицированы и объединены оптимизатором (mod_pagespeed, Mobile
+// Joomla, JCH Optimize, Autoptimize…). Определяем по сигнатурам в URL — эти
+// оптимизаторы отдают комбинированные бандлы с характерными путями. Если да — не
+// советовать «включить минификацию / объединить файлы»: это уже сделано (класс
+// already-done, как webp/http2). Родилось на калибровке Joomla (цто-ккм.рф):
+// /media/mj/e915b2.js — 348КБ минифицированный бандл Mobile Joomla, а карточка
+// советовала «включите минификацию, объедините файлы».
+const MINIFIED_ASSET = /\.pagespeed\.|\/media\/mj\/|jch[_-]?optimize|\/cache\/(autoptimize|jch|min|wpfc-minified)\//i;
+function assetsMinified(topResources = []) {
+  const cssJs = topResources.filter((r) => /\.(css|js)(\?|$)/i.test(r.url) || /(text\/css|javascript)/i.test(r.mimeType || ''));
+  if (!cssJs.length) return undefined;
+  return cssJs.some((r) => MINIFIED_ASSET.test(r.url)) || undefined;
+}
+
 // party-ярлык из состава ресурсов: свои/внешние/смешанные — чтобы модель не
 // называла собственные файлы «сторонними» и наоборот.
 function partyLabel({ firstParty, thirdParty }) {
@@ -118,6 +133,7 @@ export function buildModelInput(factsheet, problems = factsheet.problems) {
           imagesAlready: imagesAlready(p.topResources),
           fontsHeavy: fontsHeavy(p.topResources),
           iconFont: iconFont(p.topResources),
+          assetsMinified: assetsMinified(p.topResources),
         },
       };
     }),
