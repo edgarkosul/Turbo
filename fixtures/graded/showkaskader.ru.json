@@ -1,0 +1,73 @@
+{
+  "site": "showkaskader.ru",
+  "date": "2026-07-11",
+  "stack": "Joomla 3.10.11 (шаблон Helix3/JoomShaper + SP Page Builder, MooTools, VK-виджеты)",
+  "note": "Сайт недавно лечили после взлома. В HTML главной инъекций не видно (нет eval/base64/fromCharCode; инлайн-скрипты штатные Joomla/VK). Серверный код не проверен — SSH недоступен (KeePassXC заблокирован).",
+  "turboScoreRuns": [25, 26],
+  "verdictLevel": "slow (25-26) — справедливо, реально медленный сайт",
+  "findings": [
+    {
+      "groupId": "caching",
+      "title": "Повторные визиты будут загружаться быстрее",
+      "rating": "верно",
+      "party": "смешанный",
+      "alreadyDone": "нет",
+      "actionableByOwner": true,
+      "class": "tool-bug",
+      "evidence": "cache-insight: свои картинки (/images/2017/.../shapka2mob.jpg, /images/foto/*.jpg) TTL 0h — кэша нет вовсе. Находка верна. НО ремедиация выдумала настройку ядра: «Система → Общие настройки → Cache-Control заголовок максимального возраста» — такой опции в ядре Joomla НЕТ (статика кэшируется на уровне сервера)",
+      "reason": "находка валидна, но совет отправлял в несуществующий пункт Global Config",
+      "action": "ужесточена ветка Joomla: в ядре НЕТ Cache-Control для статики → конфиг сервера/хостинга"
+    },
+    {
+      "groupId": "minification",
+      "title": "Стили и скрипты займут меньше места",
+      "rating": "верно",
+      "party": "смешанный",
+      "alreadyDone": "нет",
+      "actionableByOwner": true,
+      "class": "tool-bug",
+      "evidence": "assetsMinified=undefined (оптимизатора нет — находка законна). НО ремедиация: «Система → Общие настройки → Минификация CSS/JS, Объединение» — в ядре Joomla таких опций НЕТ (это плагин JCH Optimize или настройки шаблона)",
+      "reason": "находка валидна, но совет выдумал встроенную минификацию ядра",
+      "action": "ужесточена ветка Joomla: в ядре НЕТ минификации → JCH Optimize / настройки шаблона"
+    },
+    {
+      "groupId": "images",
+      "title": "Главная картинка загрузится заметно быстрее",
+      "rating": "верно",
+      "party": "свой",
+      "alreadyDone": "нет",
+      "actionableByOwner": true,
+      "class": "tool-bug",
+      "evidence": "image-delivery: shapka2mob.jpg (2017) waste 356КБ — тяжёлый hero, LCP-элемент (lcp-discovery score 0). Верно. Мелко: «встроенные инструменты Joomla для сжатия картинок» — их в ядре нет",
+      "reason": "диагноз верный; в совет затесалась несуществующая встроенная оптимизация Joomla",
+      "action": "покрыто той же правкой ветки Joomla"
+    },
+    {
+      "groupId": "unused-code+main-thread+page-weight (VK)",
+      "title": "Виджеты ВКонтакте",
+      "rating": "верно",
+      "party": "сторонний",
+      "alreadyDone": "нет",
+      "actionableByOwner": true,
+      "class": "correct",
+      "evidence": "vk.com/*, st1-*.vk.com/* — сторонние скрипты VK доминируют в TBT (5530ms) и весе. Turbo верно пометил сторонними, советует условную/ленивую загрузку по клику, не «удалить рантайм»",
+      "reason": "образцовая обработка тяжёлого стороннего виджета",
+      "action": "—"
+    },
+    {
+      "groupId": "fonts",
+      "title": "Текст появляется быстрее",
+      "rating": "верно",
+      "party": "свой",
+      "alreadyDone": "нет",
+      "actionableByOwner": false,
+      "class": "correct",
+      "evidence": "fa-solid-900.woff2, iconFont='all' → только иконочные советы (font-display/preload осторожно). Фикс держится",
+      "reason": "иконочный шрифт обработан верно",
+      "action": "—"
+    }
+  ],
+  "missed": [],
+  "verdictFair": "25-26 (slow) справедливо и подтверждено полем CrUX (AVERAGE): LCP 13.9s (фикстура) / 48.4s (live), TBT 5530ms. Причины из данных: тяжёлые сторонние VK-виджеты, hero shapka2mob.jpg 356КБ без webp/resize, нулевой кэш статики, неминифицированные CSS/JS, старый стек (MooTools, Helix3, SP Page Builder). Реальный медленный сайт — Turbo не преувеличил.",
+  "summary": "Находки в основном верны (VK, картинки, кэш, минификация, LCP — по делу). 1 дефект инструмента: галлюцинация несуществующих настроек ЯДРА Joomla (минификация / Cache-Control / сжатие картинок в «Общих настройках»). Исправлено ужесточением ветки Joomla в промпте (что ядро имеет и чего НЕТ). WP-регрессия чиста, 60/60. Прошлые фиксы (кэш-формулировка, иконочный, assetsMinified) держатся; assetsMinified корректно НЕ погасил законную карточку минификации здесь."
+}
