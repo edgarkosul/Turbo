@@ -1,0 +1,23 @@
+{
+  "site": "viewvision.ru",
+  "date": "2026-07-10",
+  "stack": "WordPress 7.0.1, кастомная тема viewvision (ACF+CF7+cfdb7+wp-database-backup, без кэша/оптимизаторов)",
+  "note": "Второй WordPress (медленный, кастомная тема). Хостинг ISPmanager: nginx-фронт + Apache-бэкенд.",
+  "reviewSource": "разбор с SSH (isp), сверка с кодом темы",
+  "turboScoreRuns": [54, 54, 68],
+  "verdictLevel": "moderate",
+  "verdictFair": "Справедлив: 'средняя, проседают LCP/FCP, JS лёгкий, вёрстка стабильна'. Код подтверждает: LCP — прелоадер до window.load + JS-фон + 279KB PNG; FCP — 15 блокирующих CSS + jQuery в head. 'Лёгкий JS' при 872KB библиотек щедро, но по TBT они спят — не завышение. Медиана отработала.",
+  "summary": "SSH-итог: 5 верно / 3 частично / 0 ложное. Все 8 находок попали в реальные проблемы, дефекты в рецептах. Исправлено 3: белый список плагинов (были выдуманы 'Google Fonts Manager'/'System Fonts'), рамка кэша ('продлить срок' вместо 'браузер не сохраняет'), сторонний виджет ≠ мёртвый код (reCAPTCHA).",
+  "fixes": [
+    { "issue": "Выдуманные имена плагинов ('Google Fonts Manager', 'System Fonts' — не существуют)", "class": "tool-bug", "fixed": true, "action": "белый список реальных WP-плагинов в промпте (кэш/картинки/шрифты/оптимизация); нет в списке → тип плагина без названия. Свежая проза: только Autoptimize/WP Rocket/OMGF/ShortPixel/Imagify/EWWW." },
+    { "issue": "'Браузер не сохраняет файлы' при коротком, но существующем кэше (nginx expires 3d)", "class": "tool-bug", "fixed": true, "action": "промпт: кэш скорее УЖЕ есть но короткий → 'продлить срок хранения', не 'скачивает заново'; учесть nginx-фронт (WP-плагин Browser Cache может не подействовать). Свежая проза: 'установите срок хранения... месяцы'." },
+    { "issue": "Используемая reCAPTCHA названа 'неиспользуемым кодом → удалить'", "class": "tool-bug", "fixed": true, "action": "промпт: сторонний виджет (reCAPTCHA/чат/аналитика) не мёртвый код — не писать 'не используется'/'удалить', формулировать 'грузится везде, нужен не везде', грузить по взаимодействию/на страницах с формой. Свежая проза уже даёт 'загружайте по взаимодействию'." }
+  ],
+  "missed": [
+    { "what": "Прелоадер-оверлей до window.load (header.php + custom.js:269)", "class": "data-limit (главный рычаг LCP; из PSI напрямую не виден; при наличии lcp-breakdown — render delay как сигнал 'JS-гейт')" },
+    { "what": "LCP-фон через data-bg-img + JS (скрытая от сканера картинка)", "class": "data-limit (анти-паттерн виден только из кода)" },
+    { "what": "872KB JS + 588KB CSS темы безусловно на всех страницах (isotope/fancybox/swiper/jquery-ui ради одного datepicker)", "class": "coverage-limit (first-party unused-js не набрал байт; unused покрыл только gstatic)" },
+    { "what": "jQuery с чужого CDN (ajax.googleapis.com) — можно со своего сервера", "class": "prose (render-blocking карточка это частично покрывает)" }
+  ],
+  "calibrationNote": "Кандидат на будущее (enhancement, не сделано): если PSI отдаёт lcp-breakdown — использовать большой render delay как сигнал 'LCP-элемент отрисовывается позже загрузки ресурса → прелоадер/JS-гейт'. Требует разбора lcp-breakdown-insight."
+}
