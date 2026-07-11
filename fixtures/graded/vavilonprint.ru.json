@@ -1,0 +1,61 @@
+{
+  "site": "vavilonprint.ru",
+  "date": "2026-07-11",
+  "stack": "Joomla 3.9.16 (шаблон a4joomla-dark-free, MooTools + jQuery, Яндекс.Карты; JCH и JCE НЕ установлены)",
+  "security": "Следов июльского вебшелл-инцидента нет: JCE (вектор) отсутствует, свежих PHP нет, в /tmp только старые installer-остатки лицензионного расширения, сигнатур вебшеллов нет.",
+  "turboScoreRuns": [59],
+  "verdictLevel": "moderate (59) — справедливо",
+  "findings": [
+    {
+      "groupId": "images+page-weight",
+      "title": "Картинки загрузятся быстрее / страница станет легче",
+      "rating": "верно",
+      "party": "свой",
+      "alreadyDone": "нет",
+      "actionableByOwner": true,
+      "class": "tool-bug",
+      "evidence": "image-delivery: banner.jpg waste 913КБ, table1.jpg 294КБ — тяжёлые JPG не в webp. Находка верна. НО живой (--no-cache, из кэша 0) v11-прогон в карточках 2 и 9 советовал ShortPixel/Imagify — WordPress-плагины на Joomla",
+      "reason": "ветка Joomla покрывала минификацию/кэш, но НЕ оптимизацию картинок — модель тянула whitelisted WP-плагины картинок. Живой рецидив семьи WP-на-Joomla (не кэш)",
+      "action": "в ветку Joomla добавлен явный пункт про КАРТИНКИ: ShortPixel/Imagify/Smush/EWWW запрещены (WordPress), реально — webp/ресайз (разработчик) или JCH Optimize / ImageRecycle. PROMPT_VERSION 11→12. Проверено --no-cache: теперь JCH Optimize, ShortPixel ушёл"
+    },
+    {
+      "groupId": "caching",
+      "title": "Повторные визиты станут заметно быстрее",
+      "rating": "верно",
+      "party": "свой",
+      "alreadyDone": "нет",
+      "actionableByOwner": true,
+      "class": "correct",
+      "evidence": "cache-insight: свои картинки/CSS/JS TTL 0h. Формулировка «хранятся недолго», роутинг: page cache в Joomla + Cache-Control статики через хостинг/сервер — верно",
+      "reason": "кэш-фикс держится",
+      "action": "—"
+    },
+    {
+      "groupId": "minification",
+      "title": "CSS и JavaScript станут компактнее",
+      "rating": "верно",
+      "party": "свой",
+      "alreadyDone": "нет",
+      "actionableByOwner": true,
+      "class": "correct",
+      "evidence": "JCH не установлен → минификация законна. Ремедиация: «JCH Optimize / опция сжатия в настройках шаблона Helix/Gantry» — без галлюцинации ядра. Фикс №13 держится live",
+      "reason": "минификация-в-ядре больше не всплывает",
+      "action": "—"
+    },
+    {
+      "groupId": "unused-code",
+      "title": "Страница станет легче (Яндекс.Карты)",
+      "rating": "верно",
+      "party": "смешанный",
+      "alreadyDone": "нет",
+      "actionableByOwner": true,
+      "class": "correct",
+      "evidence": "maps.yastatic.net/*.js — сторонние Яндекс.Карты, грузятся на всех страницах. Совет: грузить карту только где нужна / отложить — верно, помечены сторонними",
+      "reason": "корректная работа со сторонним виджетом карт",
+      "action": "—"
+    }
+  ],
+  "missed": [],
+  "verdictFair": "59 (moderate) справедливо: LCP 11.4-11.9s, FCP 5.4s. Причины из данных: banner.jpg 913КБ без webp, нулевой кэш статики, неминифицированные CSS/JS (нет JCH), Яндекс.Карты глобально, старый Joomla 3.9 + MooTools. Реальные точки роста.",
+  "summary": "1 живой дефект инструмента: ShortPixel/Imagify для картинок на Joomla (ветка Joomla не покрывала оптимизацию картинок). Исправлено — явный запрет WP-плагинов картинок + позитив (JCH/ImageRecycle/разработчик), v11→12. Проверено --no-cache (урок прошлого круга применён с начала). WP-регрессия чиста (ShortPixel для WP цел). 62/62. Форензика: находки верны; следов вебшелл-инцидента на сайте нет."
+}
