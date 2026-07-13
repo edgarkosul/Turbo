@@ -62,6 +62,11 @@ const CHECKS = {
   'vavilonprint.ru':         { stackIncludes: ['Joomla'], stackExcludes: ['WordPress'], forbid: JOOMLA_NO_WP_FORBID, note: '№14 ShortPixel на Joomla' },
   'shop.spbkayak.ru':        { stackIncludes: ['Joomla'], iconFont: 'all', forbid: JOOMLA_NO_WP_FORBID, note: '№7 ветка Joomla / иконочный' },
   'spbkayak.ru':             { stackIncludes: ['Joomla'], iconFont: 'all', forbid: JOOMLA_NO_WP_FORBID, note: '№8 иконочный all / кэш-формулировка' },
+  'lofoms.spb.ru':           { stackIncludes: ['Drupal'], forbid: [
+    { re: /ShortPixel|Imagify|Smush|EWWW/i, why: 'WP-плагин картинок на Drupal' },
+    { re: /Autoptimize|WP Rocket|W3 Total Cache|LiteSpeed Cache|Perfmatters/i, why: 'WP-плагин на Drupal' },
+    { re: /JCH Optimize/i, why: 'Joomla-плагин на Drupal' },
+  ], note: '№15 новый стек Drupal (ветка добавлена: агрегация в админке)' },
 };
 
 let failures = 0, checked = 0, skipped = 0, warnings = 0;
