@@ -157,6 +157,35 @@ function printCards(fs, cards) {
   }
 }
 
+// Полный машиночитаемый отчёт для веб-UI (turbo.siteko.net): вердикт + шапка +
+// измеренные метрики + карточки. Это КОНТРАКТ с Laravel-джобой RunTurboAnalysis —
+// меняешь форму, меняй и потребителя. Числа здесь уже посчитаны кодом (см.
+// философию проекта), прозе добавлять нечего.
+function buildJsonReport(fs, cards) {
+  return {
+    url: fs.url,
+    stack: fs.detectedStack,
+    stackConfidence: fs.stackConfidence,
+    performanceScore: fs.performanceScore,
+    verdict: fs.verdict,
+    banner: verdictBanner(fs),
+    coreWebVitals: fs.coreWebVitals,
+    field: fs.field,
+    cards: cards.map((c) => ({
+      ...c,
+      topResources: (c.topResources ?? []).map((r) => ({
+        url: r.url,
+        short: shortResource(r.url),
+        siteWide: r.siteWide === true,
+        third: partyOf(r.url, fs.url) === 'third',
+      })),
+      standing: c.affectedMetrics.map((m) => metricStanding(fs, m)).filter(Boolean),
+    })),
+    crawlExtras: fs.crawl?.extraCandidates?.map((c) => c.name) ?? [],
+    generatedAt: new Date().toISOString(),
+  };
+}
+
 // Фикстура есть — читаем её (но громко предупреждаем: это НЕ живой сайт); нет или
 // --fresh — гоним PSI вживую. Футган цикла «оптимизировал → перегнал»: сохранённая
 // фикстура молча отдавала до-деплойный снимок.
@@ -203,7 +232,11 @@ if (doCrawl) {
   } else console.error('(--crawl работает только для живого URL, не для фикстуры)');
 }
 
-if (!fs.problems.length) { printCards(fs, []); process.exit(0); }
+if (!fs.problems.length) {
+  if (asJson) console.log(JSON.stringify(buildJsonReport(fs, []), null, 2));
+  else printCards(fs, []);
+  process.exit(0);
+}
 
 const cache = loadCache();
 console.error(`… генерирую карточки (${fs.problems.length} проблем; из кэша возьмётся сколько сможет)…`);
@@ -219,5 +252,5 @@ try {
 saveCache(cache);
 console.error(`готово: сгенерено ${result.generated}, из кэша ${result.reused}${result.usage ? `, токенов out ${result.usage.output_tokens}` : ''}`);
 
-if (asJson) console.log(JSON.stringify(result.cards, null, 2));
+if (asJson) console.log(JSON.stringify(buildJsonReport(fs, result.cards), null, 2));
 else printCards(fs, result.cards);
