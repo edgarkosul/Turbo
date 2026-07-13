@@ -25,5 +25,30 @@
     { "what": "Яндекс.Метрика/Webvisor на всех страницах (header.php:23)", "class": "data-limit (async-загрузчик; TBT-вклад ниже VK)" },
     { "what": "Bitrix composite/html cache выключен (~PARAM_COMPOSITE=N)", "class": "data-limit (серверная настройка; локальный TTFB нормальный)" },
     { "what": "move_js_to_body=N — JS в head двигается средствами Bitrix", "class": "data-limit (нужно знание админки Bitrix; частично покрыто советом про Bitrix-модуль)" }
-  ]
+  ],
+  "round17": {
+    "date": "2026-07-13",
+    "note": "Повторный круг после Joomla-серии (№7–14) и WP (№16). Вердикт 31-33 — стабильно slow, справедливо.",
+    "toolBugs": [
+      {
+        "issue": "JCH Optimize (Joomla-плагин) советовался на Bitrix в карточках картинок/минификации/шрифтов",
+        "class": "tool-bug",
+        "fixed": true,
+        "action": "Bitrix-ветка: JCH объявлен строго Joomla-only, WP-плагины строго WordPress-only; картинки на Bitrix — webp/ресайз разработчиком или Маркетплейс (без выдуманных названий)"
+      },
+      {
+        "issue": "«хранятся очень недолго / загружаются заново» при реальном TTL 7 дней (max-age=604800) — рецидив кэш-драматизации; в №5 это было помечено как data-limit («не читаем заголовки Cache-Control»)",
+        "class": "tool-bug→closed-data-limit",
+        "fixed": true,
+        "action": "cacheLifetimeMs проносится из cache-insight (normalize) → сигнал resources.cacheTtl ('none'/'hours'/'days'/'weeks') → проза пишет по факту: «хранятся считанные дни — продлить до месяцев». Data-limit №5 закрыт кодом"
+      },
+      {
+        "issue": "«включите кэширование статических файлов в админке Bitrix» — TTL статики в админке не настраивается (сервер/.htaccess; отдельно модуль CDN)",
+        "class": "tool-bug",
+        "fixed": true,
+        "action": "Bitrix-ветка: запрет фразы; Cache-Control статики → конфиг сервера/хостинг, CDN-модуль «Ускорение сайта» — как альтернатива"
+      }
+    ],
+    "verification": "v14 --no-cache: JCH/ShortPixel отсутствуют, кэш-формулировка честная («считанные дни»), Cache-Control → сервер/хостинг, кэш страниц в админке (законно), минификация → модуль «Оптимизация». PROMPT_VERSION 13→14. Кейс добавлен в regress CHECKS (stack=Bitrix, cacheTtl=days, forbid-фразы)."
+  }
 }

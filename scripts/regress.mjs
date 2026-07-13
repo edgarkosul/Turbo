@@ -62,6 +62,12 @@ const CHECKS = {
   'vavilonprint.ru':         { stackIncludes: ['Joomla'], stackExcludes: ['WordPress'], forbid: JOOMLA_NO_WP_FORBID, note: '№14 ShortPixel на Joomla' },
   'shop.spbkayak.ru':        { stackIncludes: ['Joomla'], iconFont: 'all', forbid: JOOMLA_NO_WP_FORBID, note: '№7 ветка Joomla / иконочный' },
   'spbkayak.ru':             { stackIncludes: ['Joomla'], iconFont: 'all', forbid: JOOMLA_NO_WP_FORBID, note: '№8 иконочный all / кэш-формулировка' },
+  'culturaprof.ru':          { stackIncludes: ['Bitrix'], cacheTtl: 'days', forbid: [
+    { re: /JCH Optimize|ImageRecycle/i, why: 'Joomla-плагин на Bitrix (№17)' },
+    { re: /ShortPixel|Imagify|Smush|EWWW|Autoptimize|WP Rocket/i, why: 'WP-плагин на Bitrix (№17)' },
+    { re: /админк[а-яёА-ЯЁ]*[\s\S]{0,40}кэширован[а-яёА-ЯЁ]*[\s\S]{0,20}статич/i, why: 'кэш статики в админке Bitrix — галлюцинация (№17)' },
+    { re: /очень недолго|скачива[а-яёА-ЯЁ]*ся заново кажд/i, why: 'драматизация 7-дневного TTL (№17: cacheTtl=days)' },
+  ], note: '№5 детект Bitrix + №17 cacheTtl-сигнал, JCH/WP-плагины запрещены' },
   'lemuriya.ru':             { stackIncludes: ['WordPress'], forbid: [
     { re: /JCH Optimize|ImageRecycle/i, why: 'Joomla-плагин на WordPress' },
     { re: /модул[а-яёА-ЯЁ]* «?Оптимизаци[а-яёА-ЯЁ]*»? Bitrix|композитн[а-яёА-ЯЁ]* кэш/i, why: 'Bitrix-советы на WordPress' },
@@ -94,12 +100,14 @@ for (const [site, exp] of Object.entries(CHECKS)) {
   if (exp.verdictLevel && sheet.verdict?.level !== exp.verdictLevel)
     fail(site, `verdict.level ожидался ${exp.verdictLevel}, получено ${sheet.verdict?.level}`);
 
-  if (exp.iconFont || exp.assetsMinified) {
+  if (exp.iconFont || exp.assetsMinified || exp.cacheTtl) {
     const mi = buildModelInput(sheet);
     if (exp.iconFont && !mi.problems.some((p) => p.resources.iconFont === exp.iconFont))
       fail(site, `ни одна проблема не имеет iconFont='${exp.iconFont}'`);
     if (exp.assetsMinified && !mi.problems.some((p) => p.resources.assetsMinified === true))
       fail(site, `ни одна проблема не имеет assetsMinified=true`);
+    if (exp.cacheTtl && !mi.problems.some((p) => p.resources.cacheTtl === exp.cacheTtl))
+      fail(site, `ни одна проблема не имеет cacheTtl='${exp.cacheTtl}' (сигнал №17 откатился?)`);
   }
 
   // ── прозовый уровень (--prose): монитор дрейфа, не бинарный гейт ──

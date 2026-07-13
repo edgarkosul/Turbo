@@ -61,6 +61,10 @@ function topResources(audit, index, limit = 5) {
       if (i.totalBytes != null) r.totalBytes = i.totalBytes;
       if (i.wastedBytes != null) r.wastedBytes = i.wastedBytes;
       if (i.wastedMs != null) r.wastedMs = i.wastedMs;
+      // Реальный срок браузерного кэша из cache-insight: код передаёт модели ФАКТ
+      // (нет кэша / часы / дни / недели), чтобы проза не писала «хранятся очень
+      // недолго» при недельном TTL (рецидив на culturaprof: 7 дней ≠ «недолго»).
+      if (i.cacheLifetimeMs != null) r.cacheLifetimeMs = i.cacheLifetimeMs;
       const meta = index?.get(i.url);
       if (meta?.mimeType != null) r.mimeType = meta.mimeType;
       if (meta?.protocol != null) r.protocol = meta.protocol;
