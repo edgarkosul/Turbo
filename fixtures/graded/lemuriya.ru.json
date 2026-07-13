@@ -1,0 +1,84 @@
+{
+  "site": "lemuriya.ru",
+  "date": "2026-07-13",
+  "stack": "WordPress (тема graphene, NextGEN Gallery, Lightbox Plus, Contact Form 7; кэш-плагина нет)",
+  "note": "Первый живой WordPress в калибровке (ветка WP до этого не проверялась форензикой).",
+  "turboScoreRuns": [55, 59],
+  "verdictLevel": "moderate (55-59) — справедливо",
+  "findings": [
+    {
+      "groupId": "caching",
+      "title": "Быстрее загружается при повторных визитах",
+      "rating": "верно",
+      "party": "свой",
+      "alreadyDone": "нет",
+      "actionableByOwner": true,
+      "class": "correct",
+      "evidence": "style.css отдаётся с expires: 1984 / no-cache, must-revalidate, max-age=0 — кэш статики ЗАПРЕЩЁН заголовками. Совет WP Super Cache/W3 Total Cache + Browser Cache — по стеку",
+      "reason": "анти-кэш на статике подтверждён curl",
+      "action": "—"
+    },
+    {
+      "groupId": "images",
+      "title": "Картинки загружаются быстрее / страница легче",
+      "rating": "верно",
+      "party": "свой",
+      "alreadyDone": "нет",
+      "actionableByOwner": true,
+      "class": "correct",
+      "evidence": "MainPic3.bmp — 324КБ BMP (!) на живой странице, IMAG*.jpg тяжёлые; «старый формат» буквально верен. ShortPixel/Imagify/Smush/EWWW — легитимные WP-плагины",
+      "reason": "BMP на проде — редкий, но точно пойманный случай",
+      "action": "—"
+    },
+    {
+      "groupId": "render-blocking",
+      "title": "Страница показывается быстрее",
+      "rating": "верно",
+      "party": "свой",
+      "alreadyDone": "нет",
+      "actionableByOwner": true,
+      "class": "correct",
+      "evidence": "jquery.js + font-awesome.min.css блокируют; Autoptimize/WP Rocket — по стеку. В топ-ресурсах jquery.js фигурирует дважды (?ver=1.12.4 и без) — это реальный дубль на странице",
+      "reason": "находка и ремедиация корректны",
+      "action": "—"
+    },
+    {
+      "groupId": "unused-code+main-thread",
+      "title": "Сторонние сервисы (AdSense, GTM)",
+      "rating": "верно",
+      "party": "сторонний",
+      "alreadyDone": "нет",
+      "actionableByOwner": true,
+      "class": "correct",
+      "evidence": "pagead2.googlesyndication.com, googletagmanager.com — помечены сторонними, совет отложить/условно",
+      "reason": "корректная работа со сторонними",
+      "action": "—"
+    },
+    {
+      "groupId": "minification",
+      "title": "Код передаётся быстрее",
+      "rating": "верно",
+      "party": "свой",
+      "alreadyDone": "нет",
+      "actionableByOwner": true,
+      "class": "correct",
+      "evidence": "unminified-css/js 0.5 в PSI; jquery.colorbox.1.3.32.js, style.css без минификации. WP Rocket/Autoptimize/W3TC — по стеку",
+      "reason": "верно",
+      "action": "—"
+    }
+  ],
+  "missed": [
+    {
+      "what": "ТРИ jQuery в HTML: WP-родной (дважды: ?ver=1.12.4 и без) + два древних CDN (1.2.6, 1.3.2) по http://",
+      "where": "HTML главной; PSI network: оба CDN заблокированы как mixed content (statusCode -1)",
+      "why": "data-limit: PSI сам ставит duplicated-javascript-insight score 1 (пройден), Turbo корректно маппит аудит (groups.mjs) и не может флагать то, что PSI не флагует. Заблокированные CDN-копии не тормозят (fail fast), но это мусор в HTML"
+    },
+    {
+      "what": "Mixed content: скрипты/картинки зашиты по http:// в https-странице (userapi.com, ajax.googleapis.com)",
+      "where": "HTML главной",
+      "why": "scope-limit: is-on-https — аудит best-practices, не performance; Turbo сознательно читает только perf. Не дефект"
+    }
+  ],
+  "verdictFair": "55-59 (moderate) справедливо: LCP 28.7-32.6s (BMP 324КБ + тяжёлые JPG + анти-кэш), FCP 3.1s, TBT 270ms (AdSense/GTM). Древний WP-сетап без какой-либо оптимизации.",
+  "summary": "НОЛЬ дефектов инструмента — первый такой круг. Все 8 карточек верны, WP-советы под стек (WP Super Cache/W3TC, ShortPixel/Imagify, Autoptimize/WP Rocket), форензика подтвердила каждую находку (анти-кэш expires:1984, BMP на проде, дубль jquery, AdSense/GTM). Пропуски — data/scope-limit (PSI сам пропускает дубль jQuery; mixed content вне perf-категории). WP-ветка промпта валидирована живым сайтом. В регресс добавлена обратная защита: Joomla/Bitrix/Drupal-советы не утекают на WP."
+}

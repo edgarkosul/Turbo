@@ -62,6 +62,11 @@ const CHECKS = {
   'vavilonprint.ru':         { stackIncludes: ['Joomla'], stackExcludes: ['WordPress'], forbid: JOOMLA_NO_WP_FORBID, note: '№14 ShortPixel на Joomla' },
   'shop.spbkayak.ru':        { stackIncludes: ['Joomla'], iconFont: 'all', forbid: JOOMLA_NO_WP_FORBID, note: '№7 ветка Joomla / иконочный' },
   'spbkayak.ru':             { stackIncludes: ['Joomla'], iconFont: 'all', forbid: JOOMLA_NO_WP_FORBID, note: '№8 иконочный all / кэш-формулировка' },
+  'lemuriya.ru':             { stackIncludes: ['WordPress'], forbid: [
+    { re: /JCH Optimize|ImageRecycle/i, why: 'Joomla-плагин на WordPress' },
+    { re: /модул[а-яёА-ЯЁ]* «?Оптимизаци[а-яёА-ЯЁ]*»? Bitrix|композитн[а-яёА-ЯЁ]* кэш/i, why: 'Bitrix-советы на WordPress' },
+    { re: /admin\/config\/development\/performance|Aggregate (CSS|JavaScript)/i, why: 'Drupal-настройки на WordPress' },
+  ], note: '№16 WordPress-ветка валидирована (0 дефектов); обратная защита от чужих стеков' },
   'lofoms.spb.ru':           { stackIncludes: ['Drupal'], forbid: [
     { re: /ShortPixel|Imagify|Smush|EWWW/i, why: 'WP-плагин картинок на Drupal' },
     { re: /Autoptimize|WP Rocket|W3 Total Cache|LiteSpeed Cache|Perfmatters/i, why: 'WP-плагин на Drupal' },
