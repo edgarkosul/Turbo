@@ -112,3 +112,27 @@ export function impactLevelOf(impact, max) {
   if (share >= 0.15) return 'medium';
   return 'low';
 }
+
+// Потолок уровня по ИЗМЕРЕННОМУ состоянию метрик, на которые проблема влияет.
+// Без него относительная доля врёт на хорошем сайте: главная из двух мелочей всё
+// равно получает «Высокое влияние» (siteko.net, 91/100 — обе карточки «высокое»).
+// Правило простое и проверяемое: «высокое» вправе носить только проблема, чья
+// метрика реально провалена; при метрике в норме влияние небольшое по определению.
+const RANK = { low: 0, medium: 1, high: 2 };
+const CWV_KEY = { LCP: 'lcp', FCP: 'fcp', TBT: 'tbt', CLS: 'cls', INP: 'tbt' };
+
+export function metricCeiling(affectedMetrics = [], coreWebVitals = {}) {
+  const scores = affectedMetrics
+    .map((m) => coreWebVitals?.[CWV_KEY[m] ?? '']?.score)
+    .filter((s) => typeof s === 'number');
+  if (!scores.length) return 'high';            // нечем ограничить — не занижаем
+  const worst = Math.min(...scores);
+  if (worst >= 0.9) return 'low';               // метрика в норме — это доводка
+  if (worst >= 0.5) return 'medium';            // «средне» — точка роста, не пожар
+  return 'high';
+}
+
+export function cappedImpactLevel(level, affectedMetrics, coreWebVitals) {
+  const ceiling = metricCeiling(affectedMetrics, coreWebVitals);
+  return RANK[level] <= RANK[ceiling] ? level : ceiling;
+}

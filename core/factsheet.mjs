@@ -9,7 +9,7 @@
 
 import { extractFailedAudits } from './normalize.mjs';
 import { stackForFactsheet } from './stack-detector.mjs';
-import { prioritize, impactLevelOf } from './prioritize.mjs';
+import { prioritize, impactLevelOf, cappedImpactLevel } from './prioritize.mjs';
 import { buildVerdict } from './verdict.mjs';
 import { filterActionableProblems, pruneGroupResources } from './relevance.mjs';
 
@@ -39,7 +39,7 @@ export function buildFactsheet(input) {
   // поток» при здоровом TBT, общий шум без рычага на уже быстром сайте).
   const cleaned = ranked.map((g) => ({ ...g, topResources: pruneGroupResources(g) }));
   const actionable = filterActionableProblems(cleaned, {
-    url: base.url, coreWebVitals: base.coreWebVitals, verdict,
+    url: base.url, coreWebVitals: base.coreWebVitals, verdict, measurement: base.measurement,
   });
 
   // Уровень влияния пересчитываем по ОСТАВШИМСЯ проблемам: если сильнейшую отсеяли
@@ -52,7 +52,9 @@ export function buildFactsheet(input) {
     title: g.name,          // техническая формулировка (CLI, логи, вход модели)
     owner: g.owner,         // заголовок для владельца — он и попадает в карточку
     theme: g.theme,         // тематическое направление для группировки в UI
-    impactLevel: impactLevelOf(g.impact ?? 0, maxImpact),
+    // Относительный ранг, ограниченный измеренным состоянием метрик: «высокое
+    // влияние» вправе носить только проблема с реально проваленной метрикой.
+    impactLevel: cappedImpactLevel(impactLevelOf(g.impact ?? 0, maxImpact), g.affectedMetrics, base.coreWebVitals),
     estimatedSavingsMs: g.estimatedSavingsMs,
     affectedMetrics: g.affectedMetrics,
     isLcpRelated: g.isLcpRelated,
@@ -72,6 +74,10 @@ export function buildFactsheet(input) {
     coreWebVitals: base.coreWebVitals,
     field: base.field,
     network: base.network,
+    // Факты о самом замере: какой адрес проверяли, куда он привёл и был ли редирект
+    // артефактом проверки (см. sameSiteRedirect) — это примечание к отчёту, а не
+    // проблема сайта.
+    measurement: base.measurement,
     problems,
   };
 }

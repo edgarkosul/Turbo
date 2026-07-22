@@ -158,14 +158,34 @@ export function ruDisplay(display) {
 
 export function buildHeadline(fs, cardsCount = fs.problems?.length ?? 0) {
   const v = fs.verdict ?? buildVerdict(fs);
-  if (v.unreliable) return { level: 'unknown', title: 'Не удалось достоверно измерить сайт', score: null, lcp: null, consequence: null, problems: 0, top: 0 };
+  if (v.unreliable) {
+    return {
+      level: 'unknown', title: 'Не удалось достоверно измерить сайт', score: null,
+      lcp: null, consequence: null, urgency: 'unknown', problems: 0, top: 0, note: null,
+    };
+  }
 
+  // Срочность — из ВЕРДИКТА, а не из отдельной метрики. Иначе шапка спорит сама с
+  // собой: «Сайт загружается хорошо» и тут же «посетители могут уйти, не дождавшись»
+  // (siteko.net, 91/100 при LCP 3,1 с). На хорошем сайте всё ниже — точки роста.
+  const urgency = isGoodSite(v) ? 'growth' : 'urgent';
   const lcp = ruDisplay(fs.coreWebVitals?.lcp?.display);
   const lcpGood = (fs.coreWebVitals?.lcp?.score ?? 0) >= 0.9;
-  const consequence = lcp
-    ? (lcpGood
-      ? `В проверке основное содержимое страницы появилось примерно через ${lcp} — даже на медленном мобильном это быстро.`
-      : `В проверке основное содержимое страницы появилось примерно через ${lcp}. Часть посетителей может закрыть сайт, не дождавшись загрузки.`)
+
+  let consequence = null;
+  if (lcp && lcpGood) {
+    consequence = `В проверке основное содержимое страницы появилось примерно через ${lcp} — даже на медленном мобильном это быстро.`;
+  } else if (lcp && urgency === 'growth') {
+    consequence = `В проверке основное содержимое страницы появилось примерно через ${lcp}. Для медленного мобильного это нормальный результат — запас есть, но ничего не горит.`;
+  } else if (lcp) {
+    consequence = `В проверке основное содержимое страницы появилось примерно через ${lcp}. Часть посетителей может закрыть сайт, не дождавшись загрузки.`;
+  }
+
+  // Примечание к замеру: проверяли неканонический адрес, и переадресацию на него
+  // Lighthouse записал в задержку. Это про способ проверки, не про сайт.
+  const m = fs.measurement;
+  const note = m?.redirectArtifact
+    ? `Проверяли адрес ${m.requestedUrl}, он переадресует на ${m.finalUrl}. Переадресация добавила к замеру около ${m.redirectMs} мс — посетители, приходящие сразу на ${m.finalUrl}, этой задержки не платят.`
     : null;
 
   return {
@@ -174,6 +194,8 @@ export function buildHeadline(fs, cardsCount = fs.problems?.length ?? 0) {
     score: v.score,
     lcp,
     consequence,
+    urgency,
+    note,
     problems: cardsCount,
     top: Math.min(3, cardsCount),
   };

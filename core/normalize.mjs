@@ -119,6 +119,75 @@ function nodeSnippet(audit) {
   return withNode ? withNode.node.snippet.replace(/\s+/g, ' ').trim().slice(0, 200) : null;
 }
 
+// document-latency-insight — не одна проблема, а ЧЕКЛИСТ из трёх независимых
+// проверок первого запроса: редиректы, сжатие текста, скорость ответа сервера.
+// Проваленный аудит целиком мы раньше звали «сервер отвечает медленно» — и на
+// siteko.net это оказалось враньём: сервер отвечал за 3 мс, а провалила аудит
+// единственная переадресация. Разбираем чеклист и заводим отдельную проблему на
+// каждый проваленный пункт: у них разные причины и разные починки.
+const LATENCY_CHECKS = [
+  { key: 'noRedirects', id: 'document-latency:redirects', title: 'Переадресация перед показом страницы' },
+  { key: 'usesCompression', id: 'document-latency:compression', title: 'HTML отдаётся без сжатия' },
+  { key: 'serverResponseIsFast', id: 'document-latency:server', title: 'Сервер отвечает медленно' },
+];
+
+function splitDocumentLatency(audit) {
+  const items = audit?.details?.items;
+  if (!items || typeof items !== 'object') return null;   // старый Lighthouse — оставляем как есть
+  const failed = LATENCY_CHECKS.filter((c) => items[c.key] && items[c.key].value === false);
+  if (!failed.length) return null;
+
+  // Экономию аудит даёт общей суммой, по пунктам не раскладывает. Делим поровну:
+  // приписать все 200 мс «медленному серверу», который ответил за 3 мс, — хуже.
+  const savings = {};
+  for (const [k, v] of Object.entries(audit.metricSavings ?? {})) {
+    if (v) savings[k] = Math.round(v / failed.length);
+  }
+  const debug = audit.details?.debugData ?? {};
+  return failed.map((c) => ({
+    id: c.id,
+    title: c.title,
+    score: audit.score,
+    scoreDisplayMode: audit.scoreDisplayMode,
+    metricSavings: savings,
+    isLcpRelated: (savings.LCP ?? 0) > 0,
+    // Наблюдённые факты пункта — чтобы проза не гадала о причине.
+    numericValue: c.key === 'noRedirects' ? debug.redirectDuration ?? null
+      : c.key === 'serverResponseIsFast' ? debug.serverResponseTime ?? null : null,
+    numericUnit: 'millisecond',
+    checkLabel: items[c.key]?.label ?? null,
+    topResources: [],
+    lcpNode: null,
+  }));
+}
+
+// Адрес, который проверяли, и адрес, на котором замер закончился, различаются
+// только www / http→https / слэшем? Тогда переадресация — АРТЕФАКТ ЗАМЕРА: её
+// оплатили мы, вписав в форму неканонический адрес, а не посетитель из поиска.
+// Родилось на siteko.net: карточка «сервер отвечает медленно» с «высоким влиянием»
+// целиком держалась на редиректе siteko.net → www.siteko.net.
+export function sameSiteRedirect(requestedUrl, finalUrl) {
+  try {
+    const a = new URL(requestedUrl), b = new URL(finalUrl);
+    const host = (u) => u.hostname.replace(/^www\./i, '').toLowerCase();
+    const path = (u) => u.pathname.replace(/\/+$/, '');
+    return host(a) === host(b) && path(a) === path(b) && a.search === b.search;
+  } catch { return false; }
+}
+
+function measurementFacts(lhr) {
+  const requestedUrl = lhr.requestedUrl ?? null;
+  const finalUrl = lhr.finalDisplayedUrl ?? lhr.finalUrl ?? null;
+  const chain = lhr.audits?.redirects?.details?.items ?? [];
+  const redirectMs = Math.round(lhr.audits?.redirects?.numericValue
+    ?? lhr.audits?.['document-latency-insight']?.details?.debugData?.redirectDuration ?? 0);
+  // Артефактом считаем только КОРОТКУЮ цепочку (проверенный адрес → канонический).
+  // Длинная цепочка — реальная проблема сайта даже при том же домене.
+  const redirectArtifact = !!requestedUrl && !!finalUrl && requestedUrl !== finalUrl
+    && sameSiteRedirect(requestedUrl, finalUrl) && chain.length <= 2;
+  return { requestedUrl, finalUrl, redirectArtifact, redirectMs };
+}
+
 // Только ненулевые экономии — это и есть сигнал влияния на метрики.
 function metricSavings(audit) {
   const ms = audit?.metricSavings;
@@ -138,6 +207,12 @@ export function extractFailedAudits(input) {
     if (a.score == null || a.score >= 0.9) continue;      // не провальный
     if (METRIC_AUDITS.has(id)) continue;                  // это метрика-исход
     if (SKIP_MODES.has(a.scoreDisplayMode)) continue;     // не actionable
+
+    // Чеклист первого запроса разворачиваем в отдельные проблемы (см. выше).
+    if (id === 'document-latency-insight') {
+      const split = splitDocumentLatency(a);
+      if (split) { problems.push(...split); continue; }
+    }
 
     const savings = metricSavings(a);
     problems.push({
@@ -160,6 +235,7 @@ export function extractFailedAudits(input) {
     coreWebVitals: coreWebVitals(A),
     field: fieldMetrics(input),
     network: networkSummary(lhr, lhr.finalUrl ?? lhr.requestedUrl ?? ''),
+    measurement: measurementFacts(lhr),
     problems,
   };
 }

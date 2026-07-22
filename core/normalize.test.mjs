@@ -120,3 +120,37 @@ test('http2 считается по СВОИМ ресурсам: чужой h2 �
   ] } } } } };
   assert.equal(extractFailedAudits(psi).network.http2, false, 'свой сервер на http/1.1 → http2:false');
 });
+
+// Чеклист первого запроса: редирект ≠ медленный сервер ≠ отсутствие сжатия.
+test('document-latency разбирается на пункты чеклиста', () => {
+  const b = extractFailedAudits(load('siteko.net.json'));
+  const ids = b.problems.map((p) => p.id);
+  assert.ok(ids.includes('document-latency:redirects'), 'провал по редиректу — отдельная проблема');
+  assert.ok(!ids.includes('document-latency:server'), 'сервер ответил за 3 мс — проблемой не называем');
+  assert.ok(!ids.includes('document-latency-insight'), 'исходный сводный аудит не дублируется');
+
+  // Сайты, где провалено только сжатие: сервер быстрый, проблема — gzip/brotli.
+  for (const f of ['karavellaiv.su.json', 'vavilonprint.ru.json']) {
+    const ids2 = extractFailedAudits(load(f)).problems.map((p) => p.id);
+    assert.ok(ids2.includes('document-latency:compression'), `${f}: ожидал проблему сжатия`);
+    assert.ok(!ids2.includes('document-latency:server'), `${f}: сервер быстрый, не обвиняем его`);
+  }
+});
+
+test('редирект проверяемого адреса на канонический — артефакт замера', () => {
+  const m = extractFailedAudits(load('siteko.net.json')).measurement;
+  assert.equal(m.redirectArtifact, true, 'siteko.net → www.siteko.net');
+  assert.ok(m.redirectMs > 0, 'стоимость редиректа известна и попадает в примечание');
+
+  // Замер без переадресации — никакого примечания.
+  const clean = extractFailedAudits(load('example.com.json')).measurement;
+  assert.equal(clean.redirectArtifact, false);
+});
+
+test('sameSiteRedirect: www/https/слэш — тот же сайт, другой домен — нет', async () => {
+  const { sameSiteRedirect } = await import('./normalize.mjs');
+  assert.equal(sameSiteRedirect('https://siteko.net/', 'https://www.siteko.net/'), true);
+  assert.equal(sameSiteRedirect('http://a.ru/', 'https://a.ru'), true);
+  assert.equal(sameSiteRedirect('https://a.ru/', 'https://b.ru/'), false, 'другой домен — реальная переадресация');
+  assert.equal(sameSiteRedirect('https://a.ru/старый', 'https://a.ru/новый'), false, 'другая страница — реальная');
+});

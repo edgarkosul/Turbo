@@ -26,6 +26,8 @@ export const GROUPS = {
   'main-thread':    { name: 'Тяжёлые скрипты нагружают браузер',              owner: 'Сайт не сразу реагирует на действия',           theme: 'scripts',    effort: 'high' },
   caching:          { name: 'Повторные визиты не кэшируются',                 owner: 'Повторным посетителям приходится ждать снова',  theme: 'revisits',   effort: 'low' },
   'server-response':{ name: 'Сервер отвечает медленно',                       owner: 'Сервер отвечает с задержкой',                   theme: 'paint',      effort: 'high' },
+  redirects:        { name: 'Переадресация перед показом страницы',           owner: 'Браузер сначала попадает на другой адрес',      theme: 'paint',      effort: 'low' },
+  compression:      { name: 'HTML отдаётся без сжатия',                       owner: 'Страница передаётся без сжатия',                theme: 'paint',      effort: 'low' },
   'page-weight':    { name: 'Страница весит слишком много',                   owner: 'Страница слишком тяжёлая для мобильного',       theme: 'paint',      effort: 'medium' },
   fonts:            { name: 'Шрифты задерживают появление текста',            owner: 'Текст появляется не сразу',                     theme: 'paint',      effort: 'low' },
   'layout-stability':{ name: 'Контент прыгает во время загрузки',             owner: 'Содержимое прыгает при загрузке',               theme: 'paint',      effort: 'medium' },
@@ -87,10 +89,15 @@ export const AUDIT_TO_GROUP = {
   'cache-insight': 'caching',
   'uses-long-cache-ttl': 'caching',
 
-  // Ответ сервера
+  // Ответ сервера. ВАЖНО: переадресация и сжатие — НЕ «медленный сервер», у них
+  // свои группы: сервер может отвечать за 3 мс и всё равно проваливать аудит
+  // первого запроса из-за одного редиректа (см. splitDocumentLatency).
   'server-response-time': 'server-response',
-  'document-latency-insight': 'server-response',
-  'redirects': 'server-response',
+  'document-latency-insight': 'server-response',   // старый Lighthouse без чеклиста
+  'document-latency:server': 'server-response',
+  'document-latency:redirects': 'redirects',
+  'document-latency:compression': 'compression',
+  'redirects': 'redirects',
 
   // Вес страницы
   'total-byte-weight': 'page-weight',

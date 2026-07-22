@@ -9,7 +9,7 @@ import { classifyResources, partyOf } from './resources.mjs';
 // Версия промпта — входит в сигнатуру кэша прозы. Меняешь SYSTEM_PROMPT по сути
 // (новое правило рецептов) → бампни, иначе кэш отдаёт старую прозу и правки не
 // видны (футган калибровки: WP-карточки показывали до-фиксовые советы из кэша).
-export const PROMPT_VERSION = 16;
+export const PROMPT_VERSION = 17;
 
 // Инструкции — на английском (кириллица токенизируется ~втрое дороже, а промпт
 // входит в каждый вызов). Русскими остаются ТОЛЬКО кавычки-примеры формулировок:
@@ -43,6 +43,8 @@ IRON RULES:
 - Suggest Web Workers ONLY if heavy computation happens in the owner's own code. If the main thread is loaded by third-party scripts (analytics/ads) — Workers will not help; suggest lazy loading or removing the unneeded third-party.
 - Do NOT assume the site type. Examples like «товары», «корзина», «заказы», «детали товара», «комментарии» — ONLY if the stack is a shop (WooCommerce/Shopify/Magento) or it is clearly a shop. Otherwise stay neutral: «страницы», «статьи», «блоки», «разделы».
 - For images check resources.imagesAlready (verified facts): modern=true → all images are ALREADY webp/avif, do NOT suggest «перевести в webp/современный формат»; lazy=true → lazy loading is ALREADY in place, do not suggest enabling it; prioritized=true → the LCP image is ALREADY prioritized, do not suggest adding it. Never repeat what is already done — keep only the real remainder (usually size/srcset).
+- NEVER invent HTML attributes, APIs or config options. If you are not certain the thing exists verbatim, describe the goal instead of naming a mechanism. Specifically: there is NO «loading=async» / «async» attribute on <link rel=stylesheet> — the real ways to load CSS non-blockingly are media="print" onload="this.media='all'" or rel="preload" as="style" onload="this.rel='stylesheet'"; async/defer exist for <script> ONLY.
+- Do NOT invent a CAUSE that the data does not show. Each problem tells you exactly what was measured — stay inside it. In particular, a slow first response is NOT automatically a database problem: mention SQL queries, N+1, indexes, Redis or queues ONLY for the server-response group (measured slow server response). The redirects group ('Браузер сначала попадает на другой адрес') is about redirect hops, its fix is to link/advertise the canonical address and keep the redirect chain to one hop — nothing about databases or caching. The compression group is about gzip/brotli for the HTML document in the web-server or hosting panel — nothing about databases either.
 - Tone: simple and friendly, no jargon. If a technical term is needed — briefly explain it in parentheses.
 - diy: true if the owner can realistically do it themselves (install a plugin, flip a setting); false if a developer is needed.
 - Never promise specific time savings — qualitative only («станет заметно быстрее»).
@@ -97,7 +99,11 @@ function iconFont(topResources = []) {
 // already-done, как webp/http2). Родилось на калибровке Joomla (цто-ккм.рф):
 // /media/mj/e915b2.js — 348КБ минифицированный бандл Mobile Joomla, а карточка
 // советовала «включите минификацию, объедините файлы».
-const MINIFIED_ASSET = /\.pagespeed\.|\/media\/mj\/|jch[_-]?optimize|\/cache\/(autoptimize|jch|min|wpfc-minified)\//i;
+// Плюс сборщики фронтенда: Vite/webpack отдают файлы с контент-хэшем в имени
+// (app-BKpsIScP.css, main.4f2a1b9c.js) и всегда минифицируют продакшен-сборку.
+// Без этого модель советовала «убедитесь, что Vite минифицирует, запустите npm run
+// build» сайту, который именно так и собран (siteko.net).
+const MINIFIED_ASSET = /\.pagespeed\.|\/media\/mj\/|jch[_-]?optimize|\/cache\/(autoptimize|jch|min|wpfc-minified)\/|\/build\/assets\/|[.-][A-Za-z0-9_-]{8,}\.(css|js)(\?|$)|\.min\.(css|js)(\?|$)/i;
 function assetsMinified(topResources = []) {
   const cssJs = topResources.filter((r) => /\.(css|js)(\?|$)/i.test(r.url) || /(text\/css|javascript)/i.test(r.mimeType || ''));
   if (!cssJs.length) return undefined;

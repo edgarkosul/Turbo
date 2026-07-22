@@ -175,3 +175,18 @@ test('generateCards: задача продублирована в user-кана�
   assert.match(seen.user, /TASK: .*JSON array/s, 'инструкция формата присутствует в user');
   assert.equal(seen.prefill, '[', 'префилл «[» передаётся в вызов');
 });
+
+test('Vite-бандл с хэшем считается уже собранным и минифицированным', async () => {
+  const { buildModelInput } = await import('./prompt.mjs');
+  const fsWithVite = {
+    url: 'https://www.siteko.net/', detectedStack: ['Laravel'], stackConfidence: 'medium',
+    problems: [{
+      groupId: 'render-blocking', title: 'т', owner: 'Страница долго остаётся пустой',
+      affectedMetrics: ['LCP'], isLcpRelated: true, effort: 'medium', isQuickWin: false,
+      topResources: [{ url: 'https://www.siteko.net/build/assets/app-BKpsIScP.css' }],
+    }],
+  };
+  const input = buildModelInput(fsWithVite);
+  assert.equal(input.problems[0].resources.assetsMinified, true,
+    'иначе модель советует «запустите npm run build» уже собранному сайту');
+});

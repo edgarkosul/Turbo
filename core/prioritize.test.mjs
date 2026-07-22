@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { extractFailedAudits } from './normalize.mjs';
-import { prioritize, scoreSavings, impactLevelOf } from './prioritize.mjs';
+import { prioritize, scoreSavings, impactLevelOf, metricCeiling, cappedImpactLevel } from './prioritize.mjs';
 
 const FIX = join(dirname(fileURLToPath(import.meta.url)), '..', 'fixtures');
 const ranked = (f) => prioritize(extractFailedAudits(JSON.parse(readFileSync(join(FIX, f), 'utf8'))).problems);
@@ -50,4 +50,15 @@ test('карточка несёт человеческий заголовок и
   const r = ranked('woocommerce.com.json');
   assert.ok(r.every((g) => typeof g.owner === 'string' && g.owner.length > 0), 'у группы есть owner-заголовок');
   assert.ok(r.every((g) => typeof g.theme === 'string'), 'у группы есть тема');
+});
+
+test('потолок влияния по измеренным метрикам: норма — не «высокое»', () => {
+  const cwv = { lcp: { score: 0.76 }, fcp: { score: 0.75 }, tbt: { score: 1 } };
+  assert.equal(metricCeiling(['LCP', 'FCP'], cwv), 'medium', 'метрика «средне» → потолок medium');
+  assert.equal(metricCeiling(['TBT'], cwv), 'low', 'метрика в норме → это доводка');
+  assert.equal(metricCeiling(['LCP'], { lcp: { score: 0.2 } }), 'high', 'провалена — «высокое» заслужено');
+  assert.equal(metricCeiling([], cwv), 'high', 'нечем ограничить — не занижаем');
+
+  assert.equal(cappedImpactLevel('high', ['LCP', 'FCP'], cwv), 'medium', 'главная из двух мелочей — не «высокое»');
+  assert.equal(cappedImpactLevel('low', ['LCP'], { lcp: { score: 0.2 } }), 'low', 'потолок только опускает');
 });

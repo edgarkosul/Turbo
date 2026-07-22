@@ -95,3 +95,33 @@ test('buildHeadline: недостоверное измерение — без б
   assert.equal(h.score, null);
   assert.equal(h.consequence, null);
 });
+
+test('шапка не спорит с вердиктом: на хорошем сайте — точки роста, не паника', () => {
+  const good = {
+    verdict: buildVerdict({ performanceScore: 91, coreWebVitals: cleanInsideSlowPaint, field: null }),
+    coreWebVitals: { ...cleanInsideSlowPaint, lcp: { score: 0.76, display: '3.1 s' } },
+    problems: [1],
+  };
+  const h = buildHeadline(good, 1);
+  assert.equal(h.urgency, 'growth');
+  assert.match(h.consequence, /ничего не горит|нормальный результат/i);
+  assert.doesNotMatch(h.consequence, /закр(ыть|оют)|не дождавшись/i, 'на 91/100 не пугаем уходом посетителей');
+
+  // Тот же LCP, но сайт медленный — предупреждение уместно.
+  const slow = { ...good, verdict: buildVerdict({ performanceScore: 45, coreWebVitals: cleanInsideSlowPaint, field: null }) };
+  const hs = buildHeadline(slow, 5);
+  assert.equal(hs.urgency, 'urgent');
+  assert.match(hs.consequence, /не дождавшись/i);
+});
+
+test('примечание о редиректе-артефакте объясняет, что это про способ проверки', () => {
+  const h = buildHeadline({
+    verdict: buildVerdict({ performanceScore: 91, coreWebVitals: cleanInsideSlowPaint, field: null }),
+    coreWebVitals: cleanInsideSlowPaint,
+    measurement: { requestedUrl: 'https://siteko.net/', finalUrl: 'https://www.siteko.net/', redirectArtifact: true, redirectMs: 780 },
+    problems: [],
+  }, 0);
+  assert.match(h.note, /siteko\.net/);
+  assert.match(h.note, /780/);
+  assert.equal(buildHeadline({ verdict: buildVerdict({ performanceScore: 91 }), problems: [] }, 0).note, null);
+});

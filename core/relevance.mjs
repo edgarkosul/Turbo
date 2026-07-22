@@ -57,7 +57,7 @@ export function pruneGroupResources(group) {
 
 // ranked (из prioritize) → только те проблемы, по которым владелец реально может
 // что-то сделать на ЭТОМ сайте. verdict/coreWebVitals задают строгость фильтра.
-export function filterActionableProblems(ranked, { url, coreWebVitals, verdict } = {}) {
+export function filterActionableProblems(ranked, { url, coreWebVitals, verdict, measurement } = {}) {
   const tbtGood = (coreWebVitals?.tbt?.score ?? 0) >= 0.9;
   const clsGood = (coreWebVitals?.cls?.score ?? 0) >= 0.9;
   // «Уже хороший» = высокий скор (fast/solid), а не просто аккуратные внутренности:
@@ -66,6 +66,14 @@ export function filterActionableProblems(ranked, { url, coreWebVitals, verdict }
 
   return ranked.filter((g) => {
     const cls = classifyResources(g.topResources, url);
+
+    // 0) Переадресация, которую создал САМ ЗАМЕР: в форму вписали siteko.net, сайт
+    //    канонизирует на www.siteko.net — Lighthouse честно посчитал этот хоп, но
+    //    посетитель из поиска по каноническому адресу его не платит. Ставить это
+    //    первой рекомендацией (да ещё под видом «сервер отвечает медленно») —
+    //    выставлять владельцу счёт за наш способ проверки. Факт не теряем: он
+    //    уходит в measurement и показывается как примечание к замеру.
+    if (g.groupId === 'redirects' && measurement?.redirectArtifact) return false;
 
     // 1) Задачи, невыполнимые по целиком сторонним файлам: настроить чужой сервер
     //    (кэш Яндекс.Метрики) ИЛИ сжать чужой уже-минифицированный CSS (Google Fonts).
