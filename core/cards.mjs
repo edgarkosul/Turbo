@@ -65,16 +65,36 @@ export function stripFabricatedNumbers(s) {
 }
 const clean = (s) => stripFabricatedNumbers(s);
 
-// Одна карточка: проза — от модели, ВСЕ числа/ресурсы — из фактшита.
-export function stitchCard(prose, problem) {
+// Группы, где починка физически живёт вне админки CMS: конфиг веб-сервера,
+// панель хостинга, код шаблона. Здесь «можно самому» — обещание, которое владелец
+// не выполнит, чем бы модель ни ответила.
+const NEVER_DIY = new Set(['server-response', 'network']);
+
+// «Можно самому» = владелец действительно доводит до конца сам. Модель знает стек
+// и решает по существу, но код страхует два случая: группы вне админки в принципе
+// и кэш статики без опознанной CMS (тогда это .htaccess/nginx, а не галочка).
+export function isDiy(prose, problem, stack = []) {
+  const model = typeof prose?.diy === 'boolean' ? prose.diy : problem.effort === 'low';
+  if (!model) return false;
+  if (NEVER_DIY.has(problem.groupId)) return false;
+  if (problem.groupId === 'caching' && !stack.length) return false;
+  return true;
+}
+
+// Одна карточка: проза — от модели, ВСЕ числа/ресурсы/заголовок — из кода.
+export function stitchCard(prose, problem, stack = []) {
   return {
     groupId: problem.groupId,
-    title: clean(prose?.title) || problem.title,
+    // Заголовок детерминированный (groups.mjs): это последствие для владельца, а
+    // не механизм. Модели заголовки не доверяем — она на них срывалась.
+    title: problem.owner || problem.title,
     whatsWrong: clean(prose?.whatsWrong ?? ''),
     whyItMatters: clean(prose?.whyItMatters ?? ''),
     howToFix: Array.isArray(prose?.howToFix) ? prose.howToFix.map(clean) : [],
-    diy: typeof prose?.diy === 'boolean' ? prose.diy : problem.effort === 'low',
+    diy: isDiy(prose, problem, stack),
     // ниже — только из кода, модель на это не влияет:
+    theme: problem.theme ?? 'other',
+    impactLevel: problem.impactLevel ?? null,
     estimatedSavingsMs: problem.estimatedSavingsMs,
     affectedMetrics: problem.affectedMetrics,
     isLcpRelated: problem.isLcpRelated,
@@ -154,7 +174,7 @@ export async function generateCards(factsheet, opts = {}) {
     for (const c of parsed) {
       if (!validIds.has(c.groupId)) continue; // отбрасываем выдуманные группы
       const prose = {
-        title: c.title, whatsWrong: c.whatsWrong, whyItMatters: c.whyItMatters,
+        whatsWrong: c.whatsWrong, whyItMatters: c.whyItMatters,
         howToFix: c.howToFix, diy: c.diy,
       };
       proseByGroup.set(c.groupId, prose);
@@ -163,6 +183,6 @@ export async function generateCards(factsheet, opts = {}) {
     }
   }
 
-  const cards = factsheet.problems.map((p) => stitchCard(proseByGroup.get(p.groupId), p));
+  const cards = factsheet.problems.map((p) => stitchCard(proseByGroup.get(p.groupId), p, stack));
   return { cards, usage, generated: need.length, reused: factsheet.problems.length - need.length };
 }

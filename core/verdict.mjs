@@ -25,11 +25,28 @@ const STRENGTH = {
   fcp: 'быстрый первый показ',
 };
 const METRIC_LABEL = {
-  lcp: 'главный контент (LCP)',
+  lcp: 'появление основного содержимого (LCP)',
   fcp: 'первый показ (FCP)',
   tbt: 'отзывчивость на клики (TBT)',
   cls: 'стабильность вёрстки (CLS)',
 };
+
+// Русские имена метрик для отчёта владельцу: сначала смысл, аббревиатура — вторым.
+export const METRIC_RU = {
+  LCP: 'Появление основного содержимого',
+  FCP: 'Первый показ',
+  TBT: 'Отзывчивость на действия',
+  CLS: 'Стабильность вёрстки',
+  INP: 'Реакция на нажатия',
+};
+
+// Оценка реальных посетителей (CrUX) словами — «AVERAGE» владельцу ничего не говорит.
+const FIELD_RU = {
+  FAST: 'быстро',
+  AVERAGE: 'средняя скорость',
+  SLOW: 'медленно',
+};
+export const fieldWord = (overall) => FIELD_RU[String(overall).toUpperCase()] ?? null;
 
 export function scoreLevel(score) {
   if (score == null) return 'unknown';
@@ -86,30 +103,78 @@ export function verdictBanner(fs) {
     ];
   }
 
-  // 1) Условия теста — чтобы «4 секунды» не пугали владельца, у которого «моментально».
-  lines.push('Тест PageSpeed: медленный мобильный (Slow 4G, throttled CPU) — не ваш опыт на быстром интернете.');
-
-  // 2) Реальные пользователи или их отсутствие.
-  lines.push(v.hasField
-    ? `Реальные посетители (Chrome UX): ${fs.field.overall ?? '—'}.`
-    : 'Данных о реальных посетителях нет (сайт не в базе Chrome UX) — всё ниже это лабораторная оценка, не факт.');
-
-  // 3) Вердикт: тон строго по скору, слабые метрики называем прямо.
+  // 1) Сначала — диагноз. Владелец должен понять «нормально или нет» раньше, чем
+  // прочитает про методику: методика — это то, КАК мерили, а не результат.
+  // Значки-эмодзи здесь не ставим: они добавляют тревоги, а не понимания.
   const s = v.score != null ? `${v.score}/100` : '—';
   const strong = v.strengths.length ? ` Сильные стороны: ${v.strengths.join('; ')}.` : '';
   const weak = v.weaknesses.length ? ` На медленном мобильном проседает: ${v.weaknesses.join(', ')}.` : '';
 
   if (v.level === 'fast') {
-    lines.push(`✅ Вердикт: сайт быстрый (${s}).${strong} Ниже — не проблемы, а тонкая доводка, если захочется.`);
+    lines.push(`Вердикт: сайт быстрый (${s}).${strong} Ниже — не проблемы, а тонкая доводка, если захочется.`);
   } else if (v.level === 'solid') {
-    lines.push(`👍 Вердикт: сайт собран крепко (${s}).${strong} Ниже — микрооптимизации на медленном мобильном, не срочные проблемы.`);
+    lines.push(`Вердикт: сайт собран крепко (${s}).${strong} Ниже — микрооптимизации на медленном мобильном, не срочные проблемы.`);
   } else if (v.level === 'moderate') {
     const inside = v.strengths.length ? ` Внутри аккуратно: ${v.strengths.join('; ')}.` : '';
     lines.push(`Вердикт: средняя скорость (${s}).${inside}${weak} Это реальные точки роста, не мелочи — см. ниже.`);
   } else if (v.level === 'slow') {
-    lines.push(`⚠️ Вердикт: на медленном мобильном сайт тормозит (${s}).${weak} Ниже — что бьёт по скорости сильнее всего.`);
+    lines.push(`Вердикт: на медленном мобильном сайт тормозит (${s}).${weak} Ниже — что бьёт по скорости сильнее всего.`);
   } else {
     lines.push('Оценка скорости недоступна.');
   }
+
+  // 2) Условия теста — чтобы «4 секунды» не пугали владельца, у которого «моментально».
+  lines.push('Проверка идёт в нарочно сложных условиях: небыстрый смартфон и мобильный интернет (Slow 4G). На вашем устройстве скорость может отличаться.');
+
+  // 3) Реальные пользователи или их отсутствие.
+  const word = v.hasField ? fieldWord(fs.field?.overall) : null;
+  lines.push(v.hasField
+    ? `Реальные посетители (данные Chrome): ${word ?? fs.field?.overall ?? '—'}.`
+    : 'Данных о реальных посетителях нет (сайт не в базе Chrome UX) — всё ниже это лабораторная оценка, не факт.');
+
   return lines;
+}
+
+// Шапка первого экрана для веб-UI: диагноз человеческим языком + последствие,
+// выраженное ИЗМЕРЕННЫМ временем появления содержимого (не выдуманной дельтой).
+// Числа берём из coreWebVitals — код, не модель.
+const HEADLINE = {
+  fast: 'Сайт загружается быстро',
+  solid: 'Сайт загружается хорошо',
+  moderate: 'На мобильных сайт заметно задумывается',
+  slow: 'На мобильных сайт может загружаться медленно',
+  unknown: 'Оценить скорость не удалось',
+};
+
+// «7.8 s» / «390 ms» → «7,8 с» / «390 мс».
+export function ruDisplay(display) {
+  if (!display) return null;
+  return String(display)
+    .replace(/ /g, ' ')
+    .replace(/(\d)\.(\d)/, '$1,$2')
+    .replace(/\bms\b/, 'мс')
+    .replace(/\bs\b/, 'с');
+}
+
+export function buildHeadline(fs, cardsCount = fs.problems?.length ?? 0) {
+  const v = fs.verdict ?? buildVerdict(fs);
+  if (v.unreliable) return { level: 'unknown', title: 'Не удалось достоверно измерить сайт', score: null, lcp: null, consequence: null, problems: 0, top: 0 };
+
+  const lcp = ruDisplay(fs.coreWebVitals?.lcp?.display);
+  const lcpGood = (fs.coreWebVitals?.lcp?.score ?? 0) >= 0.9;
+  const consequence = lcp
+    ? (lcpGood
+      ? `В проверке основное содержимое страницы появилось примерно через ${lcp} — даже на медленном мобильном это быстро.`
+      : `В проверке основное содержимое страницы появилось примерно через ${lcp}. Часть посетителей может закрыть сайт, не дождавшись загрузки.`)
+    : null;
+
+  return {
+    level: v.level,
+    title: HEADLINE[v.level] ?? HEADLINE.unknown,
+    score: v.score,
+    lcp,
+    consequence,
+    problems: cardsCount,
+    top: Math.min(3, cardsCount),
+  };
 }

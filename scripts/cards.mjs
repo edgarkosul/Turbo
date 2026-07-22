@@ -14,7 +14,8 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { buildFactsheet } from '../core/factsheet.mjs';
 import { generateCards } from '../core/cards.mjs';
-import { verdictBanner, isGoodSite } from '../core/verdict.mjs';
+import { verdictBanner, isGoodSite, buildHeadline, ruDisplay, METRIC_RU } from '../core/verdict.mjs';
+import { THEMES } from '../core/groups.mjs';
 import { partyOf } from '../core/resources.mjs';
 import { applyCrawl } from '../core/crawl.mjs';
 import { collectCrossPage } from './crawl-run.mjs';
@@ -89,11 +90,14 @@ function ratingWord(score) {
   if (score >= 0.5) return 'средне';
   return 'плохо';
 }
+// Формулировка для владельца: сначала смысл по-русски, аббревиатура — вторым.
+// «Появление основного содержимого (LCP): 7,8 с — плохо».
 function metricStanding(fs, metric) {
   const v = fs.coreWebVitals?.[CWV_KEY[metric] ?? '']; // измеренное значение (лаб)
   if (!v || !v.display) return null;
   const word = ratingWord(v.score);
-  return `${metric} ${v.display}${word ? ` — ${word}` : ''}`;
+  const name = METRIC_RU[metric] ?? metric;
+  return `${name} (${metric}): ${ruDisplay(v.display)}${word ? ` — ${word}` : ''}`;
 }
 
 // Аварийный вывод без прозы (шлюз недоступен): вердикт + факты по проблемам.
@@ -177,7 +181,11 @@ function buildJsonReport(fs, cards) {
     stackConfidence: fs.stackConfidence,
     performanceScore: fs.performanceScore,
     verdict: fs.verdict,
+    // Шапка первого экрана: диагноз + последствие для посетителя. UI показывает
+    // её вместо методики — методика уходит в пояснение «как проходит проверка».
+    headline: buildHeadline(fs, cards.length),
     banner: verdictBanner(fs),
+    themes: THEMES,
     coreWebVitals: fs.coreWebVitals,
     field: fs.field,
     cards: cards.map((c) => ({

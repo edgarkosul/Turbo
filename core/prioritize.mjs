@@ -56,7 +56,7 @@ export function prioritize(problems) {
   for (const p of problems ?? []) {
     const g = groupFor(p.id);
     const acc = groups.get(g.id) ?? {
-      groupId: g.id, name: g.name, effort: g.effort,
+      groupId: g.id, name: g.name, owner: g.owner, theme: g.theme, effort: g.effort,
       savings: {}, audits: [], members: [],
     };
     for (const [m, ms] of Object.entries(p.metricSavings ?? {})) {
@@ -71,6 +71,8 @@ export function prioritize(problems) {
   const scored = [...groups.values()].map((g) => ({
     groupId: g.groupId,
     name: g.name,
+    owner: g.owner,
+    theme: g.theme,
     effort: g.effort,
     impact: Math.round(scoreSavings(g.savings)),
     // ВНУТРЕННИЙ относительный ранг, НЕ показывать владельцу как «сэкономите X мс».
@@ -92,5 +94,21 @@ export function prioritize(problems) {
   const med = median(scored.map((g) => g.impact));
   for (const g of scored) g.isQuickWin = g.effort === 'low' && g.impact > med;
 
+  // 5) уровень влияния — ОТНОСИТЕЛЬНЫЙ, доля от сильнейшей проблемы этого сайта.
+  // Абсолютных порогов у impact нет (это сумма модельных savings, см. выше), зато
+  // «эта проблема весит почти как главная» — честное и понятное владельцу сравнение.
+  const max = Math.max(0, ...scored.map((g) => g.impact));
+  for (const g of scored) g.impactLevel = impactLevelOf(g.impact, max);
+
   return scored;
+}
+
+// Доля от максимума → high/medium/low. При нулевом максимуме (нет измеримой
+// экономии) уровень не выдумываем — всё low.
+export function impactLevelOf(impact, max) {
+  if (!max || impact <= 0) return 'low';
+  const share = impact / max;
+  if (share >= 0.5) return 'high';
+  if (share >= 0.15) return 'medium';
+  return 'low';
 }

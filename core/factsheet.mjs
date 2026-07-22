@@ -9,7 +9,7 @@
 
 import { extractFailedAudits } from './normalize.mjs';
 import { stackForFactsheet } from './stack-detector.mjs';
-import { prioritize } from './prioritize.mjs';
+import { prioritize, impactLevelOf } from './prioritize.mjs';
 import { buildVerdict } from './verdict.mjs';
 import { filterActionableProblems, pruneGroupResources } from './relevance.mjs';
 
@@ -42,9 +42,17 @@ export function buildFactsheet(input) {
     url: base.url, coreWebVitals: base.coreWebVitals, verdict,
   });
 
-  const problems = actionable.slice(0, MAX_PROBLEMS).map((g) => ({
+  // Уровень влияния пересчитываем по ОСТАВШИМСЯ проблемам: если сильнейшую отсеяли
+  // как нерелевантную, «высокое» должно достаться новой главной, а не исчезнуть.
+  const kept = actionable.slice(0, MAX_PROBLEMS);
+  const maxImpact = Math.max(0, ...kept.map((g) => g.impact ?? 0));
+
+  const problems = kept.map((g) => ({
     groupId: g.groupId,
-    title: g.name,
+    title: g.name,          // техническая формулировка (CLI, логи, вход модели)
+    owner: g.owner,         // заголовок для владельца — он и попадает в карточку
+    theme: g.theme,         // тематическое направление для группировки в UI
+    impactLevel: impactLevelOf(g.impact ?? 0, maxImpact),
     estimatedSavingsMs: g.estimatedSavingsMs,
     affectedMetrics: g.affectedMetrics,
     isLcpRelated: g.isLcpRelated,

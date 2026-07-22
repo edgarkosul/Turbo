@@ -53,15 +53,26 @@ test('signatureFor: одинаковая форма → одинаковая с�
   assert.notEqual(css, js, 'css-only и js должны иметь разные сигнатуры');
 });
 
-test('stitchCard: числа из фактшита, проза из модели; пропуск прозы → фолбэк', () => {
-  const c = stitchCard({ title: 'Ускорьте показ', whatsWrong: 'w', whyItMatters: 'y', howToFix: ['a'], diy: true }, factsheet.problems[0]);
+test('stitchCard: числа и заголовок из кода, проза из модели', () => {
+  const p0 = { ...factsheet.problems[0], owner: 'Страница долго остаётся пустой' };
+  const c = stitchCard({ title: 'Ускорьте показ', whatsWrong: 'w', whyItMatters: 'y', howToFix: ['a'], diy: true }, p0);
   assert.equal(c.estimatedSavingsMs, 3000);      // из фактшита
-  assert.equal(c.title, 'Ускорьте показ');       // из модели
+  assert.equal(c.title, 'Страница долго остаётся пустой', 'заголовок из groups.mjs, а не из модели');
   assert.deepEqual(c.topResources, [{ url: 'https://x/y.js' }]);
 
   const fb = stitchCard(undefined, factsheet.problems[1]);
-  assert.equal(fb.title, 'Картинки тяжёлые');     // фолбэк на заголовок группы
+  assert.equal(fb.title, 'Картинки тяжёлые');     // фолбэк: owner не задан → title группы
   assert.equal(fb.diy, true);                     // effort low → diy
+});
+
+test('diy: группы вне админки и кэш без опознанной CMS — не «можно самому»', () => {
+  const yes = { diy: true };
+  const net = { groupId: 'network', effort: 'low' };
+  assert.equal(stitchCard(yes, net).diy, false, 'цепочка загрузки чинится не в админке');
+
+  const cache = { groupId: 'caching', effort: 'low' };
+  assert.equal(stitchCard(yes, cache, []).diy, false, 'без CMS кэш статики — это конфиг сервера');
+  assert.equal(stitchCard(yes, cache, ['WordPress']).diy, true, 'на WordPress это плагин — владелец справится');
 });
 
 test('generateCards: порядок фактшита, отбрасывание галлюцинаций, кэш', async () => {

@@ -1,7 +1,7 @@
 // core/verdict.test.mjs — вердикт: честная рамка над списком проблем.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildVerdict, verdictBanner, isGoodSite, scoreLevel } from './verdict.mjs';
+import { buildVerdict, verdictBanner, isGoodSite, scoreLevel, buildHeadline, ruDisplay } from './verdict.mjs';
 
 // Аккуратные внутренности (лёгкий JS + стабильная вёрстка), но медленный LCP/FCP.
 const cleanInsideSlowPaint = {
@@ -50,7 +50,7 @@ test('verdictBanner(moderate): НЕ «крепко/не срочно», а сл�
     field: null,
   });
   const text = lines.join('\n');
-  assert.match(text, /медленный мобильный/i);          // условия теста
+  assert.match(text, /мобильный интернет|Slow 4G/i);   // условия теста
   assert.match(text, /нет.*Chrome UX|лабораторная/i);  // отсутствие поля
   assert.match(text, /средняя скорость/i);
   assert.doesNotMatch(text, /крепко/i, 'на 60 не называем «крепко»');
@@ -66,4 +66,32 @@ test('verdictBanner(solid): «крепко», микрооптимизации',
   const text = lines.join('\n');
   assert.match(text, /крепко/i);
   assert.match(text, /микрооптимизац/i);
+});
+
+test('buildHeadline: диагноз словами + последствие измеренным временем', () => {
+  const fs = {
+    verdict: buildVerdict({ performanceScore: 49, coreWebVitals: cleanInsideSlowPaint, field: null }),
+    coreWebVitals: { ...cleanInsideSlowPaint, lcp: { score: 0.1, display: '7.8 s' } },
+    problems: [1, 2, 3, 4, 5, 6, 7],
+  };
+  const h = buildHeadline(fs, 7);
+  assert.equal(h.level, 'slow');
+  assert.match(h.title, /медленно/i);
+  assert.equal(h.lcp, '7,8 с', 'русский формат числа и единицы');
+  assert.match(h.consequence, /7,8 с/);
+  assert.equal(h.problems, 7);
+  assert.equal(h.top, 3);
+  assert.doesNotMatch(h.title, /PageSpeed|LCP/, 'в шапке нет методики и аббревиатур');
+});
+
+test('ruDisplay: единицы и разделитель по-русски', () => {
+  assert.equal(ruDisplay('390 ms'), '390 мс');
+  assert.equal(ruDisplay('2.4 s'), '2,4 с');
+  assert.equal(ruDisplay(null), null);
+});
+
+test('buildHeadline: недостоверное измерение — без балла и последствий', () => {
+  const h = buildHeadline({ verdict: buildVerdict({ performanceScore: 100, unreliable: true }), problems: [] });
+  assert.equal(h.score, null);
+  assert.equal(h.consequence, null);
 });

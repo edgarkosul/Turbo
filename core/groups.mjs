@@ -11,23 +11,40 @@
 // Покрываем и новые id Lighthouse («…-insight»), и классические — на случай
 // дрейфа версий PSI/Lighthouse.
 
+// name  — техническая формулировка проблемы (для CLI-калибровки и логов).
+// owner — заголовок для владельца сайта: последствие, которое он видит глазами,
+//         а не механизм («Страница долго остаётся пустой», не «Стили блокируют
+//         показ»). Именно он идёт в отчёт — модель заголовки больше не пишет:
+//         она на них срывалась («Браузер зависает при работе с браузером»).
+// theme  — тематическое направление для UI: семь однотипных карточек читаются как
+//         дубликаты (картинки встречаются и в images, и в lcp), по темам — как
+//         четыре понятных направления.
 export const GROUPS = {
-  images:           { name: 'Картинки не оптимизированы и замедляют загрузку', effort: 'low' },
-  'render-blocking':{ name: 'Стили и скрипты задерживают первый показ страницы', effort: 'medium' },
-  'unused-code':    { name: 'На страницу грузится лишний код',                effort: 'medium' },
-  'main-thread':    { name: 'Тяжёлые скрипты нагружают браузер',              effort: 'high' },
-  caching:          { name: 'Повторные визиты не кэшируются',                 effort: 'low' },
-  'server-response':{ name: 'Сервер отвечает медленно',                       effort: 'high' },
-  'page-weight':    { name: 'Страница весит слишком много',                   effort: 'medium' },
-  fonts:            { name: 'Шрифты задерживают появление текста',            effort: 'low' },
-  'layout-stability':{ name: 'Контент прыгает во время загрузки',             effort: 'medium' },
-  lcp:              { name: 'Главный блок появляется поздно',                 effort: 'medium' },
-  'third-party':    { name: 'Сторонние сервисы замедляют сайт',              effort: 'high' },
-  network:          { name: 'Длинная цепочка загрузки ресурсов',             effort: 'high' },
-  minification:     { name: 'Код не сжат',                                    effort: 'low' },
-  viewport:         { name: 'Проблема с отображением на мобильных',           effort: 'low' },
-  interactivity:    { name: 'Сайт медленно реагирует на действия',            effort: 'high' },
-  other:            { name: 'Прочее',                                         effort: 'medium' },
+  images:           { name: 'Картинки не оптимизированы и замедляют загрузку', owner: 'Некоторые изображения слишком тяжёлые',        theme: 'images',     effort: 'low' },
+  'render-blocking':{ name: 'Стили и скрипты задерживают первый показ страницы', owner: 'Страница долго остаётся пустой',             theme: 'paint',      effort: 'medium' },
+  'unused-code':    { name: 'На страницу грузится лишний код',                owner: 'Сайт загружает лишние скрипты',                 theme: 'scripts',    effort: 'medium' },
+  'main-thread':    { name: 'Тяжёлые скрипты нагружают браузер',              owner: 'Сайт не сразу реагирует на действия',           theme: 'scripts',    effort: 'high' },
+  caching:          { name: 'Повторные визиты не кэшируются',                 owner: 'Повторным посетителям приходится ждать снова',  theme: 'revisits',   effort: 'low' },
+  'server-response':{ name: 'Сервер отвечает медленно',                       owner: 'Сервер отвечает с задержкой',                   theme: 'paint',      effort: 'high' },
+  'page-weight':    { name: 'Страница весит слишком много',                   owner: 'Страница слишком тяжёлая для мобильного',       theme: 'paint',      effort: 'medium' },
+  fonts:            { name: 'Шрифты задерживают появление текста',            owner: 'Текст появляется не сразу',                     theme: 'paint',      effort: 'low' },
+  'layout-stability':{ name: 'Контент прыгает во время загрузки',             owner: 'Содержимое прыгает при загрузке',               theme: 'paint',      effort: 'medium' },
+  lcp:              { name: 'Главный блок появляется поздно',                 owner: 'Главное изображение появляется слишком поздно', theme: 'images',     effort: 'medium' },
+  'third-party':    { name: 'Сторонние сервисы замедляют сайт',              owner: 'Внешние сервисы тормозят страницу',             theme: 'scripts',    effort: 'high' },
+  network:          { name: 'Длинная цепочка загрузки ресурсов',             owner: 'Важные файлы загружаются по очереди',           theme: 'paint',      effort: 'high' },
+  minification:     { name: 'Код не сжат',                                    owner: 'Файлы сайта передаются без сжатия',             theme: 'scripts',    effort: 'low' },
+  viewport:         { name: 'Проблема с отображением на мобильных',           owner: 'Страница неудобно открывается на телефоне',     theme: 'paint',      effort: 'low' },
+  interactivity:    { name: 'Сайт медленно реагирует на действия',            owner: 'Нажатия срабатывают с задержкой',               theme: 'scripts',    effort: 'high' },
+  other:            { name: 'Прочее',                                         owner: 'Прочее',                                        theme: 'other',      effort: 'medium' },
+};
+
+// Человеческие имена тем — заголовки направлений в отчёте.
+export const THEMES = {
+  paint:    'Появление страницы',
+  scripts:  'Скрипты и отзывчивость',
+  images:   'Изображения',
+  revisits: 'Повторные посещения',
+  other:    'Прочее',
 };
 
 // audit_id → groupId. Слева — и новые «insight», и классические id.
