@@ -14,6 +14,10 @@ async function attempt({ system, user, maxTokens, model, timeoutMs }) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
+    // Диагностика (stderr, не секрет): база шлюза + модель + факт наличия/длина
+    // system. Родилось на прод-инциденте — модель отвечала разговорно, будто
+    // system-поле не дошло; нужно видеть, ЧЕМ реально шлём запрос, не раскрывая ключ.
+    console.error(`… Anthropic: base=${BASE()} model=${model} systemLen=${system?.length ?? 0}`);
     const res = await fetch(`${BASE()}/v1/messages`, {
       method: 'POST',
       signal: ctrl.signal,
@@ -28,6 +32,8 @@ async function attempt({ system, user, maxTokens, model, timeoutMs }) {
     }
     const text = data?.content?.find((b) => b.type === 'text')?.text;
     if (!text) throw new Error('пустой ответ модели');
+    // model в ответе — реальная модель, которая ответила (шлюз мог подменить).
+    console.error(`… Anthropic ответил: model=${data.model ?? '?'} stop_reason=${data.stop_reason ?? '?'}`);
     return { text, usage: data.usage ?? null, model: data.model ?? model };
   } catch (e) {
     // AbortError (таймаут) и сетевые сбои fetch — тоже повторяемы.
