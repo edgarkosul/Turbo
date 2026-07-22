@@ -89,3 +89,34 @@ test('generateCards: порядок фактшита, отбрасывание �
   assert.equal(calls, 1, 'кэш переиспользован, нового вызова нет');
   assert.equal(r2.reused, 2);
 });
+
+test('generateCards: разговорный ответ модели (не JSON) — ретрай, вторая попытка спасает', async () => {
+  // Прод-инцидент: модель иногда отвечает текстом вместо строгого JSON-массива
+  // (stop_reason=end_turn, не сбой шлюза) — это должно лечиться ретраем, не падением.
+  let calls = 0;
+  const fakeCall = async () => {
+    calls++;
+    if (calls === 1) {
+      return { text: "I can see you've shared a performance report. How would you like me to help?", usage: { output_tokens: 20 } };
+    }
+    return {
+      text: JSON.stringify([
+        { groupId: 'render-blocking', title: 'Р', whatsWrong: 'w', whyItMatters: 'y', howToFix: ['x'], diy: false },
+        { groupId: 'images', title: 'И', whatsWrong: 'w', whyItMatters: 'y', howToFix: ['x'], diy: true },
+      ]),
+      usage: { output_tokens: 150 },
+    };
+  };
+  const r = await generateCards(factsheet, { call: fakeCall, cache: new Map() });
+  assert.equal(calls, 2, 'первая попытка провалилась форматом, вторая — retry');
+  assert.equal(r.cards.length, 2);
+  assert.equal(r.usage.output_tokens, 170, 'токены неудачной попытки тоже посчитаны (она реально стоила денег)');
+});
+
+test('generateCards: разговорный ответ ВСЕХ попыток — бросает исходную ошибку парсинга', async () => {
+  const fakeCall = async () => ({ text: 'I cannot help with that request.', usage: null });
+  await assert.rejects(
+    () => generateCards(factsheet, { call: fakeCall, cache: new Map() }),
+    /ожидал JSON-массив карточек|Unexpected token/,
+  );
+});

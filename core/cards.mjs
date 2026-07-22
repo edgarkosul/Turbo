@@ -19,6 +19,16 @@ export function parseCards(text) {
 
 // Диапазон экономии — грубые корзины, чтобы близкие по величине проблемы
 // делили один кэш прозы.
+// Складывает токены по всем попыткам (успешным и неудачным по формату) — все
+// они реально стоят денег, отчёт токенов должен это честно отражать.
+function mergeUsage(a, b) {
+  if (!a) return b ?? null;
+  if (!b) return a;
+  const out = { ...a };
+  for (const k of Object.keys(b)) out[k] = (out[k] ?? 0) + (typeof b[k] === 'number' ? b[k] : 0);
+  return out;
+}
+
 function savingsBucket(ms) {
   if (!ms) return '0';
   if (ms < 500) return 's';
@@ -89,26 +99,38 @@ export async function generateCards(factsheet, opts = {}) {
     else need.push(p);
   }
 
+  // Модель ИЗРЕДКА отвечает разговорным текстом вместо строгого JSON-массива —
+  // подтверждённый на проде стохастический срыв (base/model/system-длина были
+  // штатными, stop_reason=end_turn — не сбой шлюза и не обрыв по токенам, просто
+  // модель не выполнила инструкцию формата). HTTP-ретраи в claude.mjs эту ошибку
+  // не ловят (200 OK, конверт валиден) — ретраим здесь, на уровне «не тот формат».
+  const PARSE_RETRIES = 2;
+
   let usage = null;
   if (need.length) {
     const input = buildModelInput(factsheet, need);
-    const { text, usage: u } = await call({
-      system: SYSTEM_PROMPT,
-      user: JSON.stringify(input, null, 2),
-      maxTokens: Math.min(600 + need.length * 320, 4096),
-    });
-    usage = u;
-    let parsed;
-    try {
-      parsed = parseCards(text);
-    } catch (e) {
-      // Диагностика: сам JSON.parse показывает лишь ~30 символов превью. Модель
-      // иногда отвечает разговорным текстом вместо строгого JSON-массива (нарушение
-      // системного промпта) — печатаем в stderr начало реального ответа, чтобы понять
-      // причину (не тот шлюз/модель? урезан system? рефьюз?), не трогая stdout-контракт.
-      console.error(`\n⚠️  parseCards не смог разобрать ответ модели (${text.length} симв.). Начало ответа:\n${text.slice(0, 600)}\n`);
-      throw e;
+    const system = SYSTEM_PROMPT;
+    const user = JSON.stringify(input, null, 2);
+    const maxTokens = Math.min(600 + need.length * 320, 4096);
+
+    let parsed, lastErr;
+    for (let attempt = 0; attempt <= PARSE_RETRIES; attempt++) {
+      const { text, usage: u } = await call({ system, user, maxTokens });
+      usage = mergeUsage(usage, u);
+      try {
+        parsed = parseCards(text);
+        lastErr = null;
+        break;
+      } catch (e) {
+        lastErr = e;
+        // Диагностика: сам JSON.parse показывает лишь ~30 символов превью —
+        // печатаем начало реального ответа, чтобы при исчерпании ретраев было
+        // видно, что именно ответила модель (не трогает stdout-контракт).
+        console.error(`\n⚠️  parseCards не смог разобрать ответ модели (${text.length} симв., попытка ${attempt + 1}/${PARSE_RETRIES + 1}). Начало ответа:\n${text.slice(0, 600)}\n`);
+      }
     }
+    if (lastErr) throw lastErr;
+
     const validIds = new Set(need.map((n) => n.groupId));
     for (const c of parsed) {
       if (!validIds.has(c.groupId)) continue; // отбрасываем выдуманные группы
