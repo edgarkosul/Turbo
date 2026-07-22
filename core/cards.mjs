@@ -123,7 +123,7 @@ export async function generateCards(factsheet, opts = {}) {
     // но user-канал доносится нетронутым — без этой строки модель под обёрткой
     // видит голые данные и спрашивает «чем помочь?».
     const user = JSON.stringify(input, null, 2)
-      + '\n\nЗАДАЧА: по данным выше верни СТРОГО JSON-массив карточек по схеме и правилам из системной инструкции. Ответ начинается с [ и заканчивается ]. Никакого текста вне JSON.';
+      + '\n\nTASK: from the data above return STRICTLY a JSON array of cards per the schema and rules in the system instruction. All card text is in Russian. The reply starts with [ and ends with ]. No text outside the JSON.';
     const maxTokens = Math.min(600 + need.length * 320, 4096);
 
     let parsed, lastErr, agentWrapperSeen = false;

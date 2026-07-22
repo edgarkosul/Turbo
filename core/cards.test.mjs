@@ -161,6 +161,6 @@ test('generateCards: задача продублирована в user-кана�
     };
   };
   await generateCards(factsheet, { call: fakeCall, cache: new Map() });
-  assert.match(seen.user, /ЗАДАЧА: .*JSON-массив/s, 'инструкция формата присутствует в user');
+  assert.match(seen.user, /TASK: .*JSON array/s, 'инструкция формата присутствует в user');
   assert.equal(seen.prefill, '[', 'префилл «[» передаётся в вызов');
 });

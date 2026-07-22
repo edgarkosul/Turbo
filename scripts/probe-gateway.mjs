@@ -22,7 +22,8 @@ const runsIdx = args.indexOf('--runs');
 const runs = runsIdx >= 0 && /^\d+$/.test(args[runsIdx + 1] || '') ? +args[runsIdx + 1] : 4;
 
 // Минимальный вход, воспроизводящий прод-триггер: короткий фактшит с 1 проблемой.
-const system = 'Ты возвращаешь СТРОГО JSON-массив без пояснений. Каждый элемент: {"groupId":"<из входа>","title":"<строка>"}. Никакого текста вне JSON.';
+// Англ. как в боевом промпте (v15+): дешевле и репрезентативнее для probe.
+const system = 'You return STRICTLY a JSON array, no explanations. Each element: {"groupId":"<from input>","title":"<string, in Russian>"}. No text outside the JSON.';
 const user = JSON.stringify({
   url: 'https://www.siteko.net/',
   stack: ['Laravel'],
