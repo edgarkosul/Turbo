@@ -22,7 +22,10 @@ import { fetchSlimPsi, fetchSlimPsiMedian, looksLikeUrl, normalizeUrl } from './
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FIX = join(ROOT, 'fixtures');
-const CACHE_DIR = join(ROOT, '.cache');
+// Кэш по умолчанию — в репо (dev); TURBO_CACHE_DIR переопределяет. На проде это
+// обязано быть writable-место ВНЕ релиза (releases/* принадлежат deploy, CLI идёт
+// под www-data, да и кэш в релизе умирал бы с каждым деплоем): shared/cache.
+const CACHE_DIR = process.env.TURBO_CACHE_DIR || join(ROOT, '.cache');
 const CACHE_FILE = join(CACHE_DIR, 'cards.json');
 
 const args = process.argv.slice(2);
@@ -58,8 +61,14 @@ function loadCache() {
 }
 function saveCache(cache) {
   if (noCache) return;
-  mkdirSync(CACHE_DIR, { recursive: true });
-  writeFileSync(CACHE_FILE, JSON.stringify(Object.fromEntries(cache), null, 2));
+  // Кэш — оптимизация: сбой записи (EACCES на проде и т.п.) не должен ронять
+  // УДАВШИЙСЯ прогон — карточки уже сгенерированы и должны дойти до пользователя.
+  try {
+    mkdirSync(CACHE_DIR, { recursive: true });
+    writeFileSync(CACHE_FILE, JSON.stringify(Object.fromEntries(cache), null, 2));
+  } catch (e) {
+    console.error(`⚠️  Кэш прозы не сохранён (${e.code ?? e.message}): ${CACHE_FILE} — прогон не пострадал, но повторные запуски будут звать модель заново. Задайте TURBO_CACHE_DIR с правом записи.`);
+  }
 }
 
 // URL виновника компактно: хост + имя файла (без длинного пути и хэшей — но имя целиком).
