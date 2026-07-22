@@ -38,7 +38,8 @@ for (let i = 1; i <= runs; i++) {
     });
     const t = text.trim();
     let kind;
-    if (/^\[/.test(t)) { kind = 'JSON ✅'; json++; }
+    // ```json-забор — тоже валидный ответ: parseCards в проде его снимает.
+    if (/^(\[|```)/.test(t)) { kind = 'JSON ✅'; json++; }
     else if (/\bI can see\b|\bI'm \w+\b|How would you like|What would you like/i.test(t)) { kind = 'AGENT ❌'; agent++; }
     else { kind = 'OTHER ⚠️'; other++; }
     console.log(`#${i} ${kind}  |  ${t.slice(0, 100).replace(/\n/g, ' ')}`);
