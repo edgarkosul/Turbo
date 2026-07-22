@@ -98,8 +98,19 @@ export async function generateCards(factsheet, opts = {}) {
       maxTokens: Math.min(600 + need.length * 320, 4096),
     });
     usage = u;
+    let parsed;
+    try {
+      parsed = parseCards(text);
+    } catch (e) {
+      // Диагностика: сам JSON.parse показывает лишь ~30 символов превью. Модель
+      // иногда отвечает разговорным текстом вместо строгого JSON-массива (нарушение
+      // системного промпта) — печатаем в stderr начало реального ответа, чтобы понять
+      // причину (не тот шлюз/модель? урезан system? рефьюз?), не трогая stdout-контракт.
+      console.error(`\n⚠️  parseCards не смог разобрать ответ модели (${text.length} симв.). Начало ответа:\n${text.slice(0, 600)}\n`);
+      throw e;
+    }
     const validIds = new Set(need.map((n) => n.groupId));
-    for (const c of parseCards(text)) {
+    for (const c of parsed) {
       if (!validIds.has(c.groupId)) continue; // отбрасываем выдуманные группы
       const prose = {
         title: c.title, whatsWrong: c.whatsWrong, whyItMatters: c.whyItMatters,
