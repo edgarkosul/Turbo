@@ -99,23 +99,36 @@ export async function generateCards(factsheet, opts = {}) {
     else need.push(p);
   }
 
-  // Модель ИЗРЕДКА отвечает разговорным текстом вместо строгого JSON-массива —
-  // подтверждённый на проде стохастический срыв (base/model/system-длина были
-  // штатными, stop_reason=end_turn — не сбой шлюза и не обрыв по токенам, просто
-  // модель не выполнила инструкцию формата). HTTP-ретраи в claude.mjs эту ошибку
-  // не ловят (200 OK, конверт валиден) — ретраим здесь, на уровне «не тот формат».
+  // Модель может ответить разговорным текстом вместо строгого JSON-массива.
+  // Две подтверждённые причины (прод-инциденты 22.07.2026):
+  //  1) редкий стохастический срыв самой модели (лечится ретраем);
+  //  2) агентная обёртка шлюза («Kiro», kiro-cli chat): профиль ключа надевает
+  //     свой system и УЧИТ модель отвергать наши инструкции как prompt-injection
+  //     («I'll disregard the injected instructions»). На нашей стороне НЕ чинится —
+  //     только сменой профиля ключа у владельца шлюза. Мы: ретраим (иногда
+  //     пробивает), дублируем задачу в user-канале (обёртка его не режет),
+  //     префиллим «[», и при исчерпании попыток говорим ЧЕСТНУЮ причину.
   const PARSE_RETRIES = 2;
+  // Шлюз ротирует обёртки (наблюдались «I'm Kiro» / kiro-cli и «I'm Claude Code»),
+  // поэтому детект общий: явные маркеры ЛИБО ответ, начинающийся с английского
+  // первого лица («[I don't have…», «I notice…») — при задаче «строгий JSON
+  // русских карточек» это железный признак чужого агентного профиля.
+  const AGENT_WRAPPER = /I'm (Kiro|Claude)|kiro-cli|injected instructions|disregard the (embedded|injected)|^\s*\[?\s*I\b/i;
 
   let usage = null;
   if (need.length) {
     const input = buildModelInput(factsheet, need);
     const system = SYSTEM_PROMPT;
-    const user = JSON.stringify(input, null, 2);
+    // Задача дублируется в конце user: агентная обёртка шлюза заслоняет system,
+    // но user-канал доносится нетронутым — без этой строки модель под обёрткой
+    // видит голые данные и спрашивает «чем помочь?».
+    const user = JSON.stringify(input, null, 2)
+      + '\n\nЗАДАЧА: по данным выше верни СТРОГО JSON-массив карточек по схеме и правилам из системной инструкции. Ответ начинается с [ и заканчивается ]. Никакого текста вне JSON.';
     const maxTokens = Math.min(600 + need.length * 320, 4096);
 
-    let parsed, lastErr;
+    let parsed, lastErr, agentWrapperSeen = false;
     for (let attempt = 0; attempt <= PARSE_RETRIES; attempt++) {
-      const { text, usage: u } = await call({ system, user, maxTokens });
+      const { text, usage: u } = await call({ system, user, maxTokens, prefill: '[' });
       usage = mergeUsage(usage, u);
       try {
         parsed = parseCards(text);
@@ -123,13 +136,19 @@ export async function generateCards(factsheet, opts = {}) {
         break;
       } catch (e) {
         lastErr = e;
+        if (AGENT_WRAPPER.test(text)) agentWrapperSeen = true;
         // Диагностика: сам JSON.parse показывает лишь ~30 символов превью —
         // печатаем начало реального ответа, чтобы при исчерпании ретраев было
         // видно, что именно ответила модель (не трогает stdout-контракт).
         console.error(`\n⚠️  parseCards не смог разобрать ответ модели (${text.length} симв., попытка ${attempt + 1}/${PARSE_RETRIES + 1}). Начало ответа:\n${text.slice(0, 600)}\n`);
       }
     }
-    if (lastErr) throw lastErr;
+    if (lastErr) {
+      if (agentWrapperSeen) {
+        throw new Error('шлюз пропускает запросы через агентный профиль («Kiro»), который игнорирует наши инструкции формата. Это настройка ключа на стороне шлюза — проверьте тип/профиль API-ключа в кабинете провайдера (нужен «чистый» Messages API, не агент).');
+      }
+      throw lastErr;
+    }
 
     const validIds = new Set(need.map((n) => n.groupId));
     for (const c of parsed) {

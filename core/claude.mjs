@@ -10,19 +10,25 @@ const MODEL = () => process.env.ANTHROPIC_MODEL ?? 'claude-sonnet-4-6';
 
 // Одна попытка запроса. Бросает при ошибке/пустом ответе; помечает,
 // стоит ли повторять (5xx, таймаут, сетевой сбой — шлюз нестандартный и флапает).
-async function attempt({ system, user, maxTokens, model, timeoutMs }) {
+async function attempt({ system, user, maxTokens, model, timeoutMs, prefill }) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
     // Диагностика (stderr, не секрет): база шлюза + модель + факт наличия/длина
     // system. Родилось на прод-инциденте — модель отвечала разговорно, будто
     // system-поле не дошло; нужно видеть, ЧЕМ реально шлём запрос, не раскрывая ключ.
-    console.error(`… Anthropic: base=${BASE()} model=${model} systemLen=${system?.length ?? 0}`);
+    console.error(`… Anthropic: base=${BASE()} model=${model} systemLen=${system?.length ?? 0}${prefill ? ` prefill=${JSON.stringify(prefill)}` : ''}`);
+    // prefill — начало ответа ЗА модель (assistant-префилл Anthropic API): модель
+    // продолжает с этого текста, разговорный зачин («I'm Kiro…») физически
+    // невозможен. Введён против агентной обёртки шлюза (2026-07-22), которая
+    // вероятностно заслоняла наш system своим и ломала строгий JSON-формат.
+    const messages = [{ role: 'user', content: user }];
+    if (prefill) messages.push({ role: 'assistant', content: prefill });
     const res = await fetch(`${BASE()}/v1/messages`, {
       method: 'POST',
       signal: ctrl.signal,
       headers: { 'content-type': 'application/json', 'x-api-key': KEY(), 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model, max_tokens: maxTokens, system, messages: [{ role: 'user', content: user }] }),
+      body: JSON.stringify({ model, max_tokens: maxTokens, system, messages }),
     });
     const data = await res.json();
     if (!res.ok) {
@@ -30,8 +36,15 @@ async function attempt({ system, user, maxTokens, model, timeoutMs }) {
       err.retryable = res.status >= 500 || res.status === 429;
       throw err;
     }
-    const text = data?.content?.find((b) => b.type === 'text')?.text;
+    let text = data?.content?.find((b) => b.type === 'text')?.text;
     if (!text) throw new Error('пустой ответ модели');
+    // Префилл — часть ответа, но API его не повторяет: приклеиваем обратно,
+    // чтобы вызывающий код видел цельный текст. НЕ приклеиваем, если модель
+    // проигнорировала префилл и выдала самостоятельный полный ответ (начинается
+    // с «[» или ```-забора) — иначе получится «[```json[…]» и парсер сломается
+    // на валидном по сути ответе.
+    const startsFresh = /^\s*(\[|```)/.test(text);
+    if (prefill && !startsFresh) text = prefill + text;
     // model в ответе — реальная модель, которая ответила (шлюз мог подменить).
     console.error(`… Anthropic ответил: model=${data.model ?? '?'} stop_reason=${data.stop_reason ?? '?'}`);
     return { text, usage: data.usage ?? null, model: data.model ?? model };
@@ -46,12 +59,12 @@ async function attempt({ system, user, maxTokens, model, timeoutMs }) {
 
 // Возвращает текст первого text-блока ответа. Ретраит флапающий шлюз (5xx/429/
 // таймаут/сеть) с нарастающей паузой, прежде чем сдаться.
-export async function callClaude({ system, user, maxTokens = 2200, model = MODEL(), timeoutMs = 120_000, retries = 2 }) {
+export async function callClaude({ system, user, maxTokens = 2200, model = MODEL(), timeoutMs = 120_000, retries = 2, prefill }) {
   if (!KEY()) throw new Error('нет ANTHROPIC_API_KEY в окружении');
   let last;
   for (let i = 0; i <= retries; i++) {
     try {
-      return await attempt({ system, user, maxTokens, model, timeoutMs });
+      return await attempt({ system, user, maxTokens, model, timeoutMs, prefill });
     } catch (e) {
       last = e;
       if (!e.retryable || i === retries) break;

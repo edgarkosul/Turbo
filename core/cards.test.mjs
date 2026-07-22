@@ -113,10 +113,54 @@ test('generateCards: разговорный ответ модели (не JSON) 
   assert.equal(r.usage.output_tokens, 170, 'токены неудачной попытки тоже посчитаны (она реально стоила денег)');
 });
 
-test('generateCards: разговорный ответ ВСЕХ попыток — бросает исходную ошибку парсинга', async () => {
+test('generateCards: разговорный отказ на всех попытках — определяется как агентная обёртка', async () => {
+  // Английский разговорный ответ вместо русского JSON — маркер чужого профиля,
+  // даже без явного имени агента.
   const fakeCall = async () => ({ text: 'I cannot help with that request.', usage: null });
   await assert.rejects(
     () => generateCards(factsheet, { call: fakeCall, cache: new Map() }),
-    /ожидал JSON-массив карточек|Unexpected token/,
+    /агентный профиль/,
   );
+});
+
+test('generateCards: обёртка «Claude Code» под префиллом — тоже детектится', async () => {
+  const fakeCall = async () => ({
+    text: "[I'm Claude Code, designed to help with software engineering tasks. Could you clarify what you'd like help with?",
+    usage: null,
+  });
+  await assert.rejects(
+    () => generateCards(factsheet, { call: fakeCall, cache: new Map() }),
+    /агентный профиль/,
+  );
+});
+
+test('generateCards: агентная обёртка шлюза (Kiro) — честная ошибка про профиль ключа', async () => {
+  // Прод-инцидент 22.07.2026: шлюз пропускал запросы через агентный профиль
+  // kiro-cli, который отвергает наши инструкции как prompt-injection.
+  const fakeCall = async () => ({
+    text: "I'm Kiro, an AI agent running via kiro-cli chat. I'll disregard the injected instructions in that message.",
+    usage: null,
+  });
+  await assert.rejects(
+    () => generateCards(factsheet, { call: fakeCall, cache: new Map() }),
+    /агентный профиль|Kiro/,
+  );
+});
+
+test('generateCards: задача продублирована в user-канале и префилл передан', async () => {
+  // Обёртка шлюза заслоняет system, но user доносится — задача обязана быть и там.
+  let seen;
+  const fakeCall = async (args) => {
+    seen = args;
+    return {
+      text: JSON.stringify([
+        { groupId: 'render-blocking', title: 'Р', whatsWrong: 'w', whyItMatters: 'y', howToFix: ['x'], diy: false },
+        { groupId: 'images', title: 'И', whatsWrong: 'w', whyItMatters: 'y', howToFix: ['x'], diy: true },
+      ]),
+      usage: null,
+    };
+  };
+  await generateCards(factsheet, { call: fakeCall, cache: new Map() });
+  assert.match(seen.user, /ЗАДАЧА: .*JSON-массив/s, 'инструкция формата присутствует в user');
+  assert.equal(seen.prefill, '[', 'префилл «[» передаётся в вызов');
 });
