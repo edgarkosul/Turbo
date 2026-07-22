@@ -27,7 +27,15 @@ async function attempt({ system, user, maxTokens, model, timeoutMs, prefill }) {
     const res = await fetch(`${BASE()}/v1/messages`, {
       method: 'POST',
       signal: ctrl.signal,
-      headers: { 'content-type': 'application/json', 'x-api-key': KEY(), 'anthropic-version': '2023-06-01' },
+      // Оба заголовка авторизации сразу: Anthropic и большинство шлюзов читают
+      // x-api-key, aitunnel.ru — только Authorization: Bearer. Лишний заголовок
+      // каждая сторона молча игнорирует, зато клиент работает с любым шлюзом.
+      headers: {
+        'content-type': 'application/json',
+        'x-api-key': KEY(),
+        'authorization': `Bearer ${KEY()}`,
+        'anthropic-version': '2023-06-01',
+      },
       body: JSON.stringify({ model, max_tokens: maxTokens, system, messages }),
     });
     const data = await res.json();
