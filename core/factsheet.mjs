@@ -12,11 +12,22 @@ import { stackForFactsheet } from './stack-detector.mjs';
 import { prioritize, impactLevelOf, cappedImpactLevel } from './prioritize.mjs';
 import { buildVerdict } from './verdict.mjs';
 import { filterActionableProblems, pruneGroupResources } from './relevance.mjs';
+import { cacheTtlOf } from './resources.mjs';
+import { CACHING_OWNER_BY_TTL } from './groups.mjs';
 
 export const FACTSHEET_VERSION = 1;
 const MAX_PROBLEMS = 12;
 // Группа-дефект: не «на сколько ускорится», а «работает или нет». Идёт первой.
 const DEFECT_FIRST = 'image-unsupported';
+
+// Заголовок карточки. Обычно берётся из GROUPS как есть; у группы «кэш» подбирается
+// по измеренному сроку хранения, чтобы шапка не утверждала того, что тело обязано
+// опровергать.
+function ownerHeadline(group, pageUrl) {
+  if (group.groupId !== 'caching') return group.owner;
+  const ttl = cacheTtlOf(group.topResources, pageUrl);
+  return CACHING_OWNER_BY_TTL[ttl] ?? group.owner;
+}
 
 export function buildFactsheet(input) {
   const base = extractFailedAudits(input);
@@ -64,7 +75,9 @@ export function buildFactsheet(input) {
   const problems = kept.map((g) => ({
     groupId: g.groupId,
     title: g.name,          // техническая формулировка (CLI, логи, вход модели)
-    owner: g.owner,         // заголовок для владельца — он и попадает в карточку
+    // Заголовок для владельца — он и попадает в карточку. У кэша он зависит от
+    // измеренного срока хранения: см. CACHING_OWNER_BY_TTL.
+    owner: ownerHeadline(g, base.url),
     theme: g.theme,         // тематическое направление для группировки в UI
     // Относительный ранг, ограниченный измеренным состоянием метрик: «высокое
     // влияние» вправе носить только проблема с реально проваленной метрикой.

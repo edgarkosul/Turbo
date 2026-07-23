@@ -62,6 +62,21 @@ function kindOf(u) {
   return null;
 }
 
+// Худший реальный срок браузерного кэша среди СВОИХ файлов проблемы:
+// 'none' | 'hours' | 'days' | 'weeks' | undefined (данных нет).
+// Качественный факт вместо миллисекунд: на нём держится и формулировка карточки,
+// и запрет драматизировать живой TTL (culturaprof: 7 дней ≠ «скачиваются заново»).
+export function cacheTtlOf(topResources = [], pageUrl = '') {
+  const own = topResources.filter((r) => r.cacheLifetimeMs != null &&
+    (!pageUrl || partyOf(r.url, pageUrl) === 'first'));
+  if (!own.length) return undefined;
+  const h = Math.min(...own.map((r) => r.cacheLifetimeMs)) / 3600000;
+  if (h <= 0) return 'none';
+  if (h < 24) return 'hours';
+  if (h < 24 * 14) return 'days';
+  return 'weeks';
+}
+
 // Тип ресурса по URL ('css' | 'js' | 'font' | 'image' | null) — для подсчётов
 // вне classifyResources (напр. разбор блокирующей стоимости в нормализаторе).
 export function kindOfUrl(url) {
