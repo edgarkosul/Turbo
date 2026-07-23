@@ -154,3 +154,26 @@ test('sameSiteRedirect: www/https/слэш — тот же сайт, друго�
   assert.equal(sameSiteRedirect('https://a.ru/', 'https://b.ru/'), false, 'другой домен — реальная переадресация');
   assert.equal(sameSiteRedirect('https://a.ru/старый', 'https://a.ru/новый'), false, 'другая страница — реальная');
 });
+
+test('картинки в heic: браузер скачал, показать не может → отдельная проблема', () => {
+  const b = extractFailedAudits(load('intertooler.ru.json'));
+  const bad = b.network.undisplayable;
+  assert.equal(bad.length, 2, 'на главной две .heic-картинки');
+  assert.ok(bad.every((r) => r.format === 'heic'), 'формат распознан по расширению');
+  // Laravel-storage отдаёт их как application/octet-stream — детект НЕ должен
+  // опираться на mimeType, иначе именно этот реальный случай он и пропустит.
+  assert.ok(bad.every((r) => r.totalBytes > 1024 * 1024), 'вес по проводу известен');
+
+  const p = b.problems.find((x) => x.id === 'image-format-unsupported');
+  assert.ok(p, 'синтетическая проблема заведена');
+  assert.deepEqual(p.metricSavings, {}, 'миллисекунды не выдумываем: аудита нет — экономии нет');
+  assert.equal(p.topResources.length, 2);
+});
+
+test('обычный сайт без экзотических форматов — проблема не выдумывается', () => {
+  for (const f of ['siteko.net.json', 'example.com.json', 'nextjs.org.json']) {
+    const b = extractFailedAudits(load(f));
+    assert.deepEqual(b.network.undisplayable, [], `${f}: ложное срабатывание`);
+    assert.ok(!b.problems.some((p) => p.id === 'image-format-unsupported'), `${f}: лишняя карточка`);
+  }
+});

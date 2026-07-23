@@ -10,7 +10,30 @@ const KIND_BY_EXT = {
   css: 'css', js: 'js', mjs: 'js',
   woff: 'font', woff2: 'font', ttf: 'font', otf: 'font', eot: 'font',
   png: 'image', jpg: 'image', jpeg: 'image', webp: 'image', avif: 'image', gif: 'image', svg: 'image',
+  // Картинки, которые массовые браузеры не рисуют (см. UNDISPLAYABLE_IMAGE): по
+  // типу это всё равно image — иначе проблема с одними .heic ушла бы к модели с
+  // пустым kinds, и правило «советуй строго про эти типы» осталось бы без типа.
+  heic: 'image', heif: 'image', tif: 'image', tiff: 'image', jxl: 'image',
 };
+
+// Форматы изображений, которые НЕ показывает массовый браузер.
+//   heic/heif — формат камеры iPhone: рисует только Safari, в Chrome и Firefox
+//     на месте картинки пусто. Попадает на сайты через загрузку фото «как есть».
+//   tif/tiff  — наследие сканеров и полиграфии, в вебе не отображается.
+//   jxl       — JPEG XL: Chrome убрал поддержку в 2023, Firefox её не включал.
+// Списка «поддерживается везде» здесь намеренно нет: неизвестное расширение —
+// не повод обвинять сайт, флагаем только то, про что знаем точно.
+export const UNDISPLAYABLE_IMAGE = /\.(heic|heif|tiff?|jxl)(\?|$)/i;
+export const UNDISPLAYABLE_IMAGE_MIME = /image\/(heic|heif|tiff|jxl)/i;
+
+// Расширение из URL, приведённое к канону ('tif' → 'tiff'), либо null.
+// Формат — качественный факт, его и показываем: он объясняет владельцу причину.
+export function undisplayableFormat(url) {
+  const m = String(url || '').match(UNDISPLAYABLE_IMAGE);
+  if (!m) return null;
+  const ext = m[1].toLowerCase();
+  return ext === 'tif' ? 'tiff' : ext;
+}
 
 // Второй уровень, за которым идёт настоящий домен (co.uk, com.br, …).
 const MULTI_SLD = new Set(['co', 'com', 'org', 'net', 'gov', 'edu', 'ac', 'go', 'or', 'ne']);

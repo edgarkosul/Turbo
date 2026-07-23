@@ -15,6 +15,8 @@ import { filterActionableProblems, pruneGroupResources } from './relevance.mjs';
 
 export const FACTSHEET_VERSION = 1;
 const MAX_PROBLEMS = 12;
+// Группа-дефект: не «на сколько ускорится», а «работает или нет». Идёт первой.
+const DEFECT_FIRST = 'image-unsupported';
 
 export function buildFactsheet(input) {
   const base = extractFailedAudits(input);
@@ -42,9 +44,19 @@ export function buildFactsheet(input) {
     url: base.url, coreWebVitals: base.coreWebVitals, verdict, measurement: base.measurement,
   });
 
+  // Дефект вперёд оптимизаций. Сортировка по impact — это ранжирование ЭКОНОМИИ,
+  // а у «картинка не отображается» экономии нет по построению (нет аудита — нет
+  // savings), поэтому она встала бы последней. Для владельца же это сильнейшая
+  // находка отчёта: посетитель видит пустое место, а мегабайты всё равно скачаны.
+  // Закрепляем явно, а не подгоняя вымышленную цифру ради нужного места.
+  const ordered = [
+    ...actionable.filter((g) => g.groupId === DEFECT_FIRST),
+    ...actionable.filter((g) => g.groupId !== DEFECT_FIRST),
+  ];
+
   // Уровень влияния пересчитываем по ОСТАВШИМСЯ проблемам: если сильнейшую отсеяли
   // как нерелевантную, «высокое» должно достаться новой главной, а не исчезнуть.
-  const kept = actionable.slice(0, MAX_PROBLEMS);
+  const kept = ordered.slice(0, MAX_PROBLEMS);
   const maxImpact = Math.max(0, ...kept.map((g) => g.impact ?? 0));
 
   const problems = kept.map((g) => ({
@@ -54,7 +66,11 @@ export function buildFactsheet(input) {
     theme: g.theme,         // тематическое направление для группировки в UI
     // Относительный ранг, ограниченный измеренным состоянием метрик: «высокое
     // влияние» вправе носить только проблема с реально проваленной метрикой.
-    impactLevel: cappedImpactLevel(impactLevelOf(g.impact ?? 0, maxImpact), g.affectedMetrics, base.coreWebVitals),
+    // Исключение — дефект: его влияние не в метриках (их никто не считал), а в
+    // том, что картинки не видно и трафик потрачен впустую. Формула дала бы 'low'
+    // из-за нулевого impact — для веб-UI это было бы прямым враньём.
+    impactLevel: g.groupId === DEFECT_FIRST ? 'high'
+      : cappedImpactLevel(impactLevelOf(g.impact ?? 0, maxImpact), g.affectedMetrics, base.coreWebVitals),
     estimatedSavingsMs: g.estimatedSavingsMs,
     affectedMetrics: g.affectedMetrics,
     isLcpRelated: g.isLcpRelated,

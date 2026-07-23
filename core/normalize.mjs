@@ -12,7 +12,7 @@
 //   • связь с LCP берём из per-audit `metricSavings.LCP` (чистый сигнал влияния),
 //     а не из пересечения ресурсов с LCP-элементом, как предполагал план 1.4.
 
-import { partyOf } from './resources.mjs';
+import { partyOf, undisplayableFormat, UNDISPLAYABLE_IMAGE_MIME } from './resources.mjs';
 
 // Аудиты-метрики (это исходы, а не «что чинить») — уходят в coreWebVitals, не в problems.
 const METRIC_AUDITS = new Set([
@@ -85,12 +85,41 @@ function isModernProtocol(p) {
   return /h[23]\b|http\/[23]/i.test(String(p || ''));
 }
 
+// Картинки, которые браузер СКАЧАЛ, но показать не может (heic/heif/tiff/jxl).
+// Почему вывод строгий, а не догадка: раз файл лежит в сетевом логе Lighthouse,
+// его запросил сам Chrome при загрузке страницы. Значит это <img src>, а не
+// <picture> с фолбэком (из <picture> Chrome неподдерживаемый source просто не
+// берёт) и не ссылка на скачивание. То есть трафик потрачен, а на месте картинки
+// у посетителя пусто — и в самом замере тоже: PSI гоняет Chrome.
+// Считаем ТОЛЬКО свои файлы: чужой сервер владельцу не подчиняется.
+// mimeType не требуем — Laravel-storage отдаёт .heic как application/octet-stream
+// (intertooler.ru), так что расширение здесь надёжнее заголовка.
+function undisplayableImages(items, pageUrl) {
+  const out = [];
+  const seen = new Set();
+  for (const i of items) {
+    if (typeof i?.url !== 'string' || seen.has(i.url)) continue;
+    if (partyOf(i.url, pageUrl) !== 'first') continue;
+    if (i.statusCode != null && i.statusCode >= 400) continue;   // не догрузилось — другая история
+    const format = undisplayableFormat(i.url) ?? (UNDISPLAYABLE_IMAGE_MIME.test(i.mimeType || '')
+      ? (i.mimeType.split('/')[1] || '').toLowerCase() : null);
+    if (!format) continue;
+    // Запрошен именно как картинка. Отсекает случай, когда такой файл тянет
+    // скрипт себе в обработку (canvas, конвертер) — там он и не должен рисоваться.
+    if (i.resourceType && !/image/i.test(i.resourceType)) continue;
+    seen.add(i.url);
+    out.push({ url: i.url, format, totalBytes: i.transferSize ?? i.resourceSize ?? null });
+  }
+  // Тяжелейшие вперёд: они же и главные пожиратели трафика впустую.
+  return out.sort((a, b) => (b.totalBytes ?? 0) - (a.totalBytes ?? 0));
+}
+
 // Сайт уже на HTTP/2+? Смотрим ТОЛЬКО по СВОИМ ресурсам: чужие CDN (Google и т.п.)
 // почти всегда на h2/h3 и маскировали бы origin на http/1.1 как «уже h2». Считаем
 // по первой стороне, иначе совет «включите HTTP/2» ложно подавлялся бы.
 function networkSummary(lhr, pageUrl) {
   const items = lhr.audits?.['network-requests']?.details?.items;
-  if (!Array.isArray(items) || !items.length) return { http2: null, unrenderable: false };
+  if (!Array.isArray(items) || !items.length) return { http2: null, unrenderable: false, undisplayable: [] };
 
   // Признак «страница не отрендерилась»: PSI открыл документ (крупный HTML), но не
   // загрузил НИ ОДНОГО подресурса (стили/скрипты/картинки). Так выглядит блокировка
@@ -103,11 +132,12 @@ function networkSummary(lhr, pageUrl) {
   const subResources = items.filter((i) => i !== doc);
   const docBytes = doc?.resourceSize ?? 0;
   const unrenderable = subResources.length === 0 && docBytes > 4096;
+  const undisplayable = undisplayableImages(items, pageUrl);
 
   const own = items.filter((i) => i?.protocol && i.url && partyOf(i.url, pageUrl) === 'first');
-  if (!own.length) return { http2: null, unrenderable };
+  if (!own.length) return { http2: null, unrenderable, undisplayable };
   const modern = own.filter((i) => isModernProtocol(i.protocol)).length;
-  return { http2: modern / own.length >= 0.5, unrenderable };
+  return { http2: modern / own.length >= 0.5, unrenderable, undisplayable };
 }
 
 // Некоторые аудиты (image-delivery-insight) несут DOM-узел — лучший доступный
@@ -229,12 +259,35 @@ export function extractFailedAudits(input) {
     });
   }
 
+  const pageUrl = lhr.finalUrl ?? lhr.requestedUrl ?? '';
+  const network = networkSummary(lhr, pageUrl);
+
+  // Синтетическая проблема. У Lighthouse НЕТ аудита «формат, который браузер не
+  // покажет»: он меряет скорость, а это дефект — картинки нет вовсе. Заводим её
+  // сами из сетевого лога. metricSavings пустой намеренно: экономию никто не
+  // мерил, а выдумать миллисекунды — нарушить главное правило проекта. Место в
+  // отчёте ей даёт factsheet явным закреплением, а не вымышленной цифрой.
+  if (network.undisplayable.length) {
+    problems.push({
+      id: 'image-format-unsupported',
+      title: 'Картинки в формате, который браузеры не показывают',
+      score: 0,
+      scoreDisplayMode: 'binary',
+      metricSavings: {},
+      isLcpRelated: false,
+      numericValue: network.undisplayable.reduce((s, r) => s + (r.totalBytes ?? 0), 0),
+      numericUnit: 'byte',
+      topResources: network.undisplayable.slice(0, 3),
+      lcpNode: null,
+    });
+  }
+
   return {
     url: lhr.finalUrl ?? lhr.requestedUrl ?? input?.id ?? null,
     lighthouseVersion: lhr.lighthouseVersion ?? null,
     coreWebVitals: coreWebVitals(A),
     field: fieldMetrics(input),
-    network: networkSummary(lhr, lhr.finalUrl ?? lhr.requestedUrl ?? ''),
+    network,
     measurement: measurementFacts(lhr),
     problems,
   };

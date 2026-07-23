@@ -106,3 +106,27 @@ test('pruneGroupResources(images): экономия важнее формата 
   assert.ok(!kept.includes('tiny.webp'), 'почти оптимальная webp убрана');
   assert.ok(!kept.includes('opt.webp'), 'webp без данных об экономии считаем оптимизированной');
 });
+
+test('«вес страницы» из одних картинок при уже показанной карточке картинок — дубль', () => {
+  const img = (n) => ({ url: `https://kratonshop.ru/storage/${n}` });
+  const opts = { url, coreWebVitals: {}, verdict: { level: 'moderate' } };
+
+  const both = filterActionableProblems([
+    { groupId: 'images', topResources: [img('a.png')], estimatedSavingsMs: 900, affectedMetrics: ['LCP'] },
+    { groupId: 'page-weight', topResources: [img('a.png'), img('b.heic')], estimatedSavingsMs: 800, affectedMetrics: ['LCP'] },
+  ], opts).map((g) => g.groupId);
+  assert.deepEqual(both, ['images'], 'один рычаг — одна карточка');
+
+  // Вес страницы, где есть НЕ картинки, — самостоятельный разговор, оставляем.
+  const mixed = filterActionableProblems([
+    { groupId: 'images', topResources: [img('a.png')], estimatedSavingsMs: 900, affectedMetrics: ['LCP'] },
+    { groupId: 'page-weight', topResources: [img('a.png'), first('app.js')], estimatedSavingsMs: 800, affectedMetrics: ['LCP'] },
+  ], opts).map((g) => g.groupId);
+  assert.deepEqual(mixed, ['images', 'page-weight'], 'скрипты в весе — отдельная причина');
+
+  // Без карточки картинок вес страницы — единственный носитель этой находки.
+  const alone = filterActionableProblems([
+    { groupId: 'page-weight', topResources: [img('a.png')], estimatedSavingsMs: 800, affectedMetrics: ['LCP'] },
+  ], opts).map((g) => g.groupId);
+  assert.deepEqual(alone, ['page-weight'], 'глушить нечему дублировать');
+});

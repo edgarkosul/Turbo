@@ -21,6 +21,9 @@
 //         четыре понятных направления.
 export const GROUPS = {
   images:           { name: 'Картинки не оптимизированы и замедляют загрузку', owner: 'Некоторые изображения слишком тяжёлые',        theme: 'images',     effort: 'low' },
+  // Не «медленно», а «не видно»: формат, который Chrome и Firefox не рисуют.
+  // Заголовок владельцу — про то, что он может проверить глазами.
+  'image-unsupported': { name: 'Картинки в формате, который браузеры не показывают', owner: 'Часть картинок не видна посетителям',   theme: 'images',     effort: 'medium' },
   'render-blocking':{ name: 'Стили и скрипты задерживают первый показ страницы', owner: 'Страница долго остаётся пустой',             theme: 'paint',      effort: 'medium' },
   'unused-code':    { name: 'На страницу грузится лишний код',                owner: 'Сайт загружает лишние скрипты',                 theme: 'scripts',    effort: 'medium' },
   'main-thread':    { name: 'Тяжёлые скрипты нагружают браузер',              owner: 'Сайт не сразу реагирует на действия',           theme: 'scripts',    effort: 'high' },
@@ -59,6 +62,8 @@ export const AUDIT_TO_GROUP = {
   'offscreen-images': 'images',
   'uses-responsive-images': 'images',
   'efficient-animated-content': 'images',
+  // Синтетический id из normalize.mjs — аудита Lighthouse под это нет.
+  'image-format-unsupported': 'image-unsupported',
 
   // Рендер-блокировка
   'render-blocking-insight': 'render-blocking',

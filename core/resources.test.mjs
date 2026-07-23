@@ -37,3 +37,15 @@ test('classifyResources: типы + свои/чужие; аналитика Ян
   assert.equal(render.firstParty.length, 1);
   assert.equal(render.external, true, 'Google Fonts — внешний');
 });
+
+test('undisplayableFormat: только форматы, про которые знаем точно', async () => {
+  const { undisplayableFormat } = await import('./resources.mjs');
+  assert.equal(undisplayableFormat('https://a.ru/pics/01KRS.heic'), 'heic');
+  assert.equal(undisplayableFormat('https://a.ru/scan.TIF'), 'tiff', 'регистр и синоним tif→tiff');
+  assert.equal(undisplayableFormat('https://a.ru/x.jxl?v=2'), 'jxl', 'query не мешает');
+  // Массовые форматы браузер рисует — обвинять их нельзя.
+  for (const u of ['https://a.ru/x.webp', 'https://a.ru/x.png', 'https://a.ru/x.avif', 'https://a.ru/x.svg']) {
+    assert.equal(undisplayableFormat(u), null, u);
+  }
+  assert.equal(undisplayableFormat('https://a.ru/heic-guide.html'), null, 'формат в ИМЕНИ, а не расширении');
+});

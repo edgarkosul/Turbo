@@ -66,13 +66,27 @@ const CHECKS = {
     { re: /JCH Optimize|ImageRecycle/i, why: 'Joomla-плагин на Bitrix (№17)' },
     { re: /ShortPixel|Imagify|Smush|EWWW|Autoptimize|WP Rocket/i, why: 'WP-плагин на Bitrix (№17)' },
     { re: /админк[а-яёА-ЯЁ]*[\s\S]{0,40}кэширован[а-яёА-ЯЁ]*[\s\S]{0,20}статич/i, why: 'кэш статики в админке Bitrix — галлюцинация (№17)' },
-    { re: /очень недолго|скачива[а-яёА-ЯЁ]*ся заново кажд/i, why: 'драматизация 7-дневного TTL (№17: cacheTtl=days)' },
+    // «заново» при ЖИВОМ TTL — та же драматизация, что «очень недолго». Узкий
+    // паттерн круга №17 требовал «…заново кажд» и пропускал «вынуждены загружать
+    // заново» (пойман на калибровке №18). Ловим глагол + «заново» рядом.
+    { re: /очень недолго|(скачива|загружа)[а-яёА-ЯЁ]*[\s\S]{0,30}заново/i, why: 'драматизация 7-дневного TTL (№17: cacheTtl=days)' },
   ], note: '№5 детект Bitrix + №17 cacheTtl-сигнал, JCH/WP-плагины запрещены' },
   'lemuriya.ru':             { stackIncludes: ['WordPress'], forbid: [
     { re: /JCH Optimize|ImageRecycle/i, why: 'Joomla-плагин на WordPress' },
     { re: /модул[а-яёА-ЯЁ]* «?Оптимизаци[а-яёА-ЯЁ]*»? Bitrix|композитн[а-яёА-ЯЁ]* кэш/i, why: 'Bitrix-советы на WordPress' },
     { re: /admin\/config\/development\/performance|Aggregate (CSS|JavaScript)/i, why: 'Drupal-настройки на WordPress' },
   ], note: '№16 WordPress-ветка валидирована (0 дефектов); обратная защита от чужих стеков' },
+  'intertooler.ru':          { stackIncludes: ['Laravel'], undisplayable: ['heic'], firstGroup: 'image-unsupported', forbid: [
+    // Факт установлен кодом (файл скачан, показать нечем) — проза не вправе гадать.
+    { re: /(возможно|если каки[а-яё]*|могут быть|рекомендуетс[а-яё]* проверить)[\s\S]{0,60}(heic|формат)/i, why: 'хеджирование про проверенный формат (№18)' },
+    // Битую картинку не «оптимизируют» — её пересохраняют в нормальный формат.
+    { re: /heic[\s\S]{0,80}(сжат|оптимизирова|уменьшить размер|srcset|lazy)/i, why: 'совет «сжать» вместо «пересохранить» для heic (№18)' },
+    // http2 у сайта = true (проверено кодом). Отправлять владельца это выяснять —
+    // тот же класс, что счёт за наш редирект: мы уже измерили, он платить не должен.
+    { re: /(убедитес[а-яё]*|проверьте|уточните)[\s\S]{0,60}HTTP\/[23]/i, why: 'просьба проверить уже измеренный HTTP/2 (№18)' },
+    // Server Push выпилен из Chrome в 2022 — совет из мёртвой технологии.
+    { re: /HTTP\/2\s*Push|Server\s*Push/i, why: 'HTTP/2 Push мёртв с 2022 (№18)' },
+  ], note: '№18 heic не отображается в Chrome/Firefox: дефект, а не оптимизация; дубль «вес страницы» снят кодом' },
   'lofoms.spb.ru':           { stackIncludes: ['Drupal'], forbid: [
     { re: /ShortPixel|Imagify|Smush|EWWW/i, why: 'WP-плагин картинок на Drupal' },
     { re: /Autoptimize|WP Rocket|W3 Total Cache|LiteSpeed Cache|Perfmatters/i, why: 'WP-плагин на Drupal' },
@@ -100,8 +114,19 @@ for (const [site, exp] of Object.entries(CHECKS)) {
   if (exp.verdictLevel && sheet.verdict?.level !== exp.verdictLevel)
     fail(site, `verdict.level ожидался ${exp.verdictLevel}, получено ${sheet.verdict?.level}`);
 
-  if (exp.iconFont || exp.assetsMinified || exp.cacheTtl) {
+  // Дефект «браузер не покажет картинку» обязан идти ПЕРВЫМ: у него нет
+  // Lighthouse-savings, поэтому любая регрессия в закреплении (factsheet) молча
+  // утопит его в конец списка — сортировка по impact поставит нули последними.
+  if (exp.firstGroup && sheet.problems?.[0]?.groupId !== exp.firstGroup)
+    fail(site, `первой ожидалась группа '${exp.firstGroup}', получена '${sheet.problems?.[0]?.groupId ?? '—'}'`);
+
+  if (exp.iconFont || exp.assetsMinified || exp.cacheTtl || exp.undisplayable) {
     const mi = buildModelInput(sheet);
+    if (exp.undisplayable) {
+      const got = mi.problems.flatMap((p) => p.resources.undisplayable ?? []);
+      for (const f of exp.undisplayable)
+        if (!got.includes(f)) fail(site, `формат '${f}' не доехал до модели как undisplayable (сигнал №18 откатился?)`);
+    }
     if (exp.iconFont && !mi.problems.some((p) => p.resources.iconFont === exp.iconFont))
       fail(site, `ни одна проблема не имеет iconFont='${exp.iconFont}'`);
     if (exp.assetsMinified && !mi.problems.some((p) => p.resources.assetsMinified === true))

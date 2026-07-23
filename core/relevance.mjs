@@ -57,7 +57,34 @@ export function pruneGroupResources(group) {
 
 // ranked (из prioritize) → только те проблемы, по которым владелец реально может
 // что-то сделать на ЭТОМ сайте. verdict/coreWebVitals задают строгость фильтра.
+// Все ресурсы проблемы — картинки? Тогда «вес страницы» рассказывает ровно ту же
+// историю, что и карточка про картинки, только другим аудитом Lighthouse.
+function onlyImages(topResources = [], url) {
+  if (!topResources.length) return false;
+  const kinds = classifyResources(topResources, url).kinds;
+  return kinds.length === 1 && kinds[0] === 'image';
+}
+
+// Второй проход: убираем карточку, которая ничего не добавляет к уже показанной.
+// Считаем ПОСЛЕ основного фильтра — иначе, если карточку про картинки отсеет
+// правило релевантности, мы потеряем и вес страницы, и картинки разом.
+function dropDuplicateAdvice(kept, url) {
+  const hasImageCard = kept.some((g) => g.groupId === 'images' || g.groupId === 'image-unsupported');
+  return kept.filter((g) => {
+    // «Страница весит много», где весь вес — картинки, при уже показанной
+    // карточке про картинки: владелец читает два раза подряд «переведите в webp,
+    // сделайте srcset» и не понимает, чем второй совет отличается от первого.
+    // Реальный рычаг один, значит и карточка должна быть одна.
+    if (g.groupId === 'page-weight' && hasImageCard && onlyImages(g.topResources, url)) return false;
+    return true;
+  });
+}
+
 export function filterActionableProblems(ranked, { url, coreWebVitals, verdict, measurement } = {}) {
+  return dropDuplicateAdvice(actionableOnly(ranked, { url, coreWebVitals, verdict, measurement }), url);
+}
+
+function actionableOnly(ranked, { url, coreWebVitals, verdict, measurement } = {}) {
   const tbtGood = (coreWebVitals?.tbt?.score ?? 0) >= 0.9;
   const clsGood = (coreWebVitals?.cls?.score ?? 0) >= 0.9;
   // «Уже хороший» = высокий скор (fast/solid), а не просто аккуратные внутренности:
@@ -66,6 +93,12 @@ export function filterActionableProblems(ranked, { url, coreWebVitals, verdict, 
 
   return ranked.filter((g) => {
     const cls = classifyResources(g.topResources, url);
+
+    // 0а) Формат, который браузер не покажет, — ДЕФЕКТ, а не «оптимизация».
+    //     У него нет Lighthouse-savings (аудита не существует), поэтому правила
+    //     3–4 ниже сочли бы его байтовой придиркой и убрали с быстрого сайта.
+    //     Но на быстром сайте картинка ровно так же не видна — глушить нельзя.
+    if (g.groupId === 'image-unsupported') return true;
 
     // 0) Переадресация, которую создал САМ ЗАМЕР: в форму вписали siteko.net, сайт
     //    канонизирует на www.siteko.net — Lighthouse честно посчитал этот хоп, но
