@@ -142,11 +142,66 @@ function networkSummary(lhr, pageUrl) {
 
 // Некоторые аудиты (image-delivery-insight) несут DOM-узел — лучший доступный
 // намёк на LCP-элемент в новой схеме.
+// Узел лежит по-разному: у image-delivery-insight это item.node.snippet, у
+// lcp-discovery/lcp-breakdown — сам item с type:'node', у старого
+// largest-contentful-paint-element — на уровень глубже, внутри таблицы.
 function nodeSnippet(audit) {
   const items = audit?.details?.items;
   if (!Array.isArray(items)) return null;
-  const withNode = items.find((i) => i?.node?.snippet);
-  return withNode ? withNode.node.snippet.replace(/\s+/g, ' ').trim().slice(0, 200) : null;
+
+  const pick = (list) => {
+    for (const i of list) {
+      if (!i || typeof i !== 'object') continue;
+      if (i.node?.snippet) return i.node.snippet;
+      if (i.type === 'node' && i.snippet) return i.snippet;
+      if (Array.isArray(i.items)) {
+        const deeper = pick(i.items);
+        if (deeper) return deeper;
+      }
+    }
+    return null;
+  };
+
+  const snippet = pick(items);
+  return snippet ? snippet.replace(/\s+/g, ' ').trim().slice(0, 200) : null;
+}
+
+// Какой именно элемент оказался LCP — берём из ЛСP-аудитов, а не из первого
+// попавшегося узла. Раньше lcpElement приходил из image-delivery-insight (первая
+// проблема с DOM-узлом), и на viewvision.ru это был посторонний <img> из середины
+// страницы, тогда как настоящий LCP — <div> с CSS-фоном от jarallax. Разница не
+// косметическая: советы «повесьте fetchpriority=high на картинку» вешать не на что.
+const LCP_ELEMENT_AUDITS = [
+  'lcp-discovery-insight',
+  'lcp-breakdown-insight',
+  'largest-contentful-paint-element',
+];
+
+// 'img' — обычная <img>, к ней применимы fetchpriority/loading/srcset.
+// 'background' — блок с CSS-фоном: атрибутов картинки у него нет, лечится
+//                preload'ом фона и отказом от подстановки фона скриптом.
+// 'text' — текстовый блок: грузить нечего, дело в шрифтах и блокирующем CSS.
+function lcpElementKind(snippet) {
+  if (!snippet) return null;
+  if (/^<img[\s>]/i.test(snippet)) return 'img';
+  if (/^<(video|picture|svg)[\s>]/i.test(snippet)) return 'img';
+  // Тег решает раньше стиля: LCP у <p>/<h1> красит ТЕКСТ, даже если в inline-стиле
+  // случайно оказался фон. На spbkayak.ru это вставленный из Word <p> со стилевым
+  // мусором — он давал ложный 'background'.
+  if (/^<(p|h[1-6]|span|li|a|blockquote|td|strong|em)[\s>]/i.test(snippet)) return 'text';
+  // background-size/position без background-image — типовой слайдер-парallax
+  // (jarallax на viewvision.ru): саму картинку подставляет скрипт, в разметке
+  // остаётся только геометрия фона. Для советов это всё равно «блок с фоном».
+  if (/background(-(image|size|position))?\s*:/i.test(snippet)) return 'background';
+  return 'text';
+}
+
+export function lcpElement(A) {
+  for (const id of LCP_ELEMENT_AUDITS) {
+    const snippet = nodeSnippet(A?.[id]);
+    if (snippet) return { snippet, kind: lcpElementKind(snippet) };
+  }
+  return { snippet: null, kind: null };
 }
 
 // document-latency-insight — не одна проблема, а ЧЕКЛИСТ из трёх независимых

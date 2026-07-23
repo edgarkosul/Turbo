@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { extractFailedAudits } from './normalize.mjs';
+import { extractFailedAudits, lcpElement } from './normalize.mjs';
 
 const FIX = join(dirname(fileURLToPath(import.meta.url)), '..', 'fixtures');
 const files = readdirSync(FIX).filter((f) => f.endsWith('.json'));
@@ -175,5 +175,35 @@ test('обычный сайт без экзотических форматов �
     const b = extractFailedAudits(load(f));
     assert.deepEqual(b.network.undisplayable, [], `${f}: ложное срабатывание`);
     assert.ok(!b.problems.some((p) => p.id === 'image-format-unsupported'), `${f}: лишняя карточка`);
+  }
+});
+
+// Круг №19 (viewvision.ru): тип LCP-элемента решает, применимы ли советы про
+// атрибуты картинки. Раньше lcpElement брался из первой попавшейся проблемы с
+// DOM-узлом — на viewvision это был посторонний <img> из середины страницы, и
+// карточка советовала fetchpriority элементу, у которого атрибутов нет вовсе.
+test('LCP-элемент читается из LCP-аудита и типизируется', () => {
+  const vv = lcpElement(load('viewvision.ru.json').lighthouseResult.audits);
+  assert.match(vv.snippet, /^<div/, 'взят узел LCP-аудита, а не картинка из image-delivery');
+  assert.equal(vv.kind, 'background', 'jarallax-слайдер: блок с CSS-фоном, не <img>');
+
+  const wc = lcpElement(load('woocommerce.com.json').lighthouseResult.audits);
+  assert.equal(wc.kind, 'img', 'настоящая <img> распознана как картинка');
+
+  const cp = lcpElement(load('culturaprof.ru.json').lighthouseResult.audits);
+  assert.equal(cp.kind, 'background', 'слайдер с background-image — фон');
+});
+
+test('тег важнее inline-стиля: <p> со стилевым мусором — это текст', () => {
+  // spbkayak.ru: вставленный из Word <p class="MsoNormal" style="…"> с фоновым
+  // свойством внутри. LCP красит ТЕКСТ — советы про preload фона тут вредны.
+  const sk = lcpElement(load('spbkayak.ru.json').lighthouseResult.audits);
+  assert.equal(sk.kind, 'text', 'абзац остаётся текстом, несмотря на background в стиле');
+});
+
+test('тип LCP-элемента известен и допустим на всём корпусе', () => {
+  for (const f of files) {
+    const { kind } = lcpElement(load(f).lighthouseResult?.audits ?? {});
+    assert.ok([null, 'img', 'background', 'text'].includes(kind), `${f}: недопустимый kind=${kind}`);
   }
 });

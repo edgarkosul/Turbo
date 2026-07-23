@@ -94,6 +94,21 @@ const CHECKS = {
     { re: /Autoptimize|WP Rocket|W3 Total Cache|LiteSpeed Cache|Perfmatters/i, why: 'WP-плагин на Drupal' },
     { re: /JCH Optimize/i, why: 'Joomla-плагин на Drupal' },
   ], note: '№15 новый стек Drupal (ветка добавлена: агрегация в админке)' },
+  'viewvision.ru':           { stackIncludes: ['WordPress'], lcpKind: 'background', forbid: [
+    // gzip на сайте ВКЛЮЧЁН (PSI: document-latency usesCompression=true, проверено
+    // и заголовками: все 33 CSS/JS отдаются с content-encoding: gzip). Карточка
+    // минификации называлась «Файлы сайта передаются без сжатия» и модель честно
+    // разворачивала заголовок в «попросите хостинг включить gzip» — счёт владельцу
+    // за уже сделанную работу. Транспортное сжатие — отдельная группа 'compression',
+    // и здесь она не сработала: значит про gzip не должно быть ни слова.
+    { re: /gzip|brotli|Content-Encoding/i, why: 'совет включить сжатие там, где gzip уже работает (№19)' },
+    // LCP — <div> с CSS-фоном (jarallax). Атрибутов картинки у него нет физически.
+    // Ловим только fetchpriority: он осмыслен ИСКЛЮЧИТЕЛЬНО для приоритизации LCP,
+    // и на этом сайте вешать его не на что. loading=lazy и srcset сюда не берём —
+    // они законны в карточке 'images' для картинок ниже первого экрана, и широкий
+    // паттерн падал бы на здоровой прозе.
+    { re: /fetchpriority/i, why: 'fetchpriority для LCP-блока с CSS-фоном (№19)' },
+  ], note: '№19 WordPress+nginx: минификация ≠ транспортное сжатие; LCP — фон, не картинка' },
 };
 
 // --only <подстрока> — гонять один кейс вместо всего корпуса. Прозовый прогон
@@ -132,6 +147,12 @@ for (const [site, exp] of Object.entries(CHECKS)) {
   // утопит его в конец списка — сортировка по impact поставит нули последними.
   if (exp.firstGroup && sheet.problems?.[0]?.groupId !== exp.firstGroup)
     fail(site, `первой ожидалась группа '${exp.firstGroup}', получена '${sheet.problems?.[0]?.groupId ?? '—'}'`);
+
+  // Тип LCP-элемента — детерминированный факт из LCP-аудита. Если он «уплывёт»
+  // обратно к первому попавшемуся DOM-узлу, карточка снова начнёт советовать
+  // fetchpriority блоку с CSS-фоном (№19).
+  if (exp.lcpKind && sheet.lcpElementKind !== exp.lcpKind)
+    fail(site, `lcpElementKind ожидался '${exp.lcpKind}', получен '${sheet.lcpElementKind ?? '—'}'`);
 
   if (exp.iconFont || exp.assetsMinified || exp.cacheTtl || exp.undisplayable) {
     const mi = buildModelInput(sheet);

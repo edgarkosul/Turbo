@@ -1,0 +1,4449 @@
+{
+  "kind": "pagespeedonline#result",
+  "id": "https://viewvision.ru/",
+  "loadingExperience": {
+    "initial_url": "https://viewvision.ru/"
+  },
+  "lighthouseResult": {
+    "requestedUrl": "https://viewvision.ru/",
+    "finalUrl": "https://viewvision.ru/",
+    "mainDocumentUrl": "https://viewvision.ru/",
+    "finalDisplayedUrl": "https://viewvision.ru/",
+    "lighthouseVersion": "13.4.0",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/149.0.7827.155 Safari/537.36",
+    "fetchTime": "2026-07-23T11:09:12.248Z",
+    "environment": {
+      "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Mobile Safari/537.36",
+      "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/149.0.7827.155 Safari/537.36",
+      "benchmarkIndex": 654.5
+    },
+    "runWarnings": [],
+    "configSettings": {
+      "emulatedFormFactor": "mobile",
+      "formFactor": "mobile",
+      "locale": "en-US",
+      "onlyCategories": [
+        "performance"
+      ],
+      "channel": "lr"
+    },
+    "audits": {
+      "total-blocking-time": {
+        "id": "total-blocking-time",
+        "title": "Total Blocking Time",
+        "description": "Sum of all time periods between FCP and Time to Interactive, when task length exceeded 50ms, expressed in milliseconds. [Learn more about the Total Blocking Time metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/).",
+        "score": 0.76,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "320 ms",
+        "numericValue": 324,
+        "numericUnit": "millisecond"
+      },
+      "cls-culprits-insight": {
+        "id": "cls-culprits-insight",
+        "title": "Layout shift culprits",
+        "description": "Layout shifts occur when elements move absent any user interaction. [Investigate the causes of layout shifts](https://developer.chrome.com/docs/performance/insights/cls-culprit), such as elements being added, removed, or their fonts changing as the page loads.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "metricSavings": {
+          "CLS": 0
+        },
+        "details": {
+          "items": [
+            {
+              "type": "table",
+              "items": [
+                {
+                  "score": 0.01781099020127417,
+                  "node": {
+                    "value": "Total",
+                    "type": "text"
+                  }
+                },
+                {
+                  "score": 0.01781099020127417,
+                  "node": {
+                    "path": "1,HTML,1,BODY,0,DIV,2,MAIN,0,SECTION,0,DIV,0,DIV,1,DIV,0,DIV,0,DIV",
+                    "nodeLabel": "ЦЕНТР КОРРЕКЦИИ ЗРЕНИЯ ДЕТЕЙ И ПОДРОСТКОВ В ПЕНЗЕ\nКак прекрасен этот мир - ПОСМ…",
+                    "lhId": "page-1-DIV",
+                    "selector": "div.swiper-wrapper > div.swiper-slide > div.slider-content-area > div.slider-container",
+                    "boundingRect": {
+                      "height": 442,
+                      "right": 412,
+                      "left": 0,
+                      "bottom": 903,
+                      "width": 412,
+                      "top": 461
+                    },
+                    "snippet": "<div class=\"slider-container\">",
+                    "type": "node"
+                  },
+                  "subItems": {
+                    "items": [
+                      {
+                        "extra": {
+                          "nodeLabel": "Logo",
+                          "path": "1,HTML,1,BODY,0,DIV,3,FOOTER,1,DIV,0,DIV,0,DIV,0,DIV,1,DIV,0,DIV,0,DIV,0,A,0,IMG",
+                          "snippet": "<img class=\"logo-main\" src=\"https://viewvision.ru/wp-content/themes/viewvision/assets/img/logo_g.svg\" alt=\"Logo\" width=\"240\">",
+                          "type": "node",
+                          "lhId": "page-6-IMG",
+                          "boundingRect": {
+                            "right": 255,
+                            "left": 15,
+                            "height": 41,
+                            "width": 240,
+                            "top": 5583,
+                            "bottom": 5624
+                          },
+                          "selector": "div.about-widget-wrap > div.widget-logo-area > a > img.logo-main"
+                        },
+                        "cause": "Unsized image element"
+                      }
+                    ],
+                    "type": "subitems"
+                  }
+                }
+              ],
+              "headings": [
+                {
+                  "label": "Element",
+                  "subItemsHeading": {
+                    "key": "extra"
+                  },
+                  "valueType": "node",
+                  "key": "node"
+                },
+                {
+                  "subItemsHeading": {
+                    "valueType": "text",
+                    "key": "cause"
+                  },
+                  "granularity": 0.001,
+                  "label": "Layout shift score",
+                  "valueType": "numeric",
+                  "key": "score"
+                }
+              ]
+            }
+          ],
+          "type": "list"
+        }
+      },
+      "network-server-latency": {
+        "id": "network-server-latency",
+        "title": "Server Backend Latencies",
+        "description": "Server latencies can impact web performance. If the server latency of an origin is high, it's an indication the server is overloaded or has poor backend performance. [Learn more about server response time](https://hpbn.co/primer-on-web-performance/#analyzing-the-resource-waterfall).",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "displayValue": "10 ms",
+        "details": {
+          "type": "table",
+          "sortedBy": [
+            "serverResponseTime"
+          ],
+          "items": [
+            {
+              "serverResponseTime": 5,
+              "origin": "https://www.gstatic.com"
+            },
+            {
+              "origin": "https://viewvision.ru",
+              "serverResponseTime": 1
+            },
+            {
+              "serverResponseTime": 1,
+              "origin": "https://fonts.googleapis.com"
+            },
+            {
+              "serverResponseTime": 1,
+              "origin": "https://ajax.googleapis.com"
+            },
+            {
+              "serverResponseTime": 1,
+              "origin": "https://www.google.com"
+            },
+            {
+              "serverResponseTime": 0,
+              "origin": "https://fonts.gstatic.com"
+            }
+          ],
+          "headings": [
+            {
+              "label": "URL",
+              "key": "origin",
+              "valueType": "text"
+            },
+            {
+              "label": "Time Spent",
+              "granularity": 1,
+              "valueType": "ms",
+              "key": "serverResponseTime"
+            }
+          ]
+        },
+        "numericValue": 5,
+        "numericUnit": "millisecond"
+      },
+      "server-response-time": {
+        "id": "server-response-time",
+        "title": "Initial server response time was short",
+        "description": "Keep the server response time for the main document short because all other requests depend on it. [Learn more about the Time to First Byte metric](https://developer.chrome.com/docs/lighthouse/performance/time-to-first-byte/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Root document took 0 ms",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "type": "opportunity",
+          "items": [
+            {
+              "responseTime": 2,
+              "url": "https://viewvision.ru/"
+            }
+          ],
+          "headings": [
+            {
+              "label": "URL",
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "label": "Time Spent",
+              "valueType": "timespanMs",
+              "key": "responseTime"
+            }
+          ],
+          "overallSavingsMs": 0
+        },
+        "numericValue": 2,
+        "numericUnit": "millisecond"
+      },
+      "cache-insight": {
+        "id": "cache-insight",
+        "title": "Use efficient cache lifetimes",
+        "description": "A long cache lifetime can speed up repeat visits to your page. [Learn more about caching](https://developer.chrome.com/docs/performance/insights/cache).",
+        "score": 0.5,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 0 KiB",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "items": [
+            {
+              "cacheLifetimeMs": 604800000,
+              "url": "https://www.gstatic.com/recaptcha/api2/logo_48.png",
+              "totalBytes": 3001,
+              "wastedBytes": 300.0999999999999
+            }
+          ],
+          "debugData": {
+            "wastedBytes": 300.0999999999999,
+            "type": "debugdata"
+          },
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "headings": [
+            {
+              "label": "Request",
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "valueType": "ms",
+              "key": "cacheLifetimeMs",
+              "displayUnit": "duration",
+              "label": "Cache TTL"
+            },
+            {
+              "granularity": 1,
+              "displayUnit": "kb",
+              "valueType": "bytes",
+              "key": "totalBytes",
+              "label": "Transfer Size"
+            }
+          ],
+          "skipSumming": [
+            "cacheLifetimeMs"
+          ],
+          "type": "table"
+        }
+      },
+      "unsized-images": {
+        "id": "unsized-images",
+        "title": "Image elements do not have explicit `width` and `height`",
+        "description": "Set an explicit width and height on image elements to reduce layout shifts and improve CLS. [Learn how to set image dimensions](https://web.dev/articles/optimize-cls#images_without_dimensions)",
+        "score": 0.5,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "CLS": 0
+        },
+        "details": {
+          "type": "table",
+          "items": [
+            {
+              "node": {
+                "lhId": "1-12-IMG",
+                "boundingRect": {
+                  "top": 2613,
+                  "width": 369,
+                  "bottom": 2992,
+                  "right": 384,
+                  "left": 15,
+                  "height": 378
+                },
+                "selector": "div.row > div.col-md-6 > div.work-process-thumb > img",
+                "snippet": "<img src=\"https://viewvision.ru/wp-content/uploads/2022/05/bg-con2.jpg\" alt=\"Image-HasTech\">",
+                "type": "node",
+                "path": "1,HTML,1,BODY,0,DIV,2,MAIN,2,SECTION,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,2,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+                "nodeLabel": "Image-HasTech"
+              },
+              "url": "https://viewvision.ru/wp-content/uploads/2022/05/bg-con2.jpg"
+            },
+            {
+              "node": {
+                "lhId": "1-0-IMG",
+                "boundingRect": {
+                  "right": 301,
+                  "left": 111,
+                  "height": 97,
+                  "width": 190,
+                  "top": 30,
+                  "bottom": 127
+                },
+                "selector": "div.header-top-align-left > div.header-logo-area > a > img.logo-main",
+                "snippet": "<img width=\"200\" src=\"https://viewvision.ru/wp-content/uploads/2022/05/viewvision.svg\" class=\"logo-main\" alt=\"logo\" itemprop=\"logo\" decoding=\"async\">",
+                "type": "node",
+                "path": "1,HTML,1,BODY,0,DIV,1,HEADER,0,DIV,0,DIV,0,DIV,0,DIV,0,A,0,IMG",
+                "nodeLabel": "logo"
+              },
+              "url": "https://viewvision.ru/wp-content/uploads/2022/05/viewvision.svg"
+            },
+            {
+              "node": {
+                "nodeLabel": "Logo",
+                "path": "1,HTML,1,BODY,0,DIV,3,FOOTER,1,DIV,0,DIV,0,DIV,0,DIV,1,DIV,0,DIV,0,DIV,0,A,0,IMG",
+                "type": "node",
+                "snippet": "<img class=\"logo-main\" src=\"https://viewvision.ru/wp-content/themes/viewvision/assets/img/logo_g.svg\" alt=\"Logo\" width=\"240\">",
+                "boundingRect": {
+                  "bottom": 5624,
+                  "top": 5583,
+                  "width": 240,
+                  "height": 41,
+                  "right": 255,
+                  "left": 15
+                },
+                "selector": "div.about-widget-wrap > div.widget-logo-area > a > img.logo-main",
+                "lhId": "1-17-IMG"
+              },
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/logo_g.svg"
+            },
+            {
+              "node": {
+                "snippet": "<img class=\"icon-img\" src=\"https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/bookin…\" alt=\"Image-HasTech\">",
+                "type": "node",
+                "lhId": "1-13-IMG",
+                "boundingRect": {
+                  "height": 47,
+                  "right": 377,
+                  "left": 317,
+                  "bottom": 3419,
+                  "top": 3372,
+                  "width": 60
+                },
+                "selector": "div.divider-content > div.emergency-call-info > div.icon-box > img.icon-img",
+                "nodeLabel": "Image-HasTech",
+                "path": "1,HTML,1,BODY,0,DIV,2,MAIN,3,DIV,0,DIV,0,DIV,1,DIV,0,DIV,0,DIV,1,DIV,0,IMG"
+              },
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/booking4.png"
+            },
+            {
+              "node": {
+                "path": "1,HTML,1,BODY,0,DIV,2,MAIN,1,SECTION,0,DIV,0,DIV,1,DIV,0,DIV,0,DIV,0,DIV,0,IMG",
+                "nodeLabel": "Image-HasTech",
+                "boundingRect": {
+                  "width": 60,
+                  "top": 1368,
+                  "bottom": 1418,
+                  "right": 75,
+                  "left": 15,
+                  "height": 50
+                },
+                "selector": "div.service-box > div.inner-content > div.icon > img",
+                "lhId": "1-10-IMG",
+                "type": "node",
+                "snippet": "<img src=\"https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/s2.png\" alt=\"Image-HasTech\">"
+              },
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/s2.png"
+            },
+            {
+              "node": {
+                "path": "1,HTML,1,BODY,0,DIV,2,MAIN,1,SECTION,0,DIV,0,DIV,2,DIV,0,DIV,0,DIV,0,DIV,0,IMG",
+                "nodeLabel": "Image-HasTech",
+                "lhId": "1-11-IMG",
+                "boundingRect": {
+                  "top": 1660,
+                  "width": 60,
+                  "bottom": 1712,
+                  "right": 75,
+                  "left": 15,
+                  "height": 53
+                },
+                "selector": "div.service-box > div.inner-content > div.icon > img",
+                "snippet": "<img src=\"https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/s3.png\" alt=\"Image-HasTech\">",
+                "type": "node"
+              },
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/s3.png"
+            },
+            {
+              "node": {
+                "nodeLabel": "Image-HasTech",
+                "path": "1,HTML,1,BODY,0,DIV,2,MAIN,1,SECTION,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,IMG",
+                "snippet": "<img src=\"https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/s1.png\" alt=\"Image-HasTech\">",
+                "type": "node",
+                "lhId": "1-9-IMG",
+                "boundingRect": {
+                  "height": 58,
+                  "right": 75,
+                  "left": 15,
+                  "bottom": 1150,
+                  "top": 1092,
+                  "width": 60
+                },
+                "selector": "div.service-box > div.inner-content > div.icon > img"
+              },
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/s1.png"
+            },
+            {
+              "node": {
+                "lhId": "1-14-IMG",
+                "boundingRect": {
+                  "height": 51,
+                  "right": 91,
+                  "left": 34,
+                  "bottom": 3975,
+                  "width": 57,
+                  "top": 3924
+                },
+                "selector": "div.feature-box > div.inner-content > div.icon > img.icon-img",
+                "snippet": "<img class=\"icon-img\" src=\"https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/f1.png\" alt=\"Image-HasTech\">",
+                "type": "node",
+                "path": "1,HTML,1,BODY,0,DIV,2,MAIN,4,DIV,0,DIV,0,DIV,0,DIV,0,DIV,1,DIV,1,DIV,0,DIV,0,DIV,0,IMG",
+                "nodeLabel": "Image-HasTech"
+              },
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/f1.png"
+            },
+            {
+              "node": {
+                "lhId": "1-16-IMG",
+                "boundingRect": {
+                  "bottom": 4172,
+                  "top": 4118,
+                  "width": 52,
+                  "height": 54,
+                  "left": 34,
+                  "right": 86
+                },
+                "selector": "div.feature-box > div.inner-content > div.icon > img.icon-img",
+                "snippet": "<img class=\"icon-img\" src=\"https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/f4.png\" alt=\"Image-HasTech\">",
+                "type": "node",
+                "path": "1,HTML,1,BODY,0,DIV,2,MAIN,4,DIV,0,DIV,0,DIV,0,DIV,0,DIV,1,DIV,3,DIV,0,DIV,0,DIV,0,IMG",
+                "nodeLabel": "Image-HasTech"
+              },
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/f4.png"
+            },
+            {
+              "node": {
+                "type": "node",
+                "snippet": "<img class=\"icon-img\" src=\"https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/f2.png\" alt=\"Image-HasTech\">",
+                "boundingRect": {
+                  "top": 4034,
+                  "width": 52,
+                  "bottom": 4084,
+                  "right": 86,
+                  "left": 34,
+                  "height": 50
+                },
+                "selector": "div.feature-box > div.inner-content > div.icon > img.icon-img",
+                "lhId": "1-15-IMG",
+                "nodeLabel": "Image-HasTech",
+                "path": "1,HTML,1,BODY,0,DIV,2,MAIN,4,DIV,0,DIV,0,DIV,0,DIV,0,DIV,1,DIV,2,DIV,0,DIV,0,DIV,0,IMG"
+              },
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/f2.png"
+            },
+            {
+              "node": {
+                "lhId": "1-1-IMG",
+                "boundingRect": {
+                  "right": 155,
+                  "left": 119,
+                  "height": 36,
+                  "top": 157,
+                  "width": 36,
+                  "bottom": 193
+                },
+                "selector": "div.info-items > div.inner-content > div.icon > img",
+                "snippet": "<img src=\"https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/time1.…\" alt=\"Image-HasTech\">",
+                "type": "node",
+                "path": "1,HTML,1,BODY,0,DIV,1,HEADER,0,DIV,0,DIV,1,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,IMG",
+                "nodeLabel": "Image-HasTech"
+              },
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/time1.png"
+            },
+            {
+              "node": {
+                "type": "node",
+                "snippet": "<img src=\"https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/map.png\" alt=\"Image-HasTech\">",
+                "boundingRect": {
+                  "width": 36,
+                  "top": 216,
+                  "bottom": 253,
+                  "right": 146,
+                  "left": 110,
+                  "height": 38
+                },
+                "selector": "div.info-items > div.inner-content > div.icon > img",
+                "lhId": "1-2-IMG",
+                "nodeLabel": "Image-HasTech",
+                "path": "1,HTML,1,BODY,0,DIV,1,HEADER,0,DIV,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV,0,DIV,0,IMG"
+              },
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/map.png"
+            }
+          ],
+          "headings": [
+            {
+              "valueType": "node",
+              "key": "node"
+            },
+            {
+              "valueType": "url",
+              "key": "url",
+              "label": "URL"
+            }
+          ]
+        }
+      },
+      "image-delivery-insight": {
+        "id": "image-delivery-insight",
+        "title": "Improve image delivery",
+        "description": "Reducing the download time of images can improve the perceived load time of the page and LCP. [Learn more about optimizing image size](https://developer.chrome.com/docs/performance/insights/image-delivery)",
+        "score": 0.5,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 212 KiB",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "items": [
+            {
+              "url": "https://viewvision.ru/wp-content/uploads/2022/05/bg-con2.jpg",
+              "node": {
+                "selector": "div.row > div.col-md-6 > div.work-process-thumb > img",
+                "boundingRect": {
+                  "bottom": 2992,
+                  "top": 2613,
+                  "width": 369,
+                  "height": 378,
+                  "left": 15,
+                  "right": 384
+                },
+                "lhId": "page-7-IMG",
+                "type": "node",
+                "snippet": "<img src=\"https://viewvision.ru/wp-content/uploads/2022/05/bg-con2.jpg\" alt=\"Image-HasTech\">",
+                "path": "1,HTML,1,BODY,0,DIV,2,MAIN,2,SECTION,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,2,DIV,0,DIV,1,DIV,0,DIV,0,IMG",
+                "nodeLabel": "Image-HasTech"
+              },
+              "totalBytes": 188849,
+              "subItems": {
+                "items": [
+                  {
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size.",
+                    "wastedBytes": 91199
+                  },
+                  {
+                    "reason": "This image file is larger than it needs to be (756x775) for its displayed dimensions (646x662). Use responsive images to reduce the image download size.",
+                    "wastedBytes": 51068
+                  }
+                ],
+                "type": "subitems"
+              },
+              "wastedBytes": 117605
+            },
+            {
+              "subItems": {
+                "items": [
+                  {
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size.",
+                    "wastedBytes": 63636
+                  }
+                ],
+                "type": "subitems"
+              },
+              "wastedBytes": 63636,
+              "url": "https://viewvision.ru/wp-content/uploads/2022/05/details2.jpg",
+              "node": {
+                "snippet": "<div style=\"background-position: 50% 50%; background-size: cover;\">",
+                "type": "node",
+                "lhId": "page-8-DIV",
+                "boundingRect": {
+                  "right": 397,
+                  "left": 15,
+                  "height": 500,
+                  "top": 5085,
+                  "width": 382,
+                  "bottom": 5585
+                },
+                "selector": "div.column-right > div.thumb > div#jarallax-container-4 > div",
+                "nodeLabel": "div.column-right > div.thumb > div#jarallax-container-4 > div",
+                "path": "1,HTML,1,BODY,0,DIV,2,MAIN,5,SECTION,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,2,DIV,0,DIV,0,DIV,0,DIV"
+              },
+              "totalBytes": 84147
+            },
+            {
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size.",
+                    "wastedBytes": 10301
+                  }
+                ]
+              },
+              "wastedBytes": 10452,
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/s2.png",
+              "node": {
+                "type": "node",
+                "snippet": "<img src=\"https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/s2.png\" alt=\"Image-HasTech\">",
+                "boundingRect": {
+                  "bottom": 1418,
+                  "top": 1368,
+                  "width": 60,
+                  "height": 50,
+                  "right": 75,
+                  "left": 15
+                },
+                "selector": "div.service-box > div.inner-content > div.icon > img",
+                "lhId": "page-9-IMG",
+                "nodeLabel": "Image-HasTech",
+                "path": "1,HTML,1,BODY,0,DIV,2,MAIN,1,SECTION,0,DIV,0,DIV,1,DIV,0,DIV,0,DIV,0,DIV,0,IMG"
+              },
+              "totalBytes": 11988
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/s3.png",
+              "node": {
+                "boundingRect": {
+                  "bottom": 1712,
+                  "width": 60,
+                  "top": 1660,
+                  "height": 53,
+                  "right": 75,
+                  "left": 15
+                },
+                "selector": "div.service-box > div.inner-content > div.icon > img",
+                "lhId": "page-10-IMG",
+                "type": "node",
+                "snippet": "<img src=\"https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/s3.png\" alt=\"Image-HasTech\">",
+                "path": "1,HTML,1,BODY,0,DIV,2,MAIN,1,SECTION,0,DIV,0,DIV,2,DIV,0,DIV,0,DIV,0,DIV,0,IMG",
+                "nodeLabel": "Image-HasTech"
+              },
+              "totalBytes": 9516,
+              "subItems": {
+                "items": [
+                  {
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size.",
+                    "wastedBytes": 7906
+                  }
+                ],
+                "type": "subitems"
+              },
+              "wastedBytes": 7907
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/f4.png",
+              "node": {
+                "nodeLabel": "Image-HasTech",
+                "path": "1,HTML,1,BODY,0,DIV,2,MAIN,4,DIV,0,DIV,0,DIV,0,DIV,0,DIV,1,DIV,3,DIV,0,DIV,0,DIV,0,IMG",
+                "snippet": "<img class=\"icon-img\" src=\"https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/f4.png\" alt=\"Image-HasTech\">",
+                "type": "node",
+                "lhId": "page-11-IMG",
+                "selector": "div.feature-box > div.inner-content > div.icon > img.icon-img",
+                "boundingRect": {
+                  "bottom": 4172,
+                  "width": 52,
+                  "top": 4118,
+                  "height": 54,
+                  "right": 86,
+                  "left": 34
+                }
+              },
+              "totalBytes": 7763,
+              "subItems": {
+                "items": [
+                  {
+                    "wastedBytes": 7295,
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size."
+                  }
+                ],
+                "type": "subitems"
+              },
+              "wastedBytes": 7295
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/booking4.png",
+              "node": {
+                "nodeLabel": "Image-HasTech",
+                "path": "1,HTML,1,BODY,0,DIV,2,MAIN,3,DIV,0,DIV,0,DIV,1,DIV,0,DIV,0,DIV,1,DIV,0,IMG",
+                "type": "node",
+                "snippet": "<img class=\"icon-img\" src=\"https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/bookin…\" alt=\"Image-HasTech\">",
+                "boundingRect": {
+                  "width": 60,
+                  "top": 3372,
+                  "bottom": 3419,
+                  "right": 377,
+                  "left": 317,
+                  "height": 47
+                },
+                "selector": "div.divider-content > div.emergency-call-info > div.icon-box > img.icon-img",
+                "lhId": "page-12-IMG"
+              },
+              "totalBytes": 6842,
+              "wastedBytes": 5408,
+              "subItems": {
+                "items": [
+                  {
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size.",
+                    "wastedBytes": 5151
+                  }
+                ],
+                "type": "subitems"
+              }
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/s1.png",
+              "node": {
+                "nodeLabel": "Image-HasTech",
+                "path": "1,HTML,1,BODY,0,DIV,2,MAIN,1,SECTION,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,IMG",
+                "snippet": "<img src=\"https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/s1.png\" alt=\"Image-HasTech\">",
+                "type": "node",
+                "lhId": "page-13-IMG",
+                "boundingRect": {
+                  "width": 60,
+                  "top": 1092,
+                  "bottom": 1150,
+                  "right": 75,
+                  "left": 15,
+                  "height": 58
+                },
+                "selector": "div.service-box > div.inner-content > div.icon > img"
+              },
+              "totalBytes": 6528,
+              "subItems": {
+                "items": [
+                  {
+                    "reason": "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size.",
+                    "wastedBytes": 5056
+                  }
+                ],
+                "type": "subitems"
+              },
+              "wastedBytes": 5056
+            }
+          ],
+          "headings": [
+            {
+              "valueType": "node",
+              "key": "node"
+            },
+            {
+              "valueType": "url",
+              "key": "url",
+              "subItemsHeading": {
+                "key": "reason",
+                "valueType": "text"
+              },
+              "label": "URL"
+            },
+            {
+              "valueType": "bytes",
+              "key": "totalBytes",
+              "label": "Resource Size"
+            },
+            {
+              "subItemsHeading": {
+                "valueType": "bytes",
+                "key": "wastedBytes"
+              },
+              "label": "Est Savings",
+              "valueType": "bytes",
+              "key": "wastedBytes"
+            }
+          ],
+          "type": "table",
+          "debugData": {
+            "type": "debugdata",
+            "wastedBytes": 217359
+          }
+        }
+      },
+      "document-latency-insight": {
+        "id": "document-latency-insight",
+        "title": "Document request latency",
+        "description": "Your first network request is the most important. [Reduce its latency](https://developer.chrome.com/docs/performance/insights/document-latency) by avoiding redirects, ensuring a fast server response, and enabling text compression.",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "debugData": {
+            "wastedBytes": 0,
+            "uncompressedResponseBytes": 0,
+            "serverResponseTime": 2,
+            "type": "debugdata",
+            "redirectDuration": 0
+          },
+          "type": "checklist",
+          "items": {
+            "noRedirects": {
+              "value": true,
+              "label": "Avoids redirects"
+            },
+            "usesCompression": {
+              "value": true,
+              "label": "Applies text compression"
+            },
+            "serverResponseIsFast": {
+              "label": "Server responds quickly (observed 2 ms)",
+              "value": true
+            }
+          }
+        }
+      },
+      "lcp-discovery-insight": {
+        "id": "lcp-discovery-insight",
+        "title": "LCP request discovery",
+        "description": "[Optimize LCP](https://developer.chrome.com/docs/performance/insights/lcp-discovery) by making the LCP image discoverable from the HTML immediately, and avoiding lazy-loading",
+        "score": 0,
+        "scoreDisplayMode": "numeric",
+        "metricSavings": {
+          "LCP": 0
+        },
+        "details": {
+          "items": [
+            {
+              "type": "checklist",
+              "items": {
+                "requestDiscoverable": {
+                  "label": "Request is discoverable in initial document",
+                  "value": true
+                },
+                "priorityHinted": {
+                  "label": "fetchpriority=high should be applied",
+                  "value": false
+                },
+                "eagerlyLoaded": {
+                  "label": "LCP resources should not use loading=lazy",
+                  "value": true
+                }
+              }
+            },
+            {
+              "snippet": "<div style=\"background-position: 50% 50%; background-size: cover;\">",
+              "type": "node",
+              "lhId": "page-0-DIV",
+              "boundingRect": {
+                "height": 693,
+                "right": 412,
+                "left": 0,
+                "bottom": 1082,
+                "top": 390,
+                "width": 412
+              },
+              "selector": "div.swiper-slide > div.slider-content-area > div#jarallax-container-1 > div",
+              "nodeLabel": "div.swiper-slide > div.slider-content-area > div#jarallax-container-1 > div",
+              "path": "1,HTML,1,BODY,0,DIV,2,MAIN,0,SECTION,0,DIV,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV"
+            }
+          ],
+          "type": "list"
+        }
+      },
+      "unused-css-rules": {
+        "id": "unused-css-rules",
+        "title": "Reduce unused CSS",
+        "description": "Reduce unused rules from stylesheets and defer CSS not used for above-the-fold content to decrease bytes consumed by network activity. [Learn how to reduce unused CSS](https://developer.chrome.com/docs/lighthouse/performance/unused-css-rules/).",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 79 KiB",
+        "metricSavings": {
+          "LCP": 150,
+          "FCP": 300
+        },
+        "details": {
+          "type": "opportunity",
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "headings": [
+            {
+              "valueType": "url",
+              "key": "url",
+              "label": "URL"
+            },
+            {
+              "valueType": "bytes",
+              "key": "totalBytes",
+              "label": "Transfer Size"
+            },
+            {
+              "label": "Est Savings",
+              "valueType": "bytes",
+              "key": "wastedBytes"
+            }
+          ],
+          "debugData": {
+            "metricSavings": {
+              "FCP": 300,
+              "LCP": 160
+            },
+            "type": "debugdata"
+          },
+          "overallSavingsBytes": 80556,
+          "items": [
+            {
+              "totalBytes": 42260,
+              "wastedBytes": 40739,
+              "wastedPercent": 96.4003374307062,
+              "url": "https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/styles__ltr.css"
+            },
+            {
+              "wastedBytes": 22786,
+              "totalBytes": 23322,
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/bootstrap.min.css?ver=1652446683",
+              "wastedPercent": 97.70085431683538
+            },
+            {
+              "wastedBytes": 17031,
+              "totalBytes": 21634,
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/style.css?ver=1652703776",
+              "wastedPercent": 78.72132217027291
+            }
+          ],
+          "overallSavingsMs": 160
+        },
+        "numericValue": 160,
+        "numericUnit": "millisecond"
+      },
+      "network-requests": {
+        "id": "network-requests",
+        "title": "Network Requests",
+        "description": "Lists the network requests that were made during page load.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "type": "table",
+          "debugData": {
+            "type": "debugdata",
+            "networkStartTimeTs": 979326665835,
+            "initiators": [
+              {
+                "lineNumber": 51,
+                "url": "https://viewvision.ru/",
+                "columnNumber": 160,
+                "type": "parser"
+              },
+              {
+                "columnNumber": 153,
+                "url": "https://viewvision.ru/",
+                "type": "parser",
+                "lineNumber": 52
+              },
+              {
+                "lineNumber": 53,
+                "type": "parser",
+                "columnNumber": 156,
+                "url": "https://viewvision.ru/"
+              },
+              {
+                "lineNumber": 54,
+                "columnNumber": 153,
+                "url": "https://viewvision.ru/",
+                "type": "parser"
+              },
+              {
+                "lineNumber": 55,
+                "columnNumber": 158,
+                "url": "https://viewvision.ru/",
+                "type": "parser"
+              },
+              {
+                "type": "parser",
+                "columnNumber": 152,
+                "url": "https://viewvision.ru/",
+                "lineNumber": 56
+              },
+              {
+                "type": "parser",
+                "columnNumber": 157,
+                "url": "https://viewvision.ru/",
+                "lineNumber": 57
+              },
+              {
+                "type": "parser",
+                "columnNumber": 150,
+                "url": "https://viewvision.ru/",
+                "lineNumber": 58
+              },
+              {
+                "lineNumber": 59,
+                "columnNumber": 164,
+                "url": "https://viewvision.ru/",
+                "type": "parser"
+              },
+              {
+                "lineNumber": 60,
+                "columnNumber": 152,
+                "url": "https://viewvision.ru/",
+                "type": "parser"
+              },
+              {
+                "type": "parser",
+                "columnNumber": 156,
+                "url": "https://viewvision.ru/",
+                "lineNumber": 61
+              },
+              {
+                "lineNumber": 62,
+                "type": "parser",
+                "columnNumber": 152,
+                "url": "https://viewvision.ru/"
+              },
+              {
+                "lineNumber": 63,
+                "columnNumber": 146,
+                "url": "https://viewvision.ru/",
+                "type": "parser"
+              },
+              {
+                "type": "parser",
+                "columnNumber": 146,
+                "url": "https://viewvision.ru/",
+                "lineNumber": 64
+              },
+              {
+                "lineNumber": 65,
+                "type": "parser",
+                "columnNumber": 121,
+                "url": "https://viewvision.ru/"
+              },
+              {
+                "lineNumber": 66,
+                "type": "parser",
+                "url": "https://viewvision.ru/",
+                "columnNumber": 99
+              },
+              {
+                "lineNumber": 67,
+                "type": "parser",
+                "columnNumber": 113,
+                "url": "https://viewvision.ru/"
+              },
+              {
+                "type": "parser",
+                "columnNumber": 167,
+                "url": "https://viewvision.ru/",
+                "lineNumber": 102
+              },
+              {
+                "lineNumber": 110,
+                "url": "https://viewvision.ru/",
+                "columnNumber": 129,
+                "type": "parser"
+              },
+              {
+                "lineNumber": 121,
+                "type": "parser",
+                "url": "https://viewvision.ru/",
+                "columnNumber": 127
+              },
+              {
+                "columnNumber": 133,
+                "url": "https://viewvision.ru/",
+                "type": "parser",
+                "lineNumber": 200
+              },
+              {
+                "lineNumber": 205,
+                "type": "parser",
+                "url": "https://viewvision.ru/",
+                "columnNumber": 42
+              },
+              {
+                "lineNumber": 227,
+                "type": "parser",
+                "columnNumber": 122,
+                "url": "https://viewvision.ru/"
+              },
+              {
+                "lineNumber": 241,
+                "type": "parser",
+                "url": "https://viewvision.ru/",
+                "columnNumber": 122
+              },
+              {
+                "columnNumber": 122,
+                "url": "https://viewvision.ru/",
+                "type": "parser",
+                "lineNumber": 256
+              },
+              {
+                "type": "parser",
+                "columnNumber": 116,
+                "url": "https://viewvision.ru/",
+                "lineNumber": 339
+              },
+              {
+                "lineNumber": 371,
+                "columnNumber": 38,
+                "url": "https://viewvision.ru/",
+                "type": "parser"
+              },
+              {
+                "type": "parser",
+                "url": "https://viewvision.ru/",
+                "columnNumber": 42,
+                "lineNumber": 399
+              },
+              {
+                "lineNumber": 411,
+                "url": "https://viewvision.ru/",
+                "columnNumber": 42,
+                "type": "parser"
+              },
+              {
+                "lineNumber": 423,
+                "type": "parser",
+                "columnNumber": 42,
+                "url": "https://viewvision.ru/"
+              },
+              {
+                "lineNumber": 518,
+                "url": "https://viewvision.ru/",
+                "columnNumber": 34,
+                "type": "parser"
+              },
+              {
+                "lineNumber": 627,
+                "url": "https://viewvision.ru/",
+                "columnNumber": 113,
+                "type": "parser"
+              },
+              {
+                "lineNumber": 632,
+                "columnNumber": 126,
+                "url": "https://viewvision.ru/",
+                "type": "parser"
+              },
+              {
+                "type": "parser",
+                "columnNumber": 119,
+                "url": "https://viewvision.ru/",
+                "lineNumber": 633
+              },
+              {
+                "lineNumber": 634,
+                "columnNumber": 125,
+                "url": "https://viewvision.ru/",
+                "type": "parser"
+              },
+              {
+                "lineNumber": 635,
+                "type": "parser",
+                "url": "https://viewvision.ru/",
+                "columnNumber": 122
+              },
+              {
+                "url": "https://viewvision.ru/",
+                "columnNumber": 123,
+                "type": "parser",
+                "lineNumber": 636
+              },
+              {
+                "lineNumber": 637,
+                "columnNumber": 125,
+                "url": "https://viewvision.ru/",
+                "type": "parser"
+              },
+              {
+                "lineNumber": 638,
+                "columnNumber": 125,
+                "url": "https://viewvision.ru/",
+                "type": "parser"
+              },
+              {
+                "lineNumber": 639,
+                "url": "https://viewvision.ru/",
+                "columnNumber": 119,
+                "type": "parser"
+              },
+              {
+                "url": "https://viewvision.ru/",
+                "columnNumber": 123,
+                "type": "parser",
+                "lineNumber": 640
+              },
+              {
+                "type": "parser",
+                "url": "https://viewvision.ru/",
+                "columnNumber": 119,
+                "lineNumber": 641
+              },
+              {
+                "lineNumber": 642,
+                "url": "https://viewvision.ru/",
+                "columnNumber": 119,
+                "type": "parser"
+              },
+              {
+                "lineNumber": 643,
+                "columnNumber": 123,
+                "url": "https://viewvision.ru/",
+                "type": "parser"
+              },
+              {
+                "type": "parser",
+                "columnNumber": 113,
+                "url": "https://viewvision.ru/",
+                "lineNumber": 644
+              },
+              {
+                "columnNumber": 121,
+                "url": "https://viewvision.ru/",
+                "type": "parser",
+                "lineNumber": 645
+              },
+              {
+                "lineNumber": 646,
+                "columnNumber": 126,
+                "url": "https://viewvision.ru/",
+                "type": "parser"
+              },
+              {
+                "lineNumber": 647,
+                "columnNumber": 115,
+                "url": "https://viewvision.ru/",
+                "type": "parser"
+              },
+              {
+                "lineNumber": 648,
+                "columnNumber": 140,
+                "url": "https://viewvision.ru/",
+                "type": "parser"
+              },
+              {
+                "url": "https://viewvision.ru/",
+                "columnNumber": 133,
+                "type": "parser",
+                "lineNumber": 653
+              },
+              {
+                "url": "https://fonts.googleapis.com/css2?family=Exo+2:wght@200&display=swaps&ver=7.0.2",
+                "type": "parser"
+              },
+              {
+                "type": "parser",
+                "columnNumber": 0,
+                "url": "https://viewvision.ru/",
+                "lineNumber": 627
+              },
+              {
+                "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/style.css?ver=1652703776",
+                "type": "parser"
+              },
+              {
+                "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/style.css?ver=1652703776",
+                "type": "parser"
+              },
+              {
+                "url": "https://fonts.googleapis.com/css?family=Roboto:300,400,400i,500,700,900&ver=7.0.2",
+                "type": "parser"
+              },
+              {
+                "type": "parser",
+                "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@300&display=swap&ver=7.0.2"
+              },
+              {
+                "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/font-awesome.min.css?ver=1652446683",
+                "type": "parser"
+              },
+              {
+                "url": "https://fonts.googleapis.com/css?family=Roboto:300,400,400i,500,700,900&ver=7.0.2",
+                "type": "parser"
+              },
+              {
+                "type": "parser",
+                "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@300&display=swap&ver=7.0.2"
+              },
+              {
+                "url": "https://fonts.googleapis.com/css2?family=Exo+2:wght@200&display=swaps&ver=7.0.2",
+                "type": "parser"
+              },
+              {
+                "lineNumber": 640,
+                "columnNumber": 0,
+                "url": "https://viewvision.ru/",
+                "type": "parser"
+              },
+              {
+                "lineNumber": 640,
+                "url": "https://viewvision.ru/",
+                "columnNumber": 0,
+                "type": "parser"
+              },
+              {
+                "lineNumber": 640,
+                "columnNumber": 0,
+                "url": "https://viewvision.ru/",
+                "type": "parser"
+              },
+              {
+                "type": "parser",
+                "columnNumber": 0,
+                "url": "https://viewvision.ru/",
+                "lineNumber": 640
+              },
+              {
+                "url": "https://viewvision.ru/",
+                "type": "other"
+              },
+              {
+                "type": "parser",
+                "columnNumber": 130,
+                "url": "https://www.google.com/recaptcha/api2/anchor?ar=1&k=6LcYevYfAAAAAJKnxXLvb4ZNtMDEvy2VpYmvCUiq&co=aHR0cHM6Ly92aWV3dmlzaW9uLnJ1OjQ0Mw..&hl=en&v=A7KpaEASfhDcK0nXxgQEyyYv&size=invisible&anchor-ms=20000&execute-ms=30000&cb=1816xmr1szr5",
+                "lineNumber": 249
+              },
+              {
+                "lineNumber": 251,
+                "type": "parser",
+                "url": "https://www.google.com/recaptcha/api2/anchor?ar=1&k=6LcYevYfAAAAAJKnxXLvb4ZNtMDEvy2VpYmvCUiq&co=aHR0cHM6Ly92aWV3dmlzaW9uLnJ1OjQ0Mw..&hl=en&v=A7KpaEASfhDcK0nXxgQEyyYv&size=invisible&anchor-ms=20000&execute-ms=30000&cb=1816xmr1szr5",
+                "columnNumber": 153
+              },
+              {
+                "url": "https://www.google.com/recaptcha/api2/anchor?ar=1&k=6LcYevYfAAAAAJKnxXLvb4ZNtMDEvy2VpYmvCUiq&co=aHR0cHM6Ly92aWV3dmlzaW9uLnJ1OjQ0Mw..&hl=en&v=A7KpaEASfhDcK0nXxgQEyyYv&size=invisible&anchor-ms=20000&execute-ms=30000&cb=1816xmr1szr5",
+                "type": "other"
+              },
+              {
+                "type": "parser",
+                "url": "https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/styles__ltr.css"
+              },
+              {
+                "lineNumber": 258,
+                "columnNumber": 20,
+                "url": "https://www.google.com/recaptcha/api2/anchor?ar=1&k=6LcYevYfAAAAAJKnxXLvb4ZNtMDEvy2VpYmvCUiq&co=aHR0cHM6Ly92aWV3dmlzaW9uLnJ1OjQ0Mw..&hl=en&v=A7KpaEASfhDcK0nXxgQEyyYv&size=invisible&anchor-ms=20000&execute-ms=30000&cb=1816xmr1szr5",
+                "type": "parser"
+              }
+            ]
+          },
+          "items": [
+            {
+              "url": "https://viewvision.ru/",
+              "mimeType": "text/html",
+              "protocol": "h2",
+              "resourceType": "Document",
+              "transferSize": 12140,
+              "resourceSize": 55100,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/plugins/contact-form-7/includes/css/styles.css?ver=5.5.6.1",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 1238,
+              "resourceSize": 2731,
+              "statusCode": 200
+            },
+            {
+              "url": "https://fonts.googleapis.com/css2?family=Exo+2:wght@200&display=swaps&ver=7.0.2",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 1289,
+              "resourceSize": 1802,
+              "statusCode": 200
+            },
+            {
+              "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@300&display=swap&ver=7.0.2",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 1304,
+              "resourceSize": 1936,
+              "statusCode": 200
+            },
+            {
+              "url": "https://fonts.googleapis.com/css?family=Roboto:300,400,400i,500,700,900&ver=7.0.2",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 2774,
+              "resourceSize": 32820,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/bootstrap.min.css?ver=1652446683",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 23674,
+              "resourceSize": 155800,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/headroom.css?ver=1652446683",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 571,
+              "resourceSize": 1604,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/jquery-ui.min.css?ver=1652446683",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 8239,
+              "resourceSize": 32405,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/animate.css?ver=1652446683",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 6962,
+              "resourceSize": 98012,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/font-awesome.min.css?ver=1652446683",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 7367,
+              "resourceSize": 31000,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/swiper.min.css?ver=1652446683",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 4411,
+              "resourceSize": 13677,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/fancybox.min.css?ver=1652446683",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 3499,
+              "resourceSize": 13100,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/slicknav.css?ver=1652446683",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 1144,
+              "resourceSize": 3349,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/aos.min.css?ver=1652446683",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 2684,
+              "resourceSize": 26053,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/style.css?ver=1652703776",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 21988,
+              "resourceSize": 202340,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/modernizr.js?ver=1652446683",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 9129,
+              "resourceSize": 16977,
+              "statusCode": 200
+            },
+            {
+              "url": "https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js",
+              "mimeType": "text/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 31980,
+              "resourceSize": 89501,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 5160,
+              "resourceSize": 13577,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/uploads/2022/05/viewvision.svg",
+              "mimeType": "image/svg+xml",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 1586,
+              "resourceSize": 2781,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/time1.png",
+              "mimeType": "image/png",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 777,
+              "resourceSize": 495,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/map.png",
+              "mimeType": "image/png",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 1360,
+              "resourceSize": 1077,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/uploads/2022/05/main_slide.png",
+              "mimeType": "image/png",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 279680,
+              "resourceSize": 279393,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/shape/4.png",
+              "mimeType": "image/png",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 3069,
+              "resourceSize": 2786,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/s1.png",
+              "mimeType": "image/png",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 6812,
+              "resourceSize": 6528,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/s2.png",
+              "mimeType": "image/png",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 12273,
+              "resourceSize": 11988,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/s3.png",
+              "mimeType": "image/png",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 9800,
+              "resourceSize": 9516,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/uploads/2022/05/bg-con2.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 189137,
+              "resourceSize": 188849,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/booking4.png",
+              "mimeType": "image/png",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 7126,
+              "resourceSize": 6842,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/f1.png",
+              "mimeType": "image/png",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 3879,
+              "resourceSize": 3596,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/f2.png",
+              "mimeType": "image/png",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 1914,
+              "resourceSize": 1631,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/f4.png",
+              "mimeType": "image/png",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 8047,
+              "resourceSize": 7763,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/logo_g.svg",
+              "mimeType": "image/svg+xml",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 1523,
+              "resourceSize": 2637,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-includes/js/dist/vendor/wp-polyfill.min.js?ver=3.15.0",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 12237,
+              "resourceSize": 33744,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/plugins/contact-form-7/includes/js/index.js?ver=5.5.6.1",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 3569,
+              "resourceSize": 9720,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/popper.min.js?ver=1652446683",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 6921,
+              "resourceSize": 18555,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/bootstrap.min.js?ver=1652446683",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 16390,
+              "resourceSize": 60048,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/jquery.appear.js?ver=1652446683",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 1189,
+              "resourceSize": 2837,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/headroom.min.js?ver=1652446683",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 2138,
+              "resourceSize": 5775,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/jquery-ui.min.js?ver=1652446683",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 74582,
+              "resourceSize": 273107,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/some-custom.js?ver=1652446683",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 509,
+              "resourceSize": 463,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/swiper.min.js?ver=1652446683",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 36607,
+              "resourceSize": 140906,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/fancybox.min.js?ver=1652446683",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 22428,
+              "resourceSize": 68267,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/slicknav.js?ver=1652446683",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 3270,
+              "resourceSize": 12525,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/waypoint.js?ver=1652446683",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 3431,
+              "resourceSize": 12880,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/parallax.min.js?ver=1652446683",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 6455,
+              "resourceSize": 27741,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/aos.min.js?ver=1652446683",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 4825,
+              "resourceSize": 14288,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/counterup.js?ver=1652446683",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 1387,
+              "resourceSize": 4182,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/isotope.pkgd.min.js?ver=1652446683",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 21490,
+              "resourceSize": 88625,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/custom.js?ver=1652446683",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 2484,
+              "resourceSize": 7824,
+              "statusCode": 200
+            },
+            {
+              "url": "https://www.google.com/recaptcha/api.js?render=6LcYevYfAAAAAJKnxXLvb4ZNtMDEvy2VpYmvCUiq&ver=3.0",
+              "mimeType": "text/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 1691,
+              "resourceSize": 1582,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/plugins/contact-form-7/modules/recaptcha/index.js?ver=5.5.6.1",
+              "mimeType": "application/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 785,
+              "resourceSize": 999,
+              "statusCode": 200
+            },
+            {
+              "url": "https://fonts.gstatic.com/s/exo2/v26/7cH1v4okm5zmbvwkAx_sfcEuiD8jPvKsOdC_jJjbpA.woff2",
+              "mimeType": "font/woff2",
+              "protocol": "h2",
+              "resourceType": "Font",
+              "transferSize": 17360,
+              "resourceSize": 16548,
+              "statusCode": 200
+            },
+            {
+              "url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ…",
+              "mimeType": "image/svg+xml",
+              "protocol": "data",
+              "resourceType": "Image",
+              "transferSize": 0,
+              "resourceSize": 266,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/time.png",
+              "mimeType": "image/png",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 593,
+              "resourceSize": 311,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/icons/cancel-white.png",
+              "mimeType": "image/png",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 468,
+              "resourceSize": 187,
+              "statusCode": 200
+            },
+            {
+              "url": "https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2",
+              "mimeType": "font/woff2",
+              "protocol": "h2",
+              "resourceType": "Font",
+              "transferSize": 38331,
+              "resourceSize": 37520,
+              "statusCode": 200
+            },
+            {
+              "url": "https://fonts.gstatic.com/s/oswald/v57/TK3_WkUHHAIjg75cFRf3bXL8LICs169vsUJiZSSShiC_AA.woff2",
+              "mimeType": "font/woff2",
+              "protocol": "h2",
+              "resourceType": "Font",
+              "transferSize": 7579,
+              "resourceSize": 6768,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/fonts/fontawesome-webfont.woff2?v=4.7.0",
+              "mimeType": "font/woff2",
+              "protocol": "h2",
+              "resourceType": "Font",
+              "transferSize": 77447,
+              "resourceSize": 77160,
+              "statusCode": 200
+            },
+            {
+              "url": "https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3iUBHMdazTgWw.woff2",
+              "mimeType": "font/woff2",
+              "protocol": "h2",
+              "resourceType": "Font",
+              "transferSize": 20436,
+              "resourceSize": 19624,
+              "statusCode": 200
+            },
+            {
+              "url": "https://fonts.gstatic.com/s/oswald/v57/TK3_WkUHHAIjg75cFRf3bXL8LICs169vsUZiZSSShiA.woff2",
+              "mimeType": "font/woff2",
+              "protocol": "h2",
+              "resourceType": "Font",
+              "transferSize": 13360,
+              "resourceSize": 12548,
+              "statusCode": 200
+            },
+            {
+              "url": "https://fonts.gstatic.com/s/exo2/v26/7cH1v4okm5zmbvwkAx_sfcEuiD8jPvKsPdC_jJjbpCBL.woff2",
+              "mimeType": "font/woff2",
+              "protocol": "h2",
+              "resourceType": "Font",
+              "transferSize": 8589,
+              "resourceSize": 7780,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/slider/bg-slider-01.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 90086,
+              "resourceSize": 89799,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/photos/bg1.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 34314,
+              "resourceSize": 34028,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/photos/bg-con1.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 51607,
+              "resourceSize": 51321,
+              "statusCode": 200
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/uploads/2022/05/details2.jpg",
+              "mimeType": "image/jpeg",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 84434,
+              "resourceSize": 84147,
+              "statusCode": 200
+            },
+            {
+              "url": "https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/recaptcha__en.js",
+              "mimeType": "text/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 383075,
+              "resourceSize": 891014,
+              "statusCode": 200
+            },
+            {
+              "url": "blob:https://viewvision.ru/20da2905-3c06-4f72-afac-4f165cdb8e7e",
+              "mimeType": "text/javascript",
+              "protocol": "blob",
+              "resourceType": "Script",
+              "transferSize": -1,
+              "resourceSize": 1327,
+              "statusCode": 200
+            },
+            {
+              "url": "https://www.google.com/recaptcha/api2/anchor?ar=1&k=6LcYevYfAAAAAJKnxXLvb4ZNtMDEvy2VpYmvCUiq&co=aHR0cHM6Ly92aWV3dmlzaW9uLnJ1OjQ0Mw..&hl=en&v=A7KpaEASfhDcK0nXxgQEyyYv&size=invisible&anchor-ms=20000&execute-ms=30000&cb=1816xmr1szr5",
+              "mimeType": "text/html",
+              "protocol": "h2",
+              "resourceType": "Document",
+              "transferSize": 29637,
+              "resourceSize": 54988,
+              "statusCode": 200
+            },
+            {
+              "url": "https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/styles__ltr.css",
+              "mimeType": "text/css",
+              "protocol": "h2",
+              "resourceType": "Stylesheet",
+              "transferSize": 43200,
+              "resourceSize": 82980,
+              "statusCode": 200
+            },
+            {
+              "url": "https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/recaptcha__en.js",
+              "mimeType": "text/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 383075,
+              "resourceSize": 891014,
+              "statusCode": 200
+            },
+            {
+              "url": "https://www.google.com/recaptcha/api2/webworker.js?hl=en&v=A7KpaEASfhDcK0nXxgQEyyYv",
+              "mimeType": "text/javascript",
+              "protocol": "h2",
+              "resourceType": "Script",
+              "transferSize": 964,
+              "resourceSize": 102,
+              "statusCode": 200
+            },
+            {
+              "url": "https://www.gstatic.com/recaptcha/api2/logo_48.png",
+              "mimeType": "image/png",
+              "protocol": "h2",
+              "resourceType": "Image",
+              "transferSize": 3001,
+              "resourceSize": 2228,
+              "statusCode": 200
+            },
+            {
+              "url": "https://fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2",
+              "mimeType": "font/woff2",
+              "protocol": "h2",
+              "resourceType": "Font",
+              "transferSize": 35480,
+              "resourceSize": 34668,
+              "statusCode": 200
+            },
+            {
+              "url": "https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/recaptcha__en.js",
+              "mimeType": "text/javascript",
+              "protocol": "h2",
+              "resourceType": "Other",
+              "transferSize": 383075,
+              "resourceSize": 891014,
+              "statusCode": 200
+            },
+            {
+              "url": "https://www.google.com/recaptcha/api2/reload?k=6LcYevYfAAAAAJKnxXLvb4ZNtMDEvy2VpYmvCUiq",
+              "mimeType": "application/json",
+              "protocol": "h2",
+              "resourceType": "XHR",
+              "transferSize": 3128,
+              "resourceSize": 2849,
+              "statusCode": 200
+            },
+            {
+              "url": "https://www.google.com/recaptcha/api2/clr?k=6LcYevYfAAAAAJKnxXLvb4ZNtMDEvy2VpYmvCUiq",
+              "mimeType": "application/binary",
+              "protocol": "h2",
+              "resourceType": "Fetch",
+              "transferSize": 583,
+              "resourceSize": 0,
+              "statusCode": 200
+            }
+          ],
+          "headings": [
+            {
+              "valueType": "url",
+              "key": "url",
+              "label": "URL"
+            },
+            {
+              "valueType": "text",
+              "key": "protocol",
+              "label": "Protocol"
+            },
+            {
+              "valueType": "ms",
+              "key": "networkRequestTime",
+              "granularity": 1,
+              "label": "Network Request Time"
+            },
+            {
+              "valueType": "ms",
+              "key": "networkEndTime",
+              "granularity": 1,
+              "label": "Network End Time"
+            },
+            {
+              "granularity": 1,
+              "displayUnit": "kb",
+              "key": "transferSize",
+              "valueType": "bytes",
+              "label": "Transfer Size"
+            },
+            {
+              "label": "Resource Size",
+              "valueType": "bytes",
+              "key": "resourceSize",
+              "displayUnit": "kb",
+              "granularity": 1
+            },
+            {
+              "valueType": "text",
+              "key": "statusCode",
+              "label": "Status Code"
+            },
+            {
+              "valueType": "text",
+              "key": "mimeType",
+              "label": "MIME Type"
+            },
+            {
+              "label": "Resource Type",
+              "valueType": "text",
+              "key": "resourceType"
+            }
+          ]
+        }
+      },
+      "font-display-insight": {
+        "id": "font-display-insight",
+        "title": "Font display",
+        "description": "Consider setting [font-display](https://developer.chrome.com/docs/performance/insights/font-display) to swap or optional to ensure text is consistently visible. swap can be further optimized to mitigate layout shifts with [font metric overrides](https://developer.chrome.com/blog/font-fallbacks).",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 40 ms",
+        "metricSavings": {
+          "FCP": 50,
+          "INP": 0
+        },
+        "details": {
+          "type": "table",
+          "items": [
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/fonts/fontawesome-webfont.woff2?v=4.7.0",
+              "wastedMs": 35
+            },
+            {
+              "wastedMs": 5,
+              "url": "https://fonts.gstatic.com/s/exo2/v26/7cH1v4okm5zmbvwkAx_sfcEuiD8jPvKsOdC_jJjbpA.woff2"
+            }
+          ],
+          "headings": [
+            {
+              "label": "URL",
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "label": "Est Savings",
+              "valueType": "ms",
+              "key": "wastedMs"
+            }
+          ],
+          "skipSumming": [
+            "wastedMs"
+          ]
+        }
+      },
+      "duplicated-javascript-insight": {
+        "id": "duplicated-javascript-insight",
+        "title": "Duplicated JavaScript",
+        "description": "Remove large, [duplicate JavaScript modules](https://developer.chrome.com/docs/performance/insights/duplicated-javascript) from bundles to reduce unnecessary bytes consumed by network activity.",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "items": [],
+          "headings": [
+            {
+              "valueType": "code",
+              "key": "source",
+              "label": "Source",
+              "subItemsHeading": {
+                "valueType": "url",
+                "key": "url"
+              }
+            },
+            {
+              "label": "Duplicated bytes",
+              "valueType": "bytes",
+              "key": "wastedBytes",
+              "subItemsHeading": {
+                "key": "sourceTransferBytes"
+              },
+              "granularity": 10
+            }
+          ],
+          "debugData": {
+            "wastedBytes": 0,
+            "type": "debugdata"
+          },
+          "type": "table"
+        }
+      },
+      "unminified-css": {
+        "id": "unminified-css",
+        "title": "Minify CSS",
+        "description": "Minifying CSS files can reduce network payload sizes. [Learn how to minify CSS](https://developer.chrome.com/docs/lighthouse/performance/unminified-css/).",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 4 KiB",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 150
+        },
+        "details": {
+          "headings": [
+            {
+              "valueType": "url",
+              "key": "url",
+              "label": "URL"
+            },
+            {
+              "valueType": "bytes",
+              "key": "totalBytes",
+              "label": "Transfer Size"
+            },
+            {
+              "valueType": "bytes",
+              "key": "wastedBytes",
+              "label": "Est Savings"
+            }
+          ],
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "type": "opportunity",
+          "items": [
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/style.css?ver=1652703776",
+              "wastedPercent": 18.372097620765658,
+              "wastedBytes": 4040,
+              "totalBytes": 21988
+            }
+          ],
+          "overallSavingsMs": 0,
+          "overallSavingsBytes": 4040,
+          "debugData": {
+            "metricSavings": {
+              "FCP": 150,
+              "LCP": 0
+            },
+            "type": "debugdata"
+          }
+        },
+        "numericValue": 0,
+        "numericUnit": "millisecond"
+      },
+      "unminified-javascript": {
+        "id": "unminified-javascript",
+        "title": "Minify JavaScript",
+        "description": "Minifying JavaScript files can reduce payload sizes and script parse time. [Learn how to minify JavaScript](https://developer.chrome.com/docs/lighthouse/performance/unminified-javascript/).",
+        "score": 0.5,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 3 KiB",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "debugData": {
+            "type": "debugdata",
+            "metricSavings": {
+              "LCP": 0,
+              "FCP": 0
+            }
+          },
+          "overallSavingsBytes": 2583,
+          "items": [
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/parallax.min.js?ver=1652446683",
+              "wastedPercent": 42.41375581269601,
+              "wastedBytes": 2583,
+              "totalBytes": 6091
+            }
+          ],
+          "overallSavingsMs": 0,
+          "type": "opportunity",
+          "headings": [
+            {
+              "key": "url",
+              "valueType": "url",
+              "label": "URL"
+            },
+            {
+              "key": "totalBytes",
+              "valueType": "bytes",
+              "label": "Transfer Size"
+            },
+            {
+              "label": "Est Savings",
+              "valueType": "bytes",
+              "key": "wastedBytes"
+            }
+          ],
+          "sortedBy": [
+            "wastedBytes"
+          ]
+        },
+        "warnings": [],
+        "numericValue": 0,
+        "numericUnit": "millisecond"
+      },
+      "speed-index": {
+        "id": "speed-index",
+        "title": "Speed Index",
+        "description": "Speed Index shows how quickly the contents of a page are visibly populated. [Learn more about the Speed Index metric](https://developer.chrome.com/docs/lighthouse/performance/speed-index/).",
+        "score": 0.54,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "5.5 s",
+        "numericValue": 5516.834339711328,
+        "numericUnit": "millisecond"
+      },
+      "interactive": {
+        "id": "interactive",
+        "title": "Time to Interactive",
+        "description": "Time to Interactive is the amount of time it takes for the page to become fully interactive. [Learn more about the Time to Interactive metric](https://developer.chrome.com/docs/lighthouse/performance/interactive/).",
+        "score": 0.11,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "13.3 s",
+        "numericValue": 13331.905608802877,
+        "numericUnit": "millisecond"
+      },
+      "non-composited-animations": {
+        "id": "non-composited-animations",
+        "title": "Avoid non-composited animations",
+        "description": "Animations which are not composited can be janky and increase CLS. [Learn how to avoid non-composited animations](https://developer.chrome.com/docs/lighthouse/performance/non-composited-animations/)",
+        "score": null,
+        "scoreDisplayMode": "notApplicable",
+        "metricSavings": {
+          "CLS": 0
+        },
+        "details": {
+          "items": [],
+          "headings": [
+            {
+              "valueType": "node",
+              "key": "node",
+              "subItemsHeading": {
+                "valueType": "text",
+                "key": "failureReason"
+              },
+              "label": "Element"
+            }
+          ],
+          "type": "table"
+        }
+      },
+      "metrics": {
+        "id": "metrics",
+        "title": "Metrics",
+        "description": "Collects all available metrics.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "items": [
+            {
+              "observedLoadTs": 979328679043,
+              "observedTraceEndTs": 979331198507,
+              "observedLargestContentfulPaintAllFrames": 1471,
+              "observedFirstPaintTs": 979327804862,
+              "observedCumulativeLayoutShiftMainFrame": 0.01781099020127417,
+              "observedTimeOriginTs": 979326665694,
+              "totalBlockingTime": 324,
+              "lcpLoadDelay": 6055,
+              "timeToFirstByte": 601,
+              "observedDomContentLoadedTs": 979328113738,
+              "observedLargestContentfulPaint": 1471,
+              "observedFirstContentfulPaintAllFramesTs": 979327804862,
+              "interactive": 13332,
+              "largestContentfulPaint": 6840,
+              "observedLoad": 2013,
+              "observedLargestContentfulPaintAllFramesTs": 979328137095,
+              "observedLastVisualChangeTs": 979330650694,
+              "lcpLoadDuration": 6233,
+              "observedTraceEnd": 4533,
+              "cumulativeLayoutShiftMainFrame": 0.01781099020127417,
+              "observedFirstContentfulPaint": 1139,
+              "speedIndex": 5517,
+              "observedDomContentLoaded": 1448,
+              "observedFirstContentfulPaintAllFrames": 1139,
+              "observedSpeedIndexTs": 979329097386,
+              "observedCumulativeLayoutShift": 0.01781099020127417,
+              "observedFirstContentfulPaintTs": 979327804862,
+              "observedSpeedIndex": 2432,
+              "observedFirstVisualChange": 1562,
+              "observedLastVisualChange": 3985,
+              "cumulativeLayoutShift": 0.01781099020127417,
+              "observedTimeOrigin": 0,
+              "observedNavigationStartTs": 979326665694,
+              "firstContentfulPaint": 3502,
+              "observedFirstVisualChangeTs": 979328227694,
+              "observedLargestContentfulPaintTs": 979328137095,
+              "observedFirstPaint": 1139,
+              "observedNavigationStart": 0,
+              "maxPotentialFID": 202
+            },
+            {
+              "lcpInvalidated": false
+            }
+          ],
+          "type": "debugdata"
+        },
+        "numericValue": 13332,
+        "numericUnit": "millisecond"
+      },
+      "diagnostics": {
+        "id": "diagnostics",
+        "title": "Diagnostics",
+        "description": "Collection of useful page vitals.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "items": [
+            {
+              "totalByteWeight": 2604745,
+              "mainDocumentTransferSize": 12140,
+              "rtt": 0.0003164628103643759,
+              "numTasks": 1814,
+              "maxServerLatency": 5,
+              "numRequests": 76,
+              "numTasksOver100ms": 5,
+              "maxRtt": 5.680357500000002,
+              "numTasksOver50ms": 9,
+              "numTasksOver10ms": 37,
+              "numFonts": 8,
+              "numStylesheets": 15,
+              "numTasksOver25ms": 15,
+              "numTasksOver500ms": 0,
+              "numScripts": 26,
+              "totalTaskTime": 2269.9780000000064,
+              "throughput": 40429764.60833631
+            }
+          ],
+          "type": "debugdata"
+        }
+      },
+      "mainthread-work-breakdown": {
+        "id": "mainthread-work-breakdown",
+        "title": "Minimize main-thread work",
+        "description": "Consider reducing the time spent parsing, compiling and executing JS. You may find delivering smaller JS payloads helps with this. [Learn how to minimize main-thread work](https://developer.chrome.com/docs/lighthouse/performance/mainthread-work-breakdown/)",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "2.7 s",
+        "metricSavings": {
+          "TBT": 300
+        },
+        "details": {
+          "sortedBy": [
+            "duration"
+          ],
+          "items": [
+            {
+              "group": "scriptEvaluation",
+              "groupLabel": "Script Evaluation",
+              "duration": 1497.2135999999948
+            },
+            {
+              "duration": 375.4416,
+              "groupLabel": "Script Parsing & Compilation",
+              "group": "scriptParseCompile"
+            },
+            {
+              "group": "other",
+              "duration": 353.07359999999807,
+              "groupLabel": "Other"
+            },
+            {
+              "group": "styleLayout",
+              "duration": 230.0532000000001,
+              "groupLabel": "Style & Layout"
+            },
+            {
+              "group": "garbageCollection",
+              "duration": 132.28680000000003,
+              "groupLabel": "Garbage Collection"
+            },
+            {
+              "duration": 70.68120000000006,
+              "groupLabel": "Rendering",
+              "group": "paintCompositeRender"
+            },
+            {
+              "duration": 65.2236,
+              "groupLabel": "Parse HTML & CSS",
+              "group": "parseHTML"
+            }
+          ],
+          "headings": [
+            {
+              "key": "groupLabel",
+              "valueType": "text",
+              "label": "Category"
+            },
+            {
+              "valueType": "ms",
+              "key": "duration",
+              "granularity": 1,
+              "label": "Time Spent"
+            }
+          ],
+          "type": "table"
+        },
+        "numericValue": 2723.973599999993,
+        "numericUnit": "millisecond"
+      },
+      "network-rtt": {
+        "id": "network-rtt",
+        "title": "Network Round Trip Times",
+        "description": "Network round trip times (RTT) have a large impact on performance. If the RTT to an origin is high, it's an indication that servers closer to the user could improve performance. [Learn more about the Round Trip Time](https://hpbn.co/primer-on-latency-and-bandwidth/).",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "displayValue": "10 ms",
+        "details": {
+          "type": "table",
+          "sortedBy": [
+            "rtt"
+          ],
+          "items": [
+            {
+              "rtt": 5.680357500000002,
+              "origin": "https://viewvision.ru"
+            },
+            {
+              "origin": "https://fonts.googleapis.com",
+              "rtt": 0.8999999999999999
+            },
+            {
+              "rtt": 0.8999999999999999,
+              "origin": "https://www.google.com"
+            },
+            {
+              "origin": "https://fonts.gstatic.com",
+              "rtt": 0.0054323050063104245
+            },
+            {
+              "rtt": 0.0012958802399121484,
+              "origin": "https://ajax.googleapis.com"
+            },
+            {
+              "origin": "https://www.gstatic.com",
+              "rtt": 0.0003164628103643759
+            }
+          ],
+          "headings": [
+            {
+              "valueType": "text",
+              "key": "origin",
+              "label": "URL"
+            },
+            {
+              "label": "Time Spent",
+              "granularity": 1,
+              "valueType": "ms",
+              "key": "rtt"
+            }
+          ]
+        },
+        "numericValue": 5.680357500000002,
+        "numericUnit": "millisecond"
+      },
+      "render-blocking-insight": {
+        "id": "render-blocking-insight",
+        "title": "Render-blocking requests",
+        "description": "Requests are blocking the page's initial render, which may delay LCP. [Deferring or inlining](https://developer.chrome.com/docs/performance/insights/render-blocking) can move these network requests out of the critical path.",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 3,050 ms",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 3050
+        },
+        "details": {
+          "type": "table",
+          "items": [
+            {
+              "wastedMs": 371,
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/swiper.min.css?ver=1652446683",
+              "totalBytes": 4411
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/style.css?ver=1652703776",
+              "wastedMs": 1481,
+              "totalBytes": 21988
+            },
+            {
+              "wastedMs": 926,
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/font-awesome.min.css?ver=1652446683",
+              "totalBytes": 7367
+            },
+            {
+              "totalBytes": 1238,
+              "wastedMs": 186,
+              "url": "https://viewvision.ru/wp-content/plugins/contact-form-7/includes/css/styles.css?ver=5.5.6.1"
+            },
+            {
+              "wastedMs": 186,
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/slicknav.css?ver=1652446683",
+              "totalBytes": 1144
+            },
+            {
+              "wastedMs": 371,
+              "url": "https://viewvision.ru/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1",
+              "totalBytes": 5160
+            },
+            {
+              "wastedMs": 556,
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/headroom.css?ver=1652446683",
+              "totalBytes": 571
+            },
+            {
+              "wastedMs": 926,
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/animate.css?ver=1652446683",
+              "totalBytes": 6962
+            },
+            {
+              "totalBytes": 8239,
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/jquery-ui.min.css?ver=1652446683",
+              "wastedMs": 926
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/modernizr.js?ver=1652446683",
+              "wastedMs": 741,
+              "totalBytes": 9129
+            },
+            {
+              "wastedMs": 186,
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/aos.min.css?ver=1652446683",
+              "totalBytes": 2684
+            },
+            {
+              "totalBytes": 3499,
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/fancybox.min.css?ver=1652446683",
+              "wastedMs": 371
+            },
+            {
+              "totalBytes": 23674,
+              "wastedMs": 2036,
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/bootstrap.min.css?ver=1652446683"
+            },
+            {
+              "totalBytes": 1304,
+              "wastedMs": 751,
+              "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@300&display=swap&ver=7.0.2"
+            },
+            {
+              "wastedMs": 2251,
+              "url": "https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js",
+              "totalBytes": 31980
+            },
+            {
+              "totalBytes": 2774,
+              "url": "https://fonts.googleapis.com/css?family=Roboto:300,400,400i,500,700,900&ver=7.0.2",
+              "wastedMs": 751
+            },
+            {
+              "totalBytes": 1289,
+              "wastedMs": 751,
+              "url": "https://fonts.googleapis.com/css2?family=Exo+2:wght@200&display=swaps&ver=7.0.2"
+            }
+          ],
+          "headings": [
+            {
+              "label": "URL",
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "label": "Transfer Size",
+              "valueType": "bytes",
+              "key": "totalBytes"
+            },
+            {
+              "label": "Duration",
+              "valueType": "timespanMs",
+              "key": "wastedMs"
+            }
+          ]
+        }
+      },
+      "resource-summary": {
+        "id": "resource-summary",
+        "title": "Resources Summary",
+        "description": "Aggregates all network requests and groups them by type",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "type": "table",
+          "items": [
+            {
+              "label": "Total",
+              "resourceType": "total",
+              "transferSize": 2604746,
+              "requestCount": 74
+            },
+            {
+              "requestCount": 25,
+              "transferSize": 1035771,
+              "resourceType": "script",
+              "label": "Script"
+            },
+            {
+              "transferSize": 791486,
+              "requestCount": 21,
+              "label": "Image",
+              "resourceType": "image"
+            },
+            {
+              "label": "Other",
+              "resourceType": "other",
+              "requestCount": 3,
+              "transferSize": 386786
+            },
+            {
+              "transferSize": 218582,
+              "requestCount": 8,
+              "label": "Font",
+              "resourceType": "font"
+            },
+            {
+              "transferSize": 130344,
+              "requestCount": 15,
+              "label": "Stylesheet",
+              "resourceType": "stylesheet"
+            },
+            {
+              "transferSize": 41777,
+              "requestCount": 2,
+              "label": "Document",
+              "resourceType": "document"
+            },
+            {
+              "transferSize": 0,
+              "requestCount": 0,
+              "label": "Media",
+              "resourceType": "media"
+            },
+            {
+              "transferSize": 1409911,
+              "requestCount": 21,
+              "label": "Third-party",
+              "resourceType": "third-party"
+            }
+          ],
+          "headings": [
+            {
+              "valueType": "text",
+              "key": "label",
+              "label": "Resource Type"
+            },
+            {
+              "valueType": "numeric",
+              "key": "requestCount",
+              "label": "Requests"
+            },
+            {
+              "label": "Transfer Size",
+              "valueType": "bytes",
+              "key": "transferSize"
+            }
+          ]
+        }
+      },
+      "inp-breakdown-insight": {
+        "id": "inp-breakdown-insight",
+        "title": "INP breakdown",
+        "description": "Start investigating [how to improve INP](https://developer.chrome.com/docs/performance/insights/inp-breakdown) by looking at the longest subpart.",
+        "score": null,
+        "scoreDisplayMode": "notApplicable"
+      },
+      "layout-shifts": {
+        "id": "layout-shifts",
+        "title": "Avoid large layout shifts",
+        "description": "These are the largest layout shifts observed on the page. Each table item represents a single layout shift, and shows the element that shifted the most. Below each item are possible root causes that led to the layout shift. Some of these layout shifts may not be included in the CLS metric value due to [windowing](https://web.dev/articles/cls#what_is_cls). [Learn how to improve CLS](https://web.dev/articles/optimize-cls)",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "displayValue": "1 layout shift found",
+        "metricSavings": {
+          "CLS": 0.018000000000000002
+        },
+        "details": {
+          "items": [
+            {
+              "score": 0.01781099020127417,
+              "node": {
+                "lhId": "page-1-DIV",
+                "boundingRect": {
+                  "bottom": 903,
+                  "width": 412,
+                  "top": 461,
+                  "height": 442,
+                  "right": 412,
+                  "left": 0
+                },
+                "selector": "div.swiper-wrapper > div.swiper-slide > div.slider-content-area > div.slider-container",
+                "snippet": "<div class=\"slider-container\">",
+                "type": "node",
+                "path": "1,HTML,1,BODY,0,DIV,2,MAIN,0,SECTION,0,DIV,0,DIV,1,DIV,0,DIV,0,DIV",
+                "nodeLabel": "ЦЕНТР КОРРЕКЦИИ ЗРЕНИЯ ДЕТЕЙ И ПОДРОСТКОВ В ПЕНЗЕ\nКак прекрасен этот мир - ПОСМ…"
+              },
+              "subItems": {
+                "items": [
+                  {
+                    "extra": {
+                      "path": "1,HTML,1,BODY,0,DIV,3,FOOTER,1,DIV,0,DIV,0,DIV,0,DIV,1,DIV,0,DIV,0,DIV,0,A,0,IMG",
+                      "nodeLabel": "Logo",
+                      "boundingRect": {
+                        "height": 41,
+                        "right": 255,
+                        "left": 15,
+                        "bottom": 5624,
+                        "width": 240,
+                        "top": 5583
+                      },
+                      "selector": "div.about-widget-wrap > div.widget-logo-area > a > img.logo-main",
+                      "lhId": "page-6-IMG",
+                      "type": "node",
+                      "snippet": "<img class=\"logo-main\" src=\"https://viewvision.ru/wp-content/themes/viewvision/assets/img/logo_g.svg\" alt=\"Logo\" width=\"240\">"
+                    },
+                    "cause": "Media element lacking an explicit size"
+                  }
+                ],
+                "type": "subitems"
+              }
+            }
+          ],
+          "headings": [
+            {
+              "valueType": "node",
+              "key": "node",
+              "label": "Element",
+              "subItemsHeading": {
+                "key": "extra"
+              }
+            },
+            {
+              "label": "Layout shift score",
+              "valueType": "numeric",
+              "key": "score",
+              "subItemsHeading": {
+                "valueType": "text",
+                "key": "cause"
+              },
+              "granularity": 0.001
+            }
+          ],
+          "type": "table"
+        }
+      },
+      "third-parties-insight": {
+        "id": "third-parties-insight",
+        "title": "3rd parties",
+        "description": "3rd party code can significantly impact load performance. [Reduce and defer loading of 3rd party code](https://developer.chrome.com/docs/performance/insights/third-parties) to prioritize your page's content.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "details": {
+          "items": [
+            {
+              "subItems": {
+                "items": [
+                  {
+                    "transferSize": 766150,
+                    "mainThreadTime": 571.9840000867844,
+                    "url": "https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/recaptcha__en.js"
+                  },
+                  {
+                    "transferSize": 31980,
+                    "mainThreadTime": 26.774999856948853,
+                    "url": "https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"
+                  },
+                  {
+                    "mainThreadTime": 0,
+                    "url": "https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/styles__ltr.css",
+                    "transferSize": 43200
+                  },
+                  {
+                    "transferSize": 3001,
+                    "mainThreadTime": 0,
+                    "url": "https://www.gstatic.com/recaptcha/api2/logo_48.png"
+                  }
+                ],
+                "type": "subitems"
+              },
+              "transferSize": 844331,
+              "mainThreadTime": 598.7589999437332,
+              "entity": "Google CDN"
+            },
+            {
+              "subItems": {
+                "items": [
+                  {
+                    "mainThreadTime": 41.242000102996826,
+                    "url": "https://www.google.com/recaptcha/api2/anchor?ar=1&k=6LcYevYfAAAAAJKnxXLvb4ZNtMDEvy2VpYmvCUiq&co=aHR0cHM6Ly92aWV3dmlzaW9uLnJ1OjQ0Mw..&hl=en&v=A7KpaEASfhDcK0nXxgQEyyYv&size=invisible&anchor-ms=20000&execute-ms=30000&cb=1816xmr1szr5",
+                    "transferSize": 29637
+                  },
+                  {
+                    "url": "https://www.google.com/recaptcha/api.js?render=6LcYevYfAAAAAJKnxXLvb4ZNtMDEvy2VpYmvCUiq&ver=3.0",
+                    "mainThreadTime": 2.440000057220459,
+                    "transferSize": 1691
+                  },
+                  {
+                    "transferSize": 3128,
+                    "mainThreadTime": 0.24899983406066895,
+                    "url": "https://www.google.com/recaptcha/api2/reload?k=6LcYevYfAAAAAJKnxXLvb4ZNtMDEvy2VpYmvCUiq"
+                  },
+                  {
+                    "mainThreadTime": 0,
+                    "url": "https://www.google.com/recaptcha/api2/clr?k=6LcYevYfAAAAAJKnxXLvb4ZNtMDEvy2VpYmvCUiq",
+                    "transferSize": 583
+                  }
+                ],
+                "type": "subitems"
+              },
+              "transferSize": 35039,
+              "entity": "Other Google APIs/SDKs",
+              "mainThreadTime": 43.930999994277954
+            },
+            {
+              "transferSize": 146502,
+              "subItems": {
+                "items": [
+                  {
+                    "transferSize": 38331,
+                    "mainThreadTime": 0,
+                    "url": "https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2"
+                  },
+                  {
+                    "mainThreadTime": 0,
+                    "url": "https://fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2",
+                    "transferSize": 35480
+                  },
+                  {
+                    "mainThreadTime": 0,
+                    "url": "https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3iUBHMdazTgWw.woff2",
+                    "transferSize": 20436
+                  },
+                  {
+                    "transferSize": 17360,
+                    "mainThreadTime": 0,
+                    "url": "https://fonts.gstatic.com/s/exo2/v26/7cH1v4okm5zmbvwkAx_sfcEuiD8jPvKsOdC_jJjbpA.woff2"
+                  },
+                  {
+                    "mainThreadTime": 0,
+                    "url": "https://fonts.gstatic.com/s/oswald/v57/TK3_WkUHHAIjg75cFRf3bXL8LICs169vsUZiZSSShiA.woff2",
+                    "transferSize": 13360
+                  },
+                  {
+                    "transferSize": 8589,
+                    "mainThreadTime": 0,
+                    "url": "https://fonts.gstatic.com/s/exo2/v26/7cH1v4okm5zmbvwkAx_sfcEuiD8jPvKsPdC_jJjbpCBL.woff2"
+                  },
+                  {
+                    "transferSize": 7579,
+                    "mainThreadTime": 0,
+                    "url": "https://fonts.gstatic.com/s/oswald/v57/TK3_WkUHHAIjg75cFRf3bXL8LICs169vsUJiZSSShiC_AA.woff2"
+                  },
+                  {
+                    "transferSize": 2774,
+                    "url": "https://fonts.googleapis.com/css?family=Roboto:300,400,400i,500,700,900&ver=7.0.2",
+                    "mainThreadTime": 0
+                  },
+                  {
+                    "transferSize": 1304,
+                    "mainThreadTime": 0,
+                    "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@300&display=swap&ver=7.0.2"
+                  },
+                  {
+                    "mainThreadTime": 0,
+                    "url": "https://fonts.googleapis.com/css2?family=Exo+2:wght@200&display=swaps&ver=7.0.2",
+                    "transferSize": 1289
+                  }
+                ],
+                "type": "subitems"
+              },
+              "mainThreadTime": 0,
+              "entity": "Google Fonts"
+            }
+          ],
+          "headings": [
+            {
+              "subItemsHeading": {
+                "valueType": "url",
+                "key": "url"
+              },
+              "label": "3rd party",
+              "valueType": "text",
+              "key": "entity"
+            },
+            {
+              "granularity": 1,
+              "subItemsHeading": {
+                "key": "transferSize"
+              },
+              "valueType": "bytes",
+              "key": "transferSize",
+              "label": "Transfer size"
+            },
+            {
+              "label": "Main thread time",
+              "valueType": "ms",
+              "key": "mainThreadTime",
+              "subItemsHeading": {
+                "key": "mainThreadTime"
+              },
+              "granularity": 1
+            }
+          ],
+          "isEntityGrouped": true,
+          "type": "table"
+        }
+      },
+      "network-dependency-tree-insight": {
+        "id": "network-dependency-tree-insight",
+        "title": "Network dependency tree",
+        "description": "[Avoid chaining critical requests](https://developer.chrome.com/docs/performance/insights/network-dependency-tree) by reducing the length of chains, reducing the download size of resources, or deferring the download of unnecessary resources to improve page load.",
+        "score": 0,
+        "scoreDisplayMode": "numeric",
+        "metricSavings": {
+          "LCP": 0
+        },
+        "details": {
+          "items": [
+            {
+              "type": "list-section",
+              "value": {
+                "type": "network-tree",
+                "chains": {
+                  "683E2CE72562FE7359926E274D9318E1": {
+                    "navStartToEndTime": 795,
+                    "transferSize": 12140,
+                    "isLongest": true,
+                    "children": {
+                      "55.11": {
+                        "transferSize": 4411,
+                        "navStartToEndTime": 961,
+                        "children": {},
+                        "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/swiper.min.css?ver=1652446683"
+                      },
+                      "55.47": {
+                        "transferSize": 1387,
+                        "navStartToEndTime": 1170,
+                        "children": {},
+                        "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/counterup.js?ver=1652446683"
+                      },
+                      "55.48": {
+                        "isLongest": true,
+                        "children": {},
+                        "transferSize": 21490,
+                        "navStartToEndTime": 1174,
+                        "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/isotope.pkgd.min.js?ver=1652446683"
+                      },
+                      "55.9": {
+                        "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/animate.css?ver=1652446683",
+                        "children": {},
+                        "transferSize": 6962,
+                        "navStartToEndTime": 900
+                      },
+                      "55.37": {
+                        "transferSize": 1189,
+                        "navStartToEndTime": 1169,
+                        "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/jquery.appear.js?ver=1652446683",
+                        "children": {}
+                      },
+                      "55.3": {
+                        "children": {
+                          "55.84": {
+                            "children": {},
+                            "url": "https://fonts.gstatic.com/s/exo2/v26/7cH1v4okm5zmbvwkAx_sfcEuiD8jPvKsPdC_jJjbpCBL.woff2",
+                            "transferSize": 8589,
+                            "navStartToEndTime": 1142
+                          },
+                          "55.87": {
+                            "transferSize": 17360,
+                            "navStartToEndTime": 1131,
+                            "children": {},
+                            "url": "https://fonts.gstatic.com/s/exo2/v26/7cH1v4okm5zmbvwkAx_sfcEuiD8jPvKsOdC_jJjbpA.woff2"
+                          }
+                        },
+                        "url": "https://fonts.googleapis.com/css2?family=Exo+2:wght@200&display=swaps&ver=7.0.2",
+                        "transferSize": 1289,
+                        "navStartToEndTime": 788
+                      },
+                      "55.40": {
+                        "transferSize": 509,
+                        "navStartToEndTime": 1166,
+                        "children": {},
+                        "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/some-custom.js?ver=1652446683"
+                      },
+                      "55.10": {
+                        "navStartToEndTime": 929,
+                        "transferSize": 7367,
+                        "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/font-awesome.min.css?ver=1652446683",
+                        "children": {
+                          "55.147": {
+                            "transferSize": 77447,
+                            "navStartToEndTime": 1144,
+                            "children": {},
+                            "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/fonts/fontawesome-webfont.woff2?v=4.7.0"
+                          }
+                        }
+                      },
+                      "55.16": {
+                        "children": {},
+                        "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/modernizr.js?ver=1652446683",
+                        "transferSize": 9129,
+                        "navStartToEndTime": 871
+                      },
+                      "55.15": {
+                        "children": {},
+                        "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/style.css?ver=1652703776",
+                        "transferSize": 21988,
+                        "navStartToEndTime": 940
+                      },
+                      "55.2": {
+                        "children": {},
+                        "url": "https://viewvision.ru/wp-content/plugins/contact-form-7/includes/css/styles.css?ver=5.5.6.1",
+                        "transferSize": 1238,
+                        "navStartToEndTime": 925
+                      },
+                      "55.45": {
+                        "children": {},
+                        "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/parallax.min.js?ver=1652446683",
+                        "transferSize": 6455,
+                        "navStartToEndTime": 1172
+                      },
+                      "55.17": {
+                        "children": {},
+                        "url": "https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js",
+                        "transferSize": 31980,
+                        "navStartToEndTime": 797
+                      },
+                      "55.13": {
+                        "children": {},
+                        "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/slicknav.css?ver=1652446683",
+                        "transferSize": 1144,
+                        "navStartToEndTime": 926
+                      },
+                      "55.50": {
+                        "children": {},
+                        "url": "https://www.google.com/recaptcha/api.js?render=6LcYevYfAAAAAJKnxXLvb4ZNtMDEvy2VpYmvCUiq&ver=3.0",
+                        "transferSize": 1691,
+                        "navStartToEndTime": 1147
+                      },
+                      "55.35": {
+                        "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/popper.min.js?ver=1652446683",
+                        "children": {},
+                        "transferSize": 6921,
+                        "navStartToEndTime": 1173
+                      },
+                      "55.51": {
+                        "transferSize": 785,
+                        "navStartToEndTime": 1172,
+                        "url": "https://viewvision.ru/wp-content/plugins/contact-form-7/modules/recaptcha/index.js?ver=5.5.6.1",
+                        "children": {}
+                      },
+                      "55.7": {
+                        "children": {},
+                        "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/headroom.css?ver=1652446683",
+                        "transferSize": 571,
+                        "navStartToEndTime": 901
+                      },
+                      "55.18": {
+                        "transferSize": 5160,
+                        "navStartToEndTime": 926,
+                        "children": {},
+                        "url": "https://viewvision.ru/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"
+                      },
+                      "55.44": {
+                        "transferSize": 3431,
+                        "navStartToEndTime": 1166,
+                        "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/waypoint.js?ver=1652446683",
+                        "children": {}
+                      },
+                      "55.14": {
+                        "children": {},
+                        "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/aos.min.css?ver=1652446683",
+                        "transferSize": 2684,
+                        "navStartToEndTime": 858
+                      },
+                      "55.8": {
+                        "children": {},
+                        "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/jquery-ui.min.css?ver=1652446683",
+                        "transferSize": 8239,
+                        "navStartToEndTime": 893
+                      },
+                      "55.33": {
+                        "navStartToEndTime": 1148,
+                        "transferSize": 12237,
+                        "url": "https://viewvision.ru/wp-includes/js/dist/vendor/wp-polyfill.min.js?ver=3.15.0",
+                        "children": {}
+                      },
+                      "55.12": {
+                        "children": {},
+                        "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/fancybox.min.css?ver=1652446683",
+                        "transferSize": 3499,
+                        "navStartToEndTime": 856
+                      },
+                      "55.34": {
+                        "transferSize": 3569,
+                        "navStartToEndTime": 1165,
+                        "children": {},
+                        "url": "https://viewvision.ru/wp-content/plugins/contact-form-7/includes/js/index.js?ver=5.5.6.1"
+                      },
+                      "55.41": {
+                        "navStartToEndTime": 1168,
+                        "transferSize": 36607,
+                        "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/swiper.min.js?ver=1652446683",
+                        "children": {}
+                      },
+                      "55.36": {
+                        "children": {},
+                        "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/bootstrap.min.js?ver=1652446683",
+                        "transferSize": 16390,
+                        "navStartToEndTime": 1173
+                      },
+                      "55.5": {
+                        "transferSize": 2774,
+                        "navStartToEndTime": 794,
+                        "children": {
+                          "55.110": {
+                            "transferSize": 38331,
+                            "navStartToEndTime": 1133,
+                            "children": {},
+                            "url": "https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2"
+                          },
+                          "55.103": {
+                            "children": {},
+                            "url": "https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3iUBHMdazTgWw.woff2",
+                            "transferSize": 20436,
+                            "navStartToEndTime": 1134
+                          }
+                        },
+                        "url": "https://fonts.googleapis.com/css?family=Roboto:300,400,400i,500,700,900&ver=7.0.2"
+                      },
+                      "55.42": {
+                        "children": {},
+                        "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/fancybox.min.js?ver=1652446683",
+                        "transferSize": 22428,
+                        "navStartToEndTime": 1167
+                      },
+                      "55.43": {
+                        "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/slicknav.js?ver=1652446683",
+                        "children": {},
+                        "transferSize": 3270,
+                        "navStartToEndTime": 1171
+                      },
+                      "55.49": {
+                        "children": {},
+                        "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/custom.js?ver=1652446683",
+                        "transferSize": 2484,
+                        "navStartToEndTime": 1167
+                      },
+                      "55.39": {
+                        "transferSize": 74582,
+                        "navStartToEndTime": 1171,
+                        "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/jquery-ui.min.js?ver=1652446683",
+                        "children": {}
+                      },
+                      "55.38": {
+                        "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/headroom.min.js?ver=1652446683",
+                        "children": {},
+                        "transferSize": 2138,
+                        "navStartToEndTime": 1166
+                      },
+                      "55.4": {
+                        "transferSize": 1304,
+                        "navStartToEndTime": 798,
+                        "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@300&display=swap&ver=7.0.2",
+                        "children": {
+                          "55.92": {
+                            "url": "https://fonts.gstatic.com/s/oswald/v57/TK3_WkUHHAIjg75cFRf3bXL8LICs169vsUZiZSSShiA.woff2",
+                            "children": {},
+                            "transferSize": 13360,
+                            "navStartToEndTime": 1135
+                          },
+                          "55.89": {
+                            "transferSize": 7579,
+                            "navStartToEndTime": 1132,
+                            "children": {},
+                            "url": "https://fonts.gstatic.com/s/oswald/v57/TK3_WkUHHAIjg75cFRf3bXL8LICs169vsUJiZSSShiC_AA.woff2"
+                          }
+                        }
+                      },
+                      "55.6": {
+                        "transferSize": 23674,
+                        "navStartToEndTime": 835,
+                        "children": {},
+                        "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/css/bootstrap.min.css?ver=1652446683"
+                      },
+                      "55.46": {
+                        "children": {},
+                        "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/aos.min.js?ver=1652446683",
+                        "transferSize": 4825,
+                        "navStartToEndTime": 1170
+                      }
+                    },
+                    "url": "https://viewvision.ru/"
+                  }
+                },
+                "longestChain": {
+                  "duration": 1174
+                }
+              }
+            },
+            {
+              "value": {
+                "type": "text",
+                "value": "no origins were preconnected"
+              },
+              "type": "list-section",
+              "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request for that origin is made. The following are the origins that the page preconnected to.",
+              "title": "Preconnected origins"
+            },
+            {
+              "value": {
+                "type": "text",
+                "value": "No additional origins are good candidates for preconnecting"
+              },
+              "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4.",
+              "title": "Preconnect candidates",
+              "type": "list-section"
+            }
+          ],
+          "type": "list"
+        }
+      },
+      "forced-reflow-insight": {
+        "id": "forced-reflow-insight",
+        "title": "Forced reflow",
+        "description": "A forced reflow occurs when JavaScript queries geometric properties (such as offsetWidth) after styles have been invalidated by a change to the DOM state. This can result in poor performance. Learn more about [forced reflows](https://developer.chrome.com/docs/performance/insights/forced-reflow) and possible mitigations.",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "details": {
+          "type": "list",
+          "items": [
+            {
+              "items": [],
+              "headings": [
+                {
+                  "label": "Source",
+                  "valueType": "source-location",
+                  "key": "source"
+                },
+                {
+                  "label": "Total reflow time",
+                  "valueType": "ms",
+                  "key": "reflowTime",
+                  "granularity": 1
+                }
+              ],
+              "type": "table"
+            }
+          ]
+        }
+      },
+      "long-tasks": {
+        "id": "long-tasks",
+        "title": "Avoid long main-thread tasks",
+        "description": "Lists the longest tasks on the main thread, useful for identifying worst contributors to input delay. [Learn how to avoid long main-thread tasks](https://web.dev/articles/optimize-long-tasks)",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "displayValue": "11 long tasks found",
+        "metricSavings": {
+          "TBT": 300
+        },
+        "details": {
+          "type": "table",
+          "sortedBy": [
+            "duration"
+          ],
+          "headings": [
+            {
+              "label": "URL",
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "granularity": 1,
+              "valueType": "ms",
+              "key": "startTime",
+              "label": "Start Time"
+            },
+            {
+              "label": "Duration",
+              "valueType": "ms",
+              "key": "duration",
+              "granularity": 1
+            }
+          ],
+          "skipSumming": [
+            "startTime"
+          ],
+          "debugData": {
+            "tasks": [
+              {
+                "duration": 202,
+                "startTime": 14295.2,
+                "urlIndex": 0,
+                "other": 202
+              },
+              {
+                "duration": 180,
+                "scriptEvaluation": 0,
+                "urlIndex": 0,
+                "other": 180,
+                "startTime": 13948.2
+              },
+              {
+                "startTime": 6216.8,
+                "other": 130,
+                "scriptEvaluation": 0,
+                "urlIndex": 0,
+                "duration": 130
+              },
+              {
+                "duration": 126,
+                "other": 126,
+                "startTime": 14670.2,
+                "urlIndex": 0
+              },
+              {
+                "duration": 99,
+                "other": 99,
+                "startTime": 14497.2,
+                "urlIndex": 0
+              },
+              {
+                "startTime": 14796.2,
+                "duration": 83,
+                "scriptEvaluation": 0,
+                "urlIndex": 0,
+                "other": 83
+              },
+              {
+                "duration": 74,
+                "scriptEvaluation": 0,
+                "urlIndex": 0,
+                "other": 74,
+                "startTime": 14923.2
+              },
+              {
+                "duration": 68,
+                "styleLayout": 0,
+                "urlIndex": 1,
+                "scriptEvaluation": 0,
+                "paintCompositeRender": 0,
+                "other": 68,
+                "startTime": 823
+              },
+              {
+                "duration": 58,
+                "other": 58,
+                "startTime": 14596.2,
+                "urlIndex": 0
+              },
+              {
+                "duration": 57,
+                "other": 57,
+                "scriptEvaluation": 0,
+                "parseHTML": 0,
+                "urlIndex": 2,
+                "startTime": 6383.5
+              },
+              {
+                "urlIndex": 3,
+                "parseHTML": 0,
+                "other": 51,
+                "duration": 51,
+                "startTime": 5749.8
+              }
+            ],
+            "urls": [
+              "https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/recaptcha__en.js",
+              "https://viewvision.ru/",
+              "https://viewvision.ru/wp-content/themes/viewvision/assets/js/custom.js?ver=1652446683",
+              "https://viewvision.ru/wp-content/themes/viewvision/assets/js/jquery.appear.js?ver=1652446683"
+            ],
+            "type": "debugdata"
+          },
+          "items": [
+            {
+              "duration": 202,
+              "url": "https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/recaptcha__en.js",
+              "startTime": 14295.220651061965
+            },
+            {
+              "duration": 180,
+              "url": "https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/recaptcha__en.js",
+              "startTime": 13948.220651061965
+            },
+            {
+              "duration": 130,
+              "url": "https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/recaptcha__en.js",
+              "startTime": 6216.841559413207
+            },
+            {
+              "startTime": 14670.220651061965,
+              "url": "https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/recaptcha__en.js",
+              "duration": 126
+            },
+            {
+              "duration": 99,
+              "url": "https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/recaptcha__en.js",
+              "startTime": 14497.220651061965
+            },
+            {
+              "duration": 83,
+              "url": "https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/recaptcha__en.js",
+              "startTime": 14796.220651061965
+            },
+            {
+              "startTime": 14923.220651061965,
+              "duration": 74,
+              "url": "https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/recaptcha__en.js"
+            },
+            {
+              "duration": 68,
+              "url": "https://viewvision.ru/",
+              "startTime": 823.0401231115688
+            },
+            {
+              "startTime": 14596.220651061965,
+              "duration": 58,
+              "url": "https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/recaptcha__en.js"
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/custom.js?ver=1652446683",
+              "duration": 57,
+              "startTime": 6383.521600450396
+            },
+            {
+              "startTime": 5749.801436301637,
+              "duration": 51,
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/jquery.appear.js?ver=1652446683"
+            }
+          ]
+        }
+      },
+      "redirects": {
+        "id": "redirects",
+        "title": "Avoid multiple page redirects",
+        "description": "Redirects introduce additional delays before the page can be loaded. [Learn how to avoid page redirects](https://developer.chrome.com/docs/lighthouse/performance/redirects/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "type": "opportunity",
+          "items": [],
+          "headings": [],
+          "overallSavingsMs": 0
+        },
+        "numericValue": 0,
+        "numericUnit": "millisecond"
+      },
+      "largest-contentful-paint": {
+        "id": "largest-contentful-paint",
+        "title": "Largest Contentful Paint",
+        "description": "Largest Contentful Paint marks the time at which the largest text or image is painted. [Learn more about the Largest Contentful Paint metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/)",
+        "score": 0.07,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "6.8 s",
+        "numericValue": 6839.561723561965,
+        "numericUnit": "millisecond"
+      },
+      "viewport-insight": {
+        "id": "viewport-insight",
+        "title": "Optimize viewport for mobile",
+        "description": "Tap interactions may be [delayed by up to 300 ms](https://developer.chrome.com/docs/performance/insights/viewport) if the viewport is not optimized for mobile.",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "metricSavings": {
+          "INP": 0
+        },
+        "details": {
+          "items": [
+            {
+              "node": {
+                "boundingRect": {
+                  "bottom": 0,
+                  "top": 0,
+                  "width": 0,
+                  "height": 0,
+                  "left": 0,
+                  "right": 0
+                },
+                "selector": "head > meta",
+                "lhId": "page-14-META",
+                "type": "node",
+                "snippet": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+                "path": "1,HTML,0,HEAD,3,META",
+                "nodeLabel": "head > meta"
+              }
+            }
+          ],
+          "headings": [
+            {
+              "valueType": "node",
+              "key": "node"
+            }
+          ],
+          "type": "table"
+        }
+      },
+      "max-potential-fid": {
+        "id": "max-potential-fid",
+        "title": "Max Potential First Input Delay",
+        "description": "The maximum potential First Input Delay that your users could experience is the duration of the longest task. [Learn more about the Maximum Potential First Input Delay metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-max-potential-fid/).",
+        "score": 0.66,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "200 ms",
+        "numericValue": 202,
+        "numericUnit": "millisecond"
+      },
+      "legacy-javascript-insight": {
+        "id": "legacy-javascript-insight",
+        "title": "Legacy JavaScript",
+        "description": "Polyfills and transforms enable older browsers to use new JavaScript features. However, many aren't necessary for modern browsers. Consider modifying your JavaScript build process to not transpile [Baseline](https://web.dev/articles/baseline-and-polyfills) features, unless you know you must support older browsers. [Learn why most sites can deploy ES6+ code without transpiling](https://developer.chrome.com/docs/performance/insights/legacy-javascript)",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "metricSavings": {
+          "LCP": 0,
+          "FCP": 0
+        },
+        "details": {
+          "items": [],
+          "headings": [
+            {
+              "label": "URL",
+              "subItemsHeading": {
+                "valueType": "source-location",
+                "key": "location"
+              },
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "valueType": "code",
+              "key": null,
+              "subItemsHeading": {
+                "key": "signal"
+              }
+            },
+            {
+              "valueType": "bytes",
+              "key": "wastedBytes",
+              "label": "Wasted bytes"
+            }
+          ],
+          "debugData": {
+            "type": "debugdata",
+            "wastedBytes": 0
+          },
+          "type": "table"
+        }
+      },
+      "bootup-time": {
+        "id": "bootup-time",
+        "title": "Reduce JavaScript execution time",
+        "description": "Consider reducing the time spent parsing, compiling, and executing JS. You may find delivering smaller JS payloads helps with this. [Learn how to reduce Javascript execution time](https://developer.chrome.com/docs/lighthouse/performance/bootup-time/).",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "1.6 s",
+        "metricSavings": {
+          "TBT": 500
+        },
+        "details": {
+          "summary": {
+            "wastedMs": 1624.823999999996
+          },
+          "type": "table",
+          "sortedBy": [
+            "total"
+          ],
+          "headings": [
+            {
+              "label": "URL",
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "granularity": 1,
+              "valueType": "ms",
+              "key": "total",
+              "label": "Total CPU Time"
+            },
+            {
+              "label": "Script Evaluation",
+              "granularity": 1,
+              "valueType": "ms",
+              "key": "scripting"
+            },
+            {
+              "valueType": "ms",
+              "key": "scriptParseCompile",
+              "granularity": 1,
+              "label": "Script Parse"
+            }
+          ],
+          "items": [
+            {
+              "scripting": 1162.768799999996,
+              "total": 1594.108799999996,
+              "url": "https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/recaptcha__en.js",
+              "scriptParseCompile": 277.8612
+            },
+            {
+              "scriptParseCompile": 1.8144,
+              "total": 276.6923999999997,
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/parallax.min.js?ver=1652446683",
+              "scripting": 42.81359999999995
+            },
+            {
+              "scriptParseCompile": 1.1196,
+              "total": 240.7308,
+              "url": "https://viewvision.ru/",
+              "scripting": 2.5956
+            },
+            {
+              "scripting": 2.8044000000000002,
+              "total": 154.01040000000089,
+              "url": "Unattributable",
+              "scriptParseCompile": 0
+            },
+            {
+              "scripting": 84.528,
+              "scriptParseCompile": 0.8196,
+              "total": 109.1208,
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/custom.js?ver=1652446683"
+            },
+            {
+              "scripting": 45.79200000000002,
+              "total": 57.30240000000002,
+              "url": "https://www.google.com/recaptcha/api2/anchor?ar=1&k=6LcYevYfAAAAAJKnxXLvb4ZNtMDEvy2VpYmvCUiq&co=aHR0cHM6Ly92aWV3dmlzaW9uLnJ1OjQ0Mw..&hl=en&v=A7KpaEASfhDcK0nXxgQEyyYv&size=invisible&anchor-ms=20000&execute-ms=30000&cb=1816xmr1szr5",
+              "scriptParseCompile": 1.9067999999999996
+            }
+          ]
+        },
+        "numericValue": 1624.823999999996,
+        "numericUnit": "millisecond"
+      },
+      "dom-size-insight": {
+        "id": "dom-size-insight",
+        "title": "Optimize DOM size",
+        "description": "A large DOM can increase the duration of style calculations and layout reflows, impacting page responsiveness. A large DOM will also increase memory usage. [Learn how to avoid an excessive DOM size](https://developer.chrome.com/docs/performance/insights/dom-size).",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "metricSavings": {
+          "INP": 0
+        },
+        "details": {
+          "items": [
+            {
+              "value": {
+                "granularity": 1,
+                "value": 491,
+                "type": "numeric"
+              },
+              "statistic": "Total elements"
+            },
+            {
+              "value": {
+                "granularity": 1,
+                "value": 19,
+                "type": "numeric"
+              },
+              "statistic": "DOM depth",
+              "node": {
+                "snippet": "<span>",
+                "type": "node",
+                "lhId": "page-16-SPAN",
+                "boundingRect": {
+                  "bottom": 2312,
+                  "top": 2287,
+                  "width": 23,
+                  "height": 25,
+                  "right": 38,
+                  "left": 15
+                },
+                "selector": "div.col-sm-6 > div.work-process-list > div.icon > span",
+                "nodeLabel": "div.col-sm-6 > div.work-process-list > div.icon > span",
+                "path": "1,HTML,1,BODY,0,DIV,2,MAIN,2,SECTION,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,2,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,SPAN"
+              }
+            },
+            {
+              "value": {
+                "type": "numeric",
+                "granularity": 1,
+                "value": 28
+              },
+              "statistic": "Most children",
+              "node": {
+                "snippet": "<body data-aos-easing=\"ease\" data-aos-duration=\"1200\" data-aos-delay=\"0\" class=\"preloader-deactive\">",
+                "type": "node",
+                "lhId": "page-15-BODY",
+                "boundingRect": {
+                  "height": 6624,
+                  "right": 412,
+                  "left": 0,
+                  "bottom": 6624,
+                  "top": 0,
+                  "width": 412
+                },
+                "selector": "body.preloader-deactive",
+                "nodeLabel": "body.preloader-deactive",
+                "path": "1,HTML,1,BODY"
+              }
+            }
+          ],
+          "headings": [
+            {
+              "label": "Statistic",
+              "valueType": "text",
+              "key": "statistic"
+            },
+            {
+              "valueType": "node",
+              "key": "node",
+              "label": "Element"
+            },
+            {
+              "valueType": "numeric",
+              "key": "value",
+              "label": "Value"
+            }
+          ],
+          "type": "table",
+          "debugData": {
+            "totalElements": 491,
+            "maxDepth": 19,
+            "maxChildren": 28,
+            "type": "debugdata"
+          }
+        },
+        "numericValue": 491,
+        "numericUnit": "element"
+      },
+      "lcp-breakdown-insight": {
+        "id": "lcp-breakdown-insight",
+        "title": "LCP breakdown",
+        "description": "Each [subpart has specific improvement strategies](https://developer.chrome.com/docs/performance/insights/lcp-breakdown). Ideally, most of the LCP time should be spent on loading the resources, not within delays.",
+        "score": 1,
+        "scoreDisplayMode": "informative",
+        "metricSavings": {
+          "LCP": 0
+        },
+        "details": {
+          "items": [
+            {
+              "type": "table",
+              "items": [
+                {
+                  "duration": 2.141,
+                  "subpart": "timeToFirstByte",
+                  "label": "Time to first byte"
+                },
+                {
+                  "label": "Resource load delay",
+                  "duration": 1299.995,
+                  "subpart": "resourceLoadDelay"
+                },
+                {
+                  "duration": 38.731,
+                  "subpart": "resourceLoadDuration",
+                  "label": "Resource load duration"
+                },
+                {
+                  "label": "Element render delay",
+                  "duration": 130.534,
+                  "subpart": "elementRenderDelay"
+                }
+              ],
+              "headings": [
+                {
+                  "label": "Subpart",
+                  "valueType": "text",
+                  "key": "label"
+                },
+                {
+                  "label": "Duration",
+                  "key": "duration",
+                  "valueType": "ms"
+                }
+              ]
+            },
+            {
+              "path": "1,HTML,1,BODY,0,DIV,2,MAIN,0,SECTION,0,DIV,0,DIV,1,DIV,0,DIV,1,DIV,0,DIV",
+              "nodeLabel": "div.swiper-slide > div.slider-content-area > div#jarallax-container-1 > div",
+              "boundingRect": {
+                "left": 0,
+                "right": 412,
+                "height": 693,
+                "top": 390,
+                "width": 412,
+                "bottom": 1082
+              },
+              "selector": "div.swiper-slide > div.slider-content-area > div#jarallax-container-1 > div",
+              "lhId": "page-0-DIV",
+              "type": "node",
+              "snippet": "<div style=\"background-position: 50% 50%; background-size: cover;\">"
+            }
+          ],
+          "type": "list"
+        }
+      },
+      "unused-javascript": {
+        "id": "unused-javascript",
+        "title": "Reduce unused JavaScript",
+        "description": "Reduce unused JavaScript and defer loading scripts until they are required to decrease bytes consumed by network activity. [Learn how to reduce unused JavaScript](https://developer.chrome.com/docs/lighthouse/performance/unused-javascript/).",
+        "score": 0,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Est savings of 392 KiB",
+        "metricSavings": {
+          "LCP": 450,
+          "FCP": 0
+        },
+        "details": {
+          "headings": [
+            {
+              "valueType": "url",
+              "key": "url",
+              "label": "URL",
+              "subItemsHeading": {
+                "valueType": "code",
+                "key": "source"
+              }
+            },
+            {
+              "label": "Transfer Size",
+              "subItemsHeading": {
+                "key": "sourceBytes"
+              },
+              "valueType": "bytes",
+              "key": "totalBytes"
+            },
+            {
+              "label": "Est Savings",
+              "subItemsHeading": {
+                "key": "sourceWastedBytes"
+              },
+              "valueType": "bytes",
+              "key": "wastedBytes"
+            }
+          ],
+          "sortedBy": [
+            "wastedBytes"
+          ],
+          "type": "opportunity",
+          "overallSavingsMs": 470,
+          "items": [
+            {
+              "url": "https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/recaptcha__en.js",
+              "wastedPercent": 44.031475665956584,
+              "wastedBytes": 168241,
+              "totalBytes": 382092
+            },
+            {
+              "wastedBytes": 166651,
+              "totalBytes": 382092,
+              "url": "https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/recaptcha__en.js",
+              "wastedPercent": 43.615526378996464
+            },
+            {
+              "wastedPercent": 89.12221217325079,
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/jquery-ui.min.js?ver=1652446683",
+              "totalBytes": 74216,
+              "wastedBytes": 66143
+            }
+          ],
+          "debugData": {
+            "type": "debugdata",
+            "metricSavings": {
+              "FCP": 0,
+              "LCP": 470
+            }
+          },
+          "overallSavingsBytes": 401035
+        },
+        "numericValue": 470,
+        "numericUnit": "millisecond"
+      },
+      "total-byte-weight": {
+        "id": "total-byte-weight",
+        "title": "Avoids enormous network payloads",
+        "description": "Large network payloads cost users real money and are highly correlated with long load times. [Learn how to reduce payload sizes](https://developer.chrome.com/docs/lighthouse/performance/total-byte-weight/).",
+        "score": 1,
+        "scoreDisplayMode": "metricSavings",
+        "displayValue": "Total size was 2,544 KiB",
+        "details": {
+          "type": "table",
+          "headings": [
+            {
+              "label": "URL",
+              "valueType": "url",
+              "key": "url"
+            },
+            {
+              "key": "totalBytes",
+              "valueType": "bytes",
+              "label": "Transfer Size"
+            }
+          ],
+          "sortedBy": [
+            "totalBytes"
+          ],
+          "items": [
+            {
+              "totalBytes": 383075,
+              "url": "https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/recaptcha__en.js"
+            },
+            {
+              "totalBytes": 383075,
+              "url": "https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/recaptcha__en.js"
+            },
+            {
+              "totalBytes": 383075,
+              "url": "https://www.gstatic.com/recaptcha/releases/A7KpaEASfhDcK0nXxgQEyyYv/recaptcha__en.js"
+            },
+            {
+              "totalBytes": 279680,
+              "url": "https://viewvision.ru/wp-content/uploads/2022/05/main_slide.png"
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/uploads/2022/05/bg-con2.jpg",
+              "totalBytes": 189137
+            },
+            {
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/slider/bg-slider-01.jpg",
+              "totalBytes": 90086
+            },
+            {
+              "totalBytes": 84434,
+              "url": "https://viewvision.ru/wp-content/uploads/2022/05/details2.jpg"
+            },
+            {
+              "totalBytes": 77447,
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/fonts/fontawesome-webfont.woff2?v=4.7.0"
+            },
+            {
+              "totalBytes": 74582,
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/js/jquery-ui.min.js?ver=1652446683"
+            },
+            {
+              "totalBytes": 51607,
+              "url": "https://viewvision.ru/wp-content/themes/viewvision/assets/img/photos/bg-con1.jpg"
+            }
+          ]
+        },
+        "numericValue": 2604746,
+        "numericUnit": "byte"
+      },
+      "cumulative-layout-shift": {
+        "id": "cumulative-layout-shift",
+        "title": "Cumulative Layout Shift",
+        "description": "Cumulative Layout Shift measures the movement of visible elements within the viewport. [Learn more about the Cumulative Layout Shift metric](https://web.dev/articles/cls).",
+        "score": 1,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "0.018",
+        "details": {
+          "items": [
+            {
+              "cumulativeLayoutShiftMainFrame": 0.01781099020127417,
+              "newEngineResultDiffered": false
+            }
+          ],
+          "type": "debugdata"
+        },
+        "numericValue": 0.01781099020127417,
+        "numericUnit": "unitless"
+      },
+      "first-contentful-paint": {
+        "id": "first-contentful-paint",
+        "title": "First Contentful Paint",
+        "description": "First Contentful Paint marks the time at which the first text or image is painted. [Learn more about the First Contentful Paint metric](https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/).",
+        "score": 0.34,
+        "scoreDisplayMode": "numeric",
+        "displayValue": "3.5 s",
+        "numericValue": 3501.7954479872938,
+        "numericUnit": "millisecond"
+      }
+    },
+    "categories": {
+      "performance": {
+        "id": "performance",
+        "title": "Performance",
+        "score": 0.58,
+        "auditRefs": [
+          {
+            "id": "first-contentful-paint",
+            "weight": 10,
+            "group": "metrics",
+            "acronym": "FCP"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "weight": 25,
+            "group": "metrics",
+            "acronym": "LCP"
+          },
+          {
+            "id": "total-blocking-time",
+            "weight": 30,
+            "group": "metrics",
+            "acronym": "TBT"
+          },
+          {
+            "id": "cumulative-layout-shift",
+            "weight": 25,
+            "group": "metrics",
+            "acronym": "CLS"
+          },
+          {
+            "id": "speed-index",
+            "weight": 10,
+            "group": "metrics",
+            "acronym": "SI"
+          },
+          {
+            "id": "cache-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "cls-culprits-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "document-latency-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "dom-size-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "duplicated-javascript-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "font-display-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "forced-reflow-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "image-delivery-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "inp-breakdown-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "lcp-breakdown-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "lcp-discovery-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "legacy-javascript-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "network-dependency-tree-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "render-blocking-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "third-parties-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "viewport-insight",
+            "weight": 0,
+            "group": "insights"
+          },
+          {
+            "id": "interactive",
+            "weight": 0,
+            "group": "hidden",
+            "acronym": "TTI"
+          },
+          {
+            "id": "max-potential-fid",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "unminified-css",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "unminified-javascript",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "unused-css-rules",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "unused-javascript",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "total-byte-weight",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "user-timings",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "bootup-time",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "mainthread-work-breakdown",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "long-tasks",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "non-composited-animations",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "unsized-images",
+            "weight": 0,
+            "group": "diagnostics"
+          },
+          {
+            "id": "network-requests",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "network-rtt",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "network-server-latency",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "main-thread-tasks",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "diagnostics",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "metrics",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "screenshot-thumbnails",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "final-screenshot",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "script-treemap-data",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "resource-summary",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "redirects",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "server-response-time",
+            "weight": 0,
+            "group": "hidden"
+          },
+          {
+            "id": "layout-shifts",
+            "weight": 0,
+            "group": "hidden"
+          }
+        ]
+      }
+    },
+    "categoryGroups": {
+      "best-practices-trust-safety": {
+        "title": "Trust and Safety"
+      },
+      "a11y-best-practices": {
+        "title": "Best practices",
+        "description": "These items highlight common accessibility best practices."
+      },
+      "metrics": {
+        "title": "Metrics"
+      },
+      "diagnostics": {
+        "title": "Diagnostics",
+        "description": "More information about the performance of your application. These numbers don't [directly affect](https://developer.chrome.com/docs/lighthouse/performance/performance-scoring/) the Performance score."
+      },
+      "a11y-audio-video": {
+        "title": "Audio and video",
+        "description": "These are opportunities to provide alternative content for audio and video. This may improve the experience for users with hearing or vision impairments."
+      },
+      "insights": {
+        "title": "Insights",
+        "description": "These insights are also available in the Chrome DevTools Performance Panel - [record a trace](https://developer.chrome.com/docs/devtools/performance/reference) to view more detailed information."
+      },
+      "a11y-language": {
+        "title": "Internationalization and localization",
+        "description": "These are opportunities to improve the interpretation of your content by users in different locales."
+      },
+      "webmcp": {
+        "title": "WebMCP",
+        "description": "Audits validating WebMCP integration."
+      },
+      "best-practices-general": {
+        "title": "General"
+      },
+      "a11y-aria": {
+        "title": "ARIA",
+        "description": "These are opportunities to improve the usage of ARIA in your application which may enhance the experience for users of assistive technology, like a screen reader."
+      },
+      "agent-accessibility": {
+        "title": "Agent Accessibility",
+        "description": "These audits highlight best practices for improving the accessibility of the website for AI agents."
+      },
+      "a11y-navigation": {
+        "title": "Navigation",
+        "description": "These are opportunities to improve keyboard navigation in your application."
+      },
+      "seo-content": {
+        "title": "Content Best Practices",
+        "description": "Format your HTML in a way that enables crawlers to better understand your app’s content."
+      },
+      "seo-crawl": {
+        "title": "Crawling and Indexing",
+        "description": "To appear in search results, crawlers need access to your app."
+      },
+      "best-practices-ux": {
+        "title": "User Experience"
+      },
+      "a11y-tables-lists": {
+        "title": "Tables and lists",
+        "description": "These are opportunities to improve the experience of reading tabular or list data using assistive technology, like a screen reader."
+      },
+      "a11y-color-contrast": {
+        "title": "Contrast",
+        "description": "These are opportunities to improve the legibility of your content."
+      },
+      "a11y-names-labels": {
+        "title": "Names and labels",
+        "description": "These are opportunities to improve the semantics of the controls in your application. This may enhance the experience for users of assistive technology, like a screen reader."
+      },
+      "seo-mobile": {
+        "title": "Mobile Friendly",
+        "description": "Make sure your pages are mobile friendly so users don’t have to pinch or zoom in order to read the content pages. [Learn how to make pages mobile-friendly](https://developers.google.com/search/mobile-sites/)."
+      },
+      "best-practices-browser-compat": {
+        "title": "Browser Compatibility"
+      }
+    },
+    "stackPacks": [
+      {
+        "id": "wordpress",
+        "title": "WordPress",
+        "iconDataURL": "data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 122.5 122.5\"><g fill=\"%232f3439\"><path d=\"M8.7 61.3c0 20.8 12.1 38.7 29.6 47.3l-25-68.7c-3 6.5-4.6 13.7-4.6 21.4zm88-2.7c0-6.5-2.3-11-4.3-14.5-2.7-4.3-5.2-8-5.2-12.3 0-4.8 3.7-9.3 8.9-9.3h.7a52.4 52.4 0 0 0-79.4 9.9h3.3c5.5 0 14-.6 14-.6 2.9-.2 3.2 4 .4 4.3 0 0-2.9.4-6 .5l19.1 57L59.7 59l-8.2-22.5c-2.8-.1-5.5-.5-5.5-.5-2.8-.1-2.5-4.5.3-4.3 0 0 8.7.7 13.9.7 5.5 0 14-.7 14-.7 2.8-.2 3.2 4 .3 4.3 0 0-2.8.4-6 .5l19 56.5 5.2-17.5c2.3-7.3 4-12.5 4-17z\"/><path d=\"m62.2 65.9-15.8 45.8a52.6 52.6 0 0 0 32.3-.9l-.4-.7zM107.4 36a49.6 49.6 0 0 1-3.6 24.2l-16.1 46.5A52.5 52.5 0 0 0 107.4 36z\"/><path d=\"M61.3 0a61.3 61.3 0 1 0 .1 122.7A61.3 61.3 0 0 0 61.3 0zm0 119.7a58.5 58.5 0 1 1 .1-117 58.5 58.5 0 0 1-.1 117z\"/></g></svg>",
+        "descriptions": {
+          "total-byte-weight": "Consider showing excerpts in your post lists (e.g. via the more tag), reducing the number of posts shown on a given page, breaking your long posts into multiple pages, or using a plugin to lazy-load comments.",
+          "modern-image-formats": "Consider using the [Performance Lab](https://wordpress.org/plugins/performance-lab/) plugin to automatically convert your uploaded JPEG images into WebP, wherever supported.",
+          "render-blocking-resources": "There are a number of WordPress plugins that can help you [inline critical assets](https://wordpress.org/plugins/search/critical+css/) or [defer less important resources](https://wordpress.org/plugins/search/defer+css+javascript/). Beware that optimizations provided by these plugins may break features of your theme or plugins, so you will likely need to make code changes.",
+          "uses-text-compression": "You can enable text compression in your web server configuration.",
+          "unused-javascript": "Consider reducing, or switching, the number of [WordPress plugins](https://wordpress.org/plugins/) loading unused JavaScript in your page. To identify plugins that are adding extraneous JS, try running [code coverage](https://developer.chrome.com/docs/devtools/coverage/) in Chrome DevTools. You can identify the theme/plugin responsible from the URL of the script. Look out for plugins that have many scripts in the list which have a lot of red in code coverage. A plugin should only enqueue a script if it is actually used on the page.",
+          "uses-optimized-images": "Consider using an [image optimization WordPress plugin](https://wordpress.org/plugins/search/optimize+images/) that compresses your images while retaining quality.",
+          "unminified-javascript": "A number of [WordPress plugins](https://wordpress.org/plugins/search/minify+javascript/) can speed up your site by concatenating, minifying, and compressing your scripts. You may also want to use a build process to do this minification up front if possible.",
+          "uses-long-cache-ttl": "Read about [Browser Caching in WordPress](https://wordpress.org/support/article/optimization/#browser-caching).",
+          "unminified-css": "A number of [WordPress plugins](https://wordpress.org/plugins/search/minify+css/) can speed up your site by concatenating, minifying, and compressing your styles. You may also want to use a build process to do this minification up-front if possible.",
+          "uses-responsive-images": "Upload images directly through the [media library](https://wordpress.org/support/article/media-library-screen/) to ensure that the required image sizes are available, and then insert them from the media library or use the image widget to ensure the optimal image sizes are used (including those for the responsive breakpoints). Avoid using `Full Size` images unless the dimensions are adequate for their usage. [Learn More](https://wordpress.org/support/article/inserting-images-into-posts-and-pages/).",
+          "unused-css-rules": "Consider reducing, or switching, the number of [WordPress plugins](https://wordpress.org/plugins/) loading unused CSS in your page. To identify plugins that are adding extraneous CSS, try running [code coverage](https://developer.chrome.com/docs/devtools/coverage/) in Chrome DevTools. You can identify the theme/plugin responsible from the URL of the stylesheet. Look out for plugins that have many stylesheets in the list which have a lot of red in code coverage. A plugin should only enqueue a stylesheet if it is actually used on the page.",
+          "offscreen-images": "Install a [lazy-load WordPress plugin](https://wordpress.org/plugins/search/lazy+load/) that provides the ability to defer any offscreen images, or switch to a theme that provides that functionality. Also consider using [the AMP plugin](https://wordpress.org/plugins/amp/).",
+          "server-response-time": "Choose a lightweight theme (ideally a block theme) and implement full-page caching or a static site solution. Disable unnecessary plugins to minimize server overhead. Consider upgrading your hosting to managed or dedicated service.",
+          "efficient-animated-content": "Consider uploading your GIF to a service which will make it available to embed as an HTML5 video."
+        }
+      }
+    ],
+    "entities": [
+      {
+        "name": "viewvision.ru",
+        "isFirstParty": true,
+        "isUnrecognized": true,
+        "origins": [
+          "https://viewvision.ru"
+        ]
+      },
+      {
+        "name": "Google Fonts",
+        "homepage": "https://fonts.google.com/",
+        "category": "cdn",
+        "origins": [
+          "https://fonts.googleapis.com",
+          "https://fonts.gstatic.com"
+        ]
+      },
+      {
+        "name": "Google CDN",
+        "homepage": "https://developers.google.com/speed/libraries/",
+        "category": "cdn",
+        "origins": [
+          "https://ajax.googleapis.com",
+          "https://www.gstatic.com"
+        ]
+      },
+      {
+        "name": "Other Google APIs/SDKs",
+        "homepage": "https://developers.google.com/apis-explorer/#p/",
+        "category": "utility",
+        "origins": [
+          "https://www.google.com"
+        ]
+      }
+    ]
+  },
+  "analysisUTCTimestamp": "2026-07-23T11:09:12.248Z"
+}

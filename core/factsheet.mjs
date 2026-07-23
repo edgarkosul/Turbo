@@ -7,7 +7,7 @@
 // Ключевой принцип проекта: числа считает КОД. В фактшите только факты и числа
 // из Lighthouse — модель их переформулирует, но не выдумывает.
 
-import { extractFailedAudits } from './normalize.mjs';
+import { extractFailedAudits, lcpElement as lcpElementOf } from './normalize.mjs';
 import { stackForFactsheet } from './stack-detector.mjs';
 import { prioritize, impactLevelOf, cappedImpactLevel } from './prioritize.mjs';
 import { buildVerdict } from './verdict.mjs';
@@ -28,8 +28,10 @@ export function buildFactsheet(input) {
   const rawScore = lhr.categories?.performance?.score;
   const performanceScore = rawScore == null ? null : Math.round(rawScore * 100);
 
-  // LCP-элемент в новой схеме Lighthouse — из DOM-узла картиночного инсайта.
-  const lcpElement = base.problems.find((p) => p.lcpNode)?.lcpNode ?? null;
+  // LCP-элемент — из LCP-аудитов, а не из первой попавшейся проблемы с DOM-узлом:
+  // от его типа (<img> или блок с CSS-фоном) зависит, применимы ли вообще советы
+  // про fetchpriority/loading. Подробности — в lcpElement() нормализатора.
+  const { snippet: lcpElementSnippet, kind: lcpElementKind } = lcpElementOf(lhr.audits ?? {});
 
   const verdict = buildVerdict({
     performanceScore, coreWebVitals: base.coreWebVitals, field: base.field,
@@ -86,7 +88,8 @@ export function buildFactsheet(input) {
     stackConfidence,
     performanceScore,
     verdict,
-    lcpElement,
+    lcpElement: lcpElementSnippet,
+    lcpElementKind,
     coreWebVitals: base.coreWebVitals,
     field: base.field,
     network: base.network,
@@ -115,6 +118,8 @@ export function validateFactsheet(fs) {
   req(fs.performanceScore === null || typeof fs.performanceScore === 'number', 'performanceScore: число или null');
   req(isObj(fs.verdict) && typeof fs.verdict.level === 'string', 'verdict: объект с level');
   req(fs.lcpElement === null || typeof fs.lcpElement === 'string', 'lcpElement: строка или null');
+  req(fs.lcpElementKind === null || ['img', 'background', 'text'].includes(fs.lcpElementKind),
+    'lcpElementKind: img|background|text|null');
   req(isObj(fs.coreWebVitals), 'coreWebVitals: объект');
   req(Array.isArray(fs.problems), 'problems: массив');
   req((fs.problems?.length ?? 0) <= MAX_PROBLEMS, `problems: не больше ${MAX_PROBLEMS}`);
