@@ -212,10 +212,19 @@ test('тип LCP-элемента известен и допустим на вс
 // отрисовку держал CSS. Признак kinds («в списке есть js») этого не различал —
 // нужен разбор стоимости блокировки по типам, и по ВСЕМ элементам аудита.
 test('разбор рендер-блокировки: стили против скриптов', () => {
+  // Случай «держат оба типа» закреплён на lemuriya.ru: viewvision для этого не
+  // годится — после круга 5 (критический CSS) стили там больше не блокируют,
+  // и фикстура честно показывает css=0. Кейс должен стоять на стабильном сайте.
+  const lem = extractFailedAudits(load('lemuriya.ru.json'));
+  const lemRb = lem.problems.find((p) => p.id === 'render-blocking-insight');
+  assert.ok(lemRb.blockingBy.css > 0 && lemRb.blockingBy.js > 0, 'на lemuriya держат и стили, и скрипты');
+
   const vv = extractFailedAudits(load('viewvision.ru.json'));
   const rb = vv.problems.find((p) => p.id === 'render-blocking-insight');
   assert.ok(rb?.blockingBy, 'у аудита рендер-блокировки есть разбор');
-  assert.ok(rb.blockingBy.css > 0 && rb.blockingBy.js > 0, 'на viewvision держат и стили, и скрипты');
+  // Итог круга 5: блокировку стилями сняли, остались только скрипты в <head>.
+  assert.equal(rb.blockingBy.css, 0, 'критический CSS убрал блокировку стилями');
+  assert.ok(rb.blockingBy.js > 0, 'скрипты в <head> ещё блокируют');
 
   // Считаем по всем элементам, а не по топ-3: сумма должна сойтись с аудитом.
   const items = load('viewvision.ru.json').lighthouseResult.audits['render-blocking-insight'].details.items;

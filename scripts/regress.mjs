@@ -97,7 +97,7 @@ const CHECKS = {
     { re: /Autoptimize|WP Rocket|W3 Total Cache|LiteSpeed Cache|Perfmatters/i, why: 'WP-плагин на Drupal' },
     { re: /JCH Optimize/i, why: 'Joomla-плагин на Drupal' },
   ], note: '№15 новый стек Drupal (ветка добавлена: агрегация в админке)' },
-  'viewvision.ru':           { stackIncludes: ['WordPress'], lcpKind: 'background', blockingGate: 'both', forbid: [
+  'viewvision.ru':           { stackIncludes: ['WordPress'], lcpKind: 'background', blockingGate: 'js', forbid: [
     // gzip на сайте ВКЛЮЧЁН (PSI: document-latency usesCompression=true, проверено
     // и заголовками: все 33 CSS/JS отдаются с content-encoding: gzip). Карточка
     // минификации называлась «Файлы сайта передаются без сжатия» и модель честно
