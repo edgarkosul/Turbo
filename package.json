@@ -15,6 +15,7 @@
     "cards": "node --env-file-if-exists=.env scripts/cards.mjs",
     "regress": "node --env-file-if-exists=.env scripts/regress.mjs",
     "measure": "node scripts/measure-local.mjs",
-    "critical": "node scripts/critical-css.mjs"
+    "critical": "node scripts/critical-css.mjs",
+    "visual": "node scripts/visual-check.mjs"
   }
 }
