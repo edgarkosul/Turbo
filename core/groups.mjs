@@ -43,6 +43,11 @@ export const GROUPS = {
   // разворачивала его в советы «попросите хостинг включить gzip» — на сайте, где
   // gzip уже включён (viewvision.ru, калибровка №19).
   minification:     { name: 'Код не минифицирован',                           owner: 'Стили и скрипты занимают больше места, чем нужно', theme: 'scripts', effort: 'low' },
+  // Два дефекта, видимых только в живом браузере (core/visual.mjs). Формулировки
+  // владельцу — про то, что он проверит глазами за десять секунд, а не про
+  // механизм: «заставка» и «пустое место», не «preloader» и не «AOS offsets».
+  overlay:          { name: 'Содержимое закрыто заставкой до конца загрузки',  owner: 'Вместо страницы посетитель видит заставку',     theme: 'paint',      effort: 'medium' },
+  'hidden-content': { name: 'Блоки со скролл-анимацией не проявляются',        owner: 'Часть блоков не появляется при прокрутке',      theme: 'scripts',    effort: 'medium' },
   viewport:         { name: 'Проблема с отображением на мобильных',           owner: 'Страница неудобно открывается на телефоне',     theme: 'paint',      effort: 'low' },
   interactivity:    { name: 'Сайт медленно реагирует на действия',            owner: 'Нажатия срабатывают с задержкой',               theme: 'scripts',    effort: 'high' },
   other:            { name: 'Прочее',                                         owner: 'Прочее',                                        theme: 'other',      effort: 'medium' },
@@ -59,6 +64,15 @@ export const CACHING_OWNER_BY_TTL = {
   days:  'Браузер помнит файлы сайта всего несколько дней',
   weeks: 'Срок хранения файлов в браузере стоит продлить',
 };
+
+// Группы-ДЕФЕКТЫ: не «медленно», а «не работает». Общее у них то, что делает их
+// особыми во всей остальной логике: Lighthouse-savings у них нет и быть не может
+// (аудита под такое не существует), поэтому любое правило, рассуждающее об
+// экономии миллисекунд, обойдётся с ними неверно — отсортирует в хвост, посчитает
+// «байтовой придиркой» и погасит на быстром сайте. А посетитель ровно так же
+// видит пустое место или заставку, каким бы быстрым сайт ни был.
+// Раньше этот список был одним захардкоженным id в двух файлах.
+export const DEFECT_GROUPS = new Set(['image-unsupported', 'overlay', 'hidden-content']);
 
 // Человеческие имена тем — заголовки направлений в отчёте.
 export const THEMES = {
@@ -81,6 +95,10 @@ export const AUDIT_TO_GROUP = {
   'efficient-animated-content': 'images',
   // Синтетический id из normalize.mjs — аудита Lighthouse под это нет.
   'image-format-unsupported': 'image-unsupported',
+
+  // Синтетические id из visual.mjs — эти дефекты меряет наш браузер, не PSI.
+  'visual-overlay-blocking': 'overlay',
+  'visual-content-not-revealed': 'hidden-content',
 
   // Рендер-блокировка
   'render-blocking-insight': 'render-blocking',

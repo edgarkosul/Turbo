@@ -6,6 +6,7 @@
 //   npm run cards -- woocommerce.com          # читаемые карточки
 //   npm run cards -- nextjs.org --json        # карточки в JSON
 //   npm run cards -- woocommerce.com --no-cache
+//   npm run cards -- viewvision.ru --visual   # + дефекты, которых PSI не видит
 //
 // Требует ключи в окружении — запускать через --env-file=.env (см. package.json).
 
@@ -21,6 +22,8 @@ import { partyOf } from '../core/resources.mjs';
 import { applyCrawl } from '../core/crawl.mjs';
 import { collectCrossPage } from './crawl-run.mjs';
 import { fetchSlimPsi, fetchSlimPsiMedian, looksLikeUrl, normalizeUrl } from './psi.mjs';
+import { visualForReport } from './visual-probe.mjs';
+import { visualCardLines } from '../core/visual.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FIX = join(ROOT, 'fixtures');
@@ -34,6 +37,7 @@ const args = process.argv.slice(2);
 const asJson = args.includes('--json');
 const noCache = args.includes('--no-cache');
 const doCrawl = args.includes('--crawl');   // +2 PSI: подтвердить глобальные ассеты по страницам
+const doVisual = args.includes('--visual'); // + замер живым браузером: заставка, непроявившиеся блоки
 const fresh = args.includes('--fresh');     // игнорировать сохранённую фикстуру, мерить живьём
 const { runs, consumedIdx } = parseRuns(args); // --runs N: медиана N живых прогонов (гасит дисперсию)
 const target = args.find((a, i) => !a.startsWith('--') && i !== consumedIdx);
@@ -152,6 +156,9 @@ function printCards(fs, cards) {
       });
       console.log(`   Какие файлы: ${files.join(', ')}`);
     }
+    // Дефекты из живого браузера: у них нет файла-виновника, зато есть измеренные
+    // числа. Печатает их КОД — в промпт они не уходят.
+    for (const line of visualCardLines(fs.visual, c.groupId)) console.log(`   ${line}`);
     // Кросс-страничный факт (только с --crawl): ассет грузится на всех проверенных
     // страницах, даже там, где его виджета нет → подтверждённый рычаг scope/lazy.
     const confirmed = (c.topResources ?? []).filter((r) => r.siteWide).map((r) => shortResource(r.url));
@@ -198,6 +205,9 @@ function buildJsonReport(fs, cards) {
         third: partyOf(r.url, fs.url) === 'third',
       })),
       standing: c.affectedMetrics.map((m) => metricStanding(fs, m)).filter(Boolean),
+      // Измеренные факты дефектов из браузера — там, где topResources пуст по
+      // построению. Массив строк, готовых к показу; пуст у обычных карточек.
+      measured: visualCardLines(fs.visual, c.groupId),
     })),
     crawlExtras: fs.crawl?.extraCandidates?.map((c) => c.name) ?? [],
     generatedAt: new Date().toISOString(),
@@ -240,7 +250,10 @@ if (!psi) {
   process.exit(target ? 1 : 0);
 }
 
-const fs = buildFactsheet(psi);
+// Дефекты, которых PSI не видит (заставка поверх страницы, непроявившиеся блоки).
+// По флагу: замер стоит минуту и требует браузера, поэтому не по умолчанию.
+const visual = await visualForReport(psi, target, doVisual);
+const fs = buildFactsheet(psi, { visual });
 
 // Опциональный кросс-страничный сигнал: метит siteWide-ассеты и доп. кандидатов.
 if (doCrawl) {

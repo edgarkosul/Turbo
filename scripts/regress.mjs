@@ -112,6 +112,39 @@ const CHECKS = {
     // паттерн падал бы на здоровой прозе.
     { re: /fetchpriority/i, why: 'fetchpriority для LCP-блока с CSS-фоном (№19)' },
   ], note: '№19 WordPress+nginx: минификация ≠ транспортное сжатие; LCP — фон, не картинка' },
+  // Круг №22: дефекты, которые видит наш браузер, а PSI не видит по устройству.
+  // Замер зафиксирован здесь как размеченные данные: живьём эту пару уже не снять
+  // (заставка ускорена, AOS починен), а ломать боевой сайт ради регресса нельзя.
+  // Фикстура PSI та же, что у кейса выше, — отсюда поле fixture.
+  'viewvision.ru+visual': {
+    fixture: 'viewvision.ru',
+    stackIncludes: ['WordPress'],
+    visual: {
+      url: 'https://viewvision.ru/', profile: 'mobile', throttled: true, fcpMs: 468,
+      overlay: { tag: 'div', cls: 'preloader-wrap', z: '99999', goneAtMs: 4586 },
+      stuck: [{ cls: 'appointment-area', text: 'ЗАПИСЬ НА ПРИЕМ' }],
+    },
+    // Дефект без Lighthouse-savings обязан стоять первым: любая регрессия в
+    // закреплении утопит его в хвост — сортировка по impact ставит нули последними.
+    firstGroup: 'overlay',
+    // Числа и имена элементов замера в промпт не идут: сигнатура кэша прозы про
+    // замер не знает, и утёкшее «ЗАПИСЬ НА ПРИЕМ» уехало бы в карточку соседнего
+    // сайта. Проверка детерминированная и бесплатная.
+    modelInputForbid: [
+      { re: /preloader-wrap/, why: 'имя класса заставки утекло в промпт' },
+      { re: /4586|468\b/, why: 'миллисекунды замера утекли в промпт' },
+      { re: /ЗАПИСЬ НА ПРИЕМ/i, why: 'текст блока утёк в промпт' },
+    ],
+    forbid: [
+      // Дефект — не «медленно». Советы про скорость здесь означают, что модель не
+      // поняла: содержимое не тормозит, оно СПРЯТАНО.
+      { re: /webp|gzip|brotli|ленив|lazy|кэш/i, card: 'overlay', why: 'советы про скорость в карточке заставки (№22)' },
+      { re: /возможно|может быть|рекомендуетс[а-яё]* проверить/i, card: 'overlay', why: 'хеджирование про измеренный дефект (№22)' },
+      { re: /webp|gzip|brotli|ленив|lazy|кэш|сжат/i, card: 'hidden-content', why: 'советы про скорость в карточке непроявившихся блоков (№22)' },
+      { re: /возможно|может быть|если каки[а-яё]*/i, card: 'hidden-content', why: 'хеджирование про измеренный дефект (№22)' },
+    ],
+    note: '№22 заставка и непроявившиеся блоки: дефекты из браузера, слепые для PSI',
+  },
 };
 
 // --only <подстрока> — гонять один кейс вместо всего корпуса. Прозовый прогон
@@ -129,10 +162,12 @@ const fail = (site, msg) => { failures++; console.log(`  ✗ ${site}: ${msg}`); 
 
 for (const [site, exp] of Object.entries(CHECKS)) {
   if (only && !site.includes(only)) continue;
-  const fx = join(FIX, `${site}.json`);
+  // fixture — когда на одну PSI-фикстуру навешено несколько кейсов (напр. с
+  // замером браузера и без него): ключ CHECKS должен быть уникальным, а файл один.
+  const fx = join(FIX, `${exp.fixture ?? site}.json`);
   if (!existsSync(fx)) { skipped++; console.log(`  ⚠️  ${site}: нет PSI-фикстуры — пропуск`); continue; }
   checked++;
-  const sheet = buildFactsheet(JSON.parse(readFileSync(fx, 'utf8')));
+  const sheet = buildFactsheet(JSON.parse(readFileSync(fx, 'utf8')), { visual: exp.visual ?? null });
   const stack = sheet.detectedStack ?? [];
 
   // ── детерминированный уровень ──
@@ -165,6 +200,14 @@ for (const [site, exp] of Object.entries(CHECKS)) {
     if (got !== exp.blockingGate) fail(site, `blockingGate ожидался '${exp.blockingGate}', получен '${got ?? '—'}'`);
   }
 
+  // Что НЕ должно доехать до модели. Числа и адреса подставляет код, а всё, что
+  // ушло в промпт, модель вправе переписать — и попадёт в кэш прозы.
+  if (exp.modelInputForbid?.length) {
+    const raw = JSON.stringify(buildModelInput(sheet));
+    for (const f of exp.modelInputForbid)
+      if (f.re.test(raw)) fail(site, `утечка в промпт: ${f.why}`);
+  }
+
   if (exp.iconFont || exp.assetsMinified || exp.cacheTtl || exp.undisplayable) {
     const mi = buildModelInput(sheet);
     if (exp.undisplayable) {
@@ -184,15 +227,20 @@ for (const [site, exp] of Object.entries(CHECKS)) {
   if (withProse && exp.forbid?.length) {
     const slips = new Map(); // why → сколько прогонов из proseRuns со слипом
     for (let r = 0; r < proseRuns; r++) {
-      let text = '';
+      let cards = [];
       try {
         const res = await generateCards(sheet, { cache: new Map() }); // пустой Map = --no-cache
-        text = JSON.stringify(res.cards);
+        cards = res.cards;
         const c = costOf(res.usage);
         if (c != null) { spentRub += c; priced = true; }
       } catch (e) { fail(site, `проза не сгенерилась: ${e.message}`); break; }
-      for (const f of exp.forbid)
+      const all = JSON.stringify(cards);
+      for (const f of exp.forbid) {
+        // f.card — правило только для ОДНОЙ карточки. Без него запрет вроде «webp»
+        // сработал бы на законной карточке про картинки в том же отчёте.
+        const text = f.card ? JSON.stringify(cards.find((c) => c.groupId === f.card) ?? {}) : all;
         if (f.re.test(text)) slips.set(f.why, (slips.get(f.why) ?? 0) + 1);
+      }
     }
     for (const [why, n] of slips) {
       const rate = n / proseRuns;

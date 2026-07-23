@@ -13,12 +13,11 @@ import { prioritize, impactLevelOf, cappedImpactLevel } from './prioritize.mjs';
 import { buildVerdict } from './verdict.mjs';
 import { filterActionableProblems, pruneGroupResources } from './relevance.mjs';
 import { cacheTtlOf } from './resources.mjs';
-import { CACHING_OWNER_BY_TTL } from './groups.mjs';
+import { CACHING_OWNER_BY_TTL, DEFECT_GROUPS } from './groups.mjs';
+import { visualProblems } from './visual.mjs';
 
 export const FACTSHEET_VERSION = 1;
 const MAX_PROBLEMS = 12;
-// Группа-дефект: не «на сколько ускорится», а «работает или нет». Идёт первой.
-const DEFECT_FIRST = 'image-unsupported';
 
 // Заголовок карточки. Обычно берётся из GROUPS как есть; у группы «кэш» подбирается
 // по измеренному сроку хранения, чтобы шапка не утверждала того, что тело обязано
@@ -29,10 +28,14 @@ function ownerHeadline(group, pageUrl) {
   return CACHING_OWNER_BY_TTL[ttl] ?? group.owner;
 }
 
-export function buildFactsheet(input) {
+// input — ответ PSI. visual — необязательный замер живого браузера
+// (scripts/visual-probe.mjs): PSI не видит ни заставок, ни непроявившихся блоков,
+// поэтому этот сигнал приходит отдельным источником. Без него всё работает как
+// раньше — фактшит просто не получает двух дефектных групп.
+export function buildFactsheet(input, { visual = null } = {}) {
   const base = extractFailedAudits(input);
   const { detectedStack, stackConfidence } = stackForFactsheet(input);
-  const ranked = prioritize(base.problems);
+  const ranked = prioritize([...base.problems, ...visualProblems(visual)]);
 
   // Общая оценка производительности (0..100) — основа вердикта «медленный ли сайт».
   const lhr = input?.lighthouseResult ?? input ?? {};
@@ -57,14 +60,15 @@ export function buildFactsheet(input) {
     url: base.url, coreWebVitals: base.coreWebVitals, verdict, measurement: base.measurement,
   });
 
-  // Дефект вперёд оптимизаций. Сортировка по impact — это ранжирование ЭКОНОМИИ,
-  // а у «картинка не отображается» экономии нет по построению (нет аудита — нет
-  // savings), поэтому она встала бы последней. Для владельца же это сильнейшая
-  // находка отчёта: посетитель видит пустое место, а мегабайты всё равно скачаны.
+  // Дефекты вперёд оптимизаций. Сортировка по impact — это ранжирование ЭКОНОМИИ,
+  // а у «картинка не отображается» или «вместо страницы заставка» экономии нет по
+  // построению (нет аудита — нет savings), поэтому они встали бы последними. Для
+  // владельца же это сильнейшие находки отчёта: посетитель смотрит на пустое место
+  // или на спиннер, а мегабайты всё равно скачаны.
   // Закрепляем явно, а не подгоняя вымышленную цифру ради нужного места.
   const ordered = [
-    ...actionable.filter((g) => g.groupId === DEFECT_FIRST),
-    ...actionable.filter((g) => g.groupId !== DEFECT_FIRST),
+    ...actionable.filter((g) => DEFECT_GROUPS.has(g.groupId)),
+    ...actionable.filter((g) => !DEFECT_GROUPS.has(g.groupId)),
   ];
 
   // Уровень влияния пересчитываем по ОСТАВШИМСЯ проблемам: если сильнейшую отсеяли
@@ -81,10 +85,10 @@ export function buildFactsheet(input) {
     theme: g.theme,         // тематическое направление для группировки в UI
     // Относительный ранг, ограниченный измеренным состоянием метрик: «высокое
     // влияние» вправе носить только проблема с реально проваленной метрикой.
-    // Исключение — дефект: его влияние не в метриках (их никто не считал), а в
-    // том, что картинки не видно и трафик потрачен впустую. Формула дала бы 'low'
-    // из-за нулевого impact — для веб-UI это было бы прямым враньём.
-    impactLevel: g.groupId === DEFECT_FIRST ? 'high'
+    // Исключение — дефекты: их влияние не в метриках (их никто не считал), а в
+    // том, что содержимого не видно, а трафик всё равно потрачен. Формула дала бы
+    // 'low' из-за нулевого impact — для веб-UI это было бы прямым враньём.
+    impactLevel: DEFECT_GROUPS.has(g.groupId) ? 'high'
       : cappedImpactLevel(impactLevelOf(g.impact ?? 0, maxImpact), g.affectedMetrics, base.coreWebVitals),
     estimatedSavingsMs: g.estimatedSavingsMs,
     affectedMetrics: g.affectedMetrics,
@@ -111,6 +115,9 @@ export function buildFactsheet(input) {
     // артефактом проверки (см. sameSiteRedirect) — это примечание к отчёту, а не
     // проблема сайта.
     measurement: base.measurement,
+    // Замер живого браузера, если он проводился: миллисекунды и конкретные блоки.
+    // Числа отсюда печатает КОД (visualReportLines) — в промпт они не идут.
+    visual: visual ?? null,
     problems,
   };
 }
@@ -135,6 +142,7 @@ export function validateFactsheet(fs) {
   req(fs.lcpElementKind === null || ['img', 'background', 'text'].includes(fs.lcpElementKind),
     'lcpElementKind: img|background|text|null');
   req(isObj(fs.coreWebVitals), 'coreWebVitals: объект');
+  req(fs.visual === null || isObj(fs.visual), 'visual: объект или null');
   req(Array.isArray(fs.problems), 'problems: массив');
   req((fs.problems?.length ?? 0) <= MAX_PROBLEMS, `problems: не больше ${MAX_PROBLEMS}`);
 

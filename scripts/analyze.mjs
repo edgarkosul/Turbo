@@ -8,6 +8,7 @@
 //   npm run analyze -- woocommerce.com          # по имени из fixtures/
 //   npm run analyze -- fixtures/nextjs.org.json  # по пути
 //   npm run analyze -- woocommerce.com --json    # сырой фактшит
+//   npm run analyze -- viewvision.ru --visual    # + замер живым браузером (см. core/visual.mjs)
 
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -17,6 +18,8 @@ import { verdictBanner } from '../core/verdict.mjs';
 import { applyCrawl } from '../core/crawl.mjs';
 import { collectCrossPage } from './crawl-run.mjs';
 import { fetchSlimPsi, fetchSlimPsiMedian, looksLikeUrl, normalizeUrl } from './psi.mjs';
+import { visualReportLines } from '../core/visual.mjs';
+import { visualForReport } from './visual-probe.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FIX = join(ROOT, 'fixtures');
@@ -25,6 +28,7 @@ const args = process.argv.slice(2);
 const asJson = args.includes('--json');
 const doCrawl = args.includes('--crawl');   // прогнать 2 доп. страницы: где ассеты грузятся зря
 const fresh = args.includes('--fresh');     // игнорировать сохранённую фикстуру, мерить живьём
+const doVisual = args.includes('--visual'); // + замер живым браузером: заставка, непроявившиеся блоки
 const { runs, consumedIdx } = parseRuns(args); // --runs N: медиана N живых прогонов
 const target = args.find((a, i) => !a.startsWith('--') && i !== consumedIdx);
 
@@ -70,6 +74,14 @@ function printReport(fs) {
   console.log('─'.repeat(64));
   for (const line of verdictBanner(fs)) console.log(line);
   console.log('═'.repeat(64));
+
+  // Замер браузера — отдельным блоком: это ДРУГОЙ источник, не PSI, и путать их
+  // нельзя. Числа печатает код, ни одно из них в промпт не уходит.
+  if (fs.visual) {
+    console.log('\nВизуальная приёмка (наш браузер, Slow 4G + CPU ×4):');
+    for (const line of visualReportLines(fs.visual)) console.log(`  ${line}`);
+    console.log('─'.repeat(64));
+  }
 
   if (!fs.problems.length) {
     console.log('\n✅ Провальных проблем нет — сайт можно честно похвалить.');
@@ -158,7 +170,8 @@ if (!psi) {
   process.exit(target ? 1 : 0);
 }
 
-const fs = buildFactsheet(psi);
+const visual = await visualForReport(psi, target, doVisual);
+const fs = buildFactsheet(psi, { visual });
 
 const { ok, errors } = validateFactsheet(fs);
 if (!ok) console.error('⚠️  фактшит не прошёл валидацию:', errors.join('; '));

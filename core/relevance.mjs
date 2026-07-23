@@ -11,6 +11,7 @@
 
 import { classifyResources } from './resources.mjs';
 import { isGoodSite } from './verdict.mjs';
+import { DEFECT_GROUPS } from './groups.mjs';
 
 // Невыполнимо по целиком чужим ресурсам: настроить чужой сервер/заголовки
 // (caching/server-response) ИЛИ минифицировать чужой файл (Google Fonts CSS уже
@@ -94,11 +95,14 @@ function actionableOnly(ranked, { url, coreWebVitals, verdict, measurement } = {
   return ranked.filter((g) => {
     const cls = classifyResources(g.topResources, url);
 
-    // 0а) Формат, который браузер не покажет, — ДЕФЕКТ, а не «оптимизация».
-    //     У него нет Lighthouse-savings (аудита не существует), поэтому правила
-    //     3–4 ниже сочли бы его байтовой придиркой и убрали с быстрого сайта.
-    //     Но на быстром сайте картинка ровно так же не видна — глушить нельзя.
-    if (g.groupId === 'image-unsupported') return true;
+    // 0а) ДЕФЕКТЫ — не «оптимизации»: формат, который браузер не покажет; заставка
+    //     поверх страницы; блоки, не проявившиеся при прокрутке. Lighthouse-savings
+    //     у них нет (аудита не существует), поэтому правила 3–4 ниже сочли бы их
+    //     байтовой придиркой и убрали с быстрого сайта. Но на быстром сайте
+    //     содержимое ровно так же не видно — глушить нельзя. Правило 3 вдобавок
+    //     срезало бы их за пустой topResources: у дефекта из браузера файла-виновника
+    //     нет вовсе, виновник — поведение страницы.
+    if (DEFECT_GROUPS.has(g.groupId)) return true;
 
     // 0) Переадресация, которую создал САМ ЗАМЕР: в форму вписали siteko.net, сайт
     //    канонизирует на www.siteko.net — Lighthouse честно посчитал этот хоп, но
