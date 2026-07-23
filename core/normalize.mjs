@@ -12,7 +12,7 @@
 //   • связь с LCP берём из per-audit `metricSavings.LCP` (чистый сигнал влияния),
 //     а не из пересечения ресурсов с LCP-элементом, как предполагал план 1.4.
 
-import { partyOf, undisplayableFormat, UNDISPLAYABLE_IMAGE_MIME } from './resources.mjs';
+import { partyOf, undisplayableFormat, UNDISPLAYABLE_IMAGE_MIME, kindOfUrl } from './resources.mjs';
 
 // Аудиты-метрики (это исходы, а не «что чинить») — уходят в coreWebVitals, не в problems.
 const METRIC_AUDITS = new Set([
@@ -166,6 +166,48 @@ function nodeSnippet(audit) {
   return snippet ? snippet.replace(/\s+/g, ' ').trim().slice(0, 200) : null;
 }
 
+// Аудиты рендер-блокировки: только у них имеет смысл разбирать, ЧТО именно
+// держит первую отрисовку — стили или скрипты.
+const RENDER_BLOCKING_AUDITS = new Set(['render-blocking-insight', 'render-blocking-resources']);
+
+// Сколько миллисекунд блокировки приходится на стили, а сколько на скрипты.
+// Считаем по ВСЕМ элементам аудита, а не по топ-3: на viewvision.ru в топ попадали
+// и css, и js, поэтому качественный признак kinds (просто «в списке есть js»)
+// разрешал советовать defer — а замер показал, что defer там ухудшает FCP на 1.4 с,
+// потому что держит отрисовку именно CSS (74 КБ одним блокирующим файлом), и
+// отложенный JS лишь отбирает у него полосу. Нужна доля, а не факт присутствия.
+function blockingBreakdown(audit, index) {
+  const items = audit?.details?.items;
+  if (!Array.isArray(items)) return null;
+
+  const by = { css: 0, js: 0, other: 0 };
+  let seen = 0;
+  for (const i of items) {
+    if (typeof i?.url !== 'string') continue;
+    const ms = i.wastedMs ?? 0;
+    // Расширения в URL может не быть (/assets/app?v=3) — тогда спрашиваем mime из
+    // индекса сетевых запросов, иначе ресурс уедет в 'other' и исказит вердикт.
+    let kind = kindOfUrl(i.url);
+    if (!kind) {
+      const mime = index?.get(i.url)?.mimeType ?? '';
+      if (/css/.test(mime)) kind = 'css';
+      else if (/javascript|ecmascript/.test(mime)) kind = 'js';
+    }
+    // Последняя попытка — конкатенаторы вида /_static/??/path/style.min.css
+    // (WordPress.com VIP): расширения на конце нет, mime в ужатой фикстуре тоже.
+    // Тип берём, только если в строке встречается РОВНО один из двух — смешанный
+    // бандл честнее оставить неопознанным, чем приписать половину не туда.
+    if (!kind) {
+      const hasCss = /\.css\b/.test(i.url);
+      const hasJs = /\.js\b/.test(i.url);
+      if (hasCss !== hasJs) kind = hasCss ? 'css' : 'js';
+    }
+    by[kind === 'css' || kind === 'js' ? kind : 'other'] += ms;
+    seen++;
+  }
+  return seen ? by : null;
+}
+
 // Какой именно элемент оказался LCP — берём из ЛСP-аудитов, а не из первого
 // попавшегося узла. Раньше lcpElement приходил из image-delivery-insight (первая
 // проблема с DOM-узлом), и на viewvision.ru это был посторонний <img> из середины
@@ -243,6 +285,7 @@ function splitDocumentLatency(audit) {
     checkLabel: items[c.key]?.label ?? null,
     topResources: [],
     lcpNode: null,
+    blockingBy: null,
   }));
 }
 
@@ -311,6 +354,7 @@ export function extractFailedAudits(input) {
       numericUnit: a.numericUnit,
       topResources: topResources(a, index),
       lcpNode: nodeSnippet(a),
+      blockingBy: RENDER_BLOCKING_AUDITS.has(id) ? blockingBreakdown(a, index) : null,
     });
   }
 
@@ -334,6 +378,7 @@ export function extractFailedAudits(input) {
       numericUnit: 'byte',
       topResources: network.undisplayable.slice(0, 3),
       lcpNode: null,
+      blockingBy: null,
     });
   }
 

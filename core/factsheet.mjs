@@ -78,6 +78,7 @@ export function buildFactsheet(input) {
     isLcpRelated: g.isLcpRelated,
     isQuickWin: g.isQuickWin,
     effort: g.effort,
+    blockingBy: g.blockingBy,       // мс блокировки по типам: стили против скриптов
     topResources: g.topResources,   // уже ≤3, картинки уже почищены
   }));
 

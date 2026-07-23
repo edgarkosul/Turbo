@@ -207,3 +207,36 @@ test('тип LCP-элемента известен и допустим на вс
     assert.ok([null, 'img', 'background', 'text'].includes(kind), `${f}: недопустимый kind=${kind}`);
   }
 });
+
+// Круг 4 (viewvision.ru): defer для JS ухудшил FCP на 1.4 с, потому что первую
+// отрисовку держал CSS. Признак kinds («в списке есть js») этого не различал —
+// нужен разбор стоимости блокировки по типам, и по ВСЕМ элементам аудита.
+test('разбор рендер-блокировки: стили против скриптов', () => {
+  const vv = extractFailedAudits(load('viewvision.ru.json'));
+  const rb = vv.problems.find((p) => p.id === 'render-blocking-insight');
+  assert.ok(rb?.blockingBy, 'у аудита рендер-блокировки есть разбор');
+  assert.ok(rb.blockingBy.css > 0 && rb.blockingBy.js > 0, 'на viewvision держат и стили, и скрипты');
+
+  // Считаем по всем элементам, а не по топ-3: сумма должна сойтись с аудитом.
+  const items = load('viewvision.ru.json').lighthouseResult.audits['render-blocking-insight'].details.items;
+  const total = items.reduce((s, i) => s + (i.wastedMs ?? 0), 0);
+  const got = rb.blockingBy.css + rb.blockingBy.js + rb.blockingBy.other;
+  assert.equal(Math.round(got), Math.round(total), 'ничего не потеряно и не посчитано дважды');
+});
+
+test('разбор блокировки заводится только у аудитов рендер-блокировки', () => {
+  for (const f of files) {
+    for (const p of extractFailedAudits(load(f)).problems) {
+      const isRb = p.id === 'render-blocking-insight' || p.id === 'render-blocking-resources';
+      if (!isRb) assert.equal(p.blockingBy, null, `${f}/${p.id}: лишний разбор блокировки`);
+    }
+  }
+});
+
+test('ресурс без расширения в URL не уезжает молча в other', () => {
+  // WordPress.com VIP отдаёт конкатенаторы вида /_static/??/path/style.min.css —
+  // расширения на конце нет, mime в ужатой фикстуре тоже отсутствует.
+  const wc = extractFailedAudits(load('woocommerce.com.json'));
+  const rb = wc.problems.find((p) => p.id === 'render-blocking-insight');
+  assert.ok(rb.blockingBy.css > 2000, 'путь внутри строки запроса распознан как css');
+});

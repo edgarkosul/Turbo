@@ -49,6 +49,18 @@ function mergeResources(problems, limit = 3) {
   return [...byUrl.values()].sort((a, b) => weight(b) - weight(a)).slice(0, limit);
 }
 
+// Складывает разборы блокировки участников группы. null, если ни один аудит
+// группы его не считал (у большинства групп рендер-блокировки нет вовсе).
+function sumBlocking(members) {
+  const parts = (members ?? []).map((m) => m.blockingBy).filter(Boolean);
+  if (!parts.length) return null;
+  return parts.reduce((acc, p) => ({
+    css: acc.css + (p.css ?? 0),
+    js: acc.js + (p.js ?? 0),
+    other: acc.other + (p.other ?? 0),
+  }), { css: 0, js: 0, other: 0 });
+}
+
 // problems[] (из extractFailedAudits) → отсортированные по impact группы.
 export function prioritize(problems) {
   // 1) агрегируем по группе
@@ -85,6 +97,10 @@ export function prioritize(problems) {
     isLcpRelated: (g.savings.LCP ?? 0) > 0,
     audits: g.audits,
     topResources: mergeResources(g.members),
+    // Разбор блокировки по типам суммируем по всем аудитам группы (их два: новый
+    // insight и классический). Нужен прозе, чтобы не советовать defer там, где
+    // первую отрисовку держат стили, а не скрипты.
+    blockingBy: sumBlocking(g.members),
   }));
 
   // 3) сортировка: по impact, при равенстве — LCP-связанные выше

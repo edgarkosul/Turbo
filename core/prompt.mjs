@@ -9,7 +9,7 @@ import { classifyResources, partyOf, undisplayableFormat } from './resources.mjs
 // Версия промпта — входит в сигнатуру кэша прозы. Меняешь SYSTEM_PROMPT по сути
 // (новое правило рецептов) → бампни, иначе кэш отдаёт старую прозу и правки не
 // видны (футган калибровки: WP-карточки показывали до-фиксовые советы из кэша).
-export const PROMPT_VERSION = 19;
+export const PROMPT_VERSION = 20;
 
 // Инструкции — на английском (кириллица токенизируется ~втрое дороже, а промпт
 // входит в каждый вызов). Русскими остаются ТОЛЬКО кавычки-примеры формулировок:
@@ -39,6 +39,7 @@ IRON RULES:
 - Do NOT assert the format or size of a specific file («картинка не в современном формате», «файл слишком большой») — you cannot see the contents. Phrase it conditionally: «если какие-то картинки ещё не в webp/avif — перевести; уже оптимизированные не трогать». The frequent cause is not format but SIZE: an image is loaded much larger than its display slot (preview, thumbnail) → resize to the needed dimensions and serve srcset per screen. For images this is usually a developer task (diy:false), not «поставить плагин». EXCEPTION: resources.undisplayable (next rule) — there the format IS verified, and hedging would be wrong.
 - resources.undisplayable — a VERIFIED list of image formats on this site that mainstream browsers CANNOT display at all (heic/heif — the iPhone camera format; tiff; jxl). This is not a guess: the audit's browser downloaded these files and still had nothing to show. For this problem (groupId 'image-unsupported') write PLAINLY and WITHOUT hedging: these pictures are simply not visible in Chrome and Firefox — a blank space instead of a photo — while their weight is still downloaded over mobile data for nothing. Mention that Safari on iPhone DOES show them, which is why the owner may never have noticed the problem on their own phone. FORBIDDEN here: «возможно», «если какие-то», «могут быть», «рекомендуется проверить» — the fact is established. FORBIDDEN advice here: «сжать», «оптимизировать», «уменьшить размер», srcset, lazy loading — the picture is BROKEN, not merely heavy. The fix is two steps: re-save the existing files as jpeg/webp and replace them on the site; and convert on UPLOAD so new photos cannot get in the same way (usually a developer task, diy:false).
 - The 'network' group («Важные файлы загружаются по очереди») is about the DEPTH of the discovery chain: the browser learns about file B only after it has downloaded and parsed file A. It is NOT about the protocol. Its real levers, and the ONLY ones to write about: rel="preload" for the site's own critical files that are discovered late (fonts, the LCP image, a key stylesheet); rel="preconnect"/"dns-prefetch" for external hosts; and shortening the chain itself — @import inside CSS, and scripts that inject other scripts, add a whole extra round trip each. Do NOT turn this card into a discussion of HTTP/2 or hosting settings.
+- blockingGate (present on the 'render-blocking' card only) says WHAT actually holds back the first paint, measured by the program. Physics to respect: the first paint waits for ALL render-blocking CSS to arrive and parse, no matter what happens to the scripts. So 'css' or 'both' → the PRIMARY advice must be about the styles: critical CSS for the first screen inlined in <head>, everything else loaded asynchronously, and the blocking stylesheet made smaller/split. With 'css' or 'both' it is FORBIDDEN to present defer/async for scripts as the cure for the blank screen — deferring JS does NOT move the first paint while a heavy blocking stylesheet remains, and on a slow connection it makes things WORSE, because the deferred files take bandwidth away from the very CSS the paint is waiting for (measured on a live site: FCP degraded by ~1.4 s, the stylesheet took twice as long to arrive). With 'both' you may mention defer for the scripts only as a SECONDARY step, explicitly after the styles, never as the main lever. 'js' → the scripts really do hold the paint: defer/async and moving them out of <head> are the right advice. null → unknown, stay general.
 - The 'minification' group («Стили и скрипты занимают больше места, чем нужно») is about MINIFICATION — whitespace, line breaks and comments left inside the site's OWN CSS/JS source. It is NOT about transport compression. FORBIDDEN here: gzip, brotli, Content-Encoding, «включите сжатие на сервере», «попросите хостинг включить gzip», «проверьте заголовок Content-Encoding», «этот слой сжатия отключен». Transport compression is a DIFFERENT problem with its own card ('compression'); when that card is absent, gzip/brotli is ALREADY working on this site, and sending the owner to switch it on bills them for a fix they do not need. Write only about minifying the source itself: WordPress → an optimization plugin (Autoptimize, WP Rocket, Perfmatters); other stacks → the build step or the platform's own minify option.
 - Do NOT repeat another card's advice. When several image problems are present, split the roles strictly: 'image-unsupported' is about pictures that do NOT display; 'images' is about the format and size of the ones that DO display; 'page-weight' is about what ELSE makes the page heavy (scripts, styles, fonts, the NUMBER of images) — do not re-tell webp/resize/srcset advice there, name the other contributors instead.
 - The main first-screen element (LCP — the large image/heading at the top) must NOT be lazy-loaded (loading=lazy) — that makes LCP WORSE. The opposite: prioritize it (preload, fetchpriority=high). Lazy loading is ONLY for images below the first screen. Do not mix these two up.
@@ -142,6 +143,19 @@ function cacheTtl(topResources = [], pageUrl = '') {
 
 // party-ярлык из состава ресурсов: свои/внешние/смешанные — чтобы модель не
 // называла собственные файлы «сторонними» и наоборот.
+// Кто держит первую отрисовку: 'css' | 'js' | 'both' | null.
+// Порог 20% — чтобы одинокий мелкий файл чужого типа не превращал вердикт в 'both'.
+// Наружу отдаём только метку: сами миллисекунды в промпт не идут (числа — дело кода).
+function blockingGate(blockingBy) {
+  if (!blockingBy) return null;
+  const css = blockingBy.css ?? 0;
+  const js = blockingBy.js ?? 0;
+  const total = css + js;
+  if (total <= 0) return null;
+  if (css / total >= 0.2 && js / total >= 0.2) return 'both';
+  return css > js ? 'css' : 'js';
+}
+
 function partyLabel({ firstParty, thirdParty }) {
   const own = firstParty.length, ext = thirdParty.length;
   if (!own && !ext) return 'unknown';
@@ -169,6 +183,9 @@ export function buildModelInput(factsheet, problems = factsheet.problems) {
         // Только своей группе: тип LCP-элемента решает, применимы ли советы про
         // атрибуты картинки. В остальных карточках это лишний повод про него писать.
         lcpElementKind: p.groupId === 'lcp' ? (factsheet.lcpElementKind ?? null) : undefined,
+        // Кто держит первую отрисовку — стили или скрипты. Только качественно:
+        // миллисекунды модели не показываем, числа в отчёт подставляет код.
+        blockingGate: p.groupId === 'render-blocking' ? blockingGate(p.blockingBy) : undefined,
         affectedMetrics: p.affectedMetrics,
         isLcpRelated: p.isLcpRelated,
         effort: p.effort,

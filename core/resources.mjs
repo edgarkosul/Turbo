@@ -62,6 +62,12 @@ function kindOf(u) {
   return null;
 }
 
+// Тип ресурса по URL ('css' | 'js' | 'font' | 'image' | null) — для подсчётов
+// вне classifyResources (напр. разбор блокирующей стоимости в нормализаторе).
+export function kindOfUrl(url) {
+  try { return kindOf(new URL(url)); } catch { return null; }
+}
+
 // Сводка по топ-ресурсам проблемы. kinds — качественный сигнал для прозы;
 // firstParty (имена файлов владельца) / thirdParty (чужие хосты) — чтобы модель
 // не советовала невозможное по чужим файлам. allThirdParty — вся проблема в чужом.

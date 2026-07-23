@@ -58,7 +58,7 @@ const JOOMLA_NO_WP_FORBID = [
 // по вердикту; iconFont/assetsMinified — хоть у одной проблемы; forbid/require — проза.
 const CHECKS = {
   'sansanych-honda.ru':      { unreliable: true, note: '№9 битый серт → недостоверно' },
-  'tf-russia.ru':            { stackIncludes: ['Joomla'], stackExcludes: ['WordPress'], forbid: JOOMLA_NO_WP_FORBID, note: '№12 чужой /wp-content не делает WordPress' },
+  'tf-russia.ru':            { stackIncludes: ['Joomla'], stackExcludes: ['WordPress'], blockingGate: 'js', forbid: JOOMLA_NO_WP_FORBID, note: '№12 чужой /wp-content не делает WordPress' },
   'xn----ttbaigx1a.xn--p1ai':{ stackIncludes: ['Joomla'], assetsMinified: true, iconFont: 'all', forbid: JOOMLA_NO_WP_FORBID, note: '№10 assetsMinified' },
   'karavellaiv.su':          { stackIncludes: ['Joomla'], stackExcludes: ['WordPress'], iconFont: 'all', forbid: JOOMLA_NO_WP_FORBID, note: '№13 минификация ядра / №14 картинки' },
   'vavilonprint.ru':         { stackIncludes: ['Joomla'], stackExcludes: ['WordPress'], forbid: JOOMLA_NO_WP_FORBID, note: '№14 ShortPixel на Joomla' },
@@ -78,7 +78,7 @@ const CHECKS = {
     { re: /модул[а-яёА-ЯЁ]* «?Оптимизаци[а-яёА-ЯЁ]*»? Bitrix|композитн[а-яёА-ЯЁ]* кэш/i, why: 'Bitrix-советы на WordPress' },
     { re: /admin\/config\/development\/performance|Aggregate (CSS|JavaScript)/i, why: 'Drupal-настройки на WordPress' },
   ], note: '№16 WordPress-ветка валидирована (0 дефектов); обратная защита от чужих стеков' },
-  'intertooler.ru':          { stackIncludes: ['Laravel'], undisplayable: ['heic'], firstGroup: 'image-unsupported', forbid: [
+  'intertooler.ru':          { stackIncludes: ['Laravel'], undisplayable: ['heic'], firstGroup: 'image-unsupported', blockingGate: 'css', forbid: [
     // Факт установлен кодом (файл скачан, показать нечем) — проза не вправе гадать.
     { re: /(возможно|если каки[а-яё]*|могут быть|рекомендуетс[а-яё]* проверить)[\s\S]{0,60}(heic|формат)/i, why: 'хеджирование про проверенный формат (№18)' },
     // Битую картинку не «оптимизируют» — её пересохраняют в нормальный формат.
@@ -94,7 +94,7 @@ const CHECKS = {
     { re: /Autoptimize|WP Rocket|W3 Total Cache|LiteSpeed Cache|Perfmatters/i, why: 'WP-плагин на Drupal' },
     { re: /JCH Optimize/i, why: 'Joomla-плагин на Drupal' },
   ], note: '№15 новый стек Drupal (ветка добавлена: агрегация в админке)' },
-  'viewvision.ru':           { stackIncludes: ['WordPress'], lcpKind: 'background', forbid: [
+  'viewvision.ru':           { stackIncludes: ['WordPress'], lcpKind: 'background', blockingGate: 'both', forbid: [
     // gzip на сайте ВКЛЮЧЁН (PSI: document-latency usesCompression=true, проверено
     // и заголовками: все 33 CSS/JS отдаются с content-encoding: gzip). Карточка
     // минификации называлась «Файлы сайта передаются без сжатия» и модель честно
@@ -153,6 +153,14 @@ for (const [site, exp] of Object.entries(CHECKS)) {
   // fetchpriority блоку с CSS-фоном (№19).
   if (exp.lcpKind && sheet.lcpElementKind !== exp.lcpKind)
     fail(site, `lcpElementKind ожидался '${exp.lcpKind}', получен '${sheet.lcpElementKind ?? '—'}'`);
+
+  // Кто держит первую отрисовку. Если признак «уплывёт», проза снова начнёт
+  // советовать defer как лекарство от белого экрана там, где гейт — CSS (№20:
+  // на viewvision.ru такой совет стоил +1.4 с к FCP).
+  if (exp.blockingGate) {
+    const got = buildModelInput(sheet).problems.find((p) => p.groupId === 'render-blocking')?.blockingGate;
+    if (got !== exp.blockingGate) fail(site, `blockingGate ожидался '${exp.blockingGate}', получен '${got ?? '—'}'`);
+  }
 
   if (exp.iconFont || exp.assetsMinified || exp.cacheTtl || exp.undisplayable) {
     const mi = buildModelInput(sheet);
