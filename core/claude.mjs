@@ -70,8 +70,13 @@ async function attempt({ system, user, maxTokens, model, timeoutMs, prefill }) {
 export async function callClaude({ system, user, maxTokens = 2200, model = MODEL(), timeoutMs = 120_000, retries = 2, prefill }) {
   if (!KEY()) throw new Error('нет ANTHROPIC_API_KEY в окружении');
   let last;
+  // Считаем СДЕЛАННЫЕ попытки, а не разрешённые: неретраибельный сбой (пустой
+  // ответ, 4xx) выходит из цикла сразу, и рапорт «после 3 попыток» уводил
+  // диагностику в сторону флапающего шлюза — хотя шлюз ответил один раз.
+  let tries = 0;
   for (let i = 0; i <= retries; i++) {
     try {
+      tries++;
       return await attempt({ system, user, maxTokens, model, timeoutMs, prefill });
     } catch (e) {
       last = e;
@@ -79,5 +84,6 @@ export async function callClaude({ system, user, maxTokens = 2200, model = MODEL
       await new Promise((r) => setTimeout(r, 1500 * (i + 1)));
     }
   }
-  throw new Error(`Anthropic-шлюз не ответил после ${retries + 1} попыток: ${last?.message ?? last}`);
+  const plural = tries === 1 ? 'попытки' : 'попыток';
+  throw new Error(`Anthropic-шлюз не ответил после ${tries} ${plural}: ${last?.message ?? last}`);
 }
