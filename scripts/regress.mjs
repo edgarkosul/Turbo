@@ -8,6 +8,7 @@
 //   npm run regress                    — ГЕЙТ: детерминированные инварианты (стек,
 //        вердикт, unrenderable, сигналы iconFont/assetsMinified). БЕЗ модели, быстро,
 //        бесплатно, воспроизводимо. Падение = кодовый фикс откатился. Это и есть регресс.
+//   npm run regress -- --only <сайт>   — только совпадающие кейсы (дешёвая итерация).
 //   npm run regress -- --prose [--runs N] — МОНИТОР ДРЕЙФА: реплеит карточки через
 //        модель (--no-cache) N раз (деф. 3) и считает slip-rate запрещённых фраз.
 //        Проза модели стохастична: одиночный слип — дрейф (предупреждение), а жёстко
@@ -22,6 +23,7 @@ import { dirname, join } from 'node:path';
 import { buildFactsheet } from '../core/factsheet.mjs';
 import { buildModelInput } from '../core/prompt.mjs';
 import { generateCards } from '../core/cards.mjs';
+import { costOf } from '../core/claude.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FIX = join(ROOT, 'fixtures');
@@ -94,10 +96,21 @@ const CHECKS = {
   ], note: '№15 новый стек Drupal (ветка добавлена: агрегация в админке)' },
 };
 
-let failures = 0, checked = 0, skipped = 0, warnings = 0;
+// --only <подстрока> — гонять один кейс вместо всего корпуса. Прозовый прогон
+// перегенерирует карточки для КАЖДОГО сайта, поэтому проверка одной правки
+// стоила весь корпус (~10 вызовов модели за круг). Полный прогон остаётся
+// обязательным ПЕРЕД коммитом: SYSTEM_PROMPT один на всех, и правка ветки
+// Joomla физически может протечь в WordPress — это и ловит корпус.
+const only = (() => {
+  const i = process.argv.indexOf('--only');
+  return i >= 0 ? (process.argv[i + 1] ?? null) : null;
+})();
+
+let failures = 0, checked = 0, skipped = 0, warnings = 0, spentRub = 0, priced = false;
 const fail = (site, msg) => { failures++; console.log(`  ✗ ${site}: ${msg}`); };
 
 for (const [site, exp] of Object.entries(CHECKS)) {
+  if (only && !site.includes(only)) continue;
   const fx = join(FIX, `${site}.json`);
   if (!existsSync(fx)) { skipped++; console.log(`  ⚠️  ${site}: нет PSI-фикстуры — пропуск`); continue; }
   checked++;
@@ -143,6 +156,8 @@ for (const [site, exp] of Object.entries(CHECKS)) {
       try {
         const res = await generateCards(sheet, { cache: new Map() }); // пустой Map = --no-cache
         text = JSON.stringify(res.cards);
+        const c = costOf(res.usage);
+        if (c != null) { spentRub += c; priced = true; }
       } catch (e) { fail(site, `проза не сгенерилась: ${e.message}`); break; }
       for (const f of exp.forbid)
         if (f.re.test(text)) slips.set(f.why, (slips.get(f.why) ?? 0) + 1);
@@ -158,5 +173,8 @@ for (const [site, exp] of Object.entries(CHECKS)) {
 
 console.log('');
 const mode = withProse ? `детерминированный + проза×${proseRuns}` : 'детерминированный (проза: --prose)';
-console.log(`Регресс [${mode}]: проверено ${checked}, пропущено ${skipped}, провалов ${failures}, предупреждений ${warnings}`);
+const scope = only ? `, фильтр --only '${only}'` : '';
+const money = priced ? `, потрачено ${spentRub.toFixed(2)} ₽` : '';
+console.log(`Регресс [${mode}${scope}]: проверено ${checked}, пропущено ${skipped}, провалов ${failures}, предупреждений ${warnings}${money}`);
+if (only && withProse) console.log('⚠️  Прогон по одному кейсу — перед коммитом гони полный корпус: промпт общий, правка может протечь в другой стек.');
 process.exit(failures ? 1 : 0);

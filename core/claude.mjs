@@ -8,6 +8,29 @@ const BASE = () => (process.env.ANTHROPIC_BASE_URL ?? 'https://api.anthropic.com
 const KEY = () => process.env.ANTHROPIC_API_KEY;
 const MODEL = () => process.env.ANTHROPIC_MODEL ?? 'claude-sonnet-4-6';
 
+// Цена и судьба кэша прямо в логе — иначе расход виден только постфактум по
+// балансу. Отдельно ловим ТИХИЙ отказ кэша: если префикс короче порога модели
+// (4096 токенов у Haiku 4.5), провайдер не ругается, а просто не кэширует —
+// счёт растёт молча. Ноль и там, и там при живом system — это он.
+export function usageNote(u) {
+  if (!u) return '';
+  const parts = [];
+  const write = u.cache_creation_input_tokens ?? 0;
+  const read = u.cache_read_input_tokens ?? 0;
+  if (u.input_tokens != null) parts.push(`in=${u.input_tokens}`);
+  if (u.output_tokens != null) parts.push(`out=${u.output_tokens}`);
+  if (write) parts.push(`кэш-запись=${write}`);
+  if (read) parts.push(`кэш-чтение=${read}`);
+  if (!write && !read) parts.push('кэш=НЕ СРАБОТАЛ (префикс < порога модели?)');
+  if (u.cost_rub != null) parts.push(`${u.cost_rub} ₽`);
+  return parts.length ? ` [${parts.join(' ')}]` : '';
+}
+
+// Рубли одного ответа — для суммирования по прогону. null, если шлюз не отдал.
+export function costOf(usage) {
+  return typeof usage?.cost_rub === 'number' ? usage.cost_rub : null;
+}
+
 // Одна попытка запроса. Бросает при ошибке/пустом ответе; помечает,
 // стоит ли повторять (5xx, таймаут, сетевой сбой — шлюз нестандартный и флапает).
 async function attempt({ system, user, maxTokens, model, timeoutMs, prefill }) {
@@ -36,7 +59,19 @@ async function attempt({ system, user, maxTokens, model, timeoutMs, prefill }) {
         'authorization': `Bearer ${KEY()}`,
         'anthropic-version': '2023-06-01',
       },
-      body: JSON.stringify({ model, max_tokens: maxTokens, system, messages }),
+      // system блоком с cache_control — кэш префикса на стороне провайдера.
+      // Промпт у нас заморожен и одинаков для ВСЕХ сайтов, а меняется только
+      // user (фактшит), поэтому префикс совпадает от вызова к вызову: первый
+      // платит запись (~1,25x), остальные читают за ~0,1x. На калибровочном
+      // прогоне это десятки вызовов подряд — основная статья расхода.
+      // ВАЖНО: кэш включается только с префикса ≥4096 токенов (Haiku 4.5), и
+      // ниже порога он молча не работает — см. проверку в reportUsage.
+      body: JSON.stringify({
+        model,
+        max_tokens: maxTokens,
+        system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }],
+        messages,
+      }),
     });
     const data = await res.json();
     if (!res.ok) {
@@ -54,7 +89,7 @@ async function attempt({ system, user, maxTokens, model, timeoutMs, prefill }) {
     const startsFresh = /^\s*(\[|```)/.test(text);
     if (prefill && !startsFresh) text = prefill + text;
     // model в ответе — реальная модель, которая ответила (шлюз мог подменить).
-    console.error(`… Anthropic ответил: model=${data.model ?? '?'} stop_reason=${data.stop_reason ?? '?'}`);
+    console.error(`… Anthropic ответил: model=${data.model ?? '?'} stop_reason=${data.stop_reason ?? '?'}${usageNote(data.usage)}`);
     return { text, usage: data.usage ?? null, model: data.model ?? model };
   } catch (e) {
     // AbortError (таймаут) и сетевые сбои fetch — тоже повторяемы.

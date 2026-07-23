@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { buildFactsheet } from '../core/factsheet.mjs';
 import { generateCards } from '../core/cards.mjs';
+import { costOf } from '../core/claude.mjs';
 import { verdictBanner, isGoodSite, buildHeadline, ruDisplay, METRIC_RU } from '../core/verdict.mjs';
 import { THEMES } from '../core/groups.mjs';
 import { partyOf } from '../core/resources.mjs';
@@ -267,7 +268,10 @@ try {
   process.exit(2);
 }
 saveCache(cache);
-console.error(`готово: сгенерено ${result.generated}, из кэша ${result.reused}${result.usage ? `, токенов out ${result.usage.output_tokens}` : ''}`);
+// Цена прогона в строке итога: расход должен быть виден сразу, а не постфактум
+// по балансу шлюза (разбор от 23.07 — калибровка съедала баланс незаметно).
+const cost = costOf(result.usage);
+console.error(`готово: сгенерено ${result.generated}, из кэша ${result.reused}${result.usage ? `, токенов out ${result.usage.output_tokens}` : ''}${cost != null ? `, ${cost.toFixed(2)} ₽` : ''}`);
 
 if (asJson) console.log(JSON.stringify(buildJsonReport(fs, result.cards), null, 2));
 else printCards(fs, result.cards);
