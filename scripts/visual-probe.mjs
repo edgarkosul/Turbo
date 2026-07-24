@@ -26,10 +26,25 @@
 // тестируется без браузера). CLI — scripts/visual-check.mjs.
 
 import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
+import { accessSync, constants } from 'node:fs';
 import { looksLikeUrl, normalizeUrl } from './psi.mjs';
 import { needsVisualProbe, scrollAnimSelector } from '../core/visual.mjs';
 
 const require = createRequire(import.meta.url);
+
+// Chrome спавнит crashpad-обработчик, а тому нужен ЗАПИСЫВАЕМЫЙ HOME, иначе запуск
+// падает с «chrome_crashpad_handler: --database is required». Под systemd воркер
+// идёт от www-data с HOME=/var/www, куда тот писать не может, — и весь замер бы
+// падал молча. Не полагаемся на окружение: если HOME не задан или не пишется,
+// подставляем заведомо writable каталог (кэш браузера — он наш, либо /tmp).
+// Проверено на проде: с этим фиксом браузер стартует через --env-file без inline.
+function ensureWritableHome() {
+  try {
+    if (process.env.HOME) { accessSync(process.env.HOME, constants.W_OK); return; }
+  } catch { /* HOME есть, но не пишется — падаем на фолбэк */ }
+  process.env.HOME = process.env.PUPPETEER_CACHE_DIR || tmpdir();
+}
 
 // Браузера в зависимостях turbo нет: боевой прогон обходится PSI, а puppeteer тянет
 // за собой сотню мегабайт Chromium. Поэтому ищем уже установленный и честно
@@ -125,6 +140,7 @@ const FIND_STUCK = (selector) => {
 // overlay — null либо { tag, cls, z, goneAtMs } (goneAtMs === null: так и не ушла).
 export async function probeVisual(url, { desktop = false, throttle = true } = {}) {
   const puppeteer = loadPuppeteer();
+  ensureWritableHome();
   const viewport = desktop ? DESKTOP : MOBILE;
   const browser = await puppeteer.launch({ headless: 'new', args: launchArgs() });
 
