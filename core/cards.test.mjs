@@ -2,7 +2,7 @@
 // клиент инъектируется, ответ модели — фейковый.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseCards, signatureFor, stitchCard, generateCards, stripFabricatedNumbers, honestifyCacheTtl, stripLcpImgAttrAdvice } from './cards.mjs';
+import { parseCards, signatureFor, stitchCard, generateCards, stripFabricatedNumbers, honestifyCacheTtl, stripLcpImgAttrAdvice, reasoningHeadroom } from './cards.mjs';
 
 const factsheet = {
   url: 'https://shop.example/',
@@ -230,6 +230,44 @@ test('generateCards: задача продублирована в user-кана�
   await generateCards(factsheet, { call: fakeCall, cache: new Map() });
   assert.match(seen.user, /TASK: .*JSON array/s, 'инструкция формата присутствует в user');
   assert.equal(seen.prefill, '[', 'префилл «[» передаётся в вызов');
+  assert.ok(seen.maxTokens <= 4096, 'дефолтный бюджет под Claude 4.x тесный (≤4096)');
+});
+
+test('generateCards headroom: снимает префилл и расширяет maxTokens (reasoning-модели)', async () => {
+  // Reasoning-модель отвечает thinking-ом и своим JSON без префилла — параметры
+  // вызова обязаны это учитывать, иначе 400 (prefill) или «пустой ответ» (бюджет).
+  let seen;
+  const fakeCall = async (args) => {
+    seen = args;
+    return {
+      text: '```json\n' + JSON.stringify([
+        { groupId: 'render-blocking', title: 'Р', whatsWrong: 'w', whyItMatters: 'y', howToFix: ['x'], diy: false },
+        { groupId: 'images', title: 'И', whatsWrong: 'w', whyItMatters: 'y', howToFix: ['x'], diy: true },
+      ]) + '\n```',
+      usage: null,
+    };
+  };
+  const r = await generateCards(factsheet, { call: fakeCall, cache: new Map(), headroom: true });
+  assert.equal(seen.prefill, undefined, 'в headroom-режиме префилл НЕ передаётся');
+  assert.ok(seen.maxTokens > 4096, 'бюджет расширен под thinking');
+  assert.equal(r.cards.length, 2, 'ответ без префилла (в ```-заборе) всё равно распарсен');
+});
+
+test('reasoningHeadroom: читает TURBO_REASONING_HEADROOM из окружения', () => {
+  const prev = process.env.TURBO_REASONING_HEADROOM;
+  try {
+    delete process.env.TURBO_REASONING_HEADROOM;
+    assert.equal(reasoningHeadroom(), false, 'по умолчанию выключен');
+    process.env.TURBO_REASONING_HEADROOM = '1';
+    assert.equal(reasoningHeadroom(), true, '«1» включает');
+    process.env.TURBO_REASONING_HEADROOM = 'true';
+    assert.equal(reasoningHeadroom(), true, '«true» включает');
+    process.env.TURBO_REASONING_HEADROOM = '0';
+    assert.equal(reasoningHeadroom(), false, '«0» не включает');
+  } finally {
+    if (prev === undefined) delete process.env.TURBO_REASONING_HEADROOM;
+    else process.env.TURBO_REASONING_HEADROOM = prev;
+  }
 });
 
 test('Vite-бандл с хэшем считается уже собранным и минифицированным', async () => {

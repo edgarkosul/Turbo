@@ -8,6 +8,19 @@ import { SYSTEM_PROMPT, buildModelInput, PROMPT_VERSION } from './prompt.mjs';
 import { classifyResources, cacheTtlOf } from './resources.mjs';
 import { callClaude } from './claude.mjs';
 
+// Reasoning-модели (deepseek v4 и пр.) устроены иначе, чем Claude 4.x, под который
+// калиброван пайплайн: (1) они тратят выходные токены на блок «thinking», и при
+// тесном maxTokens не успевают выдать текст карточек → claude.mjs бросает «пустой
+// ответ модели»; (2) они НЕ принимают assistant-prefill (как и поколение Claude 5:
+// 400 «does not support assistant message prefill»). Флаг TURBO_REASONING_HEADROOM
+// переключает генерацию под них: снимает префилл «[» и даёт бюджету место под
+// thinking. Дефолт (флаг снят) — прежнее поведение под Claude 4.x бит-в-бит
+// (префилл «[», maxTokens ≤ 4096), чтобы боевой Haiku ничего не заметил.
+export function reasoningHeadroom() {
+  const v = process.env.TURBO_REASONING_HEADROOM;
+  return v === '1' || v === 'true' || v === 'yes' || v === 'on';
+}
+
 // Достаём JSON-массив из ответа модели: снимаем ```-заборы, берём [...].
 export function parseCards(text) {
   const cleaned = String(text).replace(/```(?:json)?/gi, '');
@@ -155,6 +168,7 @@ export function stitchCard(prose, problem, stack = [], { cacheTtl = null, lcpEle
 export async function generateCards(factsheet, opts = {}) {
   const cache = opts.cache ?? new Map();
   const call = opts.call ?? callClaude;
+  const headroom = opts.headroom ?? reasoningHeadroom();
   const stack = factsheet.detectedStack ?? [];
 
   const proseByGroup = new Map();
@@ -190,11 +204,22 @@ export async function generateCards(factsheet, opts = {}) {
     // видит голые данные и спрашивает «чем помочь?».
     const user = JSON.stringify(input, null, 2)
       + '\n\nTASK: from the data above return STRICTLY a JSON array of cards per the schema and rules in the system instruction. All card text is in Russian. The reply starts with [ and ends with ]. No text outside the JSON.';
-    const maxTokens = Math.min(600 + need.length * 320, 4096);
+    // Reasoning-моделям нужен запас под thinking (иначе бюджет уходит в
+    // рассуждения, а текст карточек не выходит); Claude 4.x укладывается в тесный.
+    const maxTokens = headroom
+      ? Math.min(6000 + need.length * 700, 20000)
+      : Math.min(600 + need.length * 320, 4096);
 
     let parsed, lastErr, agentWrapperSeen = false;
     for (let attempt = 0; attempt <= PARSE_RETRIES; attempt++) {
-      const { text, usage: u } = await call({ system, user, maxTokens, prefill: '[' });
+      // Префилл «[» под Claude 4.x форсит JSON и помогает пробить агентную
+      // обёртку; в headroom-режиме снимаем — reasoning-модели и Claude 5 его
+      // отвергают. Защита от обёртки остаётся на дубле задачи в user-канале и
+      // ретраях, а parseCards и так вытаскивает [...] из ответа без префилла.
+      const callArgs = headroom
+        ? { system, user, maxTokens }
+        : { system, user, maxTokens, prefill: '[' };
+      const { text, usage: u } = await call(callArgs);
       usage = mergeUsage(usage, u);
       try {
         parsed = parseCards(text);
