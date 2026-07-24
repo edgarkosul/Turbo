@@ -5,7 +5,7 @@
 // чтобы не гонять модель на одинаковых по сути проблемах разных сайтов.
 
 import { SYSTEM_PROMPT, buildModelInput, PROMPT_VERSION } from './prompt.mjs';
-import { classifyResources } from './resources.mjs';
+import { classifyResources, cacheTtlOf } from './resources.mjs';
 import { callClaude } from './claude.mjs';
 
 // Достаём JSON-массив из ответа модели: снимаем ```-заборы, берём [...].
@@ -65,6 +65,30 @@ export function stripFabricatedNumbers(s) {
 }
 const clean = (s) => stripFabricatedNumbers(s);
 
+// Санитайзер TTL-честности. При ЖИВОМ кэше (TTL не 'none') нельзя писать, что файлы
+// качаются «каждый раз / при каждом / при повторном визите» — посетитель, вернувшийся
+// В ПРЕДЕЛАХ срока, берёт их из кэша и не ждёт; перезагрузка только ПОСЛЕ истечения.
+// Промпт это запрещает предельно подробно и всё равно игнорируется ~в половине
+// прогонов (culturaprof, замерено 4/8) — поэтому честность обеспечивает КОД, как со
+// стрип-числами. При TTL='none' перезагрузка на каждом визите — правда, не трогаем.
+// Работает только по карточке кэша и только над whatsWrong/whyItMatters, где живёт
+// драматизация ПРОБЛЕМЫ; howToFix не трогаем — там «чтобы не качать каждый раз»
+// это честное описание ПОЛЬЗЫ фикса, и подмена исказила бы смысл.
+const CACHE_LIVE = new Set(['hours', 'days', 'weeks']);
+export function honestifyCacheTtl(s, cacheTtl) {
+  if (typeof s !== 'string' || !CACHE_LIVE.has(cacheTtl)) return s;
+  // ВАЖНО: \w и \b в JS НЕ матчат кириллицу — используем классы [а-яё] (с флагом i
+  // они же ловят верхний регистр). Границы слова задаём явными lookaround.
+  return s
+    .replace(/при\s+кажд[а-яё]*\s+(?:новом\s+)?(?:визите|посещении)/gi, 'по истечении срока хранения')
+    .replace(/при\s+повторн[а-яё]*\s+(?:визите|посещении)/gi, 'при возвращении после этого срока')
+    // «каждый раз», но НЕ «не каждый раз» (там смысл обратный — не трогаем).
+    .replace(/(?<!не\s)кажд[а-яё]*\s+раз(?![а-яё])/gi, 'по истечении этого срока')
+    .replace(/\s+([,.:;])/g, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
 // Группы, где починка физически живёт вне админки CMS: конфиг веб-сервера,
 // панель хостинга, код шаблона. Здесь «можно самому» — обещание, которое владелец
 // не выполнит, чем бы модель ни ответила.
@@ -82,14 +106,16 @@ export function isDiy(prose, problem, stack = []) {
 }
 
 // Одна карточка: проза — от модели, ВСЕ числа/ресурсы/заголовок — из кода.
-export function stitchCard(prose, problem, stack = []) {
+// cacheTtl — измеренный срок жизни кэша (для карточки кэша), включает TTL-санитайзер.
+export function stitchCard(prose, problem, stack = [], { cacheTtl = null } = {}) {
+  const ttl = (s) => honestifyCacheTtl(s, cacheTtl);
   return {
     groupId: problem.groupId,
     // Заголовок детерминированный (groups.mjs): это последствие для владельца, а
     // не механизм. Модели заголовки не доверяем — она на них срывалась.
     title: problem.owner || problem.title,
-    whatsWrong: clean(prose?.whatsWrong ?? ''),
-    whyItMatters: clean(prose?.whyItMatters ?? ''),
+    whatsWrong: ttl(clean(prose?.whatsWrong ?? '')),
+    whyItMatters: ttl(clean(prose?.whyItMatters ?? '')),
     howToFix: Array.isArray(prose?.howToFix) ? prose.howToFix.map(clean) : [],
     diy: isDiy(prose, problem, stack),
     // ниже — только из кода, модель на это не влияет:
@@ -183,6 +209,9 @@ export async function generateCards(factsheet, opts = {}) {
     }
   }
 
-  const cards = factsheet.problems.map((p) => stitchCard(proseByGroup.get(p.groupId), p, stack));
+  const cards = factsheet.problems.map((p) => stitchCard(proseByGroup.get(p.groupId), p, stack, {
+    // Санитайзер TTL-честности нужен только карточке кэша; остальным cacheTtl=null (no-op).
+    cacheTtl: p.groupId === 'caching' ? cacheTtlOf(p.topResources, factsheet.url) : null,
+  }));
   return { cards, usage, generated: need.length, reused: factsheet.problems.length - need.length };
 }

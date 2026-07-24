@@ -2,7 +2,7 @@
 // клиент инъектируется, ответ модели — фейковый.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseCards, signatureFor, stitchCard, generateCards, stripFabricatedNumbers } from './cards.mjs';
+import { parseCards, signatureFor, stitchCard, generateCards, stripFabricatedNumbers, honestifyCacheTtl } from './cards.mjs';
 
 const factsheet = {
   url: 'https://shop.example/',
@@ -31,6 +31,40 @@ test('stitchCard прогоняет прозу через санитайзер �
   assert.ok(!/\d+\s*%/.test(c.whatsWrong), 'проценты вычищены');
   assert.ok(!/\d+\s*минут/.test(c.whyItMatters), 'оценка времени вычищена');
   assert.ok(!/\bв\s+\d+\s*раз/.test(c.howToFix[0]), 'множитель вычищен');
+});
+
+test('honestifyCacheTtl: при живом TTL гасит драматизацию «каждый визит»', () => {
+  const drama = 'Постоянные посетители каждый раз загружают файлы заново';
+  assert.equal(honestifyCacheTtl(drama, 'days'), 'Постоянные посетители по истечении этого срока загружают файлы заново');
+  assert.equal(honestifyCacheTtl('скачивает заново при каждом визите', 'days'), 'скачивает заново по истечении срока хранения');
+  assert.match(honestifyCacheTtl('при повторном визите страница грузится дольше', 'weeks'), /при возвращении после этого срока/);
+});
+
+test('honestifyCacheTtl: честную прозу НЕ трогает', () => {
+  // Ровно те формулировки, что промпт сам предписывает и что раньше ложно флагала проверка.
+  for (const ok of [
+    'когда срок истекает, файлы скачиваются заново даже если не менялись',
+    'вместо того, чтобы скачивать их заново',
+    'файлы скачиваются снова с нуля',
+    'браузер обновляет каждый раздел сайта',            // «раздел», не «раз» — не задеть
+  ]) assert.equal(honestifyCacheTtl(ok, 'days'), ok, ok);
+});
+
+test('honestifyCacheTtl: при TTL=none и без TTL — no-op (перезагрузка честна)', () => {
+  const s = 'файлы скачиваются заново при каждом визите';
+  assert.equal(honestifyCacheTtl(s, 'none'), s);
+  assert.equal(honestifyCacheTtl(s, null), s);
+});
+
+test('stitchCard: TTL-санитайзер только у карточки кэша, howToFix не трогает', () => {
+  const cache = stitchCard(
+    { whatsWrong: 'файлы качаются при каждом визите', whyItMatters: 'посетитель каждый раз ждёт', howToFix: ['продлите срок, чтобы не качать каждый раз'], diy: true },
+    { groupId: 'caching', owner: 'Кэш', estimatedSavingsMs: 100, affectedMetrics: [], isLcpRelated: false, isQuickWin: false, effort: 'low', topResources: [] },
+    [], { cacheTtl: 'days' },
+  );
+  assert.doesNotMatch(cache.whatsWrong, /при каждом визите/);
+  assert.doesNotMatch(cache.whyItMatters, /каждый раз/);
+  assert.match(cache.howToFix[0], /не качать каждый раз/, 'howToFix (польза фикса) не тронут');
 });
 
 test('parseCards снимает ```-заборы и лишний текст', () => {
