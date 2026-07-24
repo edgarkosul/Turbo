@@ -47,6 +47,18 @@ export function loadPuppeteer() {
 const MOBILE = { width: 412, height: 823, isMobile: true };
 const DESKTOP = { width: 1920, height: 1080 };
 
+// Флаги запуска Chrome. --disable-dev-shm-usage ОБЯЗАТЕЛЕН на сервере: по
+// умолчанию Chrome держит разделяемую память в /dev/shm, а на боевом хосте она
+// часто крошечная (десятки МБ) — рендерер падает на ровном месте, хотя свободной
+// памяти вагон. Остальное тюнится из окружения БЕЗ правки кода: TURBO_CHROME_ARGS
+// (например «--js-flags=--max-old-space-size=512», если сервер начнёт ловить OOM —
+// это тот рычаг, что мы держали про запас). Замер берёт до ~1.7 ГБ пика (PSS).
+function launchArgs() {
+  const base = ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage'];
+  const extra = (process.env.TURBO_CHROME_ARGS || '').split(/\s+/).filter(Boolean);
+  return [...base, ...extra];
+}
+
 // Ставится ДО загрузки документа: следит, когда исчезает последний элемент,
 // закрывающий собой вьюпорт, и фиксирует FCP.
 const WATCH = () => {
@@ -114,7 +126,7 @@ const FIND_STUCK = (selector) => {
 export async function probeVisual(url, { desktop = false, throttle = true } = {}) {
   const puppeteer = loadPuppeteer();
   const viewport = desktop ? DESKTOP : MOBILE;
-  const browser = await puppeteer.launch({ headless: 'new', args: ['--no-sandbox', '--disable-gpu'] });
+  const browser = await puppeteer.launch({ headless: 'new', args: launchArgs() });
 
   try {
     // Проход 1 — заставка, ПОД троттлингом: на быстром канале она успевает уйти,
