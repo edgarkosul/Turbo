@@ -54,6 +54,14 @@ const JOOMLA_NO_WP_FORBID = [
   { re: /встроенн[а-яёА-ЯЁ]* инструмент[а-яёА-ЯЁ]* Joomla для сжат/i, why: 'встроенное сжатие картинок в ядре — галлюцинация (№11)' },
 ];
 
+// №24 (круг viewvision №3): у ЧИСТО иконочного шрифта (iconFont='all') font-display:
+// swap показывает квадраты-тофу вместо иконок, а не «системные символы». Санитайзер
+// honestifyIconFontDisplay ОБЯЗАН заменить swap→block ещё в stitchCard, поэтому в
+// сшитой карточке 'fonts' значение swap появиться не может. Если появилось —
+// санитайзер или его протяжка в generateCards откатились. Скоуп card:'fonts' — на
+// текстовом шрифте (iconFont='some') swap законен и запрещать его нельзя.
+const ICON_FONT_SWAP_FORBID = { re: /font-display\s*:?\s*swap/i, card: 'fonts', why: 'иконочному шрифту дошёл font-display: swap (тофу) — санитайзер block должен был сработать (№24)' };
+
 // Ожидания на кейс. stackIncludes/Excludes — по detectedStack; verdict/unreliable —
 // по вердикту; iconFont/assetsMinified — хоть у одной проблемы; forbid/require — проза.
 const CHECKS = {
@@ -63,7 +71,7 @@ const CHECKS = {
   'karavellaiv.su':          { stackIncludes: ['Joomla'], stackExcludes: ['WordPress'], iconFont: 'all', forbid: JOOMLA_NO_WP_FORBID, note: '№13 минификация ядра / №14 картинки' },
   'vavilonprint.ru':         { stackIncludes: ['Joomla'], stackExcludes: ['WordPress'], forbid: JOOMLA_NO_WP_FORBID, note: '№14 ShortPixel на Joomla' },
   'shop.spbkayak.ru':        { stackIncludes: ['Joomla'], iconFont: 'all', forbid: JOOMLA_NO_WP_FORBID, note: '№7 ветка Joomla / иконочный' },
-  'spbkayak.ru':             { stackIncludes: ['Joomla'], iconFont: 'all', forbid: JOOMLA_NO_WP_FORBID, note: '№8 иконочный all / кэш-формулировка' },
+  'spbkayak.ru':             { stackIncludes: ['Joomla'], iconFont: 'all', forbid: [...JOOMLA_NO_WP_FORBID, ICON_FONT_SWAP_FORBID], note: '№8 иконочный all / кэш-формулировка / №24 swap→block' },
   'culturaprof.ru':          { stackIncludes: ['Bitrix'], cacheTtl: 'days', forbid: [
     { re: /JCH Optimize|ImageRecycle/i, why: 'Joomla-плагин на Bitrix (№17)' },
     { re: /ShortPixel|Imagify|Smush|EWWW|Autoptimize|WP Rocket/i, why: 'WP-плагин на Bitrix (№17)' },

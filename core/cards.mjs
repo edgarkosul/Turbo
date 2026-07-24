@@ -4,7 +4,7 @@
 // Кэш готовых текстов по «сигнатуре проблемы» (группа + диапазон экономии + стек),
 // чтобы не гонять модель на одинаковых по сути проблемах разных сайтов.
 
-import { SYSTEM_PROMPT, buildModelInput, PROMPT_VERSION } from './prompt.mjs';
+import { SYSTEM_PROMPT, buildModelInput, PROMPT_VERSION, iconFont as iconFontOf } from './prompt.mjs';
 import { classifyResources, cacheTtlOf } from './resources.mjs';
 import { callClaude } from './claude.mjs';
 
@@ -136,20 +136,38 @@ export function stripLcpImgAttrAdvice(field, kind) {
   return kept || field; // не опустошаем поле целиком
 }
 
+// Санитайзер font-display для ЧИСТО иконочной карточки шрифтов (iconFont==='all').
+// Глифы иконочных шрифтов (FontAwesome и пр.) лежат в приватной зоне Unicode, где у
+// системного шрифта глифов НЕТ. При font-display: swap в окне подмены браузер рисует
+// не «системные символы», а квадраты-тофу (□) на месте иконок; честный display для
+// иконок — block (кратко пусто → иконка), его и ставит FontAwesome 5+ по умолчанию.
+// Модель тянет swap из общего правила про шрифты (viewvision, круг №3 — 2026-07-24),
+// поэтому ЗНАЧЕНИЕ чинит КОД: font-display: swap → block. Правим только само значение
+// свойства (совпадение с префиксом «font-display:»), поэтому «вместо swap»/«swap не
+// подходит» в честном предупреждении не задеваем. Срабатывает ТОЛЬКО при 'all' —
+// при 'some' у текстового шрифта swap законен, и его не трогаем.
+const FONT_DISPLAY_SWAP = /(font-display\s*:?\s*)swap/gi;
+export function honestifyIconFontDisplay(field, iconFont) {
+  if (iconFont !== 'all') return field;
+  const fix = (s) => (typeof s === 'string' ? s.replace(FONT_DISPLAY_SWAP, '$1block') : s);
+  return Array.isArray(field) ? field.map(fix) : fix(field);
+}
+
 // Одна карточка: проза — от модели, ВСЕ числа/ресурсы/заголовок — из кода.
-// cacheTtl — срок жизни кэша (карточка кэша); lcpElementKind — тип LCP (карточка lcp):
-// оба включают соответствующий санитайзер честности.
-export function stitchCard(prose, problem, stack = [], { cacheTtl = null, lcpElementKind = null } = {}) {
+// cacheTtl — срок жизни кэша (карточка кэша); lcpElementKind — тип LCP (карточка lcp);
+// iconFont — иконочность шрифтов (карточка fonts): каждый включает свой санитайзер честности.
+export function stitchCard(prose, problem, stack = [], { cacheTtl = null, lcpElementKind = null, iconFont = null } = {}) {
   const ttl = (s) => honestifyCacheTtl(s, cacheTtl);
   const lcp = (s) => stripLcpImgAttrAdvice(s, lcpElementKind);
+  const icon = (s) => honestifyIconFontDisplay(s, iconFont);
   return {
     groupId: problem.groupId,
     // Заголовок детерминированный (groups.mjs): это последствие для владельца, а
     // не механизм. Модели заголовки не доверяем — она на них срывалась.
     title: problem.owner || problem.title,
-    whatsWrong: lcp(ttl(clean(prose?.whatsWrong ?? ''))),
-    whyItMatters: lcp(ttl(clean(prose?.whyItMatters ?? ''))),
-    howToFix: lcp(Array.isArray(prose?.howToFix) ? prose.howToFix.map(clean) : []),
+    whatsWrong: icon(lcp(ttl(clean(prose?.whatsWrong ?? '')))),
+    whyItMatters: icon(lcp(ttl(clean(prose?.whyItMatters ?? '')))),
+    howToFix: icon(lcp(Array.isArray(prose?.howToFix) ? prose.howToFix.map(clean) : [])),
     diy: isDiy(prose, problem, stack),
     // ниже — только из кода, модель на это не влияет:
     theme: problem.theme ?? 'other',
@@ -258,6 +276,7 @@ export async function generateCards(factsheet, opts = {}) {
     // Санитайзеры честности нужны только своим карточкам; остальным null (no-op).
     cacheTtl: p.groupId === 'caching' ? cacheTtlOf(p.topResources, factsheet.url) : null,
     lcpElementKind: p.groupId === 'lcp' ? (factsheet.lcpElementKind ?? null) : null,
+    iconFont: p.groupId === 'fonts' ? (iconFontOf(p.topResources) ?? null) : null,
   }));
   return { cards, usage, generated: need.length, reused: factsheet.problems.length - need.length };
 }

@@ -2,7 +2,7 @@
 // клиент инъектируется, ответ модели — фейковый.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseCards, signatureFor, stitchCard, generateCards, stripFabricatedNumbers, honestifyCacheTtl, stripLcpImgAttrAdvice, reasoningHeadroom } from './cards.mjs';
+import { parseCards, signatureFor, stitchCard, generateCards, stripFabricatedNumbers, honestifyCacheTtl, stripLcpImgAttrAdvice, honestifyIconFontDisplay, reasoningHeadroom } from './cards.mjs';
 
 const factsheet = {
   url: 'https://shop.example/',
@@ -87,6 +87,61 @@ test('stripLcpImgAttrAdvice: для настоящего <img> LCP fetchpriority
   const steps = ['Добавьте fetchpriority="high" к главному изображению'];
   assert.deepEqual(stripLcpImgAttrAdvice(steps, 'img'), steps);      // img — совет верный
   assert.deepEqual(stripLcpImgAttrAdvice(steps, null), steps);       // тип неизвестен — не вмешиваемся
+});
+
+test('honestifyIconFontDisplay: у чисто иконочного шрифта swap → block (тофу не советуем)', () => {
+  // Наблюдённый слип viewvision (карточка №3): «font-display: swap, чтобы показывал системные символы».
+  const steps = [
+    'Соберите файл только из используемых иконок (Icomoon/Fontello)',
+    'Добавьте в CSS font-display: swap, чтобы браузер показывал системные символы',
+  ];
+  const kept = honestifyIconFontDisplay(steps, 'all');
+  assert.equal(kept.length, 2, 'ничего не удаляем — только правим значение');
+  assert.match(kept[1], /font-display:\s*block/, 'swap заменён на block');
+  assert.doesNotMatch(kept.join(' '), /font-display:\s*swap/, 'swap как значение не остался');
+
+  // Строковое поле, разные написания префикса.
+  assert.match(honestifyIconFontDisplay('пропишите font-display:swap', 'all'), /font-display:block/);
+  assert.match(honestifyIconFontDisplay('правило font-display swap', 'all'), /font-display block/);
+});
+
+test('honestifyIconFontDisplay: честное предупреждение «вместо swap» не задеваем', () => {
+  // «swap» без префикса font-display: — это предупреждение, а не значение свойства.
+  const warn = 'Используйте font-display: block вместо swap — swap покажет квадраты вместо иконок';
+  const out = honestifyIconFontDisplay(warn, 'all');
+  assert.match(out, /font-display: block/, 'значение остаётся block');
+  assert.match(out, /вместо swap/, 'предупреждение сохранено');
+  assert.match(out, /swap покажет квадраты/, 'разъяснение сохранено');
+});
+
+test('honestifyIconFontDisplay: при some/undefined swap НЕ трогаем (текстовому шрифту он законен)', () => {
+  const s = 'Добавьте font-display: swap для текстового шрифта';
+  assert.equal(honestifyIconFontDisplay(s, 'some'), s);      // смесь — swap законен для текста
+  assert.equal(honestifyIconFontDisplay(s, undefined), s);   // не шрифтовая карточка / нет иконок
+  assert.equal(honestifyIconFontDisplay(s, null), s);
+});
+
+test('generateCards: у иконочной карточки (iconFont=all) swap санитайзится в block сквозь пайплайн', async () => {
+  // Проверяем протяжку groupId==='fonts' → iconFontOf(topResources) → stitchCard → санитайзер,
+  // а не только сам honestifyIconFontDisplay: юнит-тест выше не поймал бы обрыв проводки в generateCards.
+  const iconSheet = {
+    url: 'https://site.example/', detectedStack: ['WordPress'], stackConfidence: 'high',
+    problems: [
+      { groupId: 'fonts', title: 'Шрифты', estimatedSavingsMs: 100, affectedMetrics: ['FCP'], isLcpRelated: false, isQuickWin: true, effort: 'low',
+        topResources: [{ url: 'https://site.example/wp-content/themes/x/fonts/fontawesome-webfont.woff2' }] },
+    ],
+  };
+  const fakeCall = async () => ({
+    text: JSON.stringify([
+      { groupId: 'fonts', title: 'ш', whatsWrong: 'w', whyItMatters: 'y',
+        howToFix: ['Добавьте font-display: swap, чтобы показывать системные символы'], diy: true },
+    ]),
+    usage: null,
+  });
+  const { cards } = await generateCards(iconSheet, { call: fakeCall, cache: new Map() });
+  const fonts = cards.find((c) => c.groupId === 'fonts');
+  assert.match(fonts.howToFix.join(' '), /font-display:\s*block/, 'swap заменён на block сквозь generateCards');
+  assert.doesNotMatch(JSON.stringify(fonts), /font-display:\s*swap/, 'swap как значение до карточки не доехал');
 });
 
 test('parseCards снимает ```-заборы и лишний текст', () => {
