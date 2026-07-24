@@ -27,6 +27,8 @@ test('classifyResources: типы + свои/чужие; аналитика Ян
   assert.equal(caching.allThirdParty, true, 'кэш-проблема из одних чужих файлов');
   assert.deepEqual(caching.firstParty, []);
   assert.ok(caching.thirdParty.includes('mc.yandex.ru'));
+  // thirdParty — хосты (внутренняя логика/тесты), services — опознанные имена для модели.
+  assert.ok(caching.services.includes('Яндекс.Метрика'), 'сервис опознан по имени');
 
   const render = classifyResources([
     { url: 'https://kratonshop.ru/build/app.css' },
@@ -36,6 +38,22 @@ test('classifyResources: типы + свои/чужие; аналитика Ян
   assert.equal(render.allThirdParty, false, 'свой CSS есть → не всё стороннее');
   assert.equal(render.firstParty.length, 1);
   assert.equal(render.external, true, 'Google Fonts — внешний');
+});
+
+test('knownServiceOf: reCAPTCHA опознаётся по URL, безликий CDN — нет', async () => {
+  const { knownServiceOf } = await import('./resources.mjs');
+  // Именно этот случай сломал карточку viewvision: gstatic-хост безлик, а имя в пути.
+  assert.match(knownServiceOf('https://www.gstatic.com/recaptcha/releases/ABC/recaptcha__en.js'), /reCAPTCHA/);
+  assert.match(knownServiceOf('https://www.google.com/recaptcha/api.js'), /reCAPTCHA/);
+  assert.match(knownServiceOf('https://maps.googleapis.com/maps/api/js'), /Google Maps/);
+  assert.match(knownServiceOf('https://mc.yandex.ru/metrika/tag.js'), /Метрика/);
+  // Неизвестный сторонний хост сервисом не притворяем.
+  assert.equal(knownServiceOf('https://cdn.example.com/lib.js'), null);
+  // reCAPTCHA попадает в services карточки, а thirdParty остаётся хостом.
+  const { classifyResources } = await import('./resources.mjs');
+  const c = classifyResources([{ url: 'https://www.gstatic.com/recaptcha/releases/X/recaptcha__en.js' }], 'https://site.ru/');
+  assert.ok(c.services.some((s) => /reCAPTCHA/.test(s)), 'services называет виджет');
+  assert.ok(c.thirdParty.includes('www.gstatic.com'), 'thirdParty остаётся хостом');
 });
 
 test('undisplayableFormat: только форматы, про которые знаем точно', async () => {

@@ -10,7 +10,7 @@ import { visualSignal } from './visual.mjs';
 // Версия промпта — входит в сигнатуру кэша прозы. Меняешь SYSTEM_PROMPT по сути
 // (новое правило рецептов) → бампни, иначе кэш отдаёт старую прозу и правки не
 // видны (футган калибровки: WP-карточки показывали до-фиксовые советы из кэша).
-export const PROMPT_VERSION = 23;
+export const PROMPT_VERSION = 24;
 
 // Инструкции — на английском (кириллица токенизируется ~втрое дороже, а промпт
 // входит в каждый вызов). Русскими остаются ТОЛЬКО кавычки-примеры формулировок:
@@ -190,7 +190,7 @@ export function buildModelInput(factsheet, problems = factsheet.problems) {
         resources: {
           kinds: c.kinds,
           party: partyLabel(c),
-          externalServices: c.thirdParty,
+          externalServices: c.services,
           imagesAlready: imagesAlready(p.topResources),
           // Только своей группе. Те же .heic попадают в топ-ресурсы «кэша» и «веса
           // страницы» — там этот факт породил бы ровно то дублирование советов,

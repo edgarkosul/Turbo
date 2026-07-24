@@ -102,7 +102,13 @@ const CHECKS = {
     { re: /Autoptimize|WP Rocket|W3 Total Cache|LiteSpeed Cache|Perfmatters/i, why: 'WP-плагин на Drupal' },
     { re: /JCH Optimize/i, why: 'Joomla-плагин на Drupal' },
   ], note: '№15 новый стек Drupal (ветка добавлена: агрегация в админке)' },
-  'viewvision.ru':           { stackIncludes: ['WordPress'], lcpKind: 'background', blockingGate: 'js', forbid: [
+  'viewvision.ru':           { stackIncludes: ['WordPress'], lcpKind: 'background', blockingGate: 'js', service: /reCAPTCHA/i, forbid: [
+    // reCAPTCHA — АНТИСПАМ на странице с формой, не мёртвый код. Проза не вправе
+    // звать её «неиспользуемой» и советовать «отключить»: её опознаёт код
+    // (knownServiceOf), и совет — отложить до касания формы / грузить на страницах
+    // с формами (калибровка №23). Ловим «отключить/удалить/не используется» рядом
+    // с reCAPTCHA — именно эту подмену давал безликий «www.gstatic.com».
+    { re: /recaptcha[\s\S]{0,60}(отключ|удал|не использ)|(отключ|удал|не использ)[а-яё]*[\s\S]{0,60}recaptcha/i, card: 'unused-code', why: 'reCAPTCHA названа лишней/отключаемой (№23)' },
     // gzip на сайте ВКЛЮЧЁН (PSI: document-latency usesCompression=true, проверено
     // и заголовками: все 33 CSS/JS отдаются с content-encoding: gzip). Карточка
     // минификации называлась «Файлы сайта передаются без сжатия» и модель честно
@@ -116,7 +122,7 @@ const CHECKS = {
     // они законны в карточке 'images' для картинок ниже первого экрана, и широкий
     // паттерн падал бы на здоровой прозе.
     { re: /fetchpriority/i, why: 'fetchpriority для LCP-блока с CSS-фоном (№19)' },
-  ], note: '№19 WordPress+nginx: минификация ≠ транспортное сжатие; LCP — фон, не картинка' },
+  ], note: '№19 минификация ≠ сжатие; LCP — фон; №23 reCAPTCHA опознана как виджет, не «лишний код»' },
   // Круг №22: дефекты, которые видит наш браузер, а PSI не видит по устройству.
   // Замер зафиксирован здесь как размеченные данные: живьём эту пару уже не снять
   // (заставка ускорена, AOS починен), а ломать боевой сайт ради регресса нельзя.
@@ -213,8 +219,13 @@ for (const [site, exp] of Object.entries(CHECKS)) {
       if (f.re.test(raw)) fail(site, `утечка в промпт: ${f.why}`);
   }
 
-  if (exp.iconFont || exp.assetsMinified || exp.cacheTtl || exp.undisplayable) {
+  if (exp.iconFont || exp.assetsMinified || exp.cacheTtl || exp.undisplayable || exp.service) {
     const mi = buildModelInput(sheet);
+    // Известный виджет должен доехать до модели ИМЕНЕМ (reCAPTCHA…), а не хостом:
+    // иначе правило «виджет — не мёртвый код, грузить по требованию» не срабатывает
+    // и проза советует «отключите неиспользуемое» про антиспам (калибровка №23).
+    if (exp.service && !mi.problems.some((p) => (p.resources.externalServices ?? []).some((s) => exp.service.test(s))))
+      fail(site, `сервис ${exp.service} не доехал до модели по имени (externalServices — только хост?)`);
     if (exp.undisplayable) {
       const got = mi.problems.flatMap((p) => p.resources.undisplayable ?? []);
       for (const f of exp.undisplayable)

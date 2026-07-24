@@ -83,6 +83,34 @@ export function kindOfUrl(url) {
   try { return kindOf(new URL(url)); } catch { return null; }
 }
 
+// Известные сторонние сервисы/виджеты по URL. Хост сам по себе безлик
+// (www.gstatic.com — это и reCAPTCHA, и шрифты, и картинки Google), а модели важно
+// ИМЯ: правило «reCAPTCHA/чат/карта/аналитика — не мёртвый код, грузить по
+// требованию» срабатывает только когда виджет опознан. Идентичность лежит в URL
+// (`/recaptcha/…/recaptcha__en.js`) — вытаскиваем её кодом, как и прочие факты.
+// Родилось на калибровке viewvision (карточка «лишний код»): externalServices
+// отдавал «www.gstatic.com», и проза советовала «отключите неиспользуемое» —
+// про АНТИСПАМ на странице с формой.
+const KNOWN_SERVICES = [
+  [/\/recaptcha\/|google\.com\/recaptcha|\brecaptcha\b/i, 'Google reCAPTCHA (антиспам для форм)'],
+  [/maps\.(?:googleapis|gstatic)\.com|\/maps\/api\//i, 'Google Maps'],
+  [/youtube\.com\/(?:embed|iframe)|youtube-nocookie\.com|\.ytimg\.com/i, 'YouTube'],
+  [/googletagmanager\.com/i, 'Google Tag Manager'],
+  [/google-analytics\.com|analytics\.google\.com|\/gtag\/js/i, 'Google Analytics'],
+  [/mc\.yandex\.(?:ru|com)|\/metrika\//i, 'Яндекс.Метрика'],
+  [/(?:^|\.)vk\.com|userapi\.com|vk\.ru/i, 'виджет VK'],
+  [/connect\.facebook\.net|facebook\.com\/plugins/i, 'виджет Facebook'],
+  [/jivosite|jivo\.chat|code\.jivo|tawk\.to|callibri|envybox/i, 'виджет чата/обратной связи'],
+];
+
+// Имя известного сервиса по URL, либо null. Только то, что знаем точно, —
+// неизвестный хост так и остаётся хостом (не выдумываем сервис).
+export function knownServiceOf(url) {
+  const s = String(url || '');
+  for (const [re, name] of KNOWN_SERVICES) if (re.test(s)) return name;
+  return null;
+}
+
 // Сводка по топ-ресурсам проблемы. kinds — качественный сигнал для прозы;
 // firstParty (имена файлов владельца) / thirdParty (чужие хосты) — чтобы модель
 // не советовала невозможное по чужим файлам. allThirdParty — вся проблема в чужом.
@@ -90,6 +118,7 @@ export function classifyResources(topResources = [], pageUrl = '') {
   const kinds = new Set();
   const firstParty = [];
   const thirdHosts = new Set();
+  const services = new Set();
   for (const r of topResources) {
     let u;
     try { u = new URL(r.url); } catch { continue; }
@@ -99,6 +128,8 @@ export function classifyResources(topResources = [], pageUrl = '') {
       firstParty.push(u.pathname.split('/').filter(Boolean).pop() || u.hostname);
     } else {
       thirdHosts.add(u.hostname);
+      // Для модели — опознанное ИМЯ сервиса, иначе хост как есть.
+      services.add(knownServiceOf(r.url) || u.hostname);
     }
   }
   const thirdParty = [...thirdHosts];
@@ -107,6 +138,9 @@ export function classifyResources(topResources = [], pageUrl = '') {
     external: thirdParty.length > 0,
     firstParty,
     thirdParty,
+    // Как thirdParty, но с опознанными именами виджетов (reCAPTCHA, чат, карта…).
+    // Хосты держим отдельно (thirdParty) — на них завязана внутренняя логика и тесты.
+    services: [...services],
     allThirdParty: topResources.length > 0 && firstParty.length === 0 && thirdParty.length > 0,
   };
 }
