@@ -27,6 +27,7 @@
 
 import { createRequire } from 'node:module';
 import { looksLikeUrl, normalizeUrl } from './psi.mjs';
+import { needsVisualProbe, scrollAnimSelector } from '../core/visual.mjs';
 
 const require = createRequire(import.meta.url);
 
@@ -90,11 +91,11 @@ const WATCH = () => {
 // Ищем ТОЛЬКО блоки со скролл-анимацией. Первая версия смотрела на любой
 // opacity:0 и выдала 21 ложное срабатывание: выпадающие подменю скрыты законно,
 // они ждут наведения, а не прокрутки. Признак анимации — это то, что мы умеем
-// отличать наверняка; всё прочее было бы гаданием.
-const FIND_STUCK = () => {
-  const MARKERS = '[data-aos], .wow, [data-animate], [data-sr], .animate-on-scroll, .reveal, .sr-only-anim';
+// отличать наверняка; всё прочее было бы гаданием. Селектор приходит параметром
+// из scrollAnimSelector() — тот же набор маркеров, что и у префильтра по HTML.
+const FIND_STUCK = (selector) => {
   const out = [];
-  for (const el of document.querySelectorAll(MARKERS)) {
+  for (const el of document.querySelectorAll(selector)) {
     const s = getComputedStyle(el);
     if (s.opacity !== '0' && s.visibility !== 'hidden') continue;
     const r = el.getBoundingClientRect();
@@ -150,7 +151,7 @@ export async function probeVisual(url, { desktop = false, throttle = true } = {}
       await new Promise((r) => setTimeout(r, 100));
     }
     await new Promise((r) => setTimeout(r, 1200));
-    const stuck = await page2.evaluate(FIND_STUCK);
+    const stuck = await page2.evaluate(FIND_STUCK, scrollAnimSelector());
 
     return {
       url,
@@ -165,13 +166,29 @@ export async function probeVisual(url, { desktop = false, throttle = true } = {}
   }
 }
 
+// Дешёвый GET главной для префильтра — БЕЗ браузера. Мобильный UA: сайт может
+// отдавать разную разметку мобильным и десктопам, а меряем мы мобильный профиль.
+async function fetchHtml(url) {
+  const res = await fetch(url, {
+    redirect: 'follow',
+    headers: { 'user-agent': 'Mozilla/5.0 (Linux; Android 11) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36' },
+    signal: AbortSignal.timeout(20000),
+  });
+  return await res.text();
+}
+
 // Обёртка для отчётных CLI (analyze/cards): замер по флагу --visual, по адресу,
 // до которого реально добрался PSI (finalUrl), — иначе замерили бы не ту страницу,
 // что анализируем. Сознательно НЕ роняет прогон: браузера в зависимостях turbo
 // нет, и его отсутствие не повод терять весь отчёт. Но и молчать нельзя —
-// «дефектов не найдено» и «мы не смотрели» это разные вещи, поэтому неудача
-// всегда проговаривается вслух.
-export async function visualForReport(psi, target, enabled) {
+// «дефектов не найдено» и «мы не смотрели» это разные вещи, поэтому каждая
+// причина НЕ поднять браузер проговаривается вслух.
+//
+// Порядок дешёвого перед дорогим: сначала префильтр по одному GET (needsVisualProbe)
+// решает, стоит ли вообще браузер. force (--visual-force) фильтр пропускает — это
+// ручной обход для сценариев, которых наши маркеры ещё не знают (заставка от
+// скрипта и т.п.); граница метода описана в needsVisualProbe.
+export async function visualForReport(psi, target, enabled, { force = false } = {}) {
   if (!enabled) return null;
   const at = psi?.lighthouseResult?.finalUrl
     ?? (target && looksLikeUrl(target) ? normalizeUrl(target) : null);
@@ -179,7 +196,27 @@ export async function visualForReport(psi, target, enabled) {
     console.error('⚠️  --visual: не из чего взять адрес страницы, замер пропущен');
     return null;
   }
-  console.error(`… визуальный замер в браузере для ${at} (~1 мин: два прохода)…`);
+
+  if (!force) {
+    let html;
+    try {
+      html = await fetchHtml(at);
+    } catch (e) {
+      // HTML не достали — это НЕ «дефектов нет», это «не смогли посмотреть».
+      // Браузер вслепую не поднимаем: без разметки решать не на чем, а на проде
+      // каждый такой случай — до 1.7 ГБ пика зря. Говорим вслух и как обойти.
+      console.error(`⚠️  --visual: не удалось скачать HTML для префильтра (${e.cause?.code ?? e.message}) — замер пропущен (обойти: --visual-force)`);
+      return null;
+    }
+    const gate = needsVisualProbe(html);
+    if (!gate.needed) {
+      console.error(`… --visual: ${gate.why} — браузер не поднимаю (обойти: --visual-force)`);
+      return null;
+    }
+    console.error(`… --visual: ${gate.why}`);
+  }
+
+  console.error(`… визуальный замер в браузере для ${at} (~10–40 c: два прохода)…`);
   try {
     return await probeVisual(at);
   } catch (e) {

@@ -28,7 +28,8 @@ const args = process.argv.slice(2);
 const asJson = args.includes('--json');
 const doCrawl = args.includes('--crawl');   // прогнать 2 доп. страницы: где ассеты грузятся зря
 const fresh = args.includes('--fresh');     // игнорировать сохранённую фикстуру, мерить живьём
-const doVisual = args.includes('--visual'); // + замер живым браузером: заставка, непроявившиеся блоки
+const doVisualForce = args.includes('--visual-force'); // поднять браузер минуя префильтр по HTML
+const doVisual = args.includes('--visual') || doVisualForce; // + замер живым браузером: заставка, непроявившиеся блоки
 const { runs, consumedIdx } = parseRuns(args); // --runs N: медиана N живых прогонов
 const target = args.find((a, i) => !a.startsWith('--') && i !== consumedIdx);
 
@@ -170,7 +171,7 @@ if (!psi) {
   process.exit(target ? 1 : 0);
 }
 
-const visual = await visualForReport(psi, target, doVisual);
+const visual = await visualForReport(psi, target, doVisual, { force: doVisualForce });
 const fs = buildFactsheet(psi, { visual });
 
 const { ok, errors } = validateFactsheet(fs);

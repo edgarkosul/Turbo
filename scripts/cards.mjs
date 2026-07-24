@@ -37,7 +37,8 @@ const args = process.argv.slice(2);
 const asJson = args.includes('--json');
 const noCache = args.includes('--no-cache');
 const doCrawl = args.includes('--crawl');   // +2 PSI: подтвердить глобальные ассеты по страницам
-const doVisual = args.includes('--visual'); // + замер живым браузером: заставка, непроявившиеся блоки
+const doVisualForce = args.includes('--visual-force'); // поднять браузер минуя префильтр по HTML
+const doVisual = args.includes('--visual') || doVisualForce; // + замер живым браузером: заставка, непроявившиеся блоки
 const fresh = args.includes('--fresh');     // игнорировать сохранённую фикстуру, мерить живьём
 const { runs, consumedIdx } = parseRuns(args); // --runs N: медиана N живых прогонов (гасит дисперсию)
 const target = args.find((a, i) => !a.startsWith('--') && i !== consumedIdx);
@@ -252,7 +253,7 @@ if (!psi) {
 
 // Дефекты, которых PSI не видит (заставка поверх страницы, непроявившиеся блоки).
 // По флагу: замер стоит минуту и требует браузера, поэтому не по умолчанию.
-const visual = await visualForReport(psi, target, doVisual);
+const visual = await visualForReport(psi, target, doVisual, { force: doVisualForce });
 const fs = buildFactsheet(psi, { visual });
 
 // Опциональный кросс-страничный сигнал: метит siteWide-ассеты и доп. кандидатов.

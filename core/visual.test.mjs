@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { visualProblems, visualSignal, visualCardLines, OVERLAY_DELAY_MS } from './visual.mjs';
+import { visualProblems, visualSignal, visualCardLines, needsVisualProbe, scrollAnimSelector, SCROLL_ANIM, OVERLAY_DELAY_MS } from './visual.mjs';
 import { buildFactsheet, validateFactsheet } from './factsheet.mjs';
 import { buildModelInput } from './prompt.mjs';
 
@@ -88,6 +88,59 @@ test('под карточкой — измеренные факты, и толь
   assert.match(visualCardLines(probe, 'hidden-content')[0], /ЗАПИСЬ НА ПРИЕМ/);
   assert.deepEqual(visualCardLines(probe, 'images'), []);
   assert.deepEqual(visualCardLines(null, 'overlay'), []);
+});
+
+// ── префильтр по HTML: поднимать ли дорогой браузер ──
+
+test('заставка в имени класса → браузер нужен', () => {
+  const g = needsVisualProbe('<html><body><div class="preloader-wrap"><span></span></div></body></html>');
+  assert.equal(g.needed, true);
+  assert.equal(g.splash, true);
+});
+
+test('скролл-анимация (data-aos) → браузер нужен', () => {
+  const g = needsVisualProbe('<section data-aos="fade-up">Блок</section>');
+  assert.equal(g.needed, true);
+  assert.equal(g.anim, true);
+});
+
+test('скролл-анимация в классе (.wow) → браузер нужен', () => {
+  assert.equal(needsVisualProbe('<div class="box wow fadeIn">…</div>').anim, true);
+});
+
+test('обычная страница без маркеров → браузер НЕ нужен', () => {
+  const g = needsVisualProbe('<html><body><h1>Привет</h1><p>текст</p></body></html>');
+  assert.equal(g.needed, false);
+  assert.match(g.why, /не нужен/);
+});
+
+test('rel=preload НЕ считается заставкой — главная защита от ложной тревоги', () => {
+  // Именно из-за <link rel="preload"> нельзя искать /preload/ по всему HTML:
+  // такие теги есть почти на каждом сайте. Ищем только в значениях class/id.
+  const g = needsVisualProbe('<head><link rel="preload" as="font" href="/f.woff2"><link rel="preloader"></head>');
+  assert.equal(g.splash, false);
+  assert.equal(g.needed, false);
+});
+
+test('data-src (ленивая картинка) НЕ путается с data-sr (анимация)', () => {
+  assert.equal(needsVisualProbe('<img data-src="/a.jpg" src="/ph.gif">').anim, false);
+});
+
+test('нет HTML → браузер не нужен, но с явной причиной (не «дефектов нет»)', () => {
+  const g = needsVisualProbe('');
+  assert.equal(g.needed, false);
+  assert.match(g.why, /нет HTML/);
+  assert.equal(needsVisualProbe(null).needed, false);
+});
+
+test('префильтр и замер смотрят на ОДИН набор маркеров', () => {
+  // Разъедутся — префильтр начнёт пропускать сайты, которые замер бы пометил.
+  const sel = scrollAnimSelector();
+  for (const a of SCROLL_ANIM.attrs) assert.ok(sel.includes(`[${a}]`), `селектор без [${a}]`);
+  for (const c of SCROLL_ANIM.classes) assert.ok(sel.includes(`.${c}`), `селектор без .${c}`);
+  // Каждый классовый маркер набора префильтр обязан ловить в class="…".
+  for (const c of SCROLL_ANIM.classes)
+    assert.equal(needsVisualProbe(`<div class="${c}">x</div>`).anim, true, `префильтр не ловит .${c}`);
 });
 
 test('в промпт уходит только качественный сигнал — без чисел и имён блоков', () => {
