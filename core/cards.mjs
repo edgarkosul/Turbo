@@ -105,18 +105,38 @@ export function isDiy(prose, problem, stack = []) {
   return true;
 }
 
+// Санитайзер невозможного совета на карточке lcp. У фонового (CSS background) и
+// текстового LCP атрибутов картинки нет ФИЗИЧЕСКИ: fetchpriority/loading=lazy/srcset
+// к ним не прикрутить, а совет «переделай фон в <img>, чтобы повесить fetchpriority»
+// — несоразмерная перестройка вёрстки, которую правило промпта №19 и запрещает.
+// Модель срывается на нём ~в трети прогонов (viewvision, 3/8), поэтому чистит КОД,
+// как со стрип-числами и TTL. Правильный рычаг (preload as=image для фона; шрифт и
+// критический CSS для текста) модель даёт первым шагом — его и оставляем.
+// ВАЖНО: для настоящего <img> LCP (kind='img') fetchpriority — ПРАВИЛЬНЫЙ совет,
+// не трогаем; санитайзер работает только для 'background'/'text'.
+const LCP_IMG_ATTR = /fetchpriority|loading\s*=\s*["']?lazy|\bsrcset\b|<img\b/i;
+export function stripLcpImgAttrAdvice(field, kind) {
+  if (kind !== 'background' && kind !== 'text') return field;
+  if (Array.isArray(field)) return field.filter((s) => !LCP_IMG_ATTR.test(s));
+  if (typeof field !== 'string' || !LCP_IMG_ATTR.test(field)) return field;
+  const kept = field.split(/(?<=[.!?…])\s+/).filter((s) => !LCP_IMG_ATTR.test(s)).join(' ').trim();
+  return kept || field; // не опустошаем поле целиком
+}
+
 // Одна карточка: проза — от модели, ВСЕ числа/ресурсы/заголовок — из кода.
-// cacheTtl — измеренный срок жизни кэша (для карточки кэша), включает TTL-санитайзер.
-export function stitchCard(prose, problem, stack = [], { cacheTtl = null } = {}) {
+// cacheTtl — срок жизни кэша (карточка кэша); lcpElementKind — тип LCP (карточка lcp):
+// оба включают соответствующий санитайзер честности.
+export function stitchCard(prose, problem, stack = [], { cacheTtl = null, lcpElementKind = null } = {}) {
   const ttl = (s) => honestifyCacheTtl(s, cacheTtl);
+  const lcp = (s) => stripLcpImgAttrAdvice(s, lcpElementKind);
   return {
     groupId: problem.groupId,
     // Заголовок детерминированный (groups.mjs): это последствие для владельца, а
     // не механизм. Модели заголовки не доверяем — она на них срывалась.
     title: problem.owner || problem.title,
-    whatsWrong: ttl(clean(prose?.whatsWrong ?? '')),
-    whyItMatters: ttl(clean(prose?.whyItMatters ?? '')),
-    howToFix: Array.isArray(prose?.howToFix) ? prose.howToFix.map(clean) : [],
+    whatsWrong: lcp(ttl(clean(prose?.whatsWrong ?? ''))),
+    whyItMatters: lcp(ttl(clean(prose?.whyItMatters ?? ''))),
+    howToFix: lcp(Array.isArray(prose?.howToFix) ? prose.howToFix.map(clean) : []),
     diy: isDiy(prose, problem, stack),
     // ниже — только из кода, модель на это не влияет:
     theme: problem.theme ?? 'other',
@@ -210,8 +230,9 @@ export async function generateCards(factsheet, opts = {}) {
   }
 
   const cards = factsheet.problems.map((p) => stitchCard(proseByGroup.get(p.groupId), p, stack, {
-    // Санитайзер TTL-честности нужен только карточке кэша; остальным cacheTtl=null (no-op).
+    // Санитайзеры честности нужны только своим карточкам; остальным null (no-op).
     cacheTtl: p.groupId === 'caching' ? cacheTtlOf(p.topResources, factsheet.url) : null,
+    lcpElementKind: p.groupId === 'lcp' ? (factsheet.lcpElementKind ?? null) : null,
   }));
   return { cards, usage, generated: need.length, reused: factsheet.problems.length - need.length };
 }

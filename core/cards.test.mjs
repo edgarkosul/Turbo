@@ -2,7 +2,7 @@
 // клиент инъектируется, ответ модели — фейковый.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseCards, signatureFor, stitchCard, generateCards, stripFabricatedNumbers, honestifyCacheTtl } from './cards.mjs';
+import { parseCards, signatureFor, stitchCard, generateCards, stripFabricatedNumbers, honestifyCacheTtl, stripLcpImgAttrAdvice } from './cards.mjs';
 
 const factsheet = {
   url: 'https://shop.example/',
@@ -65,6 +65,28 @@ test('stitchCard: TTL-санитайзер только у карточки кэ
   assert.doesNotMatch(cache.whatsWrong, /при каждом визите/);
   assert.doesNotMatch(cache.whyItMatters, /каждый раз/);
   assert.match(cache.howToFix[0], /не качать каждый раз/, 'howToFix (польза фикса) не тронут');
+});
+
+test('stripLcpImgAttrAdvice: у фона/текста вырезает fetchpriority-совет, preload оставляет', () => {
+  // Ровно наблюдённый слип viewvision (3/8): «переделай фон в <img> ради fetchpriority».
+  const steps = [
+    'Добавьте <link rel="preload" as="image" href="фон.jpg"> в <head>',
+    'Замените CSS background на <img> с атрибутом fetchpriority="high" — надёжнее',
+  ];
+  const kept = stripLcpImgAttrAdvice(steps, 'background');
+  assert.equal(kept.length, 1, 'невозможный шаг вырезан');
+  assert.match(kept[0], /preload/, 'правильный совет остался');
+
+  // Строковое поле: вырезаем предложение с fetchpriority, но не опустошаем.
+  const s = 'Фон грузится поздно. Можно повесить fetchpriority=high на картинку.';
+  assert.doesNotMatch(stripLcpImgAttrAdvice(s, 'background'), /fetchpriority/);
+  assert.match(stripLcpImgAttrAdvice(s, 'background'), /Фон грузится поздно/);
+});
+
+test('stripLcpImgAttrAdvice: для настоящего <img> LCP fetchpriority — ПРАВИЛЬНО, не трогаем', () => {
+  const steps = ['Добавьте fetchpriority="high" к главному изображению'];
+  assert.deepEqual(stripLcpImgAttrAdvice(steps, 'img'), steps);      // img — совет верный
+  assert.deepEqual(stripLcpImgAttrAdvice(steps, null), steps);       // тип неизвестен — не вмешиваемся
 });
 
 test('parseCards снимает ```-заборы и лишний текст', () => {
