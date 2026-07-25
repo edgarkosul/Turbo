@@ -183,7 +183,9 @@ function printCards(fs, cards) {
 // измеренные метрики + карточки. Это КОНТРАКТ с Laravel-джобой RunTurboAnalysis —
 // меняешь форму, меняй и потребителя. Числа здесь уже посчитаны кодом (см.
 // философию проекта), прозе добавлять нечего.
-function buildJsonReport(fs, cards) {
+// run — итог генерации прозы: { usage, generated, reused }. Пустой объект значит
+// «платных вызовов не было» (сайт без проблем): именно 0 ₽, а не «неизвестно».
+function buildJsonReport(fs, cards, run = {}) {
   return {
     url: fs.url,
     stack: fs.detectedStack,
@@ -211,6 +213,14 @@ function buildJsonReport(fs, cards) {
       measured: visualCardLines(fs.visual, c.groupId),
     })),
     crawlExtras: fs.crawl?.extraCandidates?.map((c) => c.name) ?? [],
+    // Расход прогона. До сих пор цена уходила только в stderr-итог, то есть
+    // терялась: потребитель (Laravel) хранит отчёт, но не знает, сколько он стоил.
+    // costRub — рубли всего прогона, null ТОЛЬКО когда вызовы были, а шлюз цену не
+    // отдал (честное «неизвестно»); 0 — когда платить было не за что.
+    usage: run.usage ?? null,
+    costRub: run.usage ? costOf(run.usage) : 0,
+    cardsGenerated: run.generated ?? 0,
+    cardsReused: run.reused ?? 0,
     generatedAt: new Date().toISOString(),
   };
 }
@@ -287,5 +297,5 @@ saveCache(cache);
 const cost = costOf(result.usage);
 console.error(`готово: сгенерено ${result.generated}, из кэша ${result.reused}${result.usage ? `, токенов out ${result.usage.output_tokens}` : ''}${cost != null ? `, ${cost.toFixed(2)} ₽` : ''}`);
 
-if (asJson) console.log(JSON.stringify(buildJsonReport(fs, result.cards), null, 2));
+if (asJson) console.log(JSON.stringify(buildJsonReport(fs, result.cards, result), null, 2));
 else printCards(fs, result.cards);
