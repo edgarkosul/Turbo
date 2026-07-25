@@ -43,6 +43,18 @@ test('на хорошем сайте проблема с нулевым влия
   assert.equal(filterActionableProblems(withImpact, { url, coreWebVitals: {}, verdict: { level: 'solid' } }).length, 1);
 });
 
+test('минификация с нулевой экономией = «уже минифицировано» — глушим на ЛЮБОМ сайте', () => {
+  // viewvision: агрегаты минифицированы, аудит придрался к инлайн-блоку → 0 мс, 0 метрик.
+  const ranked = [{ groupId: 'minification', topResources: [first('parallax.min.js')], estimatedSavingsMs: 0, affectedMetrics: [] }];
+  // на медленном сайте общий гейт «нулевой байт» НЕ срабатывает (там байты важны),
+  // а спец-правило минификации — срабатывает: заголовок «не минифицирован» был бы ложью.
+  assert.equal(filterActionableProblems(ranked, { url, coreWebVitals: {}, verdict: { level: 'slow' } }).length, 0, 'на slow глушим именно минификацию');
+  assert.equal(filterActionableProblems(ranked, { url, coreWebVitals: {}, verdict: { level: 'solid' } }).length, 0, 'на solid тоже');
+  // минификация с РЕАЛЬНОЙ экономией времени — оставляем: там правда есть что сжать.
+  const real = [{ groupId: 'minification', topResources: [first('app.js')], estimatedSavingsMs: 700, affectedMetrics: ['FCP'] }];
+  assert.equal(filterActionableProblems(real, { url, coreWebVitals: {}, verdict: { level: 'slow' } }).length, 1, 'реальную минификацию не трогаем');
+});
+
 test('«контент прыгает» при здоровом CLS — противоречие вердикту, убираем', () => {
   const ranked = [{ groupId: 'layout-stability', topResources: [first('articlePreview.js')] }];
   const good = filterActionableProblems(ranked, { url, coreWebVitals: { cls: { score: 1 } }, verdict: { level: 'moderate' } });

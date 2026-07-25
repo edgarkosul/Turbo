@@ -46,6 +46,13 @@ function buildResourceIndex(lhr) {
   return index;
 }
 
+// Настоящий ли это адрес ресурса, а не инлайновый блок. Аудиты unminified-css и
+// подобные для инлайновых <style>/<script> кладут в url НЕ путь, а сам текст правила
+// (`.wpcf7 .screen-reader-response { position: absolute; …`) — и он утекал в «Какие
+// файлы» как «(сторонний) файл» с обрывком CSS вместо имени (viewvision, карточка
+// минификации). Файл — только то, что похоже на URL/путь; остальное инлайн, не ресурс.
+const looksLikeResourceUrl = (u) => /^(?:https?:)?\/\//i.test(u) || /^\/[^/\s]/.test(u) || /^data:/i.test(u);
+
 // Из details.items берём только записи с URL, сортируем по «весу» и режем топ-N.
 // index — метаданные ответа сервера, подмешиваем к каждому ресурсу для проверок.
 function topResources(audit, index, limit = 5) {
@@ -53,7 +60,7 @@ function topResources(audit, index, limit = 5) {
   if (!Array.isArray(items)) return [];
   const weight = (i) => i.wastedBytes ?? i.wastedMs ?? i.totalBytes ?? 0;
   return items
-    .filter((i) => typeof i?.url === 'string')
+    .filter((i) => typeof i?.url === 'string' && looksLikeResourceUrl(i.url))
     .sort((a, b) => weight(b) - weight(a))
     .slice(0, limit)
     .map((i) => {

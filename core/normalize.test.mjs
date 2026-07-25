@@ -106,6 +106,25 @@ test('DOM-сниппет: снимаем lazy/priority с флагнутых к�
   assert.equal(rs.find((r) => r.url.endsWith('below.webp')).lazy, true);
 });
 
+test('инлайн-блок (не URL) не попадает в «файлы» — фильтр topResources', () => {
+  // Аудит unminified-css кладёт в url ТЕКСТ инлайнового <style> — он утекал как
+  // «(сторонний) файл» с обрывком CSS. Оставляем только настоящие URL/пути.
+  const psi = { lighthouseResult: { finalUrl: 'https://x.ru/', audits: {
+    'image-delivery-insight': {
+      score: 0.5, scoreDisplayMode: 'metricSavings', metricSavings: { LCP: 10 },
+      details: { items: [
+        { url: 'https://x.ru/a.jpg', wastedBytes: 50000 },
+        { url: '.wpcf7 .screen-reader-response { position: absolute; overflow: hidden }', wastedBytes: 40000 },
+        { url: '/wp-content/inline.css', wastedBytes: 30000 },
+      ] },
+    },
+  } } };
+  const rs = extractFailedAudits(psi).problems.find((p) => p.id === 'image-delivery-insight').topResources;
+  assert.ok(rs.some((r) => r.url.endsWith('a.jpg')), 'настоящий URL остался');
+  assert.ok(rs.some((r) => r.url === '/wp-content/inline.css'), 'корневой путь остался');
+  assert.ok(!rs.some((r) => r.url.includes('screen-reader-response')), 'инлайн-обрывок отфильтрован');
+});
+
 test('http2:null когда протокол неизвестен (старые ужатые фикстуры)', () => {
   const psi = { lighthouseResult: { audits: { 'network-requests': { details: { items: [{ url: 'https://x.ru/a.js' }] } } } } };
   assert.equal(extractFailedAudits(psi).network.http2, null);

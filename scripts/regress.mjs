@@ -115,7 +115,7 @@ const CHECKS = {
     { re: /Autoptimize|WP Rocket|W3 Total Cache|LiteSpeed Cache|Perfmatters/i, why: 'WP-плагин на Drupal' },
     { re: /JCH Optimize/i, why: 'Joomla-плагин на Drupal' },
   ], note: '№15 новый стек Drupal (ветка добавлена: агрегация в админке)' },
-  'viewvision.ru':           { stackIncludes: ['WordPress'], lcpKind: 'background', blockingGate: 'js', service: /reCAPTCHA/i, forbid: [
+  'viewvision.ru':           { stackIncludes: ['WordPress'], lcpKind: 'background', blockingGate: 'js', service: /reCAPTCHA/i, groupAbsent: ['minification'], forbid: [
     // reCAPTCHA — АНТИСПАМ на странице с формой, не мёртвый код. Гарантия — в
     // ДЕТЕРМИНИРОВАННОЙ проверке service:/reCAPTCHA/i выше (виджет назван модели по
     // имени, правило «виджет — не мёртвый код» срабатывает). Прозовый запрет здесь
@@ -220,6 +220,12 @@ for (const [site, exp] of Object.entries(CHECKS)) {
   // утопит его в конец списка — сортировка по impact поставит нули последними.
   if (exp.firstGroup && sheet.problems?.[0]?.groupId !== exp.firstGroup)
     fail(site, `первой ожидалась группа '${exp.firstGroup}', получена '${sheet.problems?.[0]?.groupId ?? '—'}'`);
+
+  // Группы, подавляемые фильтром как already-done / нулевой эффект. Напр. №26:
+  // minification с estimatedSavingsMs=0 = «уже минифицировано» — карточку «Код не
+  // минифицирован» с 0 мс не показываем. Регрессия в relevance.mjs её вернёт.
+  for (const g of exp.groupAbsent ?? [])
+    if (sheet.problems.some((p) => p.groupId === g)) fail(site, `группа '${g}' должна быть подавлена (нулевой эффект/already-done), но присутствует`);
 
   // Тип LCP-элемента — детерминированный факт из LCP-аудита. Если он «уплывёт»
   // обратно к первому попавшемуся DOM-узлу, карточка снова начнёт советовать
