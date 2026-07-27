@@ -187,6 +187,7 @@ function printCards(fs, cards) {
 // «платных вызовов не было» (сайт без проблем): именно 0 ₽, а не «неизвестно».
 function buildJsonReport(fs, cards, run = {}) {
   return {
+    contractVersion: 1,
     url: fs.url,
     stack: fs.detectedStack,
     stackConfidence: fs.stackConfidence,
