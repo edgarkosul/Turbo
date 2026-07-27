@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Деплой turbo (анализатор скорости, вызывается из siteko как node-CLI).
+# Проще, чем у siteko: без composer/vite — у turbo вообще нет npm-зависимостей
+# (raw fetch, никаких SDK), поэтому checkout — это и есть вся сборка.
+#
+# Layout:
+#   /srv/www/turbo/current  -> releases/<timestamp>   (то, на что смотрит TURBO_CLI_DIR)
+#   /srv/www/turbo/shared/.env                          (реальные ключи, не в git)
+#   /srv/www/turbo/repo.git                             (этот bare-репозиторий)
+
+BASE_DIR="/srv/www/turbo"
+REPO_DIR="$BASE_DIR/repo.git"
+RELEASES_DIR="$BASE_DIR/releases"
+SHARED_DIR="$BASE_DIR/shared"
+CURRENT_LINK="$BASE_DIR/current"
+KEEP_RELEASES=5
+DEPLOY_BRANCH_FILE="$BASE_DIR/.deploy-branch"
+BRANCH="$( [ -f "$DEPLOY_BRANCH_FILE" ] && cat "$DEPLOY_BRANCH_FILE" || echo main )"
+
+while read -r oldrev newrev refname; do
+    branch="${refname#refs/heads/}"
+
+    if [ "$branch" != "$BRANCH" ]; then
+        echo "post-receive: пропускаю $refname (деплою только ветку $BRANCH)"
+        continue
+    fi
+
+    if [ "$newrev" = "0000000000000000000000000000000000000000" ]; then
+        echo "post-receive: ветка $branch удалена, пропускаю"
+        continue
+    fi
+
+    timestamp="$(date +%Y%m%d%H%M%S)"
+    release="$RELEASES_DIR/$timestamp"
+    mkdir -p "$release"
+
+    echo "post-receive: checkout $newrev -> $release"
+    git --work-tree="$release" --git-dir="$REPO_DIR" checkout -f "$newrev" -- .
+
+    echo "post-receive: подключаю shared/.env"
+    ln -sfn "$SHARED_DIR/.env" "$release/.env"
+
+    echo "post-receive: детерминированный регресс-гейт (без сети, без модели)"
+    if ! (cd "$release" && node --env-file-if-exists=.env scripts/regress.mjs); then
+        echo "post-receive: ГЕЙТ ПРОВАЛЕН — оставляю прошлый релиз живым, новый не переключаю"
+        mv "$release" "${release}.failed"
+        exit 1
+    fi
+
+    ln -sfn "$release" "$CURRENT_LINK"
+    echo "post-receive: current -> $release"
+
+    echo "post-receive: чищу старые релизы (оставляю последние $KEEP_RELEASES)"
+    ls -1dt "$RELEASES_DIR"/*/ 2>/dev/null | grep -v '\.failed/$' | tail -n +$((KEEP_RELEASES + 1)) | xargs -r rm -rf
+
+    echo "post-receive: готово. Следующий вызов node из Laravel-джобы уже пойдёт по новому коду (перезапускать нечего — это CLI, не демон)."
+done

@@ -13,6 +13,7 @@
     "fetch-psi": "node --env-file-if-exists=.env scripts/fetch-psi.mjs",
     "analyze": "node --env-file-if-exists=.env scripts/analyze.mjs",
     "cards": "node --env-file-if-exists=.env scripts/cards.mjs",
+    "deploy:prod": "bash scripts/deploy/prod-deploy.sh turbo-prod main",
     "regress": "node --env-file-if-exists=.env scripts/regress.mjs",
     "measure": "node scripts/measure-local.mjs",
     "critical": "node scripts/critical-css.mjs",

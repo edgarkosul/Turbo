@@ -28,10 +28,13 @@
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { accessSync, constants } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { looksLikeUrl, normalizeUrl } from './psi.mjs';
 import { needsVisualProbe, scrollAnimSelector } from '../core/visual.mjs';
 
 const require = createRequire(import.meta.url);
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 // Chrome спавнит crashpad-обработчик, а тому нужен ЗАПИСЫВАЕМЫЙ HOME, иначе запуск
 // падает с «chrome_crashpad_handler: --database is required». Под systemd воркер
@@ -50,7 +53,8 @@ function ensureWritableHome() {
 // за собой сотню мегабайт Chromium. Поэтому ищем уже установленный и честно
 // сообщаем, если его нет, — молча пропустить замер значит соврать «дефектов нет».
 export function loadPuppeteer() {
-  const candidates = [process.env.PUPPETEER_MODULE, 'puppeteer', '/home/edgar/dev/siteko/node_modules/puppeteer'];
+  const siblingPuppeteer = join(ROOT, '..', 'siteko', 'node_modules', 'puppeteer');
+  const candidates = [process.env.PUPPETEER_MODULE, 'puppeteer', siblingPuppeteer];
   for (const c of candidates.filter(Boolean)) {
     try { return require(c); } catch { /* следующий кандидат */ }
   }
